@@ -1,0 +1,168 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  test:
+    name: Test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Go
+        uses: actions/setup-go@v7
+        with:
+          go-version: '1.27'
+
+      - name: Go mod tidy
+        run: go mod tidy
+
+      - name: Go mod verify
+        run: go mod verify
+
+      - name: Run tests
+        # elk, the default layout since 1.6.0, runs in d2's JavaScript interpreter,
+        # which -race slows down a lot. Most cmd end-to-end tests build with
+        # layout = "dagre" (dagreFixture). The tests of the default rendering keep
+        # elk, so the timeout leaves room above Go's 10-minute default (ADR-0022).
+        run: go test -v -race -timeout 25m -coverprofile=coverage.txt -covermode=atomic ./...
+
+      - name: Upload coverage
+        uses: codecov/codecov-action@v7
+        with:
+          files: ./coverage.txt
+          fail_ci_if_error: false
+
+  # SC-002 (feature 014): rendered output is byte-identical across runs,
+  # discovery orders and operating systems. The goldens committed from one OS
+  # must match what the other renders.
+  determinism:
+    name: Determinism (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Go
+        uses: actions/setup-go@v7
+        with:
+          go-version: '1.27'
+
+      - name: Build determinism and notices
+        run: go test ./cmd/ -run 'TestBuild(Deterministic|Notice)' -count=1
+
+      - name: Discovery-order determinism
+        run: go test ./internal/adapters/hclsource/ -run TestRenderDeterministicDiscoveryOrder -count=1
+
+      - name: Backend goldens
+        run: go test ./internal/adapters/d2/ ./internal/adapters/markdown/ ./internal/adapters/html/ -count=1
+
+      # SC-006 wall-clock budgets. The 2 s edit-to-browser budget is enforced
+      # here; the 10 s full-build budget is a developer-hardware bound, so on
+      # CI (CI=true) its time is logged, not failed (research R2). Race-free
+      # on purpose: the -race job skips or relaxes timings (cmd/race_on_test.go).
+      - name: Performance budgets
+        run: go test ./cmd/ -run 'TestPerformance(Build|WideView)|TestServe$' -count=1 -v
+
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Go
+        uses: actions/setup-go@v7
+        with:
+          go-version: '1.27'
+
+      - name: Build
+        run: go build -v .
+
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Go
+        uses: actions/setup-go@v7
+        with:
+          go-version: '1.27'
+
+      - name: golangci-lint
+        uses: golangci/golangci-lint-action@v9
+        with:
+          version: v2.14.0
+
+  constitution:
+    name: Constitution Audit
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Go
+        uses: actions/setup-go@v7
+        with:
+          go-version: '1.27'
+
+      - name: Run constitution audit (archcheck)
+        run: go run ./tools/archcheck --format=json --report=archcheck-report.json
+
+      - name: Upload archcheck report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: archcheck-report
+          path: archcheck-report.json
+          retention-days: 14
+
+  examples:
+    name: Validate Examples
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Go
+        uses: actions/setup-go@v7
+        with:
+          go-version: '1.27'
+
+      - name: Build loko
+        run: go build -o loko .
+
+      - name: Validate and format-check examples
+        run: |
+          # Every examples/* project with *.loko.hcl must be clean under --strict
+          # (0 errors, 0 warnings) and already in canonical form.
+          found=0
+          for dir in examples/*/; do
+            if [ -z "$(find "$dir" -name '*.loko.hcl' -print -quit)" ]; then
+              continue
+            fi
+            found=$((found + 1))
+            echo "::group::${dir}"
+            ./loko validate --strict --project "$dir"
+            ./loko fmt --check --project "$dir"
+            echo "::endgroup::"
+          done
+          if [ "$found" -eq 0 ]; then
+            echo "no example projects found" >&2
+            exit 1
+          fi
+          echo "validated ${found} example projects"
