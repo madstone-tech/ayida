@@ -56,9 +56,16 @@ Checkov; `loko export --format json | conftest test -` already covers custom Reg
 
 ## Under consideration
 
-These came out of modelling real systems with loko and are not scheduled yet:
+These are not scheduled yet:
 
 - **Reusable instance sets**, so that environments sharing the same instances are not typed twice.
+- **A vendor-neutral element role**, such as object storage, queue, cache or relational database,
+  kept apart from the free-text `technology`. A fixed list of roles gives the observation adapters
+  a table from resource types to roles, lets policy rules match a role instead of a string, maps to
+  CALM node types, and selects icons without a hand-picked `shape`. The attribute needs a name
+  other than `kind`, which elements and relationships already use.
+- **Step-by-step playback of dynamic views in the site**: one highlighted edge and its step text at
+  a time, drawn over the existing SVG, so the exported diagrams stay byte-stable.
 
 Ideas and votes are welcome in
 [GitHub Discussions](https://github.com/madstone-tech/loko/discussions).
