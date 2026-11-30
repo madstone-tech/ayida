@@ -61,7 +61,7 @@ jobs:
       - uses: actions/setup-go@v7
         with:
           go-version: '1.27'
-      - run: go install github.com/madstone-tech/ayida/v2@v2.0.0
+      - run: go install github.com/madstone-tech/ayida/v2@v2.1.0
       - run: ayida fmt --check
       - run: ayida validate --strict
 ```

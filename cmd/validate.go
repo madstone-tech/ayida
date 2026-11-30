@@ -114,6 +114,7 @@ func buildVersion() string {
 	return appVersion
 }
 
-// devBuildVersion is what a local build reports. It tracks the v2 series so
-// developers are not blocked by their own projects' constraints.
-const devBuildVersion = "2.0.0"
+// devBuildVersion is what a build without release version information
+// reports: a local build, or `go install ...@<tag>`. It tracks the latest
+// release, so such a build checks constraints as that release does.
+const devBuildVersion = "2.1.0"
