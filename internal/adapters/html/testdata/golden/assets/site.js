@@ -185,9 +185,18 @@
     window.addEventListener("beforeprint", reset);
   }
 
+  // pageRoot reads the relative path to the site root from data-root, which
+  // the layout writes as "" or a run of "../". The prefix is rebuilt from the
+  // number of "../" segments, so no other text from the page can reach a
+  // link: a value of any other shape gives the current directory.
+  function pageRoot(nav) {
+    var raw = nav ? nav.getAttribute("data-root") || "" : "";
+    if (!/^(\.\.\/)*$/.test(raw)) return "";
+    return "../".repeat(raw.length / 3);
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
-    var nav = document.querySelector(".sidebar-nav");
-    search(nav ? nav.getAttribute("data-root") || "" : "");
+    search(pageRoot(document.querySelector(".sidebar-nav")));
     tree();
     keys();
     menu();
