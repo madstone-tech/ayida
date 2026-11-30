@@ -42,6 +42,8 @@ Exit codes:
 	SilenceUsage:  true,
 	SilenceErrors: true,
 	RunE:          runValidate,
+
+	ValidArgsFunction: cobra.NoFileCompletions,
 }
 
 func init() {
@@ -56,6 +58,9 @@ func init() {
 		"Show only this severity and above: error, or warning to hide information (the exit code is unchanged)")
 	validateCmd.Flags().StringSliceVar(&validateIgnore, "ignore", nil,
 		"Warning and information codes to leave out, on top of the project's ignore_warnings")
+	completeFlag(validateCmd, "format", completeOneOf(formatText, formatJSON))
+	completeFlag(validateCmd, "severity", completeOneOf(usecases.SeverityFilters()...))
+	completeFlag(validateCmd, "ignore", completeList(usecases.IgnorableCodes()...))
 }
 
 func runValidate(cmd *cobra.Command, _ []string) error {

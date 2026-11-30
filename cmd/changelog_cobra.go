@@ -26,9 +26,11 @@ Exit codes:
 	RunE: func(cmd *cobra.Command, args []string) error {
 		return exitWith(runChangelogWith(cmd.Context(), diffOptions(cmd, args, formatText, changelogFromExport)))
 	},
+	ValidArgsFunction: completeRange,
 }
 
 func init() {
 	rootCmd.AddCommand(changelogCmd)
 	changelogCmd.Flags().StringVar(&changelogFromExport, "from-export", "", "Compare this JSON export with the files on disk")
+	completeFlag(changelogCmd, "from-export", completeJSONFiles)
 }

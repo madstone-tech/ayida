@@ -36,12 +36,8 @@ func checkElementKind(kind string) *ReadError {
 	if kind == "" || slices.Contains(listingElementKinds, arch.ElementKind(kind)) {
 		return nil
 	}
-	names := make([]string, len(listingElementKinds))
-	for i, k := range listingElementKinds {
-		names[i] = string(k)
-	}
 	return &ReadError{Reason: "invalid_query", Detail: fmt.Sprintf(
-		"element kind %q is not one of %s", kind, strings.Join(names, ", "))}
+		"element kind %q is not one of %s", kind, strings.Join(ElementKindFilters(), ", "))}
 }
 
 // listViews lists every view the build produces, generated and declared,

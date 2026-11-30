@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Value completion.** The shell completion scripts now complete the values that arguments and
+  flags accept, not only the command and flag names. `query` completes the element addresses of
+  the project, with their titles. `diff` and `changelog` complete branches, tags and remote
+  branches, and the second revision after `..`. Flags complete their formats, severities, element
+  kinds and ignorable codes, and directories or `*.json` files where they take a path. A command
+  without arguments no longer completes file names. Bash completion now shows descriptions, as
+  zsh, fish and PowerShell already did: generate the bash script again to get them. The other
+  scripts ask `ayida` for the values, so they need no change.
+
 ## [2.0.0] - 2026-11-30
 
 The first ayida release: loko is now **ayida**. The major version changes because every name that

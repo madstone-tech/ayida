@@ -41,6 +41,7 @@ reference is docs/language.md.`,
 func init() {
 	// Persistent flags available to all subcommands.
 	rootCmd.PersistentFlags().StringVarP(&ProjectRoot, "project", "p", ".", "project root directory")
+	completeFlag(rootCmd, "project", completeDirs)
 
 	// Command groups for organized help output.
 	// The "scaffolding" group went with the scaffolding commands in feature

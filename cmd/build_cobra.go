@@ -34,6 +34,8 @@ compilation reports errors, and no external program is run.`,
 	SilenceUsage:  true,
 	SilenceErrors: true,
 	RunE:          runBuild,
+
+	ValidArgsFunction: cobra.NoFileCompletions,
 }
 
 func init() {
@@ -46,6 +48,9 @@ func init() {
 		"Exit 2 when warnings are present")
 	buildCmd.Flags().StringSliceVar(&buildIgnore, "ignore", nil,
 		"Warning and information codes to leave out, on top of the project's ignore_warnings")
+	completeFlag(buildCmd, "format", completeList(usecases.BuildFormats()...))
+	completeFlag(buildCmd, "out", completeDirs)
+	completeFlag(buildCmd, "ignore", completeList(usecases.IgnorableCodes()...))
 }
 
 func runBuild(cmd *cobra.Command, _ []string) error {

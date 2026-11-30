@@ -50,13 +50,16 @@ Exit codes:
   ayida diff v2.0.0..v2.1.0
   ayida diff --format json HEAD~1..HEAD
   ayida diff --from-export release-1.json`,
-	RunE: runDiff,
+	RunE:              runDiff,
+	ValidArgsFunction: completeRange,
 }
 
 func init() {
 	rootCmd.AddCommand(diffCmd)
 	diffCmd.Flags().StringVar(&diffFormat, "format", formatText, "Output format: text, json or toon")
 	diffCmd.Flags().StringVar(&diffFromExport, "from-export", "", "Compare this JSON export with the files on disk")
+	completeFlag(diffCmd, "format", completeOneOf(formatText, formatJSON, formatTOON))
+	completeFlag(diffCmd, "from-export", completeJSONFiles)
 }
 
 func runDiff(cmd *cobra.Command, args []string) error {

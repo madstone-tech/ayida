@@ -486,7 +486,8 @@ revision, export or side fails. The command reports errors as `ayida diff --form
 
 ## ayida completion
 
-Generate shell completion scripts.
+Generate shell completion scripts. The scripts complete commands, flags and the values that each
+argument and flag accepts.
 
 ```bash
 ayida completion [bash|zsh|fish|powershell]
@@ -494,7 +495,7 @@ ayida completion [bash|zsh|fish|powershell]
 
 **Examples**:
 ```bash
-# Bash
+# Bash (macOS with Homebrew bash-completion: $(brew --prefix)/etc/bash_completion.d/ayida)
 ayida completion bash > /etc/bash_completion.d/ayida
 
 # Zsh
@@ -503,6 +504,25 @@ ayida completion zsh > "${fpath[1]}/_ayida"
 # Fish
 ayida completion fish > ~/.config/fish/completions/ayida.fish
 ```
+
+**What completes**:
+
+| Argument or flag | Values |
+|---|---|
+| `query dependents`, `dependencies`, `flows` and `path` addresses | The element addresses of the project, with each element title as the description |
+| `diff` and `changelog` range | `HEAD`, the branches, the tags and the remote branches. After `<a>..`, the second revision |
+| `--format` | The formats of the command, for example `text json toon` for `query` and `diff` |
+| `build --format`, `--ignore` | A comma-separated list. The values already typed are not offered again |
+| `validate --severity` | `error warning` |
+| `query elements --kind` | `person system container component external` |
+| `serve --host` | `127.0.0.1 0.0.0.0` |
+| `--project`, `build --out` | Directories |
+| `--from-export` | `*.json` files |
+
+A command that takes no argument completes nothing, so the shell does not list file names. The
+addresses come from a compile of the project for each completion. A project that does not compile
+gives no addresses. The script asks `ayida` for the values at each completion, so a new release
+needs no new script.
 
 ---
 
