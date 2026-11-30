@@ -79,27 +79,33 @@ snapshot:
 changelog:
   sort: asc
   use: github
+  # The exclude patterns name the type and its colon, so a breaking change
+  # ("chore!:", "docs!:") is not filtered out and reaches Breaking Changes.
   filters:
     exclude:
-      - "^docs"
-      - "^test"
-      - "^ci"
-      - "^chore"
-      - "^style"
+      - '^docs(\(.+\))?:'
+      - '^test(\(.+\))?:'
+      - '^ci(\(.+\))?:'
+      - '^chore(\(.+\))?:'
+      - '^style(\(.+\))?:'
       - "^Merge"
+      - "^Import loko"
   groups:
+    - title: Breaking Changes
+      regexp: '^.*?\w+(\(.+\))?!:.+$'
+      order: 0
     - title: New Features
       regexp: '^.*?feat(\(.+\))??!?:.+$'
-      order: 0
+      order: 1
     - title: Bug Fixes
       regexp: '^.*?fix(\(.+\))??!?:.+$'
-      order: 1
+      order: 2
     - title: Performance
       regexp: '^.*?perf(\(.+\))??!?:.+$'
-      order: 2
+      order: 3
     - title: Refactoring
       regexp: '^.*?refactor(\(.+\))??!?:.+$'
-      order: 3
+      order: 4
     - title: Other
       order: 999
 
@@ -115,6 +121,8 @@ release:
     ayida compiles a C4 software architecture from HCL into diagrams, markdown, a site, queries
     and an MCP server for assistants. See the [changelog](https://github.com/madstone-tech/ayida/blob/{{ .Tag }}/CHANGELOG.md).
 
+    Coming from loko 1.6? Follow [Upgrading to 2.0](https://github.com/madstone-tech/ayida/blob/{{ .Tag }}/docs/guides/upgrading-to-2.0.md).
+
     ### Install
 
     ```bash
@@ -129,8 +137,9 @@ release:
     ```
 
     Or download an archive below and put `ayida` on your `PATH`. Verify with `ayida --version`.
+  # The first tag in this repository has no previous tag to compare with.
   footer: |
-    **Full Changelog**: https://github.com/madstone-tech/ayida/compare/{{ .PreviousTag }}...{{ .Tag }}
+    {{ if .PreviousTag }}**Full Changelog**: https://github.com/madstone-tech/ayida/compare/{{ .PreviousTag }}...{{ .Tag }}{{ else }}**Full Changelog**: https://github.com/madstone-tech/ayida/commits/{{ .Tag }}{{ end }}
 
 # Homebrew: a cask in madstone-tech/homebrew-tap (casks replaced formulae for
 # pre-built binaries in GoReleaser v2.10).
