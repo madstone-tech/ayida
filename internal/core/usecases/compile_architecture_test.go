@@ -155,3 +155,26 @@ func renderOrder(res *CompileResult) string {
 	}
 	return out
 }
+
+// TestCompileSkipVersionCheck: a commit side of a diff compiles whatever
+// ayida_version it was written for (feature 024, research R9). Without the
+// option the check stays.
+func TestCompileSkipVersionCheck(t *testing.T) {
+	t.Parallel()
+	src := stubSource{model: &arch.SourceModel{
+		Project: arch.ProjectDecl{Name: "p", Declared: true, Version: "~> 9.0", VersionRange: at(1)},
+	}}
+	for _, tt := range []struct {
+		skip bool
+		want bool
+	}{{skip: true, want: false}, {skip: false, want: true}} {
+		res, err := CompileArchitecture(context.Background(), src,
+			CompileRequest{BuildVersion: "2.0.0", SkipVersionCheck: tt.skip})
+		if err != nil {
+			t.Fatal(err)
+		}
+		if got := hasCode(res.Diags, arch.CodeVersionUnsatisfied); got != tt.want {
+			t.Errorf("SkipVersionCheck=%v: version_unsatisfied = %v, want %v (%v)", tt.skip, got, tt.want, codes(res.Diags))
+		}
+	}
+}

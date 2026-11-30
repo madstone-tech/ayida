@@ -1,5 +1,22 @@
 <!--
-SYNC IMPACT REPORT (v1.5.1)
+SYNC IMPACT REPORT (v1.5.2)
+===========================
+Version change: 1.5.1 → 1.5.2 (PATCH — facts updated; no principle changed)
+
+Modified sections:
+  - External Dependencies: adds go-git (port `HistoryReader`, adapter `adapters/gitrepo/`).
+    It reads repository history in process, so `ayida diff` needs no `git` program
+    (feature 024, research R1, ADR-0025). The layer rule confines it to `adapters/gitrepo`.
+  - File Organization: adds `adapters/gitrepo/` (feature 024). Removes `ui/` (Lipgloss styles),
+    which the rename commit e1c87e7 deleted.
+  - Technology Stack: removes the "TUI/styling: Lipgloss" entry, for the same reason.
+
+Templates requiring updates: none.
+Rule mirrors synced: tools/archcheck/rules.yaml, .golangci.yml,
+specs/009-…/structural-rules.yaml, specs/010-…/structural-rules.yaml (go-git deny).
+
+---
+PREVIOUS REPORT (v1.5.1)
 ===========================
 Version change: 1.5.0 → 1.5.1 (PATCH — one rule's detail corrected; no principle changed)
 
@@ -297,10 +314,10 @@ internal/
 │   ├── outputdir/            # ArtifactStore
 │   ├── projectfs/            # ProseReader, ThemeSource
 │   ├── watch/                # ChangeWatcher (polling)
-│   └── devserver/            # PreviewServer (loopback, SSE)
+│   ├── devserver/            # PreviewServer (loopback, SSE)
+│   └── gitrepo/              # HistoryReader (in-process git, feature 024)
 ├── mcp/                      # MCP server (thin layer; tool handler funcs ≤ 30 effective lines)
-├── api/                      # HTTP API (thin layer; per-function budget deferred)
-└── ui/                       # Lipgloss styles
+└── api/                      # HTTP API (thin layer; per-function budget deferred)
 cmd/                          # CLI commands (thin layer; handler funcs ≤ 50 effective lines)
 tools/
 └── archcheck/                # Build-time audit binary (outside enforcement scope)
@@ -315,9 +332,11 @@ tools/
 | toon-go | Go library | `OutputEncoder`, `IREncoder` | `adapters/encoding/` |
 | d2 | Go library | `Backend` (d2, svg) | `adapters/d2/` |
 | goldmark | Go library | (used by the html `Backend` for prose) | `adapters/html/` |
+| go-git | Go library | `HistoryReader` | `adapters/gitrepo/` |
 | file system | OS | `ArchitectureSource` | `adapters/hclsource/` |
 
 `hcl/v2`, `go-cty`, `d2`, and `goldmark` are confined to `internal/adapters/**` by a layer rule,
+and `go-git` to `internal/adapters/gitrepo`,
 enforced by `archcheck` (`forbiddenExternalImports`) and mirrored into `depguard`. No layer may
 import `os/exec` (FR-014: rendering is in-process), and `internal/mcp/**` may not import any
 render adapter (FR-041). The compiler core must never
@@ -330,7 +349,6 @@ see an `hcl.Range` or a `cty.Value`: ranges cross the boundary as `arch.SourceRa
 - **Architecture language**: HCL v2, in `*.ayida.hcl` files. The sole authored artefact; everything
   else is a projection of the compiled IR (ADR-0012).
 - **CLI framework**: Cobra (adapter layer only)
-- **TUI/styling**: Lipgloss (UI layer only)
 - **Diagram rendering**: d2 as a Go library (behind interface)
 - **Encoding**: JSON (stdlib) + TOON v3.0 (behind interface)
 - **MCP transport**: stdio, JSON-RPC
@@ -373,4 +391,4 @@ The structural-compliance check has **no per-file allowlist**. Categorical exemp
 - When in doubt, refer to the ADRs in `docs/adr/` for decision context
 - The machine-consumable mirror of the file-size, function-size, layer-import, and exemption rules lives at `specs/009-constitution-compliance/contracts/structural-rules.yaml`. The markdown text in this file remains canonical; the YAML is regenerated/synced by review and a CI cross-check ensures the two never diverge.
 
-**Version**: 1.5.1 | **Ratified**: 2026-02-06 | **Last Amended**: 2026-10-26
+**Version**: 1.5.2 | **Ratified**: 2026-02-06 | **Last Amended**: 2026-11-30

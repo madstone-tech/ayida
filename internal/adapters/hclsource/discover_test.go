@@ -35,7 +35,7 @@ func TestDiscoverMergesNestedDirectories(t *testing.T) {
 		"systems/deep/nested/x.ayida.hcl": "",
 	})
 
-	got, diags, err := Discover(root)
+	got, diags, err := DiscoverDir(root)
 	if err != nil {
 		t.Fatalf("Discover: %v", err)
 	}
@@ -65,7 +65,7 @@ func TestDiscoverIgnoresOtherFiles(t *testing.T) {
 		".hidden/x.ayida.hcl": "",
 	})
 
-	got, _, err := Discover(root)
+	got, _, err := DiscoverDir(root)
 	if err != nil {
 		t.Fatalf("Discover: %v", err)
 	}
@@ -85,7 +85,7 @@ func TestDiscoverSkipsGeneratedAndVCSDirs(t *testing.T) {
 		"node_modules/n.ayida.hcl":    "",
 	})
 
-	got, _, err := Discover(root)
+	got, _, err := DiscoverDir(root)
 	if err != nil {
 		t.Fatalf("Discover: %v", err)
 	}
@@ -99,7 +99,7 @@ func TestDiscoverNoSourceFound(t *testing.T) {
 
 	root := writeTree(t, map[string]string{"docs/readme.md": "nothing here"})
 
-	got, diags, err := Discover(root)
+	got, diags, err := DiscoverDir(root)
 	if err != nil {
 		t.Fatalf("Discover: %v", err)
 	}
@@ -127,7 +127,7 @@ func TestDiscoverIsSorted(t *testing.T) {
 		"a/a/deep.ayida.hcl": "",
 	})
 
-	got, _, err := Discover(root)
+	got, _, err := DiscoverDir(root)
 	if err != nil {
 		t.Fatalf("Discover: %v", err)
 	}
@@ -143,7 +143,7 @@ func TestDiscoverIsSorted(t *testing.T) {
 func TestDiscoverMissingRoot(t *testing.T) {
 	t.Parallel()
 
-	if _, _, err := Discover(filepath.Join(t.TempDir(), "does-not-exist")); err == nil {
+	if _, _, err := DiscoverDir(filepath.Join(t.TempDir(), "does-not-exist")); err == nil {
 		t.Error("Discover on a missing root returned nil error, want an error")
 	}
 }

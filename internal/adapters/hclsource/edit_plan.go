@@ -63,7 +63,7 @@ type workspace struct {
 }
 
 func newWorkspace(root string) (*workspace, error) {
-	files, _, err := Discover(root)
+	files, _, err := DiscoverDir(root)
 	if err != nil {
 		return nil, err
 	}

@@ -26,6 +26,12 @@ Stage 4 of the v1 roadmap: compare two compiled architectures by address.
 One new dependency (go-git, +5.65 MB binary, research R1) needs ADR-0025 and a
 constitution patch amendment.
 
+**Amendment (2026-11-30, implementation)**: The engine of item 1 lives in
+`internal/core/usecases` (`diff_change.go`, `diff_rename.go`, `diff_detail.go`,
+`diff_compare*.go`), not in `internal/core/entities/archdiff`. The entity layer
+may import the standard library only, and the Constitution Check below missed
+that rule. See research R6.
+
 ## Technical Context
 
 **Language/Version**: Go 1.27+ (`go 1.27.0`, toolchain pinned)

@@ -2,11 +2,12 @@
 
 `ayida mcp` runs a [Model Context Protocol](https://modelcontextprotocol.io/) server over stdio. An
 assistant connected to it can learn the language, read your architecture, ask it questions, edit
-the HCL source and render it: safely, through eight tools.
+the HCL source and render it: safely, through nine tools.
 
 - **The language** (`schema`) lists every block, attribute and allowed value. The server's
   handshake instructions tell clients to call it before their first edit.
-- **Reads** (`describe`, `query`, `validate`) answer from the compiled architecture.
+- **Reads** (`describe`, `query`, `validate`, `diff`) answer from the compiled architecture. `diff`
+  compares two revisions of it, or a revision with the files on disk.
 - **Writes** (`apply_edit`, `move`, `fmt`) change `*.ayida.hcl` files and nothing else. Every change
   is compiled before it is saved; a change that would not compile is refused, and nothing is
   written.
@@ -35,7 +36,7 @@ Install ayida, then add it to your client's MCP configuration. For Claude Deskto
 
 For Claude Code: `claude mcp add ayida -- ayida mcp --project /path/to/your/architecture`.
 
-The server registers eight tools, listed in name order.
+The server registers nine tools, listed in name order.
 
 ## Working with the tools
 
@@ -143,6 +144,66 @@ revision. Information (`severity` `info`) is advice and never counts as a warnin
 | `ranges` | `line` | `full` for full source ranges |
 
 `ignored` counts the warnings left out.
+
+## `diff`
+
+Read-only. Compares two revisions of the architecture, or a revision with the files on disk. With
+no arguments, it compares `HEAD` with the files on disk. It gives the same changes as `ayida diff`
+(see [the CLI reference](cli-reference.md#ayida-diff)).
+
+| Argument | Default | |
+|---|---|---|
+| `from` | `HEAD` | The older revision |
+| `to` | files on disk | The newer revision. Omit it for the files on disk |
+| `from_export` | | A JSON export to use as the older side, relative to the project root. Refused with `from` or `to` |
+| `detail` | `compact` | `full` returns the shape of `ayida diff --format json` |
+| `ranges` | `line` | Diagnostics of a side that does not compile. `full` adds the summary and full source ranges |
+| `format` | `toon` | |
+
+`from` and `to` give the range of `ayida diff`. `from` alone is `<from>`, `to` alone is `..<to>`,
+and both are `<from>..<to>`. A revision is a commit hash, a branch, a tag or a remote branch, with
+an optional `~` or `^` suffix. The compact result gives `from`, `to` and `counts` first, then one
+row for each change:
+
+```text
+→ diff {"from": "main"}
+from: main (d33935a)
+to: worktree
+counts:
+  added: 1
+  removed: 0
+  renamed: 1
+  rewired: 1
+  attribute_changed: 1
+  rebound: 0
+changes[#4]{class,address,old,summary,blast}:
+  added,container.dlq_worker,"","",1
+  renamed,container.payments_api,container.api,"",2
+  rewired,container.payments_api.uses.orders,"","target: container.orders_db -> container.orders_aurora",2
+  attribute_changed,container.worker,"","system: system.payments -> system.ledger; tags: +batch, -cron",0
+```
+
+`old` is the old address of a rename. `summary` gives the details in the text form of
+`ayida diff`. `blast` counts the elements that depend on the change. `detail: "full"` also lists
+the addresses of the blast radius.
+
+`from_export` must stay inside the project root. A path outside it fails with
+`export_outside_root`.
+
+An input failure is a normal result, not a JSON-RPC error. It holds `error` with `side`, `input`,
+`reason`, `message` and, for `does_not_compile`, `diagnostics`: the first five errors of that side,
+shaped by `ranges`.
+
+| `error.reason` | Meaning |
+|---|---|
+| `bad_range` | `from` or `to` does not give a valid range |
+| `no_repository` | The project is not inside a git repository. Use `from_export` |
+| `unknown_revision` | The repository does not have the revision |
+| `missing_object` | The revision is not complete, for example in a shallow clone |
+| `no_source` | The revision has no `*.ayida.hcl` files at the project path |
+| `does_not_compile` | A side has errors. `diagnostics` lists them |
+| `bad_export` | The export cannot be read, or its schema version is not supported |
+| `export_outside_root` | `from_export` is outside the project root |
 
 ## `apply_edit`
 

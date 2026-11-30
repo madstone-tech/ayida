@@ -23,17 +23,11 @@ The detailed plan, with the specification seed for each stage, is
 | Language polish | [018](../specs/018-language-polish/) | `title`, `technology`, `description` and `tags` on deployment nodes; `instance.technology`; view `title` and `description`; `docs` paths from the declaring file; information diagnostics and the `wide_view` hint |
 | Dynamic views | [019](../specs/019-dynamic-views/) | `step` blocks in a `view`, checked against the declared relationships, drawn as numbered edges or a sequence diagram; `apply_edit` steps and `query flows` |
 | Diagram look | [020](../specs/020-diagram-look/) | Rounded element cards with Lucide icons, a bold name over a `KIND · Technology` line and the description, and the Signal Blue palette with neutral edges |
+| Semantic diff | [024](../specs/024-semantic-diff/) | `ayida diff` and `ayida changelog`: two revisions compared by address, as added, removed, renamed (through `moved`), rewired, attribute changed or rebound, with a blast radius for each; the `diff` MCP tool; history read in process, with no `git` program |
 
 ---
 
 ## Planned
-
-### Semantic diff
-
-`ayida diff <revA>..<revB>` compiles two revisions and compares them by address, so a change reads as
-*added*, *removed*, *renamed* (through `moved`), *rewired*, *attribute changed* or *rebound*, with a
-blast radius for each. `ayida changelog` renders the same diff as markdown, and a `diff` MCP tool
-exposes it to assistants.
 
 ### Observation adapters
 

@@ -3,6 +3,7 @@ package hclsource
 import (
 	"context"
 	"fmt"
+	"io/fs"
 	"slices"
 	"sort"
 	"strings"
@@ -36,20 +37,46 @@ func (s *Source) Load(ctx context.Context, root string) (*arch.SourceModel, arch
 
 // LoadOverlay is Load with some files replaced by in-memory contents, which is
 // how an edit is compiled before anything is written (FR-012). A path in the
-// overlay that is not on disk is compiled as an extra file. Disk is only read.
+// overlay that is not on disk is compiled as an extra file. Disk is only read,
+// through os.Root, so a symbolic link cannot lead the loader out of the root.
 func (s *Source) LoadOverlay(_ context.Context, root string, overlay []authoring.FileContent) (*arch.SourceModel, arch.Diagnostics, error) {
-	files, diags, err := Discover(root)
+	r, err := openRoot(root)
+	if err != nil {
+		return nil, nil, err
+	}
+	defer func() { _ = r.Close() }() // read-only; a close error loses nothing
+	files, diags, err := discover(r.FS(), root)
 	if err != nil {
 		return nil, diags, err
 	}
 
-	p := newParser(root)
-	files = p.applyOverlay(root, files, overlay)
+	p := newParser(root, r.FS())
+	files = p.applyOverlay(files, overlay)
 	if len(files) > 0 {
 		// A planned file is source: creating the first file of an empty
 		// project must not report that there is none.
 		diags = slices.DeleteFunc(diags, func(d arch.Diagnostic) bool { return d.Code == arch.CodeNoSourceFound })
 	}
+	model, diags := p.load(files, diags)
+	return model, diags, nil
+}
+
+// LoadFS loads the project held in fsys, such as the project directory of a
+// commit (feature 024). It discovers, parses and resolves docs exactly as Load
+// does on disk, so the same files give the same model (research R2).
+func (s *Source) LoadFS(_ context.Context, fsys fs.FS) (*arch.SourceModel, arch.Diagnostics, error) {
+	files, diags, err := Discover(fsys)
+	if err != nil {
+		return nil, diags, err
+	}
+	model, diags := newParser("", fsys).load(files, diags)
+	return model, diags, nil
+}
+
+// load parses and decodes the discovered files into one model and resolves
+// its docs paths. diags holds the discovery diagnostics, and the result adds
+// to them.
+func (p *parser) load(files []SourceFile, diags arch.Diagnostics) (*arch.SourceModel, arch.Diagnostics) {
 	parsed, parseDiags := p.parseAll(files)
 	diags = append(diags, parseDiags...)
 
@@ -71,9 +98,8 @@ func (s *Source) LoadOverlay(_ context.Context, root string, overlay []authoring
 	for _, f := range parsed {
 		diags = append(diags, p.decodeFile(f, model)...)
 	}
-	resolveAllDocs(root, model)
-
-	return model, diags, nil
+	resolveAllDocs(p.fsys, model)
+	return model, diags
 }
 
 // decodeFile walks one file's top-level blocks.

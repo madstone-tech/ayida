@@ -28,34 +28,38 @@ var skipDirs = map[string]bool{
 
 // SourceFile is one discovered input.
 type SourceFile struct {
-	// Rel is project-relative with forward slashes, on every platform.
+	// Rel is project-relative with forward slashes, on every platform. It is
+	// also the file's name in the file system it was discovered in.
 	Rel string
-	// Abs is the path to open.
+	// Abs is the path to open on disk. DiscoverDir fills it; a file found by
+	// Discover in a snapshot has none.
 	Abs string
 }
 
-// Discover walks root and returns every architecture source file beneath it,
-// sorted by Rel (FR-001, FR-040).
+// Discover walks fsys and returns every architecture source file in it,
+// sorted by Rel (FR-001, FR-040). The disk and a commit snapshot use this one
+// walk, so both sides of a diff find the same files (feature 024, R2).
 //
 // Finding nothing is not an error: it returns a no_source_found diagnostic so
 // the caller can report it alongside anything else it knows (FR-005). The
-// error return is reserved for a root that cannot be walked at all.
-func Discover(root string) ([]SourceFile, arch.Diagnostics, error) {
-	info, err := os.Stat(root)
-	if err != nil {
-		return nil, nil, fmt.Errorf("reading project root %s: %w", root, err)
-	}
-	if !info.IsDir() {
-		return nil, nil, fmt.Errorf("project root %s is not a directory", root)
-	}
+// error return is reserved for a file system that cannot be walked at all.
+func Discover(fsys fs.FS) ([]SourceFile, arch.Diagnostics, error) {
+	return discover(fsys, "the project root")
+}
 
+// discover is Discover with where naming the walked tree in the
+// no_source_found detail: the root path on disk, as before feature 024.
+func discover(fsys fs.FS, where string) ([]SourceFile, arch.Diagnostics, error) {
 	var (
 		files []SourceFile
 		diags arch.Diagnostics
 	)
 
-	walkErr := filepath.WalkDir(root, func(path string, d fs.DirEntry, err error) error {
+	walkErr := fs.WalkDir(fsys, ".", func(name string, d fs.DirEntry, err error) error {
 		if err != nil {
+			if name == "." {
+				return err
+			}
 			// An unreadable directory is a diagnostic against that path, not a
 			// reason to abandon the run: the author should see every problem
 			// from one invocation (FR-031).
@@ -64,7 +68,7 @@ func Discover(root string) ([]SourceFile, arch.Diagnostics, error) {
 				Code:     arch.CodeSyntaxError,
 				Summary:  "Cannot read path",
 				Detail:   err.Error(),
-				Range:    arch.SourceRange{File: arch.NormalizeFile(root, path)},
+				Range:    arch.SourceRange{File: name},
 			})
 			if d != nil && d.IsDir() {
 				return fs.SkipDir
@@ -73,34 +77,22 @@ func Discover(root string) ([]SourceFile, arch.Diagnostics, error) {
 		}
 
 		if d.IsDir() {
-			if path == root {
+			if name == "." {
 				return nil
 			}
-			name := d.Name()
-			if skipDirs[name] || strings.HasPrefix(name, ".") {
+			if skipDirs[d.Name()] || strings.HasPrefix(d.Name(), ".") {
 				return fs.SkipDir
 			}
 			return nil
 		}
 
-		if !isSourceName(d.Name()) {
-			return nil
+		if isSourceName(d.Name()) {
+			files = append(files, SourceFile{Rel: name})
 		}
-		// Rel is computed against the walk root directly rather than through
-		// NormalizeFile: both sides come from the same walk, so this is exact
-		// whether the caller passed an absolute or a relative root.
-		rel, relErr := filepath.Rel(root, path)
-		if relErr != nil {
-			rel = path
-		}
-		files = append(files, SourceFile{
-			Rel: filepath.ToSlash(filepath.Clean(rel)),
-			Abs: path,
-		})
 		return nil
 	})
 	if walkErr != nil {
-		return nil, diags, fmt.Errorf("walking project root %s: %w", root, walkErr)
+		return nil, diags, fmt.Errorf("walking project root: %w", walkErr)
 	}
 
 	sort.Slice(files, func(i, j int) bool { return files[i].Rel < files[j].Rel })
@@ -113,11 +105,42 @@ func Discover(root string) ([]SourceFile, arch.Diagnostics, error) {
 			Detail: fmt.Sprintf(
 				"No *%s files were found under %s. An architecture is described in "+
 					"*%s files; create one, for example arch%s, with a project block.",
-				SourceSuffix, root, SourceSuffix, SourceSuffix),
+				SourceSuffix, where, SourceSuffix, SourceSuffix),
 		})
 	}
 
 	return files, diags, nil
+}
+
+// DiscoverDir is Discover over the directory root on disk, confined to it with
+// os.Root, and fills each file's Abs for the callers that write or hash files.
+func DiscoverDir(root string) ([]SourceFile, arch.Diagnostics, error) {
+	r, err := openRoot(root)
+	if err != nil {
+		return nil, nil, err
+	}
+	defer func() { _ = r.Close() }() // read-only; a close error loses nothing
+	files, diags, err := discover(r.FS(), root)
+	for i := range files {
+		files[i].Abs = filepath.Join(root, filepath.FromSlash(files[i].Rel))
+	}
+	return files, diags, err
+}
+
+// openRoot opens the project root, refusing a path that is not a directory.
+func openRoot(root string) (*os.Root, error) {
+	info, err := os.Stat(root)
+	if err != nil {
+		return nil, fmt.Errorf("reading project root %s: %w", root, err)
+	}
+	if !info.IsDir() {
+		return nil, fmt.Errorf("project root %s is not a directory", root)
+	}
+	r, err := os.OpenRoot(root)
+	if err != nil {
+		return nil, fmt.Errorf("opening project root %s: %w", root, err)
+	}
+	return r, nil
 }
 
 // isSourceName reports whether a file name is architecture source. The name

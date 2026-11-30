@@ -20,7 +20,7 @@ func TestCommandSurface(t *testing.T) {
 
 	// "help" is absent: cobra adds it lazily at execute time, not at
 	// registration, so it never appears in rootCmd.Commands() from a test.
-	want := []string{"build", "completion", "export", "fmt", "mcp", "query", "serve", "validate", "version"}
+	want := []string{"build", "changelog", "completion", "diff", "export", "fmt", "mcp", "query", "serve", "validate", "version"}
 
 	var got []string
 	for _, c := range rootCmd.Commands() {
@@ -60,7 +60,6 @@ func TestRemovedCommandsStayRemoved(t *testing.T) {
 		"new":    "removed permanently — authoring is editing source, or the MCP write tools",
 		"api":    "removed permanently (FR-041)",
 		"import": "belongs to the observation-adapter stage",
-		"diff":   "belongs to the diff stage",
 	}
 
 	present := map[string]bool{}

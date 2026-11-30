@@ -24,6 +24,8 @@ result.
 | `ayida serve` | A live preview that rebuilds as you edit |
 | `ayida query` | Dependents, dependencies, paths, orphans and coupling |
 | `ayida export` | The compiled architecture as JSON or [TOON](https://toonformat.dev) |
+| `ayida diff` | What changed in the architecture between two revisions, with the elements each change affects |
+| `ayida changelog` | The same changes as markdown, for release notes |
 | `ayida mcp` | An MCP server: assistants describe, query, validate and edit the HCL ([guide](docs/mcp-integration.md)) |
 
 ---
@@ -126,6 +128,8 @@ ayida build                                 # diagrams, markdown and a site in .
 ayida serve                                 # preview at http://localhost:8080, live reload
 ayida query dependents container.orders_db  # who breaks if the database is down?
 ayida export --format json                  # the compiled model, for programs and CI
+ayida diff main                             # what changed since main, and what it affects
+ayida changelog v2.0.0..v2.1.0              # the changes as markdown, for release notes
 ```
 
 Exit codes are `0` clean, `1` errors, `2` warnings under `--strict`. There are exactly three, so a
@@ -166,8 +170,8 @@ file-system order, so a committed export is reviewable in a diff.
 
 ## 🤖 Assistants
 
-`ayida mcp` serves eight tools over stdio: `describe`, `query`, `validate`, `schema`, `apply_edit`,
-`move`, `build` and `fmt`. An assistant can model an existing system from its code and
+`ayida mcp` serves nine tools over stdio: `describe`, `query`, `validate`, `diff`, `schema`,
+`apply_edit`, `move`, `build` and `fmt`. An assistant can model an existing system from its code and
 infrastructure, or design a new one with you. Every edit compiles before ayida writes it, and an
 edit saves completely or not at all, so a broken reference never reaches disk. Output defaults to
 [TOON](docs/guides/toon-format-guide.md), which makes tabular answers such as query results about
@@ -217,7 +221,7 @@ Architecture decisions live in [`docs/adr/`](docs/adr/).
 | Renderers | `build`, `serve`: D2, SVG, markdown, site | ✅ |
 | Assistants | MCP tools, `ayida query`, HCL authoring | ✅ |
 | Rendering fidelity | titles, shapes, relationship kinds, layout direction and engine | ✅ |
-| Semantic diff | `diff`, `changelog`, blast radius | planned |
+| Semantic diff | `diff`, `changelog`, blast radius | ✅ |
 | Observation adapters | `import` and `reconcile` against Terraform and CloudFormation | planned |
 | Policy engine | architecture-level rules, SARIF output | planned |
 

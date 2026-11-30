@@ -9,8 +9,8 @@ The HCL is the only authored artefact. Every reference is resolved at compile ti
 - [README](https://github.com/madstone-tech/ayida/blob/main/README.md): Overview, installation and a first architecture
 - [Quick start](https://github.com/madstone-tech/ayida/blob/main/docs/quickstart.md): From an empty directory to a rendered, queryable architecture
 - [Language reference](https://github.com/madstone-tech/ayida/blob/main/docs/language.md): Every block, attribute and function, with a complete example
-- [CLI reference](https://github.com/madstone-tech/ayida/blob/main/docs/cli-reference.md): validate, fmt, build, serve, query, export, mcp
-- [MCP integration](https://github.com/madstone-tech/ayida/blob/main/docs/mcp-integration.md): The five MCP tools (describe, query, validate, apply_edit, move) and client setup
+- [CLI reference](https://github.com/madstone-tech/ayida/blob/main/docs/cli-reference.md): validate, fmt, build, serve, query, export, diff, changelog, mcp
+- [MCP integration](https://github.com/madstone-tech/ayida/blob/main/docs/mcp-integration.md): The nine MCP tools (describe, query, validate, diff, schema, apply_edit, move, fmt, build) and client setup
 - [Configuration](https://github.com/madstone-tech/ayida/blob/main/docs/configuration.md): Where settings live (there is no configuration file)
 
 ## LLM knowledge base

@@ -11,7 +11,7 @@ reference open while writing, and reach for the guides when you wire ayida into 
 | [Language reference](language.md) | Every block, attribute and function in `*.ayida.hcl`, with a complete example |
 | [CLI reference](cli-reference.md) | Every command, flag and exit code |
 | [Configuration](configuration.md) | Where settings live, given that there is no configuration file |
-| [MCP integration](mcp-integration.md) | The MCP server and its five tools, and client setup |
+| [MCP integration](mcp-integration.md) | The MCP server and its nine tools, and client setup |
 | [Examples](../examples/) | Complete example projects |
 
 ## Guides

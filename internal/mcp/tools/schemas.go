@@ -149,3 +149,18 @@ var BuildSchema = object(map[string]any{
 	"format": formatProp,
 	"ranges": rangesProp,
 })
+
+// DiffSchema is the diff tool's input schema (feature 024, contracts/mcp.md
+// M-1).
+var DiffSchema = object(map[string]any{
+	"from": map[string]any{"type": "string", "default": "HEAD",
+		"description": "The older revision: a commit, branch or tag"},
+	"to": map[string]any{"type": "string",
+		"description": "The newer revision; omit to compare with the files on disk"},
+	"from_export": map[string]any{"type": "string",
+		"description": "A JSON export (ayida export), relative to the project root, as the older side; not with from or to"},
+	"detail": map[string]any{"type": "string", "enum": []string{"compact", "full"}, "default": "compact",
+		"description": "compact gives one row per change with a blast radius count (default); full gives every detail and dependent"},
+	"ranges": rangesProp,
+	"format": formatProp,
+})
