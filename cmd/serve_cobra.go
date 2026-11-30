@@ -5,7 +5,7 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/madstone-tech/loko/internal/core/usecases"
+	"github.com/madstone-tech/ayida/v2/internal/core/usecases"
 )
 
 var (
@@ -21,14 +21,14 @@ architecture source file, a prose file it references, or a theme override
 changes. The browser reloads by itself.
 
 The server binds loopback unless --host says otherwise. Inside a container,
-use --host 0.0.0.0 so the published port reaches it; loko warns whenever the
+use --host 0.0.0.0 so the published port reaches it; ayida warns whenever the
 site is reachable beyond this machine.
 
 A change that does not compile replaces every page with the diagnostics, with
 file, line and column; fixing it recovers without restarting. Nothing is
 written to disk.`,
 	GroupID:       "serving",
-	Example:       "  loko serve\n  loko serve --port 3000\n  loko serve --host 0.0.0.0   # inside a container",
+	Example:       "  ayida serve\n  ayida serve --port 3000\n  ayida serve --host 0.0.0.0   # inside a container",
 	SilenceUsage:  true,
 	SilenceErrors: true,
 	RunE:          runServe,

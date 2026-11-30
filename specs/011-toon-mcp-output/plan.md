@@ -13,7 +13,7 @@ Make TOON (Token-Oriented Object Notation) the default output format for all sev
 **Primary Dependencies**: `github.com/toon-format/toon-go` (already in go.mod), stdlib `encoding/json`  
 **Storage**: N/A (in-memory response formatting)  
 **Testing**: Go test (`go test ./...`)  
-**Target Platform**: All platforms (loko runs where Go runs)  
+**Target Platform**: All platforms (ayida runs where Go runs)  
 **Project Type**: CLI tool + MCP server  
 **Performance Goals**: Zero measurable latency overhead for format selection; benchmark runs in <5s  
 **Constraints**: MCP tool handler functions ≤ 30 effective lines; use-case files ≤ 200 effective lines  

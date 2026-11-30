@@ -5,7 +5,7 @@
 
 ## Summary
 
-Add a `serverless` starter template to loko alongside the existing `standard-3layer` template. This requires three things: (1) creating 6 template files with serverless-specific content, (2) adding template selection support to the CLI so users can choose which template to use, and (3) wiring the ason template engine into markdown generation (currently only used for component D2 diagrams).
+Add a `serverless` starter template to ayida alongside the existing `standard-3layer` template. This requires three things: (1) creating 6 template files with serverless-specific content, (2) adding template selection support to the CLI so users can choose which template to use, and (3) wiring the ason template engine into markdown generation (currently only used for component D2 diagrams).
 
 The key technical insight from research is that markdown generation in `project_repo.go` is currently hardcoded in Go methods (`generateSystemMarkdown`, `generateContainerMarkdown`, `generateComponentMarkdown`), bypassing the template files that exist in `templates/standard-3layer/`. These methods must be updated to use the template engine with fallback to hardcoded generation for backward compatibility.
 
@@ -83,7 +83,7 @@ internal/adapters/
 
 examples/
 └── serverless/               # NEW - complete example project
-    ├── loko.toml
+    ├── ayida.toml
     └── src/
         └── order-processing/
             ├── system.md
@@ -116,8 +116,8 @@ Create all 6 template files in `templates/serverless/` with serverless-specific 
 1. Add `templateName string` field to `NewCommand` in `cmd/new.go`
 2. Add `-template` flag in `main.go`'s `handleNew()` function
 3. Replace hardcoded `"standard-3layer"` in search path construction with the flag value
-4. Add `LOKO_TEMPLATE_DIR` env var support to `cmd/new.go` (already exists in `cmd/build.go`)
-5. Optionally add `template` field to `loko.toml` config
+4. Add `AYIDA_TEMPLATE_DIR` env var support to `cmd/new.go` (already exists in `cmd/build.go`)
+5. Optionally add `template` field to `ayida.toml` config
 
 ### Phase C: Template-First Markdown Generation (US-1)
 
@@ -167,7 +167,7 @@ Create `examples/serverless/` with a complete, hand-crafted example project demo
 | Template rendering breaks existing projects | Fallback to hardcoded generation if template not found |
 | D2 dashed lines not rendering correctly | Verify with D2 CLI during integration testing |
 | Variable mismatch between templates and code | Reuse exact same variable names as standard-3layer |
-| `loko.toml` config change breaks existing configs | New field is optional with default value |
+| `ayida.toml` config change breaks existing configs | New field is optional with default value |
 
 ## Complexity Tracking
 

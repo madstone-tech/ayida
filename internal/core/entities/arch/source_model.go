@@ -85,7 +85,7 @@ type ProjectDecl struct {
 	Description string
 	// Footer is plain text the built-in site footer shows (feature 023).
 	Footer string
-	// Version is the raw constraint as authored, e.g. "~> 1.0". It is parsed
+	// Version is the raw constraint as authored, e.g. "~> 2.0". It is parsed
 	// and evaluated during validation, not here.
 	Version      string
 	VersionRange SourceRange

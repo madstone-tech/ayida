@@ -5,7 +5,7 @@ import (
 	"testing"
 )
 
-// TestMCPToolSet pins the tools loko mcp serves.
+// TestMCPToolSet pins the tools ayida mcp serves.
 func TestMCPToolSet(t *testing.T) {
 	t.Parallel()
 	var got []string

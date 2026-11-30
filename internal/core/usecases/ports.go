@@ -4,9 +4,9 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/madstone-tech/loko/internal/core/entities/arch"
-	"github.com/madstone-tech/loko/internal/core/entities/authoring"
-	"github.com/madstone-tech/loko/internal/core/entities/viewmodel"
+	"github.com/madstone-tech/ayida/v2/internal/core/entities/arch"
+	"github.com/madstone-tech/ayida/v2/internal/core/entities/authoring"
+	"github.com/madstone-tech/ayida/v2/internal/core/entities/viewmodel"
 )
 
 // Logger is the logging port. Implemented by internal/adapters/logging.
@@ -67,7 +67,7 @@ type OverlaySource interface {
 }
 
 // SourceEditor turns validated edits into new file contents. It never writes
-// until Commit, and Commit writes only *.loko.hcl files inside root (FR-026).
+// until Commit, and Commit writes only *.ayida.hcl files inside root (FR-026).
 type SourceEditor interface {
 	// Plan applies edits in order to in-memory copies of the affected files
 	// and returns their new contents. A refused edit is an *authoring.EditError.

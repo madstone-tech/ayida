@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/madstone-tech/loko/internal/core/usecases"
+	"github.com/madstone-tech/ayida/v2/internal/core/usecases"
 
 	"github.com/spf13/cobra"
 )
@@ -21,7 +21,7 @@ var validateCmd = &cobra.Command{
 	Use:     "validate",
 	Aliases: []string{"val"},
 	Short:   "Compile the architecture and report diagnostics",
-	Long: `Compile every *.loko.hcl file beneath the project root and report every
+	Long: `Compile every *.ayida.hcl file beneath the project root and report every
 problem found, each with a file, line, and column.
 
 All diagnostics from one run are reported together: five independent mistakes
@@ -32,11 +32,11 @@ Exit codes:
   1  one or more errors
   2  warnings present and --strict was given`,
 	GroupID: "building",
-	Example: `  loko validate
-  loko validate --strict                 # warnings fail the run
-  loko validate --format json | jq .     # machine-readable, for CI
-  loko validate --summary                # one line per diagnostic code
-  loko validate --strict --ignore missing_docs`,
+	Example: `  ayida validate
+  ayida validate --strict                 # warnings fail the run
+  ayida validate --format json | jq .     # machine-readable, for CI
+  ayida validate --summary                # one line per diagnostic code
+  ayida validate --strict --ignore missing_docs`,
 	// Diagnostics are the output; cobra should not print its own error or
 	// usage text on top of them.
 	SilenceUsage:  true,

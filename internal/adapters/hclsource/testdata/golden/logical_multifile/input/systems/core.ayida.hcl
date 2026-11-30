@@ -1,5 +1,5 @@
 project "multifile" {
-  loko_version = "~> 1.0"
+  ayida_version = "~> 2.0"
 }
 
 system "payments" {

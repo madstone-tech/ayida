@@ -7,8 +7,8 @@ import (
 	"sort"
 	"sync"
 
-	"github.com/madstone-tech/loko/internal/core/entities/arch"
-	"github.com/madstone-tech/loko/internal/core/entities/viewmodel"
+	"github.com/madstone-tech/ayida/v2/internal/core/entities/arch"
+	"github.com/madstone-tech/ayida/v2/internal/core/entities/viewmodel"
 )
 
 // Concrete test doubles for the render ports (Principle VII: no mocking
@@ -128,7 +128,7 @@ func el(kind arch.ElementKind, name string, parent arch.Address, tags ...string)
 		Name:    name,
 		Parent:  parent,
 		Tags:    tags,
-		Range:   arch.SourceRange{File: string(kind) + ".loko.hcl", StartLine: 1, StartColumn: 1},
+		Range:   arch.SourceRange{File: string(kind) + ".ayida.hcl", StartLine: 1, StartColumn: 1},
 	}
 }
 

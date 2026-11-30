@@ -32,7 +32,7 @@
 ### A3: CLI and MCP share use cases
 
 **Given** a `ScaffoldEntityUseCase` exists
-**When** `loko new system TestSystem` is run via CLI
+**When** `ayida new system TestSystem` is run via CLI
 **And** `create_system` is called via MCP with the same parameters
 **Then** both create identical output files (same entity, same D2 diagram, same template files)
 

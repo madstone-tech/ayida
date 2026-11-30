@@ -170,7 +170,7 @@ func TestProjectAttributes(t *testing.T) {
 	for _, a := range b.Attrs {
 		names = append(names, a.Name)
 	}
-	if want := []string{"description", "footer", "ignore_warnings", "layout", "loko_version", "outside"}; !slices.Equal(names, want) {
+	if want := []string{"ayida_version", "description", "footer", "ignore_warnings", "layout", "outside"}; !slices.Equal(names, want) {
 		t.Errorf("project attributes = %v, want %v", names, want)
 	}
 	// Declared views are never deployment views, so view does not take

@@ -59,7 +59,7 @@ cmd/new.go:147 [cli-handler-func-size] function `runNewProject` is 68 effective 
 // internal/core/usecases/scaffold_project.go
 package usecases
 
-import "github.com/madstone-io/loko/internal/core/entities"
+import "github.com/madstone-io/ayida/internal/core/entities"
 
 func ScaffoldProject(repo ProjectRepository, tmpl TemplateEngine, in ScaffoldProjectInput) (*entities.Project, error) {
     // … the extracted logic …
@@ -128,13 +128,13 @@ Verify that the refactor preserves observable behaviour:
 
 ```bash
 # Capture golden files from main BEFORE you start (one-time, by your reviewer or by you on a clean main checkout):
-git worktree add ../loko-main main
-(cd ../loko-main && task build && ./bin/loko new project tmp-golden --dry-run > /tmp/loko-golden.txt)
+git worktree add ../ayida-main main
+(cd ../ayida-main && task build && ./bin/ayida new project tmp-golden --dry-run > /tmp/ayida-golden.txt)
 
 # After your refactor:
 task build
-./bin/loko new project tmp-test --dry-run > /tmp/loko-test.txt
-diff /tmp/loko-golden.txt /tmp/loko-test.txt        # MUST be empty
+./bin/ayida new project tmp-test --dry-run > /tmp/ayida-test.txt
+diff /tmp/ayida-golden.txt /tmp/ayida-test.txt        # MUST be empty
 ```
 
 The MCP smoke fixture lives at `specs/010-constitution-compliance/mcp-smoke.md` (replays a curated set of JSON-RPC calls and diffs the responses).

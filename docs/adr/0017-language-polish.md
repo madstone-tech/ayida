@@ -47,7 +47,7 @@ left three findings that need more than a new attribute:
    is the narrowest that is unreadable at page width. A `direction` or `layout` on the view, or a
    `layout` on the project, means the author chose, so there is no hint. The size comes from the
    SVG already laid out (its viewBox), so there is no second layout run, and `validate`, `serve`
-   and a D2-only build give no hint. loko never changes a layout on its own.
+   and a D2-only build give no hint. ayida never changes a layout on its own.
 
 ## Consequences
 

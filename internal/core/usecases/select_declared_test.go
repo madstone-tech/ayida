@@ -4,7 +4,7 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/madstone-tech/loko/internal/core/entities/arch"
+	"github.com/madstone-tech/ayida/v2/internal/core/entities/arch"
 )
 
 func declaredIR(views ...arch.View) *arch.IR {
@@ -91,7 +91,7 @@ func declaredModel() *arch.SourceModel {
 	}
 	return &arch.SourceModel{
 		Project: arch.ProjectDecl{Name: "test", Declared: true, Range: at(1)},
-		Files:   []string{"a.loko.hcl"},
+		Files:   []string{"a.ayida.hcl"},
 		Elements: []arch.ElementDecl{
 			withRelations(elem(arch.KindPerson, "p", "", 2), uses("api", "container.api", 11)),
 			elem(arch.KindSystem, "shop", "", 3),

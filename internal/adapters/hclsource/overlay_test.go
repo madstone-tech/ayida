@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/madstone-tech/loko/internal/core/entities/authoring"
+	"github.com/madstone-tech/ayida/v2/internal/core/entities/authoring"
 )
 
 func handwrittenCopy(t *testing.T) string {
@@ -54,10 +54,10 @@ func TestLoadOverlay(t *testing.T) {
 		t.Error("an empty overlay must equal Load")
 	}
 
-	views := strings.Replace(before["views.loko.hcl"], `"payments-path"`, `"renamed"`, 1)
+	views := strings.Replace(before["views.ayida.hcl"], `"payments-path"`, `"renamed"`, 1)
 	m, diags, err := src.LoadOverlay(ctx, root, []authoring.FileContent{
-		{Path: "views.loko.hcl", New: []byte(views)},
-		{Path: "extra/new.loko.hcl", New: []byte("system \"added\" {}\n")},
+		{Path: "views.ayida.hcl", New: []byte(views)},
+		{Path: "extra/new.ayida.hcl", New: []byte("system \"added\" {}\n")},
 	})
 	if err != nil || diags.HasErrors() {
 		t.Fatalf("LoadOverlay: %v %v", err, diags)
@@ -65,7 +65,7 @@ func TestLoadOverlay(t *testing.T) {
 	if len(m.Views) != 1 || m.Views[0].Name != "renamed" {
 		t.Errorf("overlay content not compiled: views %+v", m.Views)
 	}
-	if !strings.Contains(strings.Join(m.Files, ","), "extra/new.loko.hcl") {
+	if !strings.Contains(strings.Join(m.Files, ","), "extra/new.ayida.hcl") {
 		t.Errorf("overlay-only file missing from model files %v", m.Files)
 	}
 	found := false
@@ -85,7 +85,7 @@ func TestLoadOverlay(t *testing.T) {
 func TestLoadOverlayIntoEmptyRoot(t *testing.T) {
 	t.Parallel()
 	m, diags, err := New().LoadOverlay(t.Context(), t.TempDir(), []authoring.FileContent{
-		{Path: "architecture.loko.hcl", New: []byte("project \"shop\" {}\n")}})
+		{Path: "architecture.ayida.hcl", New: []byte("project \"shop\" {}\n")}})
 	if err != nil {
 		t.Fatal(err)
 	}

@@ -1,9 +1,9 @@
 ---
 
-description: "Task list for loko v0.1.0 implementation"
+description: "Task list for ayida v0.1.0 implementation"
 ---
 
-# Tasks: loko v0.1.0 - C4 Architecture Documentation Tool
+# Tasks: ayida v0.1.0 - C4 Architecture Documentation Tool
 
 **Spec Version**: 0.1.0-dev  
 **Status**: In Progress  
@@ -59,8 +59,8 @@ description: "Task list for loko v0.1.0 implementation"
 
 ## Phase 2: US-3 Project Scaffolding (P1)
 
-**Goal**: `loko init` and `loko new` commands work end-to-end  
-**Independent Test**: User can run `loko init myproject && loko new system PaymentService && ls src/PaymentService/` and see generated files
+**Goal**: `ayida init` and `ayida new` commands work end-to-end  
+**Independent Test**: User can run `ayida init myproject && ayida new system PaymentService && ls src/PaymentService/` and see generated files
 
 ### ✅ Tests (Complete)
 
@@ -71,13 +71,13 @@ description: "Task list for loko v0.1.0 implementation"
 ### ✅ Implementation (Complete)
 
 - [x] T007 [US-3] Create CreateSystem use case in `internal/core/usecases/create_system.go` (input validation, template loading, project saving)
-- [x] T008 [US-3] Implement ason template engine adapter in `internal/adapters/ason/engine.go` (template discovery from ~/.loko/templates/ and .loko/templates/)
+- [x] T008 [US-3] Implement ason template engine adapter in `internal/adapters/ason/engine.go` (template discovery from ~/.ayida/templates/ and .ayida/templates/)
 - [x] T009 [US-3] Implement filesystem project repository in `internal/adapters/filesystem/project_repo.go` (TOML loading, YAML frontmatter, directory creation)
 - [x] T010 [US-3] Wire up CLI commands in `main.go` with dependency injection (ProjectRepository → TemplateEngine → CreateSystem UC)
-- [x] T011 [US-3] Implement `cmd/init.go` - `loko init` command (interactive prompts, project setup)
-- [x] T012 [US-3] Implement `cmd/new.go` - `loko new system|container|component` commands (thin wrapper, <50 lines)
+- [x] T011 [US-3] Implement `cmd/init.go` - `ayida init` command (interactive prompts, project setup)
+- [x] T012 [US-3] Implement `cmd/new.go` - `ayida new system|container|component` commands (thin wrapper, <50 lines)
 - [x] T013 [US-3] Create starter templates in `templates/` directory (standard-3layer, serverless with ason syntax)
-- [x] T014 [US-3] Add TOML config loader in `internal/adapters/config/loader.go` (parse loko.toml, defaults)
+- [x] T014 [US-3] Add TOML config loader in `internal/adapters/config/loader.go` (parse ayida.toml, defaults)
 
 **Checkpoint**: User Story 3 complete - scaffolding works independently
 
@@ -86,7 +86,7 @@ description: "Task list for loko v0.1.0 implementation"
 ## Phase 3: US-2 File Editing & Watch Mode (P1)
 
 **Goal**: Direct file editing with hot-reload  
-**Independent Test**: User can `loko watch`, edit a .d2 file, and see auto-refresh within 500ms
+**Independent Test**: User can `ayida watch`, edit a .d2 file, and see auto-refresh within 500ms
 
 ### ✅ Tests (Complete)
 
@@ -101,10 +101,10 @@ description: "Task list for loko v0.1.0 implementation"
 - [x] T020 [US-2] Implement HTML site builder adapter in `internal/adapters/html/builder.go` (generate static site with sidebar, breadcrumbs, search)
 - [x] T021 [US-2] Create HTML templates in `internal/adapters/html/templates/` (layout.html, index.html, system.html, container.html)
 - [x] T022 [US-2] Implement file watcher adapter in `internal/adapters/filesystem/watcher.go` (fsnotify integration)
-- [x] T023 [US-2] Implement `cmd/build.go` - `loko build` command (call BuildDocs, format output)
-- [x] T024 [US-2] Implement `cmd/serve.go` - `loko serve` command (HTTP server on localhost:8080, serve dist/)
-- [x] T025 [US-2] Implement `cmd/watch.go` - `loko watch` command (file watcher, rebuild on change, <500ms latency)
-- [x] T026 [US-2] Implement `cmd/validate.go` - `loko validate` command (check for orphaned refs, missing files, hierarchy violations)
+- [x] T023 [US-2] Implement `cmd/build.go` - `ayida build` command (call BuildDocs, format output)
+- [x] T024 [US-2] Implement `cmd/serve.go` - `ayida serve` command (HTTP server on localhost:8080, serve dist/)
+- [x] T025 [US-2] Implement `cmd/watch.go` - `ayida watch` command (file watcher, rebuild on change, <500ms latency)
+- [x] T026 [US-2] Implement `cmd/validate.go` - `ayida validate` command (check for orphaned refs, missing files, hierarchy violations)
 
 **Checkpoint**: User Story 2 complete - file editing + watch mode works
 
@@ -113,7 +113,7 @@ description: "Task list for loko v0.1.0 implementation"
 ## Phase 4: US-1 LLM-Driven Architecture Design (P1)
 
 **Goal**: MCP server with core tools for conversational design
-**Independent Test**: Claude Desktop can use loko MCP to design a 3-system architecture end-to-end
+**Independent Test**: Claude Desktop can use ayida MCP to design a 3-system architecture end-to-end
 
 ### ✅ Tests (Complete)
 
@@ -125,7 +125,7 @@ description: "Task list for loko v0.1.0 implementation"
 - [x] T029 [US-1] Create QueryArchitecture use case in `internal/core/usecases/query_architecture.go` (summary ~200 tokens, structure ~500 tokens, full/targeted responses)
 - [x] T030 [US-1] Implement MCP server in `internal/mcp/server.go` (stdio transport, JSON-RPC, protocol handler)
 - [x] T031 [US-1] Create MCP tool handlers in `internal/mcp/tools/` (12 tools: query_project, query_architecture, create_system, create_container, create_component, update_diagram, build_docs, validate, validate_diagram, query_dependencies, query_related_components, analyze_coupling)
-- [x] T032 [US-1] Implement `cmd/mcp.go` - `loko mcp` command (start MCP server)
+- [x] T032 [US-1] Implement `cmd/mcp.go` - `ayida mcp` command (start MCP server)
 - [x] T033 [US-1] Generate JSON schemas for all MCP tool inputs in `internal/mcp/tools/schemas.go`
 - [x] T034 [US-1] Add structured logging in `internal/adapters/logging/logger.go` (JSON format, configurable level, matches Logger port interface)
 
@@ -165,7 +165,7 @@ description: "Task list for loko v0.1.0 implementation"
 - [x] T042 [US-4] Create API middleware in `internal/api/middleware/middleware.go` (Auth, Logger, CORS, Recovery)
 - [x] T043 [US-4] Implement API handlers in `internal/api/handlers/handlers.go` (GetProject, ListSystems, GetSystem, TriggerBuild, GetBuildStatus, Validate)
 - [x] T044 [US-4] Create API response models in `internal/api/handlers/handlers.go` (BuildResponse, SystemsResponse, ValidateResponse, etc.)
-- [x] T045 [US-4] Implement `cmd/api.go` - `loko api` command (start API server with --port, --api-key flags)
+- [x] T045 [US-4] Implement `cmd/api.go` - `ayida api` command (start API server with --port, --api-key flags)
 
 ### ✅ Documentation (Complete)
 
@@ -179,7 +179,7 @@ description: "Task list for loko v0.1.0 implementation"
 ## Phase 7: US-5 Multi-Format Export (P2)
 
 **Goal**: Users can export to HTML, Markdown, and PDF
-**Independent Test**: User runs `loko build --format markdown` and gets single README.md with all content
+**Independent Test**: User runs `ayida build --format markdown` and gets single README.md with all content
 
 ### ✅ Implementation (Complete)
 
@@ -187,7 +187,7 @@ description: "Task list for loko v0.1.0 implementation"
 - [x] T049 [US-5] Create PDFRenderer adapter in `internal/adapters/pdf/renderer.go` (shell to veve-cli, graceful fallback when not installed)
 - [x] T050 [US-5] Enhance BuildDocs use case to support format selection in `internal/core/usecases/build_docs.go` (ExecuteWithFormats, OutputFormat enum, BuildDocsOptions)
 - [x] T051 [US-5] Add `--format` flag to `cmd/build.go` (WithFormats, WithFormat methods, parseFormats helper)
-- [x] T052 [US-5] Add export format configuration to loko.toml in `internal/adapters/config/loader.go` (outputs.html, outputs.markdown, outputs.pdf)
+- [x] T052 [US-5] Add export format configuration to ayida.toml in `internal/adapters/config/loader.go` (outputs.html, outputs.markdown, outputs.pdf)
 
 **Checkpoint**: User Story 5 complete - multi-format export works ✅
 
@@ -200,7 +200,7 @@ description: "Task list for loko v0.1.0 implementation"
 ### ✅ Documentation (Complete)
 
 - [x] T053 [P] Write quickstart tutorial in `docs/quickstart.md` (5-minute walkthrough with all commands)
-- [x] T054 [P] Write configuration reference in `docs/configuration.md` (loko.toml all options, themes, layouts)
+- [x] T054 [P] Write configuration reference in `docs/configuration.md` (ayida.toml all options, themes, layouts)
 - [x] T055 [P] Create example projects in `examples/` (simple-project, 3layer-app, microservices)
 - [x] T056 [P] Write MCP integration guide in `docs/mcp-integration.md` (Claude Desktop setup, all 12 tools)
 
@@ -280,8 +280,8 @@ Tests      →  Core logic (parallel)          →  Handlers (parallel)
 
 ### Incremental Delivery (Recommended)
 
-1. **Slice 1**: US-3 Scaffolding (Phase 2) → `loko init` and `loko new` work
-2. **Slice 2**: US-2 Watch Mode (Phase 3) → `loko build` and `loko watch` work
+1. **Slice 1**: US-3 Scaffolding (Phase 2) → `ayida init` and `ayida new` work
+2. **Slice 2**: US-2 Watch Mode (Phase 3) → `ayida build` and `ayida watch` work
 3. **Slice 3**: US-1 MCP (Phase 4) → Claude can design architecture
 4. **Slice 4**: US-6 Queries (Phase 5) → Token efficiency verified
 5. **Slice 5**: US-4 API + US-5 Export (Phases 6-7) → CI/CD and multi-format

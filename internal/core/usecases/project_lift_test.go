@@ -4,8 +4,8 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/madstone-tech/loko/internal/core/entities/arch"
-	"github.com/madstone-tech/loko/internal/core/entities/viewmodel"
+	"github.com/madstone-tech/ayida/v2/internal/core/entities/arch"
+	"github.com/madstone-tech/ayida/v2/internal/core/entities/viewmodel"
 )
 
 // visibleResolver lifts an endpoint to its nearest ancestor-or-self in set.

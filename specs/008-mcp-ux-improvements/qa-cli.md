@@ -2,7 +2,7 @@
 **Branch:** `008-mcp-ux-improvements` | **Date:** 2026-02-20
 
 All tests assume:
-- `loko` is on `$PATH` (`task install` was run)
+- `ayida` is on `$PATH` (`task install` was run)
 - Working directory is the repo root unless specified otherwise
 - The fixture project at `./test` is available
 
@@ -11,14 +11,14 @@ All tests assume:
 ## Setup
 
 ```bash
-loko --version
-# Expected: loko vX.Y.Z (commit: ..., built: ...)
+ayida --version
+# Expected: ayida vX.Y.Z (commit: ..., built: ...)
 ```
 
 Create a clean scratch directory for write tests:
 
 ```bash
-mkdir -p /tmp/loko-qa
+mkdir -p /tmp/ayida-qa
 ```
 
 ---
@@ -26,12 +26,12 @@ mkdir -p /tmp/loko-qa
 ## T01 — version
 
 ```bash
-loko --version
-loko version
+ayida --version
+ayida version
 ```
 
 **Pass criteria:**
-- Both print a version string in the format `loko vX.Y.Z (commit: ..., built: ...)`
+- Both print a version string in the format `ayida vX.Y.Z (commit: ..., built: ...)`
 - Exit code 0
 
 ---
@@ -39,9 +39,9 @@ loko version
 ## T02 — help
 
 ```bash
-loko --help
-loko new --help
-loko build --help
+ayida --help
+ayida new --help
+ayida build --help
 ```
 
 **Pass criteria:**
@@ -53,21 +53,21 @@ loko build --help
 ## T03 — init (new project)
 
 ```bash
-loko init qa-project \
-  --path /tmp/loko-qa/qa-project \
+ayida init qa-project \
+  --path /tmp/ayida-qa/qa-project \
   --description "QA test project"
 ```
 
 **Pass criteria:**
 - Exit code 0
-- `/tmp/loko-qa/qa-project/loko.toml` exists
-- `/tmp/loko-qa/qa-project/src/` directory exists
-- `loko.toml` contains `name = "qa-project"` (or `"QA Project"` with display name)
+- `/tmp/ayida-qa/qa-project/ayida.toml` exists
+- `/tmp/ayida-qa/qa-project/src/` directory exists
+- `ayida.toml` contains `name = "qa-project"` (or `"QA Project"` with display name)
 
-**Cleanup:** All subsequent tests in this file use `/tmp/loko-qa/qa-project` as `PROJECT`.
+**Cleanup:** All subsequent tests in this file use `/tmp/ayida-qa/qa-project` as `PROJECT`.
 
 ```bash
-export PROJECT=/tmp/loko-qa/qa-project
+export PROJECT=/tmp/ayida-qa/qa-project
 ```
 
 ---
@@ -75,7 +75,7 @@ export PROJECT=/tmp/loko-qa/qa-project
 ## T04 — new system
 
 ```bash
-loko new system "Notification Service" \
+ayida new system "Notification Service" \
   --project $PROJECT \
   --description "Sends email and SMS notifications" \
   --technology "Go + AWS Lambda"
@@ -92,7 +92,7 @@ loko new system "Notification Service" \
 ## T05 — new system (invalid name — starts with hyphen)
 
 ```bash
-loko new system "-BadName" --project $PROJECT 2>&1; echo "exit: $?"
+ayida new system "-BadName" --project $PROJECT 2>&1; echo "exit: $?"
 ```
 
 **Pass criteria:**
@@ -104,7 +104,7 @@ loko new system "-BadName" --project $PROJECT 2>&1; echo "exit: $?"
 ## T06 — new container
 
 ```bash
-loko new container "API Gateway" \
+ayida new container "API Gateway" \
   --project $PROJECT \
   --parent "Notification Service" \
   --description "HTTP entry point" \
@@ -122,7 +122,7 @@ loko new container "API Gateway" \
 ## T07 — new container (parent not found)
 
 ```bash
-loko new container "Some Container" \
+ayida new container "Some Container" \
   --project $PROJECT \
   --parent "Nonexistent System" 2>&1; echo "exit: $?"
 ```
@@ -136,7 +136,7 @@ loko new container "Some Container" \
 ## T08 — new component
 
 ```bash
-loko new component "Email Sender" \
+ayida new component "Email Sender" \
   --project $PROJECT \
   --parent "API Gateway" \
   --description "Dispatches email via SES" \
@@ -153,7 +153,7 @@ loko new component "Email Sender" \
 ## T09 — new component (--preview flag)
 
 ```bash
-loko new component "SMS Sender" \
+ayida new component "SMS Sender" \
   --project $PROJECT \
   --parent "API Gateway" \
   --description "Dispatches SMS via SNS" \
@@ -170,7 +170,7 @@ loko new component "SMS Sender" \
 ## T10 — new container (second container, for relationship tests)
 
 ```bash
-loko new container "Message Queue" \
+ayida new container "Message Queue" \
   --project $PROJECT \
   --parent "Notification Service" \
   --description "SQS queues for async delivery" \
@@ -186,7 +186,7 @@ loko new container "Message Queue" \
 ## T11 — validate (clean project)
 
 ```bash
-loko validate --project $PROJECT
+ayida validate --project $PROJECT
 ```
 
 **Pass criteria:**
@@ -199,7 +199,7 @@ loko validate --project $PROJECT
 ## T12 — validate --strict
 
 ```bash
-loko validate --project $PROJECT --strict
+ayida validate --project $PROJECT --strict
 ```
 
 **Pass criteria:**
@@ -212,7 +212,7 @@ loko validate --project $PROJECT --strict
 ## T13 — validate --exit-code
 
 ```bash
-loko validate --project $PROJECT --exit-code; echo "exit: $?"
+ayida validate --project $PROJECT --exit-code; echo "exit: $?"
 ```
 
 **Pass criteria:**
@@ -224,40 +224,40 @@ loko validate --project $PROJECT --exit-code; echo "exit: $?"
 ## T14 — build (HTML output)
 
 ```bash
-loko build \
+ayida build \
   --project $PROJECT \
-  --output /tmp/loko-qa/dist-html \
+  --output /tmp/ayida-qa/dist-html \
   --format html
 ```
 
 **Pass criteria:**
 - Exit code 0
-- `/tmp/loko-qa/dist-html/index.html` exists
-- `/tmp/loko-qa/dist-html/systems/` directory exists
+- `/tmp/ayida-qa/dist-html/index.html` exists
+- `/tmp/ayida-qa/dist-html/systems/` directory exists
 
 ---
 
 ## T15 — build (multiple formats)
 
 ```bash
-loko build \
+ayida build \
   --project $PROJECT \
-  --output /tmp/loko-qa/dist-multi \
+  --output /tmp/ayida-qa/dist-multi \
   --format html,markdown
 ```
 
 **Pass criteria:**
 - Exit code 0
-- Both `index.html` and at least one `.md` file exist in `/tmp/loko-qa/dist-multi/`
+- Both `index.html` and at least one `.md` file exist in `/tmp/ayida-qa/dist-multi/`
 
 ---
 
 ## T16 — build --clean
 
 ```bash
-loko build \
+ayida build \
   --project $PROJECT \
-  --output /tmp/loko-qa/dist-html \
+  --output /tmp/ayida-qa/dist-html \
   --clean
 ```
 
@@ -270,9 +270,9 @@ loko build \
 ## T17 — build (fixture project — full render)
 
 ```bash
-loko build \
+ayida build \
   --project ./test \
-  --output /tmp/loko-qa/dist-fixture
+  --output /tmp/ayida-qa/dist-fixture
 ```
 
 **Pass criteria:**
@@ -280,14 +280,14 @@ loko build \
 - `index.html` exists
 - At least one SVG or diagram file is present under `dist-fixture/diagrams/`
 
-**Cleanup:** `rm -rf /tmp/loko-qa/dist-fixture`
+**Cleanup:** `rm -rf /tmp/ayida-qa/dist-fixture`
 
 ---
 
 ## T18 — watch (start and interrupt)
 
 ```bash
-timeout 3 loko watch --project $PROJECT --output /tmp/loko-qa/dist-watch 2>&1; echo "exit: $?"
+timeout 3 ayida watch --project $PROJECT --output /tmp/ayida-qa/dist-watch 2>&1; echo "exit: $?"
 ```
 
 **Pass criteria:**
@@ -299,37 +299,37 @@ timeout 3 loko watch --project $PROJECT --output /tmp/loko-qa/dist-watch 2>&1; e
 ## T19 — export html
 
 ```bash
-loko export html \
+ayida export html \
   --project $PROJECT \
-  --output /tmp/loko-qa/export-html
+  --output /tmp/ayida-qa/export-html
 ```
 
 **Pass criteria:**
 - Exit code 0
-- `/tmp/loko-qa/export-html/index.html` exists
+- `/tmp/ayida-qa/export-html/index.html` exists
 
 ---
 
 ## T20 — export markdown
 
 ```bash
-loko export markdown \
+ayida export markdown \
   --project $PROJECT \
-  --output /tmp/loko-qa/export-md
+  --output /tmp/ayida-qa/export-md
 ```
 
 **Pass criteria:**
 - Exit code 0
-- At least one `.md` file exists under `/tmp/loko-qa/export-md/`
+- At least one `.md` file exists under `/tmp/ayida-qa/export-md/`
 
 ---
 
 ## T21 — serve (start and interrupt)
 
 ```bash
-timeout 3 loko serve \
+timeout 3 ayida serve \
   --project $PROJECT \
-  --output /tmp/loko-qa/dist-html \
+  --output /tmp/ayida-qa/dist-html \
   --port 18080 2>&1; echo "exit: $?"
 ```
 
@@ -343,7 +343,7 @@ timeout 3 loko serve \
 ## T22 — api (start and interrupt)
 
 ```bash
-timeout 3 loko api \
+timeout 3 ayida api \
   --project $PROJECT \
   --port 18081 2>&1; echo "exit: $?"
 ```
@@ -358,7 +358,7 @@ timeout 3 loko api \
 ## T23 — mcp (start and interrupt)
 
 ```bash
-timeout 2 loko mcp --project $PROJECT 2>&1; echo "exit: $?"
+timeout 2 ayida mcp --project $PROJECT 2>&1; echo "exit: $?"
 ```
 
 **Pass criteria:**
@@ -370,8 +370,8 @@ timeout 2 loko mcp --project $PROJECT 2>&1; echo "exit: $?"
 ## T24 — completion scripts
 
 ```bash
-loko completion bash 2>&1 | head -5; echo "exit: $?"
-loko completion zsh 2>&1 | head -5; echo "exit: $?"
+ayida completion bash 2>&1 | head -5; echo "exit: $?"
+ayida completion zsh 2>&1 | head -5; echo "exit: $?"
 ```
 
 **Pass criteria:**
@@ -384,7 +384,7 @@ loko completion zsh 2>&1 | head -5; echo "exit: $?"
 
 ```bash
 # From a directory that is NOT the project root:
-cd /tmp && loko validate --project $PROJECT
+cd /tmp && ayida validate --project $PROJECT
 ```
 
 **Pass criteria:**
@@ -397,9 +397,9 @@ cd /tmp && loko validate --project $PROJECT
 ## T26 — build with D2 theme
 
 ```bash
-loko build \
+ayida build \
   --project $PROJECT \
-  --output /tmp/loko-qa/dist-theme \
+  --output /tmp/ayida-qa/dist-theme \
   --d2-theme dark-mauve
 ```
 
@@ -414,14 +414,14 @@ loko build \
 Run the following in order as a single smoke test:
 
 ```bash
-export PROJECT=/tmp/loko-qa/smoke-$$
+export PROJECT=/tmp/ayida-qa/smoke-$$
 
-loko init smoke-test --path $PROJECT
-loko new system "Backend" --project $PROJECT
-loko new container "API" --project $PROJECT --parent "Backend"
-loko new component "Handler" --project $PROJECT --parent "API"
-loko validate --project $PROJECT
-loko build --project $PROJECT --output $PROJECT/dist
+ayida init smoke-test --path $PROJECT
+ayida new system "Backend" --project $PROJECT
+ayida new container "API" --project $PROJECT --parent "Backend"
+ayida new component "Handler" --project $PROJECT --parent "API"
+ayida validate --project $PROJECT
+ayida build --project $PROJECT --output $PROJECT/dist
 
 echo "Files in dist:"
 ls $PROJECT/dist/
@@ -439,5 +439,5 @@ ls $PROJECT/dist/
 ## Cleanup (all tests)
 
 ```bash
-rm -rf /tmp/loko-qa
+rm -rf /tmp/ayida-qa
 ```

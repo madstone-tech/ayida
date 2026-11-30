@@ -5,7 +5,7 @@
 Runnable scenarios that prove this feature works end to end. Each maps to acceptance scenarios in
 [spec.md](./spec.md). Run them from a scratch directory outside the repository.
 
-> `loko init` does not exist in this stage (research R10) — the starter file below is written by
+> `ayida init` does not exist in this stage (research R10) — the starter file below is written by
 > hand, which is also the documentation for what a minimal project looks like.
 
 ---
@@ -13,10 +13,10 @@ Runnable scenarios that prove this feature works end to end. Each maps to accept
 ## Prerequisites
 
 ```bash
-cd /path/to/loko
+cd /path/to/ayida
 task build          # or: make build
 export PATH="$PWD/bin:$PATH"
-loko version
+ayida version
 ```
 
 ---
@@ -25,10 +25,10 @@ loko version
 
 ```bash
 mkdir -p /tmp/acme/docs && cd /tmp/acme
-cat > arch.loko.hcl <<'EOF'
+cat > arch.ayida.hcl <<'EOF'
 project "acme-payments" {
   description  = "Payment processing platform"
-  loko_version = "~> 1.0"
+  ayida_version = "~> 1.0"
 }
 
 system "payments" {
@@ -56,14 +56,14 @@ container "orders_db" {
 EOF
 echo "# Payments" > docs/payments.md
 
-loko validate; echo "exit=$?"
+ayida validate; echo "exit=$?"
 ```
 
 **Expected**: no errors, `exit=0`. One `missing_docs` warning for each container (neither declares
 `docs`), which does not affect the exit code.
 
 ```bash
-loko validate --strict; echo "exit=$?"
+ayida validate --strict; echo "exit=$?"
 ```
 
 **Expected**: same warnings, `exit=2` (FR-034, FR-038).
@@ -71,13 +71,13 @@ loko validate --strict; echo "exit=$?"
 ### Break a reference (Scenario 1.2)
 
 ```bash
-sed -i.bak 's/container.orders_db/container.ordrs_db/' arch.loko.hcl
-loko validate; echo "exit=$?"
+sed -i.bak 's/container.orders_db/container.ordrs_db/' arch.ayida.hcl
+ayida validate; echo "exit=$?"
 ```
 
-**Expected**: `exit=1`, and an `unresolved_reference` error naming `arch.loko.hcl`, the line, and the
+**Expected**: `exit=1`, and an `unresolved_reference` error naming `arch.ayida.hcl`, the line, and the
 column of the traversal — not of the block (FR-021). Restore with
-`mv arch.loko.hcl.bak arch.loko.hcl`.
+`mv arch.ayida.hcl.bak arch.ayida.hcl`.
 
 ### Every error in one run (Scenario 1 / SC-008)
 
@@ -85,7 +85,7 @@ Introduce five independent mistakes — a bad reference, an unknown attribute, a
 a system, an unknown function, an unknown block — then:
 
 ```bash
-loko validate --format json | jq '.summary'
+ayida validate --format json | jq '.summary'
 ```
 
 **Expected**: `errors: 5` from a single invocation, not one error and an abort (FR-031).
@@ -102,14 +102,14 @@ in this feature.
 
 ```bash
 mkdir -p systems
-mv arch.loko.hcl systems/payments.loko.hcl
-cat > gateway.loko.hcl <<'EOF'
+mv arch.ayida.hcl systems/payments.ayida.hcl
+cat > gateway.ayida.hcl <<'EOF'
 container "gateway" {
   system = system.payments
   uses "api" { target = container.api }
 }
 EOF
-loko validate; echo "exit=$?"
+ayida validate; echo "exit=$?"
 ```
 
 **Expected**: `exit=0`. A file in a subdirectory resolves a reference declared in a sibling directory
@@ -120,7 +120,7 @@ loko validate; echo "exit=$?"
 ## Scenario 2 — Deployment plane (User Story 2)
 
 ```bash
-cat > deploy.loko.hcl <<'EOF'
+cat > deploy.ayida.hcl <<'EOF'
 deployment "prod" {
   provider = "aws"
   account  = "123456789012"
@@ -139,7 +139,7 @@ deployment "prod" {
   }
 }
 EOF
-loko validate && loko export --format json | jq '.environments[0].instances[0] | {address, placedIn}'
+ayida validate && ayida export --format json | jq '.environments[0].instances[0] | {address, placedIn}'
 ```
 
 **Expected**:
@@ -170,20 +170,20 @@ Add a second `instance "api"` under a different node.
 ## Scenario 3 — Determinism (User Story 3, SC-003)
 
 ```bash
-loko export --format json > a.json
-loko export --format json > b.json
+ayida export --format json > a.json
+ayida export --format json > b.json
 cmp a.json b.json && echo "byte-identical"
 
-loko export --format toon > a.toon
-loko export --format toon > b.toon
+ayida export --format toon > a.toon
+ayida export --format toon > b.toon
 cmp a.toon b.toon && echo "byte-identical"
 ```
 
 **Expected**: both `cmp` calls silent (FR-040).
 
 ```bash
-touch systems/zzz.loko.hcl systems/aaa.loko.hcl   # perturb discovery order
-loko export --format json > c.json
+touch systems/zzz.ayida.hcl systems/aaa.ayida.hcl   # perturb discovery order
+ayida export --format json > c.json
 cmp a.json c.json && echo "stable across file ordering"
 ```
 
@@ -191,7 +191,7 @@ cmp a.json c.json && echo "stable across file ordering"
 
 ```bash
 grep -E 'timestamp|hostname|/Users/|/home/|"version"' a.json && echo "LEAK" || echo "clean"
-loko export --format json | jq '.schemaVersion'
+ayida export --format json | jq '.schemaVersion'
 ```
 
 **Expected**: `clean`, then `1` (FR-036a, FR-036c).
@@ -199,10 +199,10 @@ loko export --format json | jq '.schemaVersion'
 ### No artefact on error (Scenario 3.5)
 
 ```bash
-echo 'container "broken" { system = system.nope }' > bad.loko.hcl
-loko export --format json --out out.json; echo "exit=$?"
+echo 'container "broken" { system = system.nope }' > bad.ayida.hcl
+ayida export --format json --out out.json; echo "exit=$?"
 ls out.json 2>/dev/null || echo "no artefact written"
-rm bad.loko.hcl
+rm bad.ayida.hcl
 ```
 
 **Expected**: `exit=1`, diagnostics on stderr, no `out.json` (FR-037).
@@ -212,20 +212,20 @@ rm bad.loko.hcl
 ## Scenario 4 — Formatting (User Story 4)
 
 ```bash
-printf 'system    "billing"   {\n# keep me\n      description="Billing"\n}\n' > messy.loko.hcl
-loko fmt
-cat messy.loko.hcl
-loko fmt && echo "second run: no output = idempotent"
+printf 'system    "billing"   {\n# keep me\n      description="Billing"\n}\n' > messy.ayida.hcl
+ayida fmt
+cat messy.ayida.hcl
+ayida fmt && echo "second run: no output = idempotent"
 ```
 
 **Expected**: canonical indentation, `# keep me` preserved in place, declaration order unchanged
 (FR-035, SC-007).
 
 ```bash
-loko fmt --check; echo "exit=$?"        # 0 — everything canonical
-printf 'system  "x"  {}\n' > messy2.loko.hcl
-loko fmt --check; echo "exit=$?"        # 1, lists messy2.loko.hcl, writes nothing
-cat messy2.loko.hcl                     # unchanged
+ayida fmt --check; echo "exit=$?"        # 0 — everything canonical
+printf 'system  "x"  {}\n' > messy2.ayida.hcl
+ayida fmt --check; echo "exit=$?"        # 1, lists messy2.ayida.hcl, writes nothing
+cat messy2.ayida.hcl                     # unchanged
 ```
 
 **Expected**: `exit=0` then `exit=1` with the path listed and the file untouched (FR-035a).
@@ -233,9 +233,9 @@ cat messy2.loko.hcl                     # unchanged
 ### Unparseable files are not touched
 
 ```bash
-echo 'system "oops" {' > broken.loko.hcl
-loko fmt; echo "exit=$?"
-cat broken.loko.hcl
+echo 'system "oops" {' > broken.ayida.hcl
+ayida fmt; echo "exit=$?"
+cat broken.ayida.hcl
 ```
 
 **Expected**: a syntax error with a location, `exit=1`, and the file byte-unchanged (FR-035).
@@ -245,9 +245,9 @@ cat broken.loko.hcl
 ## Scenario 5 — Version constraint (User Story 5)
 
 ```bash
-sed -i.bak 's/~> 1.0/>= 99.0/' systems/payments.loko.hcl
-loko validate; echo "exit=$?"
-mv systems/payments.loko.hcl.bak systems/payments.loko.hcl
+sed -i.bak 's/~> 1.0/>= 99.0/' systems/payments.ayida.hcl
+ayida validate; echo "exit=$?"
+mv systems/payments.ayida.hcl.bak systems/payments.ayida.hcl
 ```
 
 **Expected**: `version_unsatisfied` error naming both the constraint and the running version,
@@ -261,7 +261,7 @@ From the repository:
 
 ```bash
 task test && task lint && task audit-constitution
-loko --help
+ayida --help
 ```
 
 **Expected**: all three green; `--help` lists `validate`, `fmt`, `export`, `version`, `completion`,
@@ -297,7 +297,7 @@ actually wired and the guarantee is decorative.
 ```bash
 # generate a synthetic project: 1000 elements across 200 files
 go run ./tools/genfixture -elements 1000 -files 200 -out /tmp/big
-time loko validate --path /tmp/big
+time ayida validate --path /tmp/big
 ```
 
 **Expected**: under 2 seconds. Repeat with `-elements 5000` for the 10-second bound.

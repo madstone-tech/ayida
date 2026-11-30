@@ -5,8 +5,8 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/madstone-tech/loko/internal/core/entities/arch"
-	"github.com/madstone-tech/loko/internal/core/entities/authoring"
+	"github.com/madstone-tech/ayida/v2/internal/core/entities/arch"
+	"github.com/madstone-tech/ayida/v2/internal/core/entities/authoring"
 )
 
 // danglingRefusal applies FR-018 to the planned source: a removal is refused

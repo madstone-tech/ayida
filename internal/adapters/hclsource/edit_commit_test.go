@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/madstone-tech/loko/internal/core/entities/authoring"
+	"github.com/madstone-tech/ayida/v2/internal/core/entities/authoring"
 )
 
 func TestRevision(t *testing.T) {
@@ -19,23 +19,23 @@ func TestRevision(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(a.Files()) != 3 || a.Files()[0].Path != "deploy.loko.hcl" {
+	if len(a.Files()) != 3 || a.Files()[0].Path != "deploy.ayida.hcl" {
 		t.Fatalf("revision files: %+v", a.Files())
 	}
 	b, _ := ed.Revision(t.Context(), root)
 	if a.Token() != b.Token() {
 		t.Error("revision is not deterministic")
 	}
-	p := filepath.Join(root, "views.loko.hcl")
+	p := filepath.Join(root, "views.ayida.hcl")
 	src, _ := os.ReadFile(p)
 	if err := os.WriteFile(p, append(src, '\n'), 0o644); err != nil {
 		t.Fatal(err)
 	}
 	c, _ := ed.Revision(t.Context(), root)
-	ha, _ := a.Hash("views.loko.hcl")
-	hc, _ := c.Hash("views.loko.hcl")
-	hm, _ := c.Hash("main.loko.hcl")
-	hma, _ := a.Hash("main.loko.hcl")
+	ha, _ := a.Hash("views.ayida.hcl")
+	hc, _ := c.Hash("views.ayida.hcl")
+	hm, _ := c.Hash("main.ayida.hcl")
+	hma, _ := a.Hash("main.ayida.hcl")
 	if ha == hc || hm != hma {
 		t.Error("only the changed file's hash may change")
 	}
@@ -60,20 +60,20 @@ func planFor(t *testing.T, root string, files ...authoring.FileContent) (authori
 func TestCommitWritesAtomically(t *testing.T) {
 	t.Parallel()
 	root := handwrittenCopy(t)
-	if err := os.Chmod(filepath.Join(root, "views.loko.hcl"), 0o600); err != nil {
+	if err := os.Chmod(filepath.Join(root, "views.ayida.hcl"), 0o600); err != nil {
 		t.Fatal(err)
 	}
 	p, rev := planFor(t, root,
-		authoring.FileContent{Path: "views.loko.hcl", New: []byte("# v\n")},
-		authoring.FileContent{Path: "new/dir/n.loko.hcl", New: []byte("# n\n")})
+		authoring.FileContent{Path: "views.ayida.hcl", New: []byte("# v\n")},
+		authoring.FileContent{Path: "new/dir/n.ayida.hcl", New: []byte("# n\n")})
 	if err := NewEditor().Commit(t.Context(), root, p, rev); err != nil {
 		t.Fatal(err)
 	}
 	snap := snapshot(t, root)
-	if snap["views.loko.hcl"] != "# v\n" || snap["new/dir/n.loko.hcl"] != "# n\n" {
+	if snap["views.ayida.hcl"] != "# v\n" || snap["new/dir/n.ayida.hcl"] != "# n\n" {
 		t.Errorf("commit wrote %v", snap)
 	}
-	if fi, _ := os.Stat(filepath.Join(root, "views.loko.hcl")); fi.Mode().Perm() != 0o600 {
+	if fi, _ := os.Stat(filepath.Join(root, "views.ayida.hcl")); fi.Mode().Perm() != 0o600 {
 		t.Errorf("mode = %v, want preserved 0600", fi.Mode().Perm())
 	}
 	for p := range snap {
@@ -86,22 +86,22 @@ func TestCommitWritesAtomically(t *testing.T) {
 func TestCommitRefusesStale(t *testing.T) {
 	t.Parallel()
 	root := handwrittenCopy(t)
-	p, rev := planFor(t, root, authoring.FileContent{Path: "views.loko.hcl", New: []byte("# v\n")})
-	if err := os.WriteFile(filepath.Join(root, "views.loko.hcl"), []byte("# someone else\n"), 0o644); err != nil {
+	p, rev := planFor(t, root, authoring.FileContent{Path: "views.ayida.hcl", New: []byte("# v\n")})
+	if err := os.WriteFile(filepath.Join(root, "views.ayida.hcl"), []byte("# someone else\n"), 0o644); err != nil {
 		t.Fatal(err)
 	}
 	before := snapshot(t, root)
 	err := NewEditor().Commit(t.Context(), root, p, rev)
 	var ee *authoring.EditError
-	if !errors.As(err, &ee) || ee.Reason != authoring.ReasonStaleRevision || !strings.Contains(ee.Detail, "views.loko.hcl") {
+	if !errors.As(err, &ee) || ee.Reason != authoring.ReasonStaleRevision || !strings.Contains(ee.Detail, "views.ayida.hcl") {
 		t.Fatalf("err = %v, want stale_revision naming the file", err)
 	}
 	if !reflect.DeepEqual(before, snapshot(t, root)) {
 		t.Error("a stale commit changed files")
 	}
 	// A file created by someone else since the read is stale too.
-	p2, rev2 := planFor(t, root, authoring.FileContent{Path: "late.loko.hcl", New: []byte("# mine\n")})
-	_ = os.WriteFile(filepath.Join(root, "late.loko.hcl"), []byte("# theirs\n"), 0o644)
+	p2, rev2 := planFor(t, root, authoring.FileContent{Path: "late.ayida.hcl", New: []byte("# mine\n")})
+	_ = os.WriteFile(filepath.Join(root, "late.ayida.hcl"), []byte("# theirs\n"), 0o644)
 	if err := NewEditor().Commit(t.Context(), root, p2, rev2); !errors.As(err, &ee) || ee.Reason != authoring.ReasonStaleRevision {
 		t.Errorf("a file that appeared since the read: %v", err)
 	}
@@ -110,14 +110,14 @@ func TestCommitRefusesStale(t *testing.T) {
 func TestCommitRefusesPaths(t *testing.T) {
 	t.Parallel()
 	root := handwrittenCopy(t)
-	for _, path := range []string{"../out.loko.hcl", "notes.md", "/abs.loko.hcl", "a/../../x.loko.hcl", "dist/x.d2"} {
+	for _, path := range []string{"../out.ayida.hcl", "notes.md", "/abs.ayida.hcl", "a/../../x.ayida.hcl", "dist/x.d2"} {
 		p, rev := planFor(t, root, authoring.FileContent{Path: path, New: []byte("x")})
 		var ee *authoring.EditError
 		if err := NewEditor().Commit(t.Context(), root, p, rev); !errors.As(err, &ee) || ee.Reason != authoring.ReasonPathRefused {
 			t.Errorf("%s: err = %v, want path_refused", path, err)
 		}
 	}
-	if _, err := os.Stat(filepath.Join(filepath.Dir(root), "out.loko.hcl")); err == nil {
+	if _, err := os.Stat(filepath.Join(filepath.Dir(root), "out.ayida.hcl")); err == nil {
 		t.Error("a refused path was written")
 	}
 }
@@ -133,13 +133,13 @@ func TestCommitDotRoot(t *testing.T) {
 	t.Chdir(abs)
 	root := "."
 	p, rev := planFor(t, root,
-		authoring.FileContent{Path: "architecture/context.loko.hcl", New: []byte("# c\n")},
-		authoring.FileContent{Path: "architecture/new/n.loko.hcl", New: []byte("# n\n")})
+		authoring.FileContent{Path: "architecture/context.ayida.hcl", New: []byte("# c\n")},
+		authoring.FileContent{Path: "architecture/new/n.ayida.hcl", New: []byte("# n\n")})
 	if err := NewEditor().Commit(t.Context(), root, p, rev); err != nil {
 		t.Fatal(err)
 	}
 	snap := snapshot(t, abs)
-	if snap["architecture/context.loko.hcl"] != "# c\n" || snap["architecture/new/n.loko.hcl"] != "# n\n" {
+	if snap["architecture/context.ayida.hcl"] != "# c\n" || snap["architecture/new/n.ayida.hcl"] != "# n\n" {
 		t.Errorf("commit wrote %v", snap)
 	}
 }
@@ -154,12 +154,12 @@ func TestCommitRollsBack(t *testing.T) {
 	if err := os.MkdirAll(locked, 0o755); err != nil {
 		t.Fatal(err)
 	}
-	if err := os.WriteFile(filepath.Join(locked, "z.loko.hcl"), []byte("# z\n"), 0o644); err != nil {
+	if err := os.WriteFile(filepath.Join(locked, "z.ayida.hcl"), []byte("# z\n"), 0o644); err != nil {
 		t.Fatal(err)
 	}
 	p, rev := planFor(t, root,
-		authoring.FileContent{Path: "deploy.loko.hcl", New: []byte("# changed\n")},
-		authoring.FileContent{Path: "locked/z.loko.hcl", New: []byte("# changed\n")})
+		authoring.FileContent{Path: "deploy.ayida.hcl", New: []byte("# changed\n")},
+		authoring.FileContent{Path: "locked/z.ayida.hcl", New: []byte("# changed\n")})
 	before := snapshot(t, root)
 	if err := os.Chmod(locked, 0o555); err != nil {
 		t.Fatal(err)

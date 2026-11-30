@@ -39,7 +39,7 @@ type ThemeSource interface {
 // pruning files the previous build owned and nothing else (FR-023).
 // It MUST write nothing if it cannot write everything.
 type ArtifactStore interface {
-    // sources feed the notice on .loko-manifest.
+    // sources feed the notice on .ayida-manifest.
     Commit(ctx context.Context, outDir string, artifacts []viewmodel.Artifact, sources []string) (CommitReport, error)
 }
 

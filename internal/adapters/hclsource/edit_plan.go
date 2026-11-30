@@ -10,7 +10,7 @@ import (
 
 	"github.com/hashicorp/hcl/v2/hclwrite"
 
-	"github.com/madstone-tech/loko/internal/core/entities/authoring"
+	"github.com/madstone-tech/ayida/v2/internal/core/entities/authoring"
 )
 
 // Plan applies edits, in order, to in-memory copies of the source files and

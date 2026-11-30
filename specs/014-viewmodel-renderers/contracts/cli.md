@@ -1,4 +1,4 @@
-# Contract: `loko build` and `loko serve`
+# Contract: `ayida build` and `ayida serve`
 
 **Feature**: `014-viewmodel-renderers` | **Status**: normative
 
@@ -13,19 +13,19 @@ After this feature the command surface is `validate`, `fmt`, `export`, `build`, 
 
 ---
 
-## `loko build`
+## `ayida build`
 
 Compiles the project, projects every view, renders the requested formats, and commits them to the
 output directory.
 
 ```
-loko build [--format d2,svg,md,html] [--out DIR] [--strict]
+ayida build [--format d2,svg,md,html] [--out DIR] [--strict]
 ```
 
 | Flag | Default | Behaviour |
 |---|---|---|
 | `--format` | `d2,svg,md,html` | A comma-separated list. It may also be repeated. Order and duplicates are irrelevant. |
-| `--out` | `<project>/dist` | The output directory. Relative paths resolve against the current working directory, as `loko export --out` does. Created if absent. |
+| `--out` | `<project>/dist` | The output directory. Relative paths resolve against the current working directory, as `ayida export --out` does. Created if absent. |
 | `--strict` | false | Warnings escalate the exit code to `2`. |
 
 **Behaviour**
@@ -49,12 +49,12 @@ No external process is started (FR-014, US6/AC3).
 
 ---
 
-## `loko serve`
+## `ayida serve`
 
 Builds the site in memory, serves it on loopback, and rebuilds when the source changes.
 
 ```
-loko serve [--port 8080]
+ayida serve [--port 8080]
 ```
 
 | Flag | Default | Behaviour |
@@ -66,7 +66,7 @@ loko serve [--port 8080]
 1. Formats are fixed at `html` plus what it requires (`svg`). Nothing is written to disk: serve
    never modifies the output directory.
 2. It prints `serving http://127.0.0.1:8080 (ctrl-c to stop)`.
-3. A change to the watched set (the `*.loko.hcl` files, the prose they reference, and `templates/`)
+3. A change to the watched set (the `*.ayida.hcl` files, the prose they reference, and `templates/`)
    triggers one rebuild per burst (FR-032, FR-033). Browsers reload through SSE (FR-029).
 4. A failed compile prints the diagnostics to stderr, switches the server to its error state, and
    causes every HTML request to return a diagnostics page with file, line and column (FR-030). The

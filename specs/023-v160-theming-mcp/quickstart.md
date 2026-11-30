@@ -19,7 +19,7 @@ Expected:
   shows the example's mark, the search box, tree and views list are built-in,
   interface text uses the example's sans font, code blocks stay monospace, and
   every page shows the project's `footer` text.
-- `loko build -p examples/simple-project` prints no theme line.
+- `ayida build -p examples/simple-project` prints no theme line.
 
 ## 2. Theme files and fonts (story 2, SC-002, SC-003)
 
@@ -39,7 +39,7 @@ file, and `dist/` is unchanged.
 
 ## 3. MCP write results (story 3, SC-004, SC-005)
 
-Run `loko mcp -p testdata/projects/first-run` and call `apply_edit` with
+Run `ayida mcp -p testdata/projects/first-run` and call `apply_edit` with
 `preview: true` to set one description.
 
 Expected ([mcp-write-results](contracts/mcp-write-results.md)):

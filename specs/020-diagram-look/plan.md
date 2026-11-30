@@ -34,7 +34,7 @@ SVG pass (defs, one `<use>` per card, styles and font family per role, regular f
 nothing on boundaries), contrast and minimum size per kind and role, and byte-identical output
 across two runs. Existing size and performance tests cover SC-005.
 
-**Target Platform**: the single `loko` binary (macOS, Linux, Windows).
+**Target Platform**: the single `ayida` binary (macOS, Linux, Windows).
 
 **Project Type**: CLI and MCP server with a static-site and diagram renderer.
 

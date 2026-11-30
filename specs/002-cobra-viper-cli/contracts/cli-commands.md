@@ -7,17 +7,17 @@
 ## Root Command
 
 ```
-loko [flags]
-loko [command]
+ayida [flags]
+ayida [command]
 ```
 
 ### Persistent Flags (all subcommands)
 
 | Flag | Short | Type | Default | Env Var | Description |
 |------|-------|------|---------|---------|-------------|
-| `--config` | | string | "" | `LOKO_CONFIG_HOME` | Path to config file or directory |
+| `--config` | | string | "" | `AYIDA_CONFIG_HOME` | Path to config file or directory |
 | `--project` | `-p` | string | "." | | Project root directory |
-| `--verbose` | `-v` | bool | false | `LOKO_VERBOSE` | Enable verbose output |
+| `--verbose` | `-v` | bool | false | `AYIDA_VERBOSE` | Enable verbose output |
 
 ### Command Groups
 
@@ -31,7 +31,7 @@ loko [command]
 
 ## Scaffolding Commands
 
-### `loko init <project-name>`
+### `ayida init <project-name>`
 
 | Flag | Short | Type | Default | Description |
 |------|-------|------|---------|-------------|
@@ -41,7 +41,7 @@ loko [command]
 
 **Completions**: `--template` → list templates from filesystem
 
-### `loko new system <name>`
+### `ayida new system <name>`
 
 | Flag | Short | Type | Default | Description |
 |------|-------|------|---------|-------------|
@@ -49,7 +49,7 @@ loko [command]
 | `--technology` | | string | "" | Technology stack |
 | `--template` | `-t` | string | "" | Template override |
 
-### `loko new container <name>`
+### `ayida new container <name>`
 
 | Flag | Short | Type | Default | Description |
 |------|-------|------|---------|-------------|
@@ -60,7 +60,7 @@ loko [command]
 
 **Completions**: `--parent` → list systems from project
 
-### `loko new component <name>`
+### `ayida new component <name>`
 
 | Flag | Short | Type | Default | Description |
 |------|-------|------|---------|-------------|
@@ -75,26 +75,26 @@ loko [command]
 
 ## Building Commands
 
-### `loko build`
+### `ayida build`
 
 | Flag | Short | Type | Default | Env Var | Description |
 |------|-------|------|---------|---------|-------------|
 | `--clean` | | bool | false | | Rebuild everything |
-| `--output` | `-o` | string | "dist" | `LOKO_OUTPUT_DIR` | Output directory |
+| `--output` | `-o` | string | "dist" | `AYIDA_OUTPUT_DIR` | Output directory |
 | `--format` | `-f` | []string | ["html"] | | Output formats (html,markdown,pdf) |
-| `--d2-theme` | | string | "neutral-default" | `LOKO_D2_THEME` | D2 diagram theme |
-| `--d2-layout` | | string | "elk" | `LOKO_D2_LAYOUT` | D2 layout engine |
+| `--d2-theme` | | string | "neutral-default" | `AYIDA_D2_THEME` | D2 diagram theme |
+| `--d2-layout` | | string | "elk" | `AYIDA_D2_LAYOUT` | D2 layout engine |
 
 **Completions**: `--format` → `html`, `markdown`, `pdf`; `--d2-theme` → list themes; `--d2-layout` → `dagre`, `elk`, `tala`
 
-### `loko watch`
+### `ayida watch`
 
 | Flag | Short | Type | Default | Description |
 |------|-------|------|---------|-------------|
 | `--output` | `-o` | string | "dist" | Output directory |
 | `--debounce` | | int | 500 | Debounce delay (ms) |
 
-### `loko validate`
+### `ayida validate`
 
 No additional flags beyond persistent flags.
 
@@ -102,21 +102,21 @@ No additional flags beyond persistent flags.
 
 ## Serving Commands
 
-### `loko serve`
+### `ayida serve`
 
 | Flag | Short | Type | Default | Env Var | Description |
 |------|-------|------|---------|---------|-------------|
 | `--output` | `-o` | string | "dist" | | Directory to serve |
 | `--address` | | string | "localhost" | | Server address |
-| `--port` | | string | "8080" | `LOKO_SERVER_SERVE_PORT` | Server port |
+| `--port` | | string | "8080" | `AYIDA_SERVER_SERVE_PORT` | Server port |
 
-### `loko mcp`
+### `ayida mcp`
 
 | Flag | Short | Type | Default | Description |
 |------|-------|------|---------|-------------|
 | `--env` | | string | "" | Environment variable (KEY=VALUE) |
 
-### `loko api`
+### `ayida api`
 
 No additional flags beyond persistent flags.
 
@@ -124,15 +124,15 @@ No additional flags beyond persistent flags.
 
 ## Utility Commands
 
-### `loko completion <shell>`
+### `ayida completion <shell>`
 
 Shells: `bash`, `zsh`, `fish`, `powershell`
 
 No additional flags. Outputs completion script to stdout.
 
-### `loko version`
+### `ayida version`
 
-No flags. Outputs: `loko <version> (commit: <hash>, built: <date> by <builder>)`
+No flags. Outputs: `ayida <version> (commit: <hash>, built: <date> by <builder>)`
 
 ---
 
@@ -142,9 +142,9 @@ No flags. Outputs: `loko <version> (commit: <hash>, built: <date> by <builder>)`
 
 ```
 1. CLI flag (only when explicitly passed, HasChanged==true)
-2. LOKO_* environment variable
-3. Project config (./loko.toml, merged via MergeInConfig)
-4. Global config ($XDG_CONFIG_HOME/loko/config.toml, via ReadInConfig)
+2. AYIDA_* environment variable
+3. Project config (./ayida.toml, merged via MergeInConfig)
+4. Global config ($XDG_CONFIG_HOME/ayida/config.toml, via ReadInConfig)
 5. Built-in default (viper.SetDefault)
 ```
 
@@ -152,9 +152,9 @@ No flags. Outputs: `loko <version> (commit: <hash>, built: <date> by <builder>)`
 
 ```
 1. --config flag
-2. LOKO_CONFIG_HOME env var
-3. XDG_CONFIG_HOME/loko/ env var
-4. ~/.config/loko/ (default)
+2. AYIDA_CONFIG_HOME env var
+3. XDG_CONFIG_HOME/ayida/ env var
+4. ~/.config/ayida/ (default)
 ```
 
 ---

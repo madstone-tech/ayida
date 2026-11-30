@@ -18,7 +18,7 @@ func TestMCPMoveRewritesSteps(t *testing.T) {
 	if res["ok"] != true {
 		t.Fatalf("move: %v", res)
 	}
-	src, err := os.ReadFile(filepath.Join(root, "main.loko.hcl"))
+	src, err := os.ReadFile(filepath.Join(root, "main.ayida.hcl"))
 	if err != nil {
 		t.Fatal(err)
 	}

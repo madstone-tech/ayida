@@ -40,7 +40,7 @@ functions. Fix: extract the body into one or more use cases under
 `internal/core/usecases/scaffold_*.go` and have `runScaffold` call them.
 
 ```text
-internal/core/usecases/build_docs.go:8 layer: github.com/madstone-tech/loko/cmd 'cmd' may not be imported here [rule: core/usecases]
+internal/core/usecases/build_docs.go:8 layer: github.com/madstone-tech/ayida/v2/cmd 'cmd' may not be imported here [rule: core/usecases]
 ```
 
 Means: the use-case file `build_docs.go` (line 8 = the import block) imports

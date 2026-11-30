@@ -38,6 +38,6 @@
   the post-render text pass, where the tables live) is left to the plan.
 - One value is deliberately left to planning: the exact container fill (FR-008). It is bounded
   by FR-010 (WCAG AA for every line), so it is testable rather than unclear.
-- FR-016 was amended during planning (research R1): icons are drawn by loko after d2 renders,
+- FR-016 was amended during planning (research R1): icons are drawn by ayida after d2 renders,
   so the `.d2` files carry cards, palette and label text but no icons. The d2 CLI v0.9.0 compiles
-  loko's `.d2` output.
+  ayida's `.d2` output.

@@ -4,34 +4,34 @@
 
 ```bash
 # Initialize a new project
-loko init my-serverless-app
+ayida init my-serverless-app
 cd my-serverless-app
 
 # Create a system using the serverless template
-loko new system "Order Processing API" -template serverless
+ayida new system "Order Processing API" -template serverless
 
 # Add function group containers
-loko new container "API Handlers" -parent order-processing-api -template serverless
-loko new container "Event Processors" -parent order-processing-api -template serverless
-loko new container "Scheduled Tasks" -parent order-processing-api -template serverless
+ayida new container "API Handlers" -parent order-processing-api -template serverless
+ayida new container "Event Processors" -parent order-processing-api -template serverless
+ayida new container "Scheduled Tasks" -parent order-processing-api -template serverless
 
 # Add individual Lambda functions as components
-loko new component "Create Order" -parent api-handlers -template serverless
-loko new component "Process Payment" -parent event-processors -template serverless
-loko new component "Generate Report" -parent scheduled-tasks -template serverless
+ayida new component "Create Order" -parent api-handlers -template serverless
+ayida new component "Process Payment" -parent event-processors -template serverless
+ayida new component "Generate Report" -parent scheduled-tasks -template serverless
 
 # Build documentation
-loko build
+ayida build
 
 # Validate
-loko validate
+ayida validate
 ```
 
 ## Expected Output Structure
 
 ```
 my-serverless-app/
-├── loko.toml
+├── ayida.toml
 ├── src/
 │   └── order-processing-api/
 │       ├── system.md            # Serverless system overview

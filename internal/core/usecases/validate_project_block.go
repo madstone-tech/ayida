@@ -5,7 +5,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/madstone-tech/loko/internal/core/entities/arch"
+	"github.com/madstone-tech/ayida/v2/internal/core/entities/arch"
 )
 
 // validateIgnoreWarnings checks the project's ignore_warnings list and returns
@@ -35,7 +35,7 @@ func validateIgnoreWarnings(model *arch.SourceModel) (arch.Diagnostics, []string
 				Severity: arch.SeverityWarning,
 				Code:     arch.CodeUnknownWarningCode,
 				Summary:  "Unknown warning code",
-				Detail:   fmt.Sprintf("ignore_warnings lists %q, which is not a code loko emits. Remove or correct it; ignorable codes are: %s.", c, strings.Join(arch.IgnorableCodes, ", ")),
+				Detail:   fmt.Sprintf("ignore_warnings lists %q, which is not a code ayida emits. Remove or correct it; ignorable codes are: %s.", c, strings.Join(arch.IgnorableCodes, ", ")),
 				Range:    p.IgnoreWarningsRange,
 			})
 		}

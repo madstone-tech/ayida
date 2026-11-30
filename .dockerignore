@@ -113,7 +113,7 @@ openapi.generated.yaml
 # ------------------------------------------------------------------
 .d2_cache/
 .cache/
-.loko/
+.ayida/
 tmp/
 temp/
 

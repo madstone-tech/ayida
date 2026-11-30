@@ -17,7 +17,7 @@ branding.
 - **Rendering.** The HTML backend now receives the SVG backend's output through
   `RenderOptions.Upstream` (R1). It inlines the parent's diagram on element pages and the view's diagram on view pages. It
   highlights the element by marking the node group that the SVG pass now tags with
-  `data-loko-address` (R2).
+  `data-ayida-address` (R2).
 - **Theme.** The built-in theme is rewritten: templates, one stylesheet, one small script, Latin
   WOFF2 fonts under 500 KB served as one generated `fonts.css` (so every output file still
   carries the generated-file notice, 014 FR-020), and the Madstone Eye.
@@ -49,8 +49,8 @@ and the subset WOFF2 files are committed.
   and the existing 1,020-element performance test.
 - A manual browser pass per `quickstart.md`.
 
-**Target Platform**: the single `loko` binary (macOS, Linux, Windows). The generated site targets
-current evergreen browsers, and also works from `file://` and through `loko serve`.
+**Target Platform**: the single `ayida` binary (macOS, Linux, Windows). The generated site targets
+current evergreen browsers, and also works from `file://` and through `ayida serve`.
 
 **Project Type**: CLI and MCP server with a static-site and diagram renderer.
 
@@ -66,7 +66,7 @@ current evergreen browsers, and also works from `file://` and through `loko serv
 - No third-party JS or CSS.
 - The fonts total 500 KB or less.
 - The markdown output, search and MCP/CLI outputs are unchanged.
-- `loko serve` live reload keeps working.
+- `ayida serve` live reload keeps working.
 - Every 014 block name keeps resolving.
 
 **Scale/Scope**:
@@ -87,11 +87,11 @@ current evergreen browsers, and also works from `file://` and through `loko serv
 | IV. Entity Validation | Pass | No new user input. `ElementPage.Validate`-style invariants are added for the new fields (data-model §Invariants). |
 | V. Test-First | Pass | Each derived field, the upstream artefacts, the SVG attribute, the contrast table and the font budget each start from a failing test. |
 | VI. Token Efficiency | Pass | No change to MCP, CLI or export output. Markdown pages keep reading `Uses`/`UsedBy`, which are unchanged. |
-| VII. Simplicity & YAGNI | Pass | One stylesheet, one script, no framework, no build step at `loko build` time. Highlighting is a class added to one existing group, not a second render. Pruning the tree is a filter over one projected tree. |
+| VII. Simplicity & YAGNI | Pass | One stylesheet, one script, no framework, no build step at `ayida build` time. Highlighting is a class added to one existing group, not a second render. Pruning the tree is a filter over one projected tree. |
 | File budgets | Pass | New entity files `page_context.go` and `nav.go` stay under 200 lines. `page.go` stays under 200. New use-case files `project_context.go` and `project_overview.go` stay under 200, with functions of 60 lines or fewer. `adapters/html/render.go` (229 lines) moves the inline and nav logic into `inline.go` and `nav.go`, each under 400. |
 | 014 FR-012 (backends independent) | Amended | Today HTML already *requires* SVG (`Format.Requires`). This feature makes that a data dependency: backends with requirements render after the backends they require and receive those artefacts. Backends still never import each other. Recorded in ADR-0020 (R1). |
 | 014 FR-022 (unrelated files unchanged) | Pass, with a note | A page now also depends on its parent, siblings, neighbours and the parent's diagram, which are all *related*. Their sources join the page's `Sources`. The pruned tree lists top-level names on every page, so renaming a top-level element rewrites every page. View titles in the nav already behave this way today. Recorded in ADR-0020 (R9). |
-| ADR for new architectural decisions | Required | ADR-0020 covers: upstream artefacts (R1), the `data-loko-address` attribute (R2), the brand typography exception (R6, spec FR-030), the theme block compatibility policy (R10) and the widened page dependencies (R9). |
+| ADR for new architectural decisions | Required | ADR-0020 covers: upstream artefacts (R1), the `data-ayida-address` attribute (R2), the brand typography exception (R6, spec FR-030), the theme block compatibility policy (R10) and the widened page dependencies (R9). |
 
 No violations need justifying, so Complexity Tracking is empty.
 
@@ -129,7 +129,7 @@ internal/core/usecases/
 └── ports.go              # RenderOptions.Upstream
 
 internal/adapters/d2/
-└── svgpass.go            # data-loko-address on element and instance groups
+└── svgpass.go            # data-ayida-address on element and instance groups
 
 internal/adapters/html/
 ├── render.go             # page jobs, per-page nav, view/element data

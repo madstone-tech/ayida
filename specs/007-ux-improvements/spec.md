@@ -16,7 +16,7 @@
 - Q: Should relationship sync be bidirectional (frontmatter ↔ D2) or unidirectional? → A: Unidirectional - D2 is read-only extraction into graph, frontmatter is authoritative write path, no sync back to D2
 - Q: When a component has relationships in BOTH frontmatter and D2, how should the graph merge them? → A: Union merge (combine both sources, deduplicate by source+target+type)
 - Q: When D2 parsing fails (invalid syntax), what should happen to relationship extraction? → A: Skip file with warning (log parse error, continue with other components)
-- Q: What is the maximum number of components loko should support efficiently before performance optimization is required? → A: 100 components, 200ms max
+- Q: What is the maximum number of components ayida should support efficiently before performance optimization is required? → A: 100 components, 200ms max
 - Q: Can users override the technology-to-template pattern matching? → A: Override flag support (--template compute/datastore/messaging/api/event/storage/generic)
 - Q: When drift detection finds a component referenced in D2 but missing from filesystem, what severity? → A: Error (blocks validation, forces cleanup of broken references)
 
@@ -24,7 +24,7 @@
 
 ## Executive Summary
 
-Implement critical UX improvements discovered during real-world usage of loko v0.2.0 to model a serverless notification service. Two major gaps surfaced:
+Implement critical UX improvements discovered during real-world usage of ayida v0.2.0 to model a serverless notification service. Two major gaps surfaced:
 
 1. **Broken Relationship Subsystem**: Four MCP tools (`find_relationships`, `query_dependencies`, `query_related_components`, `analyze_coupling`) return empty results because relationships exist in frontmatter and D2 files but are never parsed into the architecture graph.
 
@@ -56,10 +56,10 @@ These improvements address real user pain points before the v0.2.0 public releas
 
 ### User Impact
 
-**From MCP Feedback** (`test/loko-mcp-feedback.md`):
+**From MCP Feedback** (`test/ayida-mcp-feedback.md`):
 > "The relationship/graph features feel like scaffolding for something not yet built. There are four relationship-related tools that all return empty results."
 
-**From Product Feedback** (`test/loko-product-feedback.md`):
+**From Product Feedback** (`test/ayida-product-feedback.md`):
 > "Templates should reduce friction for the author, not create homework. If a section consistently gets left as placeholder text, it shouldn't be in the template."
 
 ### Success Criteria
@@ -71,7 +71,7 @@ These improvements address real user pain points before the v0.2.0 public releas
 5. ✅ DynamoDB components get datastore templates (key schema, capacity, access patterns)
 6. ✅ Lambda components get compute templates (trigger, runtime, timeout, error handling)
 7. ✅ SQS components get messaging templates (queue type, DLQ, retention)
-8. ✅ Template preview shows rendered D2 diagram during `loko new component`
+8. ✅ Template preview shows rendered D2 diagram during `ayida new component`
 9. ✅ Container/system docs auto-generate component/container tables
 10. ✅ Validation detects drift between D2 and frontmatter metadata
 
@@ -83,7 +83,7 @@ These improvements address real user pain points before the v0.2.0 public releas
 
 **User Story 1.1: Parse Frontmatter Relationships**
 ```
-AS a software architect using loko MCP
+AS a software architect using ayida MCP
 I WANT relationships defined in component frontmatter to populate the architecture graph
 SO THAT find_relationships and query_dependencies return actual results
 ```
@@ -111,7 +111,7 @@ SO THAT my visual diagrams and graph queries stay consistent
 
 **User Story 1.3: Relationship CRUD Tools (Optional Enhancement)**
 ```
-AS a user of loko MCP
+AS a user of ayida MCP
 I WANT a create_relationship tool
 SO THAT I can model dependencies without manually editing files
 ```
@@ -142,8 +142,8 @@ SO THAT I don't waste time deleting irrelevant "Public Methods" sections
   - `EventBridge`, `Event` → Event template
   - `S3`, `Bucket` → Storage template
   - Unknown → Generic minimal template
-- `loko new component --technology "DynamoDB"` selects datastore template
-- `loko new component --template datastore` overrides pattern matching
+- `ayida new component --technology "DynamoDB"` selects datastore template
+- `ayida new component --template datastore` overrides pattern matching
 - Templates include only relevant sections for that technology type
 
 **Template Specifications**:
@@ -306,7 +306,7 @@ SO THAT I can verify the visual layout before committing
 ```
 
 **Acceptance Criteria**:
-- `loko new component` renders the scaffolded D2 file to SVG
+- `ayida new component` renders the scaffolded D2 file to SVG
 - Preview displayed in terminal (ASCII art) or saved to temp file
 - MCP `create_component` tool returns D2 preview in response
 - Preview shows component position in parent container diagram
@@ -315,7 +315,7 @@ SO THAT I can verify the visual layout before committing
 ```
 AS a user editing container documentation
 I WANT component tables to auto-populate
-SO THAT I don't manually maintain lists that loko already knows
+SO THAT I don't manually maintain lists that ayida already knows
 ```
 
 **Acceptance Criteria**:
@@ -331,7 +331,7 @@ SO THAT I don't manually maintain lists that loko already knows
 
 **User Story 3.1: Frontmatter as Metadata Source of Truth**
 ```
-AS a loko user
+AS a ayida user
 I WANT frontmatter to be the authoritative source for component metadata
 SO THAT there's no ambiguity when D2 and markdown diverge
 ```
@@ -350,7 +350,7 @@ SO THAT I catch inconsistencies early
 ```
 
 **Acceptance Criteria**:
-- `loko validate --check-drift` compares D2 tooltips to frontmatter descriptions
+- `ayida validate --check-drift` compares D2 tooltips to frontmatter descriptions
 - Reports components where D2 references non-existent components (ERROR severity - broken references)
 - Reports orphaned relationships (component deleted but relationship remains in frontmatter - ERROR severity)
 - Reports description mismatches between D2 tooltips and frontmatter (WARNING severity - cosmetic only)
@@ -412,7 +412,7 @@ relationships:
 ---
 ```
 
-**Template Registry Configuration** (`loko.toml`):
+**Template Registry Configuration** (`ayida.toml`):
 ```toml
 [templates]
 compute = ["Lambda", "Function", "Fargate", "ECS Task"]
@@ -506,7 +506,7 @@ func SelectTemplate(technology string) TemplateType {
 **Phase 2: D2 Preview** (3 hours)
 - T225: Add `RenderDiagramPreview(d2Source string) (string, error)` use case
 - T226: Implement ASCII art renderer using d2 CLI `--sketch` flag
-- T227: Update `loko new component --preview` to show rendered diagram
+- T227: Update `ayida new component --preview` to show rendered diagram
 - T228: Update MCP `create_component` to return preview in response
 - T229: Integration test: create component, verify preview rendered
 
@@ -526,7 +526,7 @@ func SelectTemplate(technology string) TemplateType {
 - T243: Detect missing components referenced in D2 (ERROR severity)
 
 **Phase 2: CLI Integration** (2 hours)
-- T244: Add `--check-drift` flag to `loko validate`
+- T244: Add `--check-drift` flag to `ayida validate`
 - T245: Format drift warnings in validation output
 - T246: Integration test: introduce drift, verify detection
 
@@ -629,7 +629,7 @@ func SelectTemplate(technology string) TemplateType {
 - `create_relationship` MCP tool (CRUD interface)
 - Bulk relationship creation tool
 - Relationship visualization in `build_docs` (cross-container dependency graph)
-- `loko enrich <component>` command (prompt-based section expansion)
+- `ayida enrich <component>` command (prompt-based section expansion)
 - Custom template repository support
 - Template marketplace/registry
 
@@ -645,8 +645,8 @@ func SelectTemplate(technology string) TemplateType {
 ## References
 
 ### Source Documents
-- `test/loko-mcp-feedback.md` - Real-world MCP usage feedback
-- `test/loko-product-feedback.md` - Real-world product feedback
+- `test/ayida-mcp-feedback.md` - Real-world MCP usage feedback
+- `test/ayida-product-feedback.md` - Real-world product feedback
 - `specs/006-phase-1-completion/spec.md` - Phase 1 MVP specification
 - `.specify/memory/constitution.md` - Architecture constraints (v1.0.0)
 

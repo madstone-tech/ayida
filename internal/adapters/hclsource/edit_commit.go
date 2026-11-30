@@ -10,12 +10,12 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/madstone-tech/loko/internal/core/entities/authoring"
+	"github.com/madstone-tech/ayida/v2/internal/core/entities/authoring"
 )
 
 // Editor implements the usecases.SourceEditor port: it plans edits on
 // in-memory copies of source files and commits them atomically. It writes
-// nothing but *.loko.hcl files inside the project root (FR-026).
+// nothing but *.ayida.hcl files inside the project root (FR-026).
 type Editor struct{}
 
 // NewEditor returns the HCL source editor.
@@ -51,13 +51,13 @@ func hashBytes(b []byte) string {
 	return hex.EncodeToString(sum[:])
 }
 
-// checkPath refuses anything but a *.loko.hcl file inside root (FR-020,
+// checkPath refuses anything but a *.ayida.hcl file inside root (FR-020,
 // FR-026), whatever the caller validated before (research R12).
 func checkPath(root, rel string) error {
 	clean := path.Clean(rel)
 	switch {
-	case !strings.HasSuffix(rel, ".loko.hcl"):
-		return refuse(authoring.ReasonPathRefused, "%s is not an architecture source file (*.loko.hcl)", rel)
+	case !strings.HasSuffix(rel, ".ayida.hcl"):
+		return refuse(authoring.ReasonPathRefused, "%s is not an architecture source file (*.ayida.hcl)", rel)
 	case rel == "" || path.IsAbs(rel) || filepath.IsAbs(rel) || filepath.VolumeName(rel) != "" ||
 		strings.Contains(rel, `\`) || clean != rel || clean == ".." || strings.HasPrefix(clean, "../"):
 		return refuse(authoring.ReasonPathRefused, "%s is not a clean path inside the project", rel)

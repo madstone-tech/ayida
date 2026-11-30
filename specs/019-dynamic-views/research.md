@@ -95,7 +95,7 @@ A new `projectDynamic` (use case) builds the view model for a view with steps:
 
 - **Edges style**: the existing emitter; edges carry their numbered labels. D2 draws repeated edges
   between the same pair separately (verified in a probe with 0.7.1).
-- **Sequence style**: a new `emitSequence` in the d2 adapter: a root object `loko-flow` with
+- **Sequence style**: a new `emitSequence` in the d2 adapter: a root object `ayida-flow` with
   `shape: sequence_diagram`, one actor per participant in `Steps` order, then one edge per step in
   order, replies with `stroke-dash`. No boundaries. The canvas title (018) is kept. Probed with
   0.7.1: renders in-process; the sequence layout is independent of the engine, so `layout` and
@@ -125,7 +125,7 @@ elements linked) for views with steps. Models without steps render byte-identica
   reply, description).
 - `query` gains kind `flows`: for an element, the dynamic views and steps it takes part in,
   including through containment, sorted by view then number.
-- `loko query` mirrors it.
+- `ayida query` mirrors it.
 
 ## R11. Fixtures
 

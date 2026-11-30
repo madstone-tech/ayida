@@ -6,7 +6,7 @@ Accepted
 
 ## Context
 
-loko exposes functionality through three interfaces:
+ayida exposes functionality through three interfaces:
 1. CLI for developers
 2. MCP for LLM agents
 3. HTTP API for CI/CD integration

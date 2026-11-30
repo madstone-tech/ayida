@@ -11,7 +11,7 @@ decision records what was chosen, why, and what was rejected.
 ## R1 — Configuration language and parser library
 
 **Decision**: HashiCorp HCL v2 (`github.com/hashicorp/hcl/v2`), native syntax only. JSON-syntax
-HCL (`.loko.hcl.json`) is not accepted in this release.
+HCL (`.ayida.hcl.json`) is not accepted in this release.
 
 **Rationale**: The decisive property is `hclwrite`, which edits an HCL file as a token-preserving
 AST. A downstream stage lets an agent add a relationship to a hand-written file and leave comments,
@@ -255,7 +255,7 @@ same change.
 The surviving command set after Stage 1 is `validate`, `fmt`, `export`, `version`, `completion`, and
 `mcp` (serving a reduced tool set).
 
-**Consequence the reader must accept**: `loko build`, `loko serve`, and `loko init` do not work
+**Consequence the reader must accept**: `ayida build`, `ayida serve`, and `ayida init` do not work
 between the end of this stage and the end of the renderer stage. This is inherent to replacing the
 data model rather than a shortcoming of the plan — the roadmap says as much ("Stages 1–3 restore a
 complete working tool on the new foundation") — but it is stated here because it is the single most
@@ -275,9 +275,9 @@ consequential fact about this feature and it is not visible from the spec's requ
 
 ---
 
-## R10 — `loko init` in this stage
+## R10 — `ayida init` in this stage
 
-**Decision**: `loko init` is removed in this stage along with `scaffold_project.go`, and returns in
+**Decision**: `ayida init` is removed in this stage along with `scaffold_project.go`, and returns in
 the renderer stage. The quickstart guide has the reader write a short starter file by hand.
 
 **Rationale**: `init` today renders a directory tree of prose and configuration through the template

@@ -139,7 +139,7 @@
         }
       ],
       "sources": [
-        "main.loko.hcl"
+        "main.ayida.hcl"
       ],
       "diagramPath": "diagrams/landscape.svg",
       "pagePath": "view/landscape.html",
@@ -182,7 +182,7 @@
       "diagram": "landscape",
       "pagePath": "element/system/_Odd_name-1.html",
       "sources": [
-        "main.loko.hcl"
+        "main.ayida.hcl"
       ],
       "siblings": [
         {
@@ -236,11 +236,11 @@
       },
       "contextDiagram": "landscape",
       "source": {
-        "file": "main.loko.hcl",
+        "file": "main.ayida.hcl",
         "line": 5
       },
       "siteSources": [
-        "main.loko.hcl"
+        "main.ayida.hcl"
       ]
     },
     {
@@ -275,7 +275,7 @@
       "diagram": "landscape",
       "pagePath": "element/system/a.html",
       "sources": [
-        "main.loko.hcl"
+        "main.ayida.hcl"
       ],
       "siblings": [
         {
@@ -361,11 +361,11 @@
       },
       "contextDiagram": "landscape",
       "source": {
-        "file": "main.loko.hcl",
+        "file": "main.ayida.hcl",
         "line": 12
       },
       "siteSources": [
-        "main.loko.hcl"
+        "main.ayida.hcl"
       ]
     },
     {
@@ -400,7 +400,7 @@
       "diagram": "landscape",
       "pagePath": "element/system/b.html",
       "sources": [
-        "main.loko.hcl"
+        "main.ayida.hcl"
       ],
       "siblings": [
         {
@@ -486,11 +486,11 @@
       },
       "contextDiagram": "landscape",
       "source": {
-        "file": "main.loko.hcl",
+        "file": "main.ayida.hcl",
         "line": 15
       },
       "siteSources": [
-        "main.loko.hcl"
+        "main.ayida.hcl"
       ]
     },
     {
@@ -525,7 +525,7 @@
       "diagram": "landscape",
       "pagePath": "element/system/c.html",
       "sources": [
-        "main.loko.hcl"
+        "main.ayida.hcl"
       ],
       "siblings": [
         {
@@ -611,11 +611,11 @@
       },
       "contextDiagram": "landscape",
       "source": {
-        "file": "main.loko.hcl",
+        "file": "main.ayida.hcl",
         "line": 18
       },
       "siteSources": [
-        "main.loko.hcl"
+        "main.ayida.hcl"
       ]
     },
     {
@@ -629,7 +629,7 @@
       "diagram": "landscape",
       "pagePath": "element/system/hollow.html",
       "sources": [
-        "main.loko.hcl"
+        "main.ayida.hcl"
       ],
       "siblings": [
         {
@@ -683,11 +683,11 @@
       },
       "contextDiagram": "landscape",
       "source": {
-        "file": "main.loko.hcl",
+        "file": "main.ayida.hcl",
         "line": 22
       },
       "siteSources": [
-        "main.loko.hcl"
+        "main.ayida.hcl"
       ]
     }
   ],
@@ -744,6 +744,6 @@
     "infos": 0
   },
   "sources": [
-    "main.loko.hcl"
+    "main.ayida.hcl"
   ]
 }

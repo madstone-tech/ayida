@@ -4,8 +4,8 @@ import (
 	"context"
 	"errors"
 
-	"github.com/madstone-tech/loko/internal/core/entities/arch"
-	"github.com/madstone-tech/loko/internal/core/entities/authoring"
+	"github.com/madstone-tech/ayida/v2/internal/core/entities/arch"
+	"github.com/madstone-tech/ayida/v2/internal/core/entities/authoring"
 )
 
 // applyBatch runs a validated batch: expand removals, plan in memory, compile

@@ -225,7 +225,7 @@ task lint
 make build
 
 # Smoke test with real project
-./loko mcp  # connect with an MCP client and run create_relationship
+./ayida mcp  # connect with an MCP client and run create_relationship
 ```
 
 ---

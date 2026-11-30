@@ -5,8 +5,8 @@ import (
 	"fmt"
 	"sync"
 
-	"github.com/madstone-tech/loko/internal/core/entities/arch"
-	"github.com/madstone-tech/loko/internal/core/entities/authoring"
+	"github.com/madstone-tech/ayida/v2/internal/core/entities/arch"
+	"github.com/madstone-tech/ayida/v2/internal/core/entities/authoring"
 )
 
 // AuthoringDeps is what reading and editing a project needs. Outer layers
@@ -19,7 +19,7 @@ type AuthoringDeps struct {
 	Formatter    SourceFormatter
 	BuildVersion string
 	// Revisions remembers the revisions handed out, so a write can find the
-	// per-file hashes behind a short token. Nil (as for `loko query`) means
+	// per-file hashes behind a short token. Nil (as for `ayida query`) means
 	// reads do not remember.
 	Revisions *RevisionMemory
 }

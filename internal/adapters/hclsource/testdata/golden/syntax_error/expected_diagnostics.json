@@ -3,7 +3,7 @@
     "severity": "error",
     "code": "syntax_error",
     "summary": "Unclosed configuration block",
-    "file": "broken.loko.hcl",
+    "file": "broken.ayida.hcl",
     "line": 1,
     "column": 15
   }

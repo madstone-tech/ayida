@@ -1,4 +1,4 @@
-# loko Specifications Directory
+# ayida Specifications Directory
 
 This directory contains all feature specifications using the structured spec workflow.
 
@@ -8,7 +8,7 @@ Each feature gets its own directory with all planning documents:
 
 ```
 specs/
-└── 001-loko-v0.1.0/           # Feature ID and name
+└── 001-ayida-v0.1.0/           # Feature ID and name
     ├── spec.md                 # User stories and requirements
     ├── plan.md                 # (in .specify/memory)
     ├── research.md             # Technology decisions and risks
@@ -36,7 +36,7 @@ specs/
 4. **Interfaces**: `contracts/mcp-tools.md` - Understand the APIs
 5. **Verify**: `quickstart.md` - How to test everything works
 
-## Feature: loko v0.1.0
+## Feature: ayida v0.1.0
 
 **Status**: Ready for Implementation  
 **Version**: 0.1.0-dev  

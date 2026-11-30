@@ -2,7 +2,7 @@
 
 **Feature**: 007-ux-improvements  
 **Use Case**: `DetectDrift`  
-**CLI Command**: `loko validate --check-drift`  
+**CLI Command**: `ayida validate --check-drift`  
 **Location**: `internal/core/usecases/detect_drift.go`
 
 ---
@@ -118,7 +118,7 @@ Exit code: 1
 
 ## JSON Output Format
 
-**Flag**: `loko validate --check-drift --format json`
+**Flag**: `ayida validate --check-drift --format json`
 
 ```json
 {

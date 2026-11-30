@@ -36,7 +36,7 @@ suppresses it.
   granularity. The node id is `outside__<node id of the element>`, the label is
   the element's title (else its name), and the role and style are the 1.5
   outside ones. The node has no address, so the SVG carries no
-  `data-loko-address` for it (021 svg-address contract). Edges merge per inside
+  `data-ayida-address` for it (021 svg-address contract). Edges merge per inside
   node, outside element and direction.
 - `collapsed`: all such edges end at one node with the 1.5 id (`outside`), label
   and style.

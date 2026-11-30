@@ -51,7 +51,7 @@ func TestKindNotColourOnly(t *testing.T) {
 func TestReducedMotion(t *testing.T) {
 	t.Parallel()
 	_, _, css := themeTokens(t)
-	if !regexp.MustCompile(`\.cursor \{[^}]*animation: loko-blink 1s steps\(1\) 3;`).MatchString(css) {
+	if !regexp.MustCompile(`\.cursor \{[^}]*animation: ayida-blink 1s steps\(1\) 3;`).MatchString(css) {
 		t.Error("the cursor animation must stop after three blinks")
 	}
 	i := strings.Index(css, "@media (prefers-reduced-motion: reduce)")

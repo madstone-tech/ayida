@@ -2,7 +2,7 @@
 
 ## Prerequisites
 
-- `go build -o /tmp/loko .` from the repo root.
+- `go build -o /tmp/ayida .` from the repo root.
 - A current Chromium-based browser and Firefox.
 - For the font step only: Python 3 with `fontTools` and `brotli`.
 
@@ -22,7 +22,7 @@ Expected:
 ## 2. Element page context (US1, SC-001, SC-003)
 
 ```sh
-cd examples/microservices && /tmp/loko build --format html && open dist/index.html
+cd examples/microservices && /tmp/ayida build --format html && open dist/index.html
 ```
 
 Open a component page under the gateway and check:
@@ -88,7 +88,7 @@ check that it still loads after `style.css`.
 ## 8. Determinism
 
 ```sh
-/tmp/loko build --format html --out /tmp/a && /tmp/loko build --format html --out /tmp/b && diff -r /tmp/a /tmp/b
+/tmp/ayida build --format html --out /tmp/a && /tmp/ayida build --format html --out /tmp/b && diff -r /tmp/a /tmp/b
 ```
 
 Expect no differences.

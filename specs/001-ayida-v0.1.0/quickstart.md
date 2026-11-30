@@ -1,4 +1,4 @@
-# Quickstart & Test Scenarios: loko v0.1.0
+# Quickstart & Test Scenarios: ayida v0.1.0
 
 **Created**: 2025-12-17  
 **Status**: Ready for Integration Testing
@@ -18,19 +18,19 @@ go version  # Should be 1.23+
 # Check d2 installed
 d2 --version
 
-# Clone loko
-git clone https://github.com/madstone-tech/loko
-cd loko
+# Clone ayida
+git clone https://github.com/madstone-tech/ayida
+cd ayida
 
-# Build loko binary
-make build  # Produces ./loko binary
+# Build ayida binary
+make build  # Produces ./ayida binary
 ```
 
 ### Step 1: Initialize Project (1 minute)
 
 ```bash
 # Create new architecture project
-./loko init my-architecture
+./ayida init my-architecture
 
 # Follow interactive prompts:
 # > Project name: my-architecture
@@ -39,7 +39,7 @@ make build  # Produces ./loko binary
 
 # Verify structure created
 ls -la my-architecture/
-# Expected: loko.toml, src/ directory
+# Expected: ayida.toml, src/ directory
 ```
 
 ### Step 2: Scaffold System (1 minute)
@@ -48,10 +48,10 @@ ls -la my-architecture/
 cd my-architecture
 
 # Create first system
-../loko new system PaymentService
+../ayida new system PaymentService
 
 # Create second system
-../loko new system AuthService
+../ayida new system AuthService
 
 # Verify files
 find src/ -name "*.md"
@@ -62,12 +62,12 @@ find src/ -name "*.md"
 
 ```bash
 # Add containers to Payment Service
-../loko new container PaymentService API
-../loko new container PaymentService Database
+../ayida new container PaymentService API
+../ayida new container PaymentService Database
 
 # Add containers to Auth Service
-../loko new container AuthService APIGateway
-../loko new container AuthService TokenStore
+../ayida new container AuthService APIGateway
+../ayida new container AuthService TokenStore
 
 # Verify structure
 tree src/
@@ -77,14 +77,14 @@ tree src/
 
 ```bash
 # Build HTML documentation
-../loko build
+../ayida build
 
 # Verify output
 ls -la dist/
 # Expected: index.html, diagrams/, css/
 
 # Serve documentation
-../loko serve
+../ayida serve
 
 # Open browser to http://localhost:8080
 # Expected: HTML site with both systems visible, sidebar navigation
@@ -94,7 +94,7 @@ ls -la dist/
 
 ```bash
 # Start watch mode (background)
-../loko watch &
+../ayida watch &
 
 # Edit system.md file
 vim src/PaymentService/system.md
@@ -116,11 +116,11 @@ These scenarios verify that each user story works end-to-end.
 
 **Test**: Claude Desktop can design a 3-system architecture via MCP
 
-**Precondition**: loko MCP server running
+**Precondition**: ayida MCP server running
 
 ```bash
 # Start MCP server
-./loko mcp
+./ayida mcp
 # Expected output: MCP server listening
 ```
 
@@ -129,12 +129,12 @@ These scenarios verify that each user story works end-to-end.
 1. **Open Claude Desktop**
    - Settings → Developer → Enable Claude for Desktop Dev
 
-2. **Add loko MCP to config**
+2. **Add ayida MCP to config**
    ```json
    {
      "mcpServers": {
-       "loko": {
-         "command": "./loko",
+       "ayida": {
+         "command": "./ayida",
          "args": ["mcp"],
          "cwd": "/path/to/my-architecture"
        }
@@ -155,7 +155,7 @@ These scenarios verify that each user story works end-to-end.
    Can you create this structure and show me the diagram?"
    ```
 
-4. **Claude uses loko tools**
+4. **Claude uses ayida tools**
    - Calls `create_system` for PaymentService
    - Calls `create_system` for UserService
    - Calls `create_system` for NotificationService
@@ -185,8 +185,8 @@ These scenarios verify that each user story works end-to-end.
 
 ```bash
 cd my-architecture
-../loko watch &  # Start watch mode
-../loko serve &  # Start web server
+../ayida watch &  # Start watch mode
+../ayida serve &  # Start web server
 ```
 
 **Test Steps**:
@@ -241,14 +241,14 @@ cd my-architecture
 
 ```bash
 rm -rf test-project/
-./loko init test-project
+./ayida init test-project
 ```
 
 **Test Steps**:
 
 1. **Run init command**
    ```bash
-   ./loko init test-project
+   ./ayida init test-project
    
    # Provide:
    # - Project name: test-project
@@ -261,7 +261,7 @@ rm -rf test-project/
    ls -la test-project/
    
    # Expected:
-   # - loko.toml (with valid config)
+   # - ayida.toml (with valid config)
    # - src/ (directory)
    # - README.md
    ```
@@ -269,7 +269,7 @@ rm -rf test-project/
 3. **Create system from template**
    ```bash
    cd test-project
-   ../loko new system SampleAPI
+   ../ayida new system SampleAPI
    ```
 
 4. **Verify template applied**
@@ -283,7 +283,7 @@ rm -rf test-project/
 
 5. **Create container from template**
    ```bash
-   ../loko new container SampleAPI Web
+   ../ayida new container SampleAPI Web
    ```
 
 6. **Verify container structure**
@@ -297,10 +297,10 @@ rm -rf test-project/
 
 7. **Use custom template**
    ```bash
-   mkdir -p .loko/templates/custom-system
-   cp ../templates/system.md .loko/templates/custom-system/
+   mkdir -p .ayida/templates/custom-system
+   cp ../templates/system.md .ayida/templates/custom-system/
    # Edit custom template
-   ../loko new system CustomSystem --template custom-system
+   ../ayida new system CustomSystem --template custom-system
    ```
 
 8. **Verify custom template used**
@@ -310,7 +310,7 @@ rm -rf test-project/
    ```
 
 **Expected Result**: ✅ PASS
-- Project structure created with loko.toml
+- Project structure created with ayida.toml
 - Systems and containers scaffold from templates
 - Custom templates discovered and used
 - Files follow C4 conventions
@@ -325,7 +325,7 @@ rm -rf test-project/
 
 ```bash
 # Start API server
-./loko api --port 8081 &
+./ayida api --port 8081 &
 
 # Wait for server ready
 sleep 2
@@ -412,14 +412,14 @@ sleep 2
 
 ```bash
 # Build project first
-./loko build
+./ayida build
 ```
 
 **Test Steps**:
 
 1. **Export to HTML (default)**
    ```bash
-   ./loko build --format html
+   ./ayida build --format html
    
    # Expected: dist/index.html created
    ls -la dist/index.html
@@ -440,7 +440,7 @@ sleep 2
 
 3. **Export to Markdown**
    ```bash
-   ./loko build --format markdown
+   ./ayida build --format markdown
    
    # Expected: dist/README.md created
    ls -la dist/README.md
@@ -464,7 +464,7 @@ sleep 2
    which veve-cli
    
    # If available:
-   ./loko build --format pdf
+   ./ayida build --format pdf
    
    # Expected: dist/*.pdf files created
    ls dist/*.pdf
@@ -472,9 +472,9 @@ sleep 2
 
 6. **Build all formats at once**
    ```bash
-   ./loko build
+   ./ayida build
    
-   # Expected: All enabled formats in loko.toml
+   # Expected: All enabled formats in ayida.toml
    ls dist/index.html
    ls dist/README.md
    ```
@@ -499,7 +499,7 @@ sleep 2
 # (Use helper script if available, or repeat system creation 20x)
 
 # Start MCP server
-./loko mcp &
+./ayida mcp &
 ```
 
 **Test Steps**:
@@ -588,7 +588,7 @@ These benchmarks verify NFR requirements:
 
 ```bash
 # Create large project (100 diagrams)
-time ./loko build
+time ./ayida build
 
 # Expected: Total time < 30 seconds
 # Measured: real  0m25.123s (example)
@@ -598,7 +598,7 @@ time ./loko build
 
 ```bash
 # Start watch mode with timing
-./loko watch &
+./ayida watch &
 
 # Edit file and measure time from save to refresh
 # Measured in browser DevTools or manual stopwatch
@@ -627,7 +627,7 @@ time ./loko build
 mv /usr/local/bin/d2 /usr/local/bin/d2.bak
 
 # Try to build
-./loko build
+./ayida build
 
 # Expected: Clear error message
 # "D2 binary not found. Install from https://d2lang.com"
@@ -648,7 +648,7 @@ vim src/PaymentService/system.md
 # ---
 
 # Run validate
-./loko validate
+./ayida validate
 
 # Expected: Error with line number
 # "Invalid YAML frontmatter in system.md, line 2"
@@ -661,7 +661,7 @@ vim src/PaymentService/system.md
 # System A references System B, B references A
 
 # Run validate
-./loko validate
+./ayida validate
 
 # Expected: Detected and reported
 # "Circular system dependency detected"
@@ -674,7 +674,7 @@ vim src/PaymentService/system.md
 chmod 000 src/PaymentService/system.md
 
 # Try to build
-./loko build
+./ayida build
 
 # Expected: Clear error
 # "Permission denied: src/PaymentService/system.md"

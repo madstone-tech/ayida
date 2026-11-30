@@ -156,7 +156,7 @@ the result against `testdata/golden/<fixture>/projection.json`.
 |---|---|---|
 | `Format` | `d2` \| `svg` \| `md` \| `html` | `ParseFormats(list)` rejects unknown names, listing the supported ones (FR-015). `Requires()`: `html→svg`, `md→svg` ([R5](research.md#r5-the-backend-interface-and-format-dependencies)). |
 | `Artifact` | `Path` (forward-slash, relative to the output root), `Format`, `Bytes` | The bytes already carry the generated-file notice (FR-020). |
-| `Manifest` | `Paths []string` | Sorted. Serialised as `.loko-manifest` ([R8](research.md#r8-output-ownership-pruning-and-atomicity-fr-022024)). |
+| `Manifest` | `Paths []string` | Sorted. Serialised as `.ayida-manifest` ([R8](research.md#r8-output-ownership-pruning-and-atomicity-fr-022024)). |
 
 Artifacts are sorted by `Path` before `Commit`. A duplicate path, or two paths that are equal under
 case folding, is an `output_path_collision` error ([R9](research.md#r9-file-names-safety-uniqueness-case-collisions-fr-006-fr-028)).

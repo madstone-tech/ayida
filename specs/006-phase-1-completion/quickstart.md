@@ -37,8 +37,8 @@ This guide helps developers contribute to the Phase 1 completion release. It cov
 
 ```bash
 # Clone repository
-git clone https://github.com/madstone-tech/loko.git
-cd loko
+git clone https://github.com/madstone-tech/ayida.git
+cd ayida
 
 # Checkout feature branch
 git checkout 006-phase-1-completion
@@ -49,10 +49,10 @@ go mod download
 # Build binary
 make build
 # or
-go build -o loko .
+go build -o ayida .
 
 # Verify build
-./loko --version
+./ayida --version
 ```
 
 ### 2. Run Tests
@@ -485,7 +485,7 @@ func NewServer(config entities.ProjectConfig, repo ProjectRepository) *Server {
 ```go
 // internal/adapters/config/loader_test.go
 func TestLoader_API_Config(t *testing.T) {
-    config, err := loader.Load("testdata/loko.toml")
+    config, err := loader.Load("testdata/ayida.toml")
     require.NoError(t, err)
     
     assert.NotNil(t, config.API)
@@ -617,21 +617,21 @@ go tool trace trace.out
 
 ```bash
 # Set debug environment variable
-export LOKO_DEBUG=true
-./loko build
+export AYIDA_DEBUG=true
+./ayida build
 
 # Or inline
-LOKO_DEBUG=true ./loko build
+AYIDA_DEBUG=true ./ayida build
 ```
 
 ### MCP Tool Testing
 
 ```bash
 # Start MCP server
-./loko mcp
+./ayida mcp
 
 # Send JSON-RPC request (in another terminal)
-echo '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"search_elements","arguments":{"query":"payment"}}}' | ./loko mcp
+echo '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"search_elements","arguments":{"query":"payment"}}}' | ./ayida mcp
 ```
 
 ### Delve Debugger
@@ -682,7 +682,7 @@ go tool cover -func=coverage.out | grep -v '100.0%'
 - **Examples**: `examples/` directory
 - **ADRs**: `docs/adr/` (architecture decisions)
 - **Constitution**: `.specify/memory/constitution.md`
-- **Issues**: https://github.com/madstone-tech/loko/issues
+- **Issues**: https://github.com/madstone-tech/ayida/issues
 
 ---
 

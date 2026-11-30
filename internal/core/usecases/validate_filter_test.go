@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/madstone-tech/loko/internal/core/entities/arch"
+	"github.com/madstone-tech/ayida/v2/internal/core/entities/arch"
 )
 
 func warn(code, addr, file string, line int) arch.Diagnostic {
@@ -19,9 +19,9 @@ func TestSummarize(t *testing.T) {
 	t.Parallel()
 	var d arch.Diagnostics
 	for i := range 25 {
-		d = append(d, warn(arch.CodeMissingDocs, fmt.Sprintf("container.c%02d", 24-i), "a.loko.hcl", i+1))
+		d = append(d, warn(arch.CodeMissingDocs, fmt.Sprintf("container.c%02d", 24-i), "a.ayida.hcl", i+1))
 	}
-	d = append(d, warn(arch.CodeOrphanElement, "container.o", "a.loko.hcl", 30),
+	d = append(d, warn(arch.CodeOrphanElement, "container.o", "a.ayida.hcl", 30),
 		arch.Diagnostic{Severity: arch.SeverityError, Code: arch.CodeUnresolvedReference, Address: "container.x"})
 	groups := Summarize(d)
 	if len(groups) != 3 || groups[0].Code != arch.CodeUnresolvedReference || groups[1].Code != arch.CodeMissingDocs {
@@ -82,10 +82,10 @@ func TestSummarizeOrdersBySeverity(t *testing.T) {
 
 func TestDiagnosticViews(t *testing.T) {
 	t.Parallel()
-	d := arch.Diagnostics{warn(arch.CodeMissingDocs, "system.s", "arch/a.loko.hcl", 12),
+	d := arch.Diagnostics{warn(arch.CodeMissingDocs, "system.s", "arch/a.ayida.hcl", 12),
 		{Severity: arch.SeverityError, Code: arch.CodeNoSourceFound, Summary: "none"}}
 	brief := DiagnosticViews(d, false)
-	if brief[0].At != "arch/a.loko.hcl:12" || brief[0].Range != nil || brief[0].Summary != "" {
+	if brief[0].At != "arch/a.ayida.hcl:12" || brief[0].Range != nil || brief[0].Summary != "" {
 		t.Errorf("compact: %+v", brief[0])
 	}
 	if brief[1].At != "" {

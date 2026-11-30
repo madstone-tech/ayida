@@ -19,7 +19,7 @@ established practice, and expanded; no principle removed)
 Modified principles:
   - VI. Token Efficiency: "Default to JSON for compatibility; TOON is opt-in" → defaults follow
     the consumer. MCP tools default to TOON (true since feature 015); CLI commands default to
-    text, and `loko export` to JSON; each offers the other encoding through `format`/`--format`.
+    text, and `ayida export` to JSON; each offers the other encoding through `format`/`--format`.
     This applies ADR-0011's amendment, which was decided for feature 011 but never written
     into this file; the text had not matched the MCP tools since then (feature 017 analysis).
   - VI. Token Efficiency, added: MCP diagnostics default to a compact `file:line` form with
@@ -86,7 +86,7 @@ Modified sections:
       - Entity files 300 → 200. At 300 the budget never bound (largest was 235).
       - Adapters gain a 400-line file budget. They had none, which is how
         adapters/html/templates.go reached 1,535 effective lines.
-  - Technology Stack: rewritten for v1.0. HCL is the architecture language; TOML/loko.toml,
+  - Technology Stack: rewritten for v1.0. HCL is the architecture language; TOML/ayida.toml,
     Viper, ason, fsnotify, XDG config paths, veve-cli/PDF, and the HTTP API are removed.
     A "Removed in v1.0" list records them so they are not reintroduced by habit.
   - External Dependencies: table replaced; hcl/v2, go-cty and d2 are confined to
@@ -149,13 +149,13 @@ Follow-up TODOs:
     (likely ≤ 50 effective lines, mirroring CLI) once feature 009 ships.
 -->
 
-# loko Constitution
+# ayida Constitution
 
 ## Core Principles
 
 ### I. Clean Architecture (NON-NEGOTIABLE)
 
-loko exposes functionality through three interfaces (CLI, MCP, HTTP API) that all share the same business logic. The architecture enforces strict dependency direction:
+ayida exposes functionality through three interfaces (CLI, MCP, HTTP API) that all share the same business logic. The architecture enforces strict dependency direction:
 
 ```
 core/ imports NOTHING from adapters/, mcp/, api/, cmd/
@@ -224,7 +224,7 @@ Tests are written before implementation code. The Red-Green-Refactor cycle is en
 
 ### VI. Token Efficiency
 
-loko is designed for LLM consumption. Every output format and query response must minimize token usage without sacrificing correctness.
+ayida is designed for LLM consumption. Every output format and query response must minimize token usage without sacrificing correctness.
 
 - Progressive context loading: summary (~200 tokens) → structure (~500 tokens) → full (targeted)
 - TOON format support for 30-60% token reduction over JSON on architecture data
@@ -232,7 +232,7 @@ loko is designed for LLM consumption. Every output format and query response mus
 - Defaults follow the consumer:
   - **MCP tools** default to TOON (ADR-0011). Every tool MUST accept `format` to choose `json`
     instead.
-  - **CLI commands** default to text for people. Machine output (`loko export`) defaults to JSON.
+  - **CLI commands** default to text for people. Machine output (`ayida export`) defaults to JSON.
     Every command with machine output MUST accept `--format` to choose the other encoding.
 - **MCP diagnostics** default to a compact form: severity, code, detail, address and `file:line`.
   Every tool that returns diagnostics MUST accept `ranges: "full"` to return the full form, with
@@ -327,7 +327,7 @@ see an `hcl.Range` or a `cty.Value`: ranges cross the boundary as `arch.SourceRa
 ## Technology Stack
 
 - **Language**: Go 1.27+ (`go 1.27.0` in go.mod; toolchain pinned)
-- **Architecture language**: HCL v2, in `*.loko.hcl` files. The sole authored artefact; everything
+- **Architecture language**: HCL v2, in `*.ayida.hcl` files. The sole authored artefact; everything
   else is a projection of the compiled IR (ADR-0012).
 - **CLI framework**: Cobra (adapter layer only)
 - **TUI/styling**: Lipgloss (UI layer only)
@@ -337,7 +337,7 @@ see an `hcl.Range` or a `cty.Value`: ranges cross the boundary as `arch.SourceRa
 - **Configuration**: the `project` block in the architecture source. There is no configuration file.
 - **Structural-compliance audit**: `tools/archcheck` (custom Go AST binary) + `golangci-lint depguard` (redundant fast-path)
 
-**Removed in v1.0** (ADR-0012), recorded so they are not reintroduced by habit: TOML and `loko.toml`,
+**Removed in v1.0** (ADR-0012), recorded so they are not reintroduced by habit: TOML and `ayida.toml`,
 Viper, the ason template engine, fsnotify, XDG configuration paths, veve-cli and PDF output, and the
 HTTP API. The compiler is stateless — no lock file, state file, or database.
 
@@ -367,7 +367,7 @@ The structural-compliance check has **no per-file allowlist**. Categorical exemp
 
 ## Governance
 
-- This constitution supersedes all other development practices for the loko project
+- This constitution supersedes all other development practices for the ayida project
 - Amendments require: documented rationale, review of impact on existing code, and a migration plan if breaking
 - All PRs and code reviews must verify compliance with these principles
 - When in doubt, refer to the ADRs in `docs/adr/` for decision context

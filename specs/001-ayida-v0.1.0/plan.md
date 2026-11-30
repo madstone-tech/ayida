@@ -1,13 +1,13 @@
-# Implementation Plan: loko v0.1.0
+# Implementation Plan: ayida v0.1.0
 
-**Branch**: `001-loko-v0.1.0` | **Date**: 2025-12-17 | **Spec**: [spec.md](spec.md)
-**Input**: Feature specification from `/specs/001-loko-v0.1.0/spec.md`
+**Branch**: `001-ayida-v0.1.0` | **Date**: 2025-12-17 | **Spec**: [spec.md](spec.md)
+**Input**: Feature specification from `/specs/001-ayida-v0.1.0/spec.md`
 
-**Note**: This plan is the execution roadmap for Phase 0 (Research) and Phase 1 (Design) of loko v0.1.0.
+**Note**: This plan is the execution roadmap for Phase 0 (Research) and Phase 1 (Design) of ayida v0.1.0.
 
 ## Summary
 
-**loko** is a C4 model architecture documentation tool enabling Cloud Solution Architects to design systems conversationally with LLM agents via MCP, while providing CLI and API interfaces for direct interaction.
+**ayida** is a C4 model architecture documentation tool enabling Cloud Solution Architects to design systems conversationally with LLM agents via MCP, while providing CLI and API interfaces for direct interaction.
 
 **Primary Requirement**: Build a unified interface (MCP + CLI + API) for defining, validating, rendering, and exporting C4 architecture models with real-time file watching and token-efficient queries.
 
@@ -17,7 +17,7 @@
 
 **Language/Version**: Go 1.25+  
 **Primary Dependencies**: Cobra (CLI), Viper (config), Lipgloss (formatting), Bubbletea (interactive prompts), ason (templates), MCP SDK (model context protocol)  
-**Storage**: File system (src/ directory structure + loko.toml configuration); no database  
+**Storage**: File system (src/ directory structure + ayida.toml configuration); no database  
 **Testing**: Go test (unit/integration/golden); no third-party mocking libraries; concrete mocks only  
 **Target Platform**: Linux, macOS, Windows (single cross-platform binary)  
 **Project Type**: Single Go project with CLI commands + MCP server + HTTP API  
@@ -35,7 +35,7 @@
 |-----------|-------|-------|
 | **I. Simplicity** | ✅ | Single Go binary; zero external deps in core/; minimal config |
 | **II. User Empowerment** | ✅ | MCP (LLM) + CLI (direct) + API (automation) equally supported |
-| **III. Convention over Config** | ✅ | Smart defaults in loko.toml; templates; scaffolding commands |
+| **III. Convention over Config** | ✅ | Smart defaults in ayida.toml; templates; scaffolding commands |
 | **IV. Composability** | ✅ | Shell to d2 (diagrams), ason (templates), veve-cli (PDF); no reimplementation |
 | **V. Transparency** | ✅ | ADRs in docs/adr/; ROADMAP.md; open specifications in specs/ |
 | **VI. Token Efficiency** | ✅ | Progressive loading; TOON format (30%+ reduction); query context budgets |
@@ -50,7 +50,7 @@
 ### Documentation (this feature)
 
 ```text
-specs/001-loko-v0.1.0/
+specs/001-ayida-v0.1.0/
 ├── plan.md              # ← This file (Phase 0-1 implementation roadmap)
 ├── spec.md              # ✅ Complete feature specification (6 user stories, 24 FR, 11 NFR)
 ├── research.md          # ✅ Phase 0 output: technology decisions, architecture rationale, risks
@@ -111,7 +111,7 @@ specs/001-loko-v0.1.0/
 │   │   │   ├── templates/       # Embedded templates
 │   │   │   └── *_test.go
 │   │   ├── config/              # Config management (Viper)
-│   │   │   ├── loader.go        # Load loko.toml
+│   │   │   ├── loader.go        # Load ayida.toml
 │   │   │   └── *_test.go
 │   │   └── logging/             # Structured logging
 │   │       ├── logger.go        # slog wrapper
@@ -119,12 +119,12 @@ specs/001-loko-v0.1.0/
 │   │
 │   ├── cli/                     # CLI commands (Cobra) - thin wrappers
 │   │   ├── root.go              # Root command
-│   │   ├── init.go              # loko init
-│   │   ├── new.go               # loko new (system/container)
-│   │   ├── build.go             # loko build
-│   │   ├── watch.go             # loko watch
-│   │   ├── serve.go             # loko serve
-│   │   ├── validate.go          # loko validate
+│   │   ├── init.go              # ayida init
+│   │   ├── new.go               # ayida new (system/container)
+│   │   ├── build.go             # ayida build
+│   │   ├── watch.go             # ayida watch
+│   │   ├── serve.go             # ayida serve
+│   │   ├── validate.go          # ayida validate
 │   │   └── *_test.go
 │   │
 │   ├── mcp/                     # MCP server (thin wrappers)
@@ -173,7 +173,7 @@ specs/001-loko-v0.1.0/
 │       └── tasks-template.md
 │
 └── specs/
-    ├── 001-loko-v0.1.0/        # This feature
+    ├── 001-ayida-v0.1.0/        # This feature
     │   ├── spec.md
     │   ├── plan.md             # ← You are here
     │   ├── research.md
@@ -186,7 +186,7 @@ specs/001-loko-v0.1.0/
 ```
 
 **Structure Decision**: Selected **Option 1: Single Go Project**. 
-- Rationale: loko is a single cohesive tool (not frontend/backend split); all code shares core/ abstractions; single binary deployment simplifies distribution
+- Rationale: ayida is a single cohesive tool (not frontend/backend split); all code shares core/ abstractions; single binary deployment simplifies distribution
 - All business logic isolated in internal/core/ (zero external deps); infrastructure in adapters/; thin CLI/MCP/API wrappers <50 lines each
 - File system as database (src/ directories); optional TOML config via Viper
 - Tests co-located with source (*_test.go); integration & golden tests in tests/
@@ -207,7 +207,7 @@ specs/001-loko-v0.1.0/
 
 **Phase 1 (Design)** - COMPLETE ✅
 - ✅ Data model defined: 5 entities (Project, System, Container, Component, Diagram) with Go struct definitions and validation rules
-- ✅ Entity file formats specified: project.md, system.md, component.md, diagram.d2, loko.toml
+- ✅ Entity file formats specified: project.md, system.md, component.md, diagram.d2, ayida.toml
 - ✅ MCP tools API contracted: 8 tools with JSON input/output schemas, error handling, examples
 - ✅ Acceptance test scenarios written for all 6 user stories with expected outcomes
 - ✅ Performance benchmarks defined (build 100 diagrams in <30s, watch <500ms, memory <100MB)

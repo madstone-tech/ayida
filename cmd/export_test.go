@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/madstone-tech/loko/internal/core/usecases"
+	"github.com/madstone-tech/ayida/v2/internal/core/usecases"
 )
 
 func runExportIn(t *testing.T, root, format, out string) (int, string, string) {
@@ -30,7 +30,7 @@ func TestExportNoArtifactOnError(t *testing.T) {
 	t.Parallel()
 
 	files := cleanFiles()
-	files["arch.loko.hcl"] = strings.Replace(cleanProject, "container.orders_db", "container.nope", 1)
+	files["arch.ayida.hcl"] = strings.Replace(cleanProject, "container.orders_db", "container.nope", 1)
 	root := project(t, files)
 
 	outPath := filepath.Join(t.TempDir(), "ir.json")
@@ -61,7 +61,7 @@ func TestExportNoArtifactOnError(t *testing.T) {
 }
 
 // TestExportArtifactToStdoutDiagnosticsToStderr is what lets
-// `loko export --format json | conftest test -` work unfiltered.
+// `ayida export --format json | conftest test -` work unfiltered.
 func TestExportArtifactToStdoutDiagnosticsToStderr(t *testing.T) {
 	t.Parallel()
 

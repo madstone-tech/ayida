@@ -5,7 +5,7 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/madstone-tech/loko/internal/core/usecases"
+	"github.com/madstone-tech/ayida/v2/internal/core/usecases"
 )
 
 var (
@@ -30,7 +30,7 @@ Every file opens with a notice saying it is generated and from which source.
 Only files a previous build wrote are ever removed; nothing is written when
 compilation reports errors, and no external program is run.`,
 	GroupID:       "building",
-	Example:       "  loko build\n  loko build --format svg,html --out public\n  loko build --strict",
+	Example:       "  ayida build\n  ayida build --format svg,html --out public\n  ayida build --strict",
 	SilenceUsage:  true,
 	SilenceErrors: true,
 	RunE:          runBuild,

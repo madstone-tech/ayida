@@ -78,7 +78,7 @@ description: "Task list for serverless architecture template implementation"
 
 **Goal**: Users can choose between `standard-3layer` and `serverless` templates when scaffolding entities.
 
-**Independent Test**: Run `loko new system TestSystem -template serverless` and verify generated files use serverless template content. Run without `-template` flag and verify `standard-3layer` is used.
+**Independent Test**: Run `ayida new system TestSystem -template serverless` and verify generated files use serverless template content. Run without `-template` flag and verify `standard-3layer` is used.
 
 ### Implementation
 
@@ -97,13 +97,13 @@ description: "Task list for serverless architecture template implementation"
 
 **Goal**: Complete example project at `examples/serverless/` demonstrating a realistic serverless architecture.
 
-**Independent Test**: Run `loko validate` and `loko build` in the example directory; both pass.
+**Independent Test**: Run `ayida validate` and `ayida build` in the example directory; both pass.
 
 ### Implementation
 
-- [x] T019 [US4] Create `examples/serverless/loko.toml` with project config for a serverless order processing system
+- [x] T019 [US4] Create `examples/serverless/ayida.toml` with project config for a serverless order processing system
 - [x] T020 [US4] Create example system and container files in `examples/serverless/src/` with hand-crafted serverless content: order-processing system with api-handlers and event-processors containers, including `.md` and `.d2` files
-- [x] T021 [US4] Validate example project: run `loko validate` and `loko build` against `examples/serverless/`, fix any issues
+- [x] T021 [US4] Validate example project: run `ayida validate` and `ayida build` against `examples/serverless/`, fix any issues
 
 **Checkpoint**: Example project exists, validates, and builds.
 

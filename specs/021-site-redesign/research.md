@@ -5,7 +5,7 @@ project from `cmd/build_perf_test.go`: 20 systems × 10 containers × 4 componen
 
 | Measure | Today |
 |---|---|
-| `loko build --format html` wall time | 2.8 s (21.8 s CPU) |
+| `ayida build --format html` wall time | 2.8 s (21.8 s CPU) |
 | Artefacts / output size | 1,467 / 37 MB |
 | SVG per view (221 views) | min 22 KB, median 24 KB, max 38 KB |
 | HTML pages | 1,242, average 24.9 KB |
@@ -23,7 +23,7 @@ project from `cmd/build_perf_test.go`: 20 systems × 10 containers × 4 componen
   is missing. The markdown backend never calls it.
 
 **Revision (after CI):** the first version ran the stages one after the other, so HTML waited
-for SVG. On the 1,020-element benchmark that took `loko serve`'s one-description rebuild from
+for SVG. On the 1,020-element benchmark that took `ayida serve`'s one-description rebuild from
 0.37 s to 0.88 s, and over its 2 s budget on CI runners. With the overlap restored, plus a cached
 views list and a Go-built tree, it is 0.46 s.
 
@@ -50,12 +50,12 @@ Amends 014 FR-012, recorded in ADR-0020.
 ## R2. Finding this element's node in the inlined SVG
 
 **Decision**:
-- The d2 SVG pass (020) adds `data-loko-address="<address>"` to every element and instance node
+- The d2 SVG pass (020) adds `data-ayida-address="<address>"` to every element and instance node
   group, next to its classes.
-- When the HTML adapter inlines a diagram for an element page, it adds the class `loko-focus` to
+- When the HTML adapter inlines a diagram for an element page, it adds the class `ayida-focus` to
   the one group whose attribute matches the page's address. This is a byte edit on that group's
   start tag.
-- CSS fades every other `g[data-loko-address]` and every edge group, and outlines `.loko-focus`.
+- CSS fades every other `g[data-ayida-address]` and every edge group, and outlines `.ayida-focus`.
 
 **Rationale**:
 - 020's `g.<base64 path>` selector encodes d2's internal object path. Recomputing it in the HTML
@@ -78,7 +78,7 @@ Amends 014 FR-012, recorded in ADR-0020.
 - The index keeps the landscape as an `<img>`, because it needs no highlighting or zoom.
 - A system or container page shows its own view as an `<img>` figure with an "Open view" link
   beside its Children list.
-- At most one SVG is inlined per page, so d2's ids and `loko-icon-*` symbols never collide.
+- At most one SVG is inlined per page, so d2's ids and `ayida-icon-*` symbols never collide.
 - When inlining, the adapter drops the XML declaration and the generated-file comment. The SVG gets
   `role="img"` and `aria-labelledby` pointing at the figure caption.
 
@@ -113,7 +113,7 @@ layout box.
 - The light values sit on `:root`.
 - The dark values apply under `@media (prefers-color-scheme: dark) { :root:not([data-theme=light]) … }`
   and under `:root[data-theme=dark]`.
-- A five-line inline script in `<head>` reads `localStorage["loko-theme"]` (in `try`/`catch`) and
+- A five-line inline script in `<head>` reads `localStorage["ayida-theme"]` (in `try`/`catch`) and
   sets `data-theme` before first paint.
 - The toggle cycles between light and dark. It writes the choice, and it removes it when the
   choice matches the system.
@@ -259,7 +259,7 @@ and meaning changes are documented.
 - `--txt-4` must not appear in any `color:` declaration used for text. It may only be used for
   borders and decoration. The test greps for it.
 - The overrides are `#128200` for accent text in light mode and `#2D66AE` for light links. They
-  are defined in loko's `style.css`, not in the brand tokens.
+  are defined in ayida's `style.css`, not in the brand tokens.
 
 **Rationale**: this makes SC-004 mechanical for colour. Focus rings and the manual Lighthouse pass
 cover the rest (quickstart).
@@ -313,5 +313,5 @@ glyph + `LICENSES.txt` + CSS + JS, measured on `examples/microservices`.
 - The markdown backend and its goldens. The new fields are additive, and the markdown backend
   ignores `Upstream`.
 - MCP and CLI outputs.
-- `loko serve` live reload. It rebuilds through `BuildArtifacts` and so gets the inlined diagrams.
+- `ayida serve` live reload. It rebuilds through `BuildArtifacts` and so gets the inlined diagrams.
   The reload script injection is unchanged.

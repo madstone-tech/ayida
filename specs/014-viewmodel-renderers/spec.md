@@ -11,7 +11,7 @@
 ## Overview
 
 The compiler landed in the previous stage: an architecture is described in one authored artifact and
-compiles to a resolved, addressable value. Nothing yet draws it. `loko build` and `loko serve` were
+compiles to a resolved, addressable value. Nothing yet draws it. `ayida build` and `ayida serve` were
 removed along with the model they used to read, so today a user can check and export their
 architecture but cannot see it.
 

@@ -1,4 +1,4 @@
-// Package logging provides structured JSON logging for loko.
+// Package logging provides structured JSON logging for ayida.
 // All logs go to stderr to avoid interfering with stdout/MCP protocol.
 package logging
 
@@ -10,7 +10,7 @@ import (
 	"os"
 	"time"
 
-	"github.com/madstone-tech/loko/internal/core/usecases"
+	"github.com/madstone-tech/ayida/v2/internal/core/usecases"
 )
 
 // Ensure Logger implements usecases.Logger interface.

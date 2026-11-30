@@ -9,7 +9,7 @@
 
 ## Context
 
-ADR-0012 made `*.loko.hcl` the only authored artifact, and feature 013 deleted the v0 MCP tools,
+ADR-0012 made `*.ayida.hcl` the only authored artifact, and feature 013 deleted the v0 MCP tools,
 which scaffolded the old file tree. The server kept running with no tools. Giving assistants
 tools again raised three risks:
 
@@ -24,7 +24,7 @@ tools again raised three risks:
 
 1. **Five tools on the compiled IR.** `describe`, `query` and `validate` read; `apply_edit` and
    `move` write. The v0 tools were not restored: they wrote a model that no longer exists, and
-   nothing in them carried over. `loko query` calls the same query use case as the MCP tool, and
+   nothing in them carried over. `ayida query` calls the same query use case as the MCP tool, and
    a test holds their JSON byte-identical.
 
 2. **Surgical edits through `hclwrite`, serialised from the token stream.** Files are parsed with
@@ -46,7 +46,7 @@ tools again raised three risks:
    for example after a restart, is still accepted if it matches the files as they are now;
    otherwise it is refused. Other files may change freely.
 
-5. **HCL and nothing else.** Writes are limited to `*.loko.hcl` files inside the project root, by
+5. **HCL and nothing else.** Writes are limited to `*.ayida.hcl` files inside the project root, by
    the edit validation, the editor and the commit. Setting `docs` records a path and never creates
    the file. A test drives every tool and checks that nothing else on disk changed.
 
@@ -70,7 +70,7 @@ on a real architecture showed the gap.
   check that the IR matches an independent model after every edit, and that bytes outside each
   edited span are unchanged. It found three editor bugs during development.
 - `hclwrite` can only append, so a new attribute goes at the end of its block, after any nested
-  blocks. It is valid HCL; `loko fmt` does not reorder it.
+  blocks. It is valid HCL; `ayida fmt` does not reorder it.
 - After an update, the edited block is realigned as the formatter would (aligned `=`, comments kept).
   Blocks the edit did not touch keep their hand-made layout.
 - A kind change drops the parent attribute the new kind does not take; when the new kind needs a

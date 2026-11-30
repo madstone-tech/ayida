@@ -2,15 +2,13 @@ package outputdir
 
 import (
 	"context"
-	"errors"
 	"fmt"
-	"io/fs"
 	"os"
 	"path"
 	"path/filepath"
 
-	vm "github.com/madstone-tech/loko/internal/core/entities/viewmodel"
-	"github.com/madstone-tech/loko/internal/core/usecases"
+	vm "github.com/madstone-tech/ayida/v2/internal/core/entities/viewmodel"
+	"github.com/madstone-tech/ayida/v2/internal/core/usecases"
 )
 
 // Store is the file-system ArtifactStore.
@@ -27,20 +25,20 @@ func New() *Store { return &Store{} }
 //     on disk, and which previously owned paths to remove;
 //  3. changed files are staged, then renamed into place; owned orphans are
 //     removed; the manifest is written last, into the state directory beside
-//     outDir; a manifest left in outDir by 1.5.0 is then removed.
+//     outDir.
 //
 // Files not named in the previous manifest are never touched.
 func (s *Store) Commit(ctx context.Context, outDir string, artifacts []vm.Artifact, sources []string) (usecases.CommitReport, error) {
 	var rep usecases.CommitReport
 	for _, a := range artifacts {
-		if !vm.SafePath(a.Path) || a.Path == vm.ManifestFile {
+		if !vm.SafePath(a.Path) {
 			return rep, fmt.Errorf("refusing to write unsafe artifact path %q", a.Path)
 		}
 	}
 	if err := os.MkdirAll(outDir, 0o755); err != nil {
 		return rep, fmt.Errorf("creating output directory %s: %w", outDir, err)
 	}
-	staging, err := os.MkdirTemp(outDir, ".loko-staging-*")
+	staging, err := os.MkdirTemp(outDir, ".ayida-staging-*")
 	if err != nil {
 		return rep, fmt.Errorf("output directory %s is not writable: %w", outDir, err)
 	}
@@ -70,33 +68,23 @@ func (s *Store) Commit(ctx context.Context, outDir string, artifacts []vm.Artifa
 	if err := writeManifest(outDir, vm.NewManifest(artifacts).Encode(sources)); err != nil {
 		return rep, err
 	}
-	// Retire the manifest a 1.5.0 build left inside the output directory. This
-	// runs only once the state manifest is in place, so a failed commit keeps
-	// it for the retry.
-	if err := os.Remove(filepath.Join(outDir, vm.ManifestFile)); err != nil && !errors.Is(err, fs.ErrNotExist) {
-		return rep, fmt.Errorf("removing the superseded manifest in %s: %w", outDir, err)
-	}
 	return rep, nil
 }
 
 // stateDir is the hidden directory beside outDir that holds the manifest:
-// .<base>.loko, for example .dist.loko. It is never inside outDir, so copying
+// .<base>.ayida, for example .dist.ayida. It is never inside outDir, so copying
 // or publishing the output directory carries no tool state (feature 022).
 func stateDir(outDir string) string {
-	return filepath.Join(filepath.Dir(outDir), "."+filepath.Base(outDir)+".loko")
+	return filepath.Join(filepath.Dir(outDir), "."+filepath.Base(outDir)+".ayida")
 }
 
 // stateManifest is the manifest path inside stateDir.
 func stateManifest(outDir string) string { return filepath.Join(stateDir(outDir), "manifest") }
 
-// readManifest reads the state manifest. Only when it does not exist does it
-// read the manifest a 1.5.0 build kept inside outDir. Any other failure, or a
-// corrupt file, gives an empty manifest, which prunes nothing.
+// readManifest reads the state manifest. A missing or unreadable file, or a
+// corrupt one, gives an empty manifest, which prunes nothing.
 func readManifest(outDir string) vm.Manifest {
 	data, err := os.ReadFile(stateManifest(outDir))
-	if errors.Is(err, fs.ErrNotExist) {
-		data, err = os.ReadFile(filepath.Join(outDir, vm.ManifestFile))
-	}
 	if err != nil {
 		return vm.Manifest{}
 	}

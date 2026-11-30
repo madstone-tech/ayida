@@ -3,7 +3,7 @@ package tools
 import (
 	"context"
 
-	"github.com/madstone-tech/loko/internal/core/usecases"
+	"github.com/madstone-tech/ayida/v2/internal/core/usecases"
 )
 
 // QueryTool answers graph questions: dependents, dependencies, a path between

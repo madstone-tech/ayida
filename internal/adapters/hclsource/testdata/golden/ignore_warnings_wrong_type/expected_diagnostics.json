@@ -3,7 +3,7 @@
     "severity": "error",
     "code": "unknown_attribute",
     "summary": "Expected a list",
-    "file": "arch.loko.hcl",
+    "file": "arch.ayida.hcl",
     "line": 2,
     "column": 21
   }

@@ -9,32 +9,32 @@ import (
 var completionCmd = &cobra.Command{
 	Use:   "completion [bash|zsh|fish|powershell]",
 	Short: "Generate shell completion script",
-	Long: `Generate the autocompletion script for loko for the specified shell.
+	Long: `Generate the autocompletion script for ayida for the specified shell.
 
 To load completions:
 
 Bash:
-  $ source <(loko completion bash)
+  $ source <(ayida completion bash)
   # To load completions for each session, execute once:
   # Linux:
-  $ loko completion bash > /etc/bash_completion.d/loko
+  $ ayida completion bash > /etc/bash_completion.d/ayida
   # macOS:
-  $ loko completion bash > $(brew --prefix)/etc/bash_completion.d/loko
+  $ ayida completion bash > $(brew --prefix)/etc/bash_completion.d/ayida
 
 Zsh:
-  $ source <(loko completion zsh)
+  $ source <(ayida completion zsh)
   # To load completions for each session, execute once:
-  $ loko completion zsh > "${fpath[1]}/_loko"
+  $ ayida completion zsh > "${fpath[1]}/_ayida"
 
 Fish:
-  $ loko completion fish | source
+  $ ayida completion fish | source
   # To load completions for each session, execute once:
-  $ loko completion fish > ~/.config/fish/completions/loko.fish
+  $ ayida completion fish > ~/.config/fish/completions/ayida.fish
 
 PowerShell:
-  PS> loko completion powershell | Out-String | Invoke-Expression
+  PS> ayida completion powershell | Out-String | Invoke-Expression
   # To load completions for each session, execute once:
-  PS> loko completion powershell > loko.ps1
+  PS> ayida completion powershell > ayida.ps1
   # and source this file from your PowerShell profile.
 `,
 	DisableFlagsInUseLine: true,

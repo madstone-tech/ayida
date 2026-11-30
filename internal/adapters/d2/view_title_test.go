@@ -6,7 +6,7 @@ import (
 	"strconv"
 	"testing"
 
-	"github.com/madstone-tech/loko/internal/core/usecases"
+	"github.com/madstone-tech/ayida/v2/internal/core/usecases"
 )
 
 // textY returns the y of the first SVG <text> whose content starts with s.

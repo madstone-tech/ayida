@@ -44,7 +44,7 @@ linters:
           files:
             - "**/cmd/**/*.go"
           deny:
-            - pkg: "github.com/madstone-tech/loko/internal/core/entities"
+            - pkg: "github.com/madstone-tech/ayida/v2/internal/core/entities"
               desc: >-
                 cmd/ MUST NOT import entities directly under constitution
                 v1.1.0+; obtain entity types via use-case return values or
@@ -81,7 +81,7 @@ linters:
                 converted by the html backend only (feature 014, research R15).
             - pkg: "os/exec"
               desc: >-
-                No layer may start a process: rendering is in-process and loko
+                No layer may start a process: rendering is in-process and ayida
                 ships as a single binary (FR-014, feature 014).
 
         outer-no-parser-or-renderer:
@@ -111,16 +111,16 @@ linters:
           files:
             - "**/internal/mcp/**/*.go"
           deny:
-            - pkg: "github.com/madstone-tech/loko/internal/adapters/d2"
-              desc: "Build artifacts are produced by `loko build` only (FR-041)."
-            - pkg: "github.com/madstone-tech/loko/internal/adapters/html"
-              desc: "Build artifacts are produced by `loko build` only (FR-041)."
-            - pkg: "github.com/madstone-tech/loko/internal/adapters/markdown"
-              desc: "Build artifacts are produced by `loko build` only (FR-041)."
-            - pkg: "github.com/madstone-tech/loko/internal/adapters/outputdir"
-              desc: "Build artifacts are produced by `loko build` only (FR-041)."
-            - pkg: "github.com/madstone-tech/loko/internal/adapters/devserver"
-              desc: "Build artifacts are produced by `loko build` only (FR-041)."
+            - pkg: "github.com/madstone-tech/ayida/v2/internal/adapters/d2"
+              desc: "Build artifacts are produced by `ayida build` only (FR-041)."
+            - pkg: "github.com/madstone-tech/ayida/v2/internal/adapters/html"
+              desc: "Build artifacts are produced by `ayida build` only (FR-041)."
+            - pkg: "github.com/madstone-tech/ayida/v2/internal/adapters/markdown"
+              desc: "Build artifacts are produced by `ayida build` only (FR-041)."
+            - pkg: "github.com/madstone-tech/ayida/v2/internal/adapters/outputdir"
+              desc: "Build artifacts are produced by `ayida build` only (FR-041)."
+            - pkg: "github.com/madstone-tech/ayida/v2/internal/adapters/devserver"
+              desc: "Build artifacts are produced by `ayida build` only (FR-041)."
 
 formatters:
   enable:

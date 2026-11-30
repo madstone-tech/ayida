@@ -14,7 +14,7 @@ import (
 	"sync"
 	"time"
 
-	vm "github.com/madstone-tech/loko/internal/core/entities/viewmodel"
+	vm "github.com/madstone-tech/ayida/v2/internal/core/entities/viewmodel"
 )
 
 // Server implements usecases.PreviewServer.
@@ -53,10 +53,10 @@ func (s *Server) Fail(text string) {
 	s.hub.broadcast()
 }
 
-// Handler serves the site, and Server-Sent Events on /_loko/events.
+// Handler serves the site, and Server-Sent Events on /_ayida/events.
 func (s *Server) Handler() http.Handler {
 	mux := http.NewServeMux()
-	mux.HandleFunc("/_loko/events", s.hub.serve)
+	mux.HandleFunc("/_ayida/events", s.hub.serve)
 	mux.HandleFunc("/", s.serveFile)
 	return mux
 }
@@ -129,7 +129,7 @@ func writeHTML(w http.ResponseWriter, code int, body []byte) {
 }
 
 func errorPage(text string) string {
-	return "<!DOCTYPE html>\n<html lang=\"en\"><head><meta charset=\"UTF-8\"><title>Build failed · loko</title>" +
+	return "<!DOCTYPE html>\n<html lang=\"en\"><head><meta charset=\"UTF-8\"><title>Build failed · ayida</title>" +
 		"<style>body{font-family:system-ui,sans-serif;margin:2rem;color:#1f2937}" +
 		"pre{background:#fef2f2;border-left:4px solid #ef4444;padding:1rem;overflow:auto;white-space:pre-wrap}</style>" +
 		"</head><body><h1>The architecture does not compile</h1>" +

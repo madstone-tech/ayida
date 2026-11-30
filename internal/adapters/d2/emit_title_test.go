@@ -7,7 +7,7 @@ import (
 
 	"oss.terrastruct.com/d2/lib/textmeasure"
 
-	vm "github.com/madstone-tech/loko/internal/core/entities/viewmodel"
+	vm "github.com/madstone-tech/ayida/v2/internal/core/entities/viewmodel"
 )
 
 func titledNode(title string) vm.Node {

@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"slices"
 
-	"github.com/madstone-tech/loko/internal/core/entities/arch"
+	"github.com/madstone-tech/ayida/v2/internal/core/entities/arch"
 )
 
 // stepRel is a relationship as a step sees it: drawn from From to To. A

@@ -9,9 +9,9 @@
 
 ## Overview
 
-Enhance loko's MCP tool descriptions and documentation to provide better LLM guidance. The current tool descriptions are functional but minimal — they tell LLMs *what* tools do but not *when* to use them, *how* to sequence them, or *why* certain patterns matter. This results in inconsistent LLM behavior when working with C4 architecture.
+Enhance ayida's MCP tool descriptions and documentation to provide better LLM guidance. The current tool descriptions are functional but minimal — they tell LLMs *what* tools do but not *when* to use them, *how* to sequence them, or *why* certain patterns matter. This results in inconsistent LLM behavior when working with C4 architecture.
 
-**Core Insight**: MCP tool descriptions are the *active* interface — they're always in context when tools are loaded. Enhanced descriptions = better LLM behavior = loko's core value proposition.
+**Core Insight**: MCP tool descriptions are the *active* interface — they're always in context when tools are loaded. Enhanced descriptions = better LLM behavior = ayida's core value proposition.
 
 ---
 
@@ -40,7 +40,7 @@ Tool descriptions should guide LLMs to:
 
 ### User Story 1 - First-Time Architecture Creation (Priority: P1)
 
-As an LLM working with loko for the first time, I want tool descriptions to guide me through the correct workflow so I can create valid C4 architecture without trial and error.
+As an LLM working with ayida for the first time, I want tool descriptions to guide me through the correct workflow so I can create valid C4 architecture without trial and error.
 
 **Why this priority**: New users/LLMs benefit most from clear guidance. Poor first impressions reduce adoption.
 
@@ -48,7 +48,7 @@ As an LLM working with loko for the first time, I want tool descriptions to guid
 
 **Acceptance Scenarios**:
 
-1. **Given** an LLM receives loko tools, **When** it reads `create_system` description, **Then** it understands to call `query_project` first to check existing state
+1. **Given** an LLM receives ayida tools, **When** it reads `create_system` description, **Then** it understands to call `query_project` first to check existing state
 2. **Given** an LLM needs to add a container, **When** it reads `create_container` description, **Then** it knows to specify the parent system
 3. **Given** an LLM creates entities, **When** it reads tool descriptions, **Then** it knows to call `validate` and `build_docs` afterward
 
@@ -380,4 +380,4 @@ Returns: project name, description, version, and counts of systems/containers/co
 - [D2 Language](https://d2lang.com/) - D2 diagramming language
 - [MCP Specification](https://modelcontextprotocol.io/) - Model Context Protocol
 - [llms.txt Proposal](https://llmstxt.org/) - LLM-friendly documentation standard
-- loko docs/llm/*.md - Reference documentation created for LLM consumption
+- ayida docs/llm/*.md - Reference documentation created for LLM consumption

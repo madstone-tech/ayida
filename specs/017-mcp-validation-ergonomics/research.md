@@ -86,7 +86,7 @@ consumer (validate, build, serve, MCP validate, MCP build) therefore sees the sa
   instead of hiding them silently.
 
 **Alternatives considered**: filtering in each handler: four places to keep in step, and strict mode
-would disagree between `validate` and `build`. A severity *override* (warning → info): loko has no
+would disagree between `validate` and `build`. A severity *override* (warning → info): ayida has no
 info severity, and adding one is a bigger change than the report asked for.
 
 ## R6. Severity filter and summary
@@ -133,10 +133,10 @@ bytes as text.
   then pick the inline view. The inline view is picked from the artefacts the build already
   produced, by view name: no second render. An unknown name is refused with the list of view names.
   Keeping all three steps in the use case keeps the handler to parse, call, encode (Principle III).
-- `strict` behaves exactly like `loko build --strict`: files are written, and remaining warnings
+- `strict` behaves exactly like `ayida build --strict`: files are written, and remaining warnings
   make the result `ok: false` (the CLI exits `2` after writing, `cmd/build.go`).
 - Builds take a read snapshot and do not queue on the authoring mutex; they write only the output
-  directory, which `ArtifactStore` already owns through `.loko-manifest`.
+  directory, which `ArtifactStore` already owns through `.ayida-manifest`.
 
 **Alternatives considered**: returning SVG as an MCP image content block: most text clients cannot
 use it, and SVG is text anyway.
@@ -160,13 +160,13 @@ overwrite an edit another client just made (FR-019).
 
 **Decision**:
 - `authoring` gains `TargetProject`, address `project`. `add` creates the declaration and requires
-  `name` and `file`; `update` sets `description`, `layout`, `loko_version`, `ignore_warnings`.
+  `name` and `file`; `update` sets `description`, `layout`, `ayida_version`, `ignore_warnings`.
   `add` when a project exists is refused (`project_exists`), naming its file.
 - Adding any element when the project has no `project` block is refused (`no_project`), with the
   minimal syntax and a ready-to-send `apply_edit` request in the refusal.
 - `describe` on an empty directory returns `ok: false`, the existing `no_source_found` diagnostic,
   and a new `bootstrap` field: the minimal syntax and a ready-to-send request
-  (`{"op":"add","target":"project","address":"project","file":"architecture.loko.hcl",
+  (`{"op":"add","target":"project","address":"project","file":"architecture.ayida.hcl",
   "set":{"name":"<name>","description":"<description>"}}`).
 - Creating the project's file in an empty directory goes through the same `checkPath`, plan and
   `Commit` as any new file.
@@ -178,7 +178,7 @@ overwrite an edit another client just made (FR-019).
 | Code | Severity | When |
 |---|---|---|
 | `planned_instance_bound` | warning | a `planned` instance has a binding |
-| `unknown_warning_code` | warning | `ignore_warnings` names a code loko does not emit |
+| `unknown_warning_code` | warning | `ignore_warnings` names a code ayida does not emit |
 
 Both get fixtures, rows in the diagnostics reference, and entries in `AllCodes`, so the existing
 rule-coverage test enforces them.

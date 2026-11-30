@@ -341,40 +341,40 @@
       "kind": "layer",
       "file": "cmd/build.go",
       "line": 11,
-      "subject": "github.com/madstone-tech/loko/internal/core/entities",
+      "subject": "github.com/madstone-tech/ayida/v2/internal/core/entities",
       "actual": 0,
       "limit": 0,
-      "message": "cmd/build.go:11: layer 'cmd' may not import 'github.com/madstone-tech/loko/internal/core/entities' (rule: CLI is the outer composition root. May import any internal layer. MUST NOT import internal/core/entities directly — instead obtain entity types through use-case return values or adapter outputs.)"
+      "message": "cmd/build.go:11: layer 'cmd' may not import 'github.com/madstone-tech/ayida/v2/internal/core/entities' (rule: CLI is the outer composition root. May import any internal layer. MUST NOT import internal/core/entities directly — instead obtain entity types through use-case return values or adapter outputs.)"
     },
     {
       "rule": "cmd",
       "kind": "layer",
       "file": "cmd/init.go",
       "line": 10,
-      "subject": "github.com/madstone-tech/loko/internal/core/entities",
+      "subject": "github.com/madstone-tech/ayida/v2/internal/core/entities",
       "actual": 0,
       "limit": 0,
-      "message": "cmd/init.go:10: layer 'cmd' may not import 'github.com/madstone-tech/loko/internal/core/entities' (rule: CLI is the outer composition root. May import any internal layer. MUST NOT import internal/core/entities directly — instead obtain entity types through use-case return values or adapter outputs.)"
+      "message": "cmd/init.go:10: layer 'cmd' may not import 'github.com/madstone-tech/ayida/v2/internal/core/entities' (rule: CLI is the outer composition root. May import any internal layer. MUST NOT import internal/core/entities directly — instead obtain entity types through use-case return values or adapter outputs.)"
     },
     {
       "rule": "cmd",
       "kind": "layer",
       "file": "cmd/new.go",
       "line": 15,
-      "subject": "github.com/madstone-tech/loko/internal/core/entities",
+      "subject": "github.com/madstone-tech/ayida/v2/internal/core/entities",
       "actual": 0,
       "limit": 0,
-      "message": "cmd/new.go:15: layer 'cmd' may not import 'github.com/madstone-tech/loko/internal/core/entities' (rule: CLI is the outer composition root. May import any internal layer. MUST NOT import internal/core/entities directly — instead obtain entity types through use-case return values or adapter outputs.)"
+      "message": "cmd/new.go:15: layer 'cmd' may not import 'github.com/madstone-tech/ayida/v2/internal/core/entities' (rule: CLI is the outer composition root. May import any internal layer. MUST NOT import internal/core/entities directly — instead obtain entity types through use-case return values or adapter outputs.)"
     },
     {
       "rule": "cmd",
       "kind": "layer",
       "file": "cmd/validate.go",
       "line": 8,
-      "subject": "github.com/madstone-tech/loko/internal/core/entities",
+      "subject": "github.com/madstone-tech/ayida/v2/internal/core/entities",
       "actual": 0,
       "limit": 0,
-      "message": "cmd/validate.go:8: layer 'cmd' may not import 'github.com/madstone-tech/loko/internal/core/entities' (rule: CLI is the outer composition root. May import any internal layer. MUST NOT import internal/core/entities directly — instead obtain entity types through use-case return values or adapter outputs.)"
+      "message": "cmd/validate.go:8: layer 'cmd' may not import 'github.com/madstone-tech/ayida/v2/internal/core/entities' (rule: CLI is the outer composition root. May import any internal layer. MUST NOT import internal/core/entities directly — instead obtain entity types through use-case return values or adapter outputs.)"
     }
   ],
   "exit_code": 1

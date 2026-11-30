@@ -109,7 +109,7 @@ path, err := registry.GetTemplatePath(entities.TemplateCompute)
 
 **Expected Output**:
 ```go
-path == "/Users/user/loko/templates/component/compute.md"
+path == "/Users/user/ayida/templates/component/compute.md"
 err == nil
 ```
 

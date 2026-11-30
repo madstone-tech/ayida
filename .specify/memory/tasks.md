@@ -1,8 +1,8 @@
 ---
-description: "Task list for loko v0.1.0 implementation"
+description: "Task list for ayida v0.1.0 implementation"
 ---
 
-# Tasks: loko v0.1.0 - C4 Architecture Documentation Tool
+# Tasks: ayida v0.1.0 - C4 Architecture Documentation Tool
 
 **Spec Version**: 0.1.0-dev
 **Status**: In Progress
@@ -67,7 +67,7 @@ description: "Task list for loko v0.1.0 implementation"
 
 ## Phase 3: US-3 Project Scaffolding (P1)
 
-**Goal**: `loko init` and `loko new` commands work end-to-end via proper use cases
+**Goal**: `ayida init` and `ayida new` commands work end-to-end via proper use cases
 **Depends on**: Phase 2A (use cases extracted from handlers)
 
 ### Tests (if requested)
@@ -167,7 +167,7 @@ description: "Task list for loko v0.1.0 implementation"
 - [ ] T049 [US-5] Create PDFRenderer adapter
 - [ ] T050 [US-5] Enhance BuildDocs use case for format selection
 - [ ] T051 [US-5] Add `--format` flag to build command
-- [ ] T052 [US-5] Add export format configuration to loko.toml
+- [ ] T052 [US-5] Add export format configuration to ayida.toml
 
 **Checkpoint**: User Story 5 complete - multi-format export works
 

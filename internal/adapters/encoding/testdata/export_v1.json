@@ -3,7 +3,7 @@
   "project": {
     "name": "acme-payments",
     "description": "Payment processing platform",
-    "lokoVersion": "~> 1.0"
+    "ayidaVersion": "~> 2.0"
   },
   "elements": [
     {
@@ -18,7 +18,7 @@
       ],
       "docs": "./docs/api.md",
       "range": {
-        "file": "arch.loko.hcl",
+        "file": "arch.ayida.hcl",
         "startLine": 12,
         "startColumn": 1,
         "startByte": 247,
@@ -35,7 +35,7 @@
       "technology": "Aurora PostgreSQL",
       "docs": "./docs/db.md",
       "range": {
-        "file": "arch.loko.hcl",
+        "file": "arch.ayida.hcl",
         "startLine": 24,
         "startColumn": 1,
         "startByte": 501,
@@ -52,7 +52,7 @@
       "owner": "platform-team",
       "docs": "./docs/payments.md",
       "range": {
-        "file": "arch.loko.hcl",
+        "file": "arch.ayida.hcl",
         "startLine": 6,
         "startColumn": 1,
         "startByte": 102,
@@ -70,7 +70,7 @@
       "localName": "orders",
       "description": "Reads and writes orders",
       "range": {
-        "file": "arch.loko.hcl",
+        "file": "arch.ayida.hcl",
         "startLine": 18,
         "startColumn": 3,
         "startByte": 396,

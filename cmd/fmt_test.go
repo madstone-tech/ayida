@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/madstone-tech/loko/internal/core/usecases"
+	"github.com/madstone-tech/ayida/v2/internal/core/usecases"
 )
 
 const messySrc = `system    "billing"   {
@@ -37,9 +37,9 @@ func TestFmtCheckFailsOnUnformatted(t *testing.T) {
 	t.Parallel()
 
 	root := project(t, map[string]string{
-		"a.loko.hcl": messySrc,
-		"b.loko.hcl": messySrc,
-		"c.loko.hcl": canonicalSrc,
+		"a.ayida.hcl": messySrc,
+		"b.ayida.hcl": messySrc,
+		"c.ayida.hcl": canonicalSrc,
 	})
 
 	code, stdout, stderr := runFmtIn(t, root, true)
@@ -47,20 +47,20 @@ func TestFmtCheckFailsOnUnformatted(t *testing.T) {
 	if code != usecases.ExitErrors {
 		t.Errorf("exit = %d, want %d", code, usecases.ExitErrors)
 	}
-	for _, want := range []string{"a.loko.hcl", "b.loko.hcl"} {
+	for _, want := range []string{"a.ayida.hcl", "b.ayida.hcl"} {
 		if !strings.Contains(stdout, want) {
 			t.Errorf("stdout does not list %s:\n%s", want, stdout)
 		}
 	}
-	if strings.Contains(stdout, "c.loko.hcl") {
+	if strings.Contains(stdout, "c.ayida.hcl") {
 		t.Errorf("a canonical file was listed:\n%s", stdout)
 	}
-	if !strings.Contains(stderr, "loko fmt") {
+	if !strings.Contains(stderr, "ayida fmt") {
 		t.Errorf("stderr does not say how to fix it:\n%s", stderr)
 	}
 
 	// Nothing on disk changed.
-	for _, name := range []string{"a.loko.hcl", "b.loko.hcl"} {
+	for _, name := range []string{"a.ayida.hcl", "b.ayida.hcl"} {
 		if got := mustRead(t, root, name); got != messySrc {
 			t.Errorf("--check modified %s", name)
 		}
@@ -70,7 +70,7 @@ func TestFmtCheckFailsOnUnformatted(t *testing.T) {
 func TestFmtCheckPassesOnCanonicalProject(t *testing.T) {
 	t.Parallel()
 
-	root := project(t, map[string]string{"a.loko.hcl": canonicalSrc})
+	root := project(t, map[string]string{"a.ayida.hcl": canonicalSrc})
 	code, stdout, _ := runFmtIn(t, root, true)
 
 	if code != usecases.ExitSuccess {
@@ -86,7 +86,7 @@ func TestFmtCheckPassesOnCanonicalProject(t *testing.T) {
 func TestFmtCheckReusesErrorExitCode(t *testing.T) {
 	t.Parallel()
 
-	root := project(t, map[string]string{"a.loko.hcl": messySrc})
+	root := project(t, map[string]string{"a.ayida.hcl": messySrc})
 	code, _, _ := runFmtIn(t, root, true)
 
 	if code != usecases.ExitErrors {
@@ -98,17 +98,17 @@ func TestFmtCheckReusesErrorExitCode(t *testing.T) {
 func TestFmtWritesAndIsIdempotent(t *testing.T) {
 	t.Parallel()
 
-	root := project(t, map[string]string{"a.loko.hcl": messySrc})
+	root := project(t, map[string]string{"a.ayida.hcl": messySrc})
 
 	code, stdout, _ := runFmtIn(t, root, false)
 	if code != usecases.ExitSuccess {
 		t.Errorf("exit = %d, want %d", code, usecases.ExitSuccess)
 	}
-	if !strings.Contains(stdout, "a.loko.hcl") {
+	if !strings.Contains(stdout, "a.ayida.hcl") {
 		t.Errorf("the rewritten path was not reported:\n%s", stdout)
 	}
 
-	after := mustRead(t, root, "a.loko.hcl")
+	after := mustRead(t, root, "a.ayida.hcl")
 	if !strings.Contains(after, "# keep me") {
 		t.Errorf("the comment was lost:\n%s", after)
 	}
@@ -118,7 +118,7 @@ func TestFmtWritesAndIsIdempotent(t *testing.T) {
 	if code != usecases.ExitSuccess || strings.TrimSpace(stdout) != "" {
 		t.Errorf("second run reported changes: exit=%d\n%s", code, stdout)
 	}
-	if got := mustRead(t, root, "a.loko.hcl"); got != after {
+	if got := mustRead(t, root, "a.ayida.hcl"); got != after {
 		t.Error("the second run rewrote the file")
 	}
 	if code, _, _ := runFmtIn(t, root, true); code != usecases.ExitSuccess {
@@ -130,17 +130,17 @@ func TestFmtLeavesUnparseableFileAlone(t *testing.T) {
 	t.Parallel()
 
 	const broken = "system \"oops\" {\n"
-	root := project(t, map[string]string{"broken.loko.hcl": broken})
+	root := project(t, map[string]string{"broken.ayida.hcl": broken})
 
 	code, _, stderr := runFmtIn(t, root, false)
 
 	if code != usecases.ExitErrors {
 		t.Errorf("exit = %d, want %d", code, usecases.ExitErrors)
 	}
-	if got := mustRead(t, root, "broken.loko.hcl"); got != broken {
+	if got := mustRead(t, root, "broken.ayida.hcl"); got != broken {
 		t.Errorf("an unparseable file was rewritten:\n%q", got)
 	}
-	if !strings.Contains(stderr, "broken.loko.hcl") {
+	if !strings.Contains(stderr, "broken.ayida.hcl") {
 		t.Errorf("the diagnostic does not name the file:\n%s", stderr)
 	}
 }

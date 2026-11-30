@@ -8,12 +8,12 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/madstone-tech/loko/internal/adapters/d2"
-	"github.com/madstone-tech/loko/internal/adapters/html"
-	"github.com/madstone-tech/loko/internal/adapters/markdown"
-	"github.com/madstone-tech/loko/internal/adapters/projectfs"
-	"github.com/madstone-tech/loko/internal/core/entities/arch"
-	"github.com/madstone-tech/loko/internal/core/usecases"
+	"github.com/madstone-tech/ayida/v2/internal/adapters/d2"
+	"github.com/madstone-tech/ayida/v2/internal/adapters/html"
+	"github.com/madstone-tech/ayida/v2/internal/adapters/markdown"
+	"github.com/madstone-tech/ayida/v2/internal/adapters/projectfs"
+	"github.com/madstone-tech/ayida/v2/internal/core/entities/arch"
+	"github.com/madstone-tech/ayida/v2/internal/core/usecases"
 )
 
 // reversedSource wraps the real source and reverses every slice of the model

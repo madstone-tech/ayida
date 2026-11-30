@@ -30,7 +30,7 @@
 
 **Key patterns**:
 - `ReadInConfig()` for global config, `MergeInConfig()` for project-local (deep merge)
-- `SetEnvPrefix("LOKO")` + `SetEnvKeyReplacer(strings.NewReplacer(".", "_"))` + `AutomaticEnv()`
+- `SetEnvPrefix("AYIDA")` + `SetEnvKeyReplacer(strings.NewReplacer(".", "_"))` + `AutomaticEnv()`
 - `BindPFlag("d2.theme", cmd.Flags().Lookup("d2-theme"))` — flag value only used when `HasChanged()==true`
 - Config init in `rootCmd.PersistentPreRunE`
 
@@ -40,7 +40,7 @@
 
 **Decision**: Manual implementation (~40 lines) in `internal/adapters/config/paths.go`
 
-**Rationale**: loko only needs 3 XDG paths (config, data, cache). Manual implementation has zero external dependencies, fits the clean architecture (`core/` has zero deps), and avoids macOS override hacks needed by third-party libraries.
+**Rationale**: ayida only needs 3 XDG paths (config, data, cache). Manual implementation has zero external dependencies, fits the clean architecture (`core/` has zero deps), and avoids macOS override hacks needed by third-party libraries.
 
 **Alternatives considered**:
 - `adrg/xdg` — Most popular Go XDG library (946 stars), but returns macOS-native paths (`~/Library/Application Support`), requires runtime.GOOS override hack
@@ -51,9 +51,9 @@
 
 | Path | Env Override | Default (all platforms) |
 |------|-------------|------------------------|
-| Config | `$LOKO_CONFIG_HOME` > `$XDG_CONFIG_HOME/loko/` | `~/.config/loko/` |
-| Data | `$XDG_DATA_HOME/loko/` | `~/.local/share/loko/` |
-| Cache | `$XDG_CACHE_HOME/loko/` | `~/.cache/loko/` |
+| Config | `$AYIDA_CONFIG_HOME` > `$XDG_CONFIG_HOME/ayida/` | `~/.config/ayida/` |
+| Data | `$XDG_DATA_HOME/ayida/` | `~/.local/share/ayida/` |
+| Cache | `$XDG_CACHE_HOME/ayida/` | `~/.cache/ayida/` |
 
 Flag override: `--config` flag overrides config path entirely.
 
@@ -75,7 +75,7 @@ Flag override: `--config` flag overrides config path entirely.
 
 **Decision**: Flat layout in `cmd/` with `new_system.go`, `new_container.go`, `new_component.go` sub-files
 
-**Rationale**: loko has <20 commands. Flat layout keeps navigation simple. Cobra convention uses `init()` for registration.
+**Rationale**: ayida has <20 commands. Flat layout keeps navigation simple. Cobra convention uses `init()` for registration.
 
 **Alternatives considered**:
 - Nested packages (`cmd/new/system.go`) — Overkill for current command count, adds import complexity
@@ -84,19 +84,19 @@ Flag override: `--config` flag overrides config path entirely.
 ```
 cmd/
 ├── root.go              # Root command, persistent flags, config init
-├── init.go              # loko init
-├── new.go               # loko new (parent)
-├── new_system.go        # loko new system
-├── new_container.go     # loko new container
-├── new_component.go     # loko new component
-├── build.go             # loko build
-├── serve.go             # loko serve
-├── watch.go             # loko watch
-├── validate.go          # loko validate
-├── completion.go        # loko completion (customize built-in)
-├── mcp.go               # loko mcp
-├── api.go               # loko api
-└── version.go           # loko version (or --version on root)
+├── init.go              # ayida init
+├── new.go               # ayida new (parent)
+├── new_system.go        # ayida new system
+├── new_container.go     # ayida new container
+├── new_component.go     # ayida new component
+├── build.go             # ayida build
+├── serve.go             # ayida serve
+├── watch.go             # ayida watch
+├── validate.go          # ayida validate
+├── completion.go        # ayida completion (customize built-in)
+├── mcp.go               # ayida mcp
+├── api.go               # ayida api
+└── version.go           # ayida version (or --version on root)
 ```
 
 ---
@@ -131,11 +131,11 @@ cmd/
 
 **Decision**: Use Cobra's built-in completion command with custom `ValidArgsFunction` for dynamic completions
 
-**Rationale**: Cobra generates correct completion scripts for bash, zsh, fish, and PowerShell. Custom completions needed for `loko new [type]` and flag values like `--d2-theme`.
+**Rationale**: Cobra generates correct completion scripts for bash, zsh, fish, and PowerShell. Custom completions needed for `ayida new [type]` and flag values like `--d2-theme`.
 
 **Custom completions needed**:
-- `loko new <TAB>` → `system`, `container`, `component`
-- `loko new container --parent <TAB>` → list systems from project
+- `ayida new <TAB>` → `system`, `container`, `component`
+- `ayida new container --parent <TAB>` → list systems from project
 - `--d2-theme <TAB>` → list available themes from XDG data dir
 - `--template <TAB>` → list available templates
 

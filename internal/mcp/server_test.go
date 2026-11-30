@@ -257,8 +257,8 @@ func TestInitializeRequest(t *testing.T) {
 		t.Fatal("server_info should be a map")
 	}
 
-	if serverInfo["name"] != "loko" {
-		t.Errorf("expected name='loko', got %v", serverInfo["name"])
+	if serverInfo["name"] != "ayida" {
+		t.Errorf("expected name='ayida', got %v", serverInfo["name"])
 	}
 	if serverInfo["version"] != "dev" {
 		t.Errorf("unset version = %v, want dev", serverInfo["version"])

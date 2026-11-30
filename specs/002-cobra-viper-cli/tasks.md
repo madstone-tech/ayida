@@ -52,7 +52,7 @@
 - [x] T017 [P] Migrate mcp command to Cobra with --env flag in cmd/mcp_cobra.go
 - [x] T018 [P] Migrate api command to Cobra (persistent flags only) in cmd/api_cobra.go
 - [x] T019 Create version command displaying version/commit/date/builtBy in cmd/version_cobra.go
-- [x] T020 Verify backward compatibility: all existing command syntax works identically (loko init, new, build, serve, watch, validate, mcp --help)
+- [x] T020 Verify backward compatibility: all existing command syntax works identically (ayida init, new, build, serve, watch, validate, mcp --help)
 
 **Checkpoint**: Cobra-based CLI is fully functional with all existing commands. No config hierarchy or completions yet.
 
@@ -62,7 +62,7 @@
 
 **Goal**: Enable tab completion in bash, zsh, fish, and PowerShell for all commands and flags.
 
-**Independent Test**: Run `loko completion bash | source /dev/stdin` then `loko <TAB>` shows all commands; `loko build --<TAB>` shows flags.
+**Independent Test**: Run `ayida completion bash | source /dev/stdin` then `ayida <TAB>` shows all commands; `ayida build --<TAB>` shows flags.
 
 ### Implementation for User Story 1
 
@@ -73,20 +73,20 @@
 - [x] T025 [P] [US1] Add RegisterFlagCompletionFunc for --format flag (html/markdown/pdf) in cmd/build_cobra.go
 - [x] T026 [US1] Add dynamic --parent flag completion: list systems for new container, list containers for new component in cmd/new_cobra.go
 
-**Checkpoint**: `loko completion bash` generates valid script. Tab completion works for all commands, subcommands, and flags.
+**Checkpoint**: `ayida completion bash` generates valid script. Tab completion works for all commands, subcommands, and flags.
 
 ---
 
 ## Phase 4: User Story 2 - Persistent Configuration (Priority: P1)
 
-**Goal**: Hierarchical config: CLI flags > LOKO_* env vars > project loko.toml > global XDG config.toml > defaults.
+**Goal**: Hierarchical config: CLI flags > AYIDA_* env vars > project ayida.toml > global XDG config.toml > defaults.
 
-**Independent Test**: Set `d2.theme = "dark"` in `~/.config/loko/config.toml`, run `loko build` — dark theme is used. Override with `LOKO_D2_THEME=light` — light theme used. Override with `--d2-theme terminal` — terminal theme used.
+**Independent Test**: Set `d2.theme = "dark"` in `~/.config/ayida/config.toml`, run `ayida build` — dark theme is used. Override with `AYIDA_D2_THEME=light` — light theme used. Override with `--d2-theme terminal` — terminal theme used.
 
 ### Implementation for User Story 2
 
 - [x] T027 [US2] Migrate config loader from BurntSushi/toml to Viper-based loading in internal/adapters/config/loader.go
-- [x] T028 [US2] Implement full initConfig() in cmd/root.go: SetDefaults → ReadInConfig(global XDG path) → MergeInConfig(project loko.toml) → SetEnvPrefix("LOKO") → SetEnvKeyReplacer("."→"_") → AutomaticEnv()
+- [x] T028 [US2] Implement full initConfig() in cmd/root.go: SetDefaults → ReadInConfig(global XDG path) → MergeInConfig(project ayida.toml) → SetEnvPrefix("AYIDA") → SetEnvKeyReplacer("."→"_") → AutomaticEnv()
 - [x] T029 [US2] Implement LoadGlobalConfig and SaveGlobalConfig methods using PathResolver in internal/adapters/config/loader.go
 - [x] T030 [US2] Add BindPFlag calls in each command's init() to bind Cobra flags to Viper keys (d2.theme, d2.layout, output.dir, etc.) in cmd/build_cobra.go, cmd/serve_cobra.go
 - [x] T031 [US2] Wire Viper config values into existing command structs — replace flag defaults with viper.GetString calls in cmd/build_cobra.go
@@ -94,7 +94,7 @@
 - [x] T033 [US2] Remove BurntSushi/toml dependency from go.mod and update all imports
 - [x] T034 [US2] Handle config edge cases: invalid TOML (Viper error), missing config file (silent fallback), --config pointing to nonexistent path (clear error)
 
-**Checkpoint**: Full config hierarchy works. Global config at `~/.config/loko/config.toml` is loaded, project `loko.toml` overrides it, `LOKO_*` env vars override both, `--flag` overrides everything.
+**Checkpoint**: Full config hierarchy works. Global config at `~/.config/ayida/config.toml` is loaded, project `ayida.toml` overrides it, `AYIDA_*` env vars override both, `--flag` overrides everything.
 
 ---
 
@@ -102,16 +102,16 @@
 
 **Goal**: Contextual, grouped help with examples and typo suggestions.
 
-**Independent Test**: Run `loko help` — commands grouped by category. Run `loko buidl` — suggests "Did you mean 'build'?"
+**Independent Test**: Run `ayida help` — commands grouped by category. Run `ayida buidl` — suggests "Did you mean 'build'?"
 
 ### Implementation for User Story 5
 
 - [x] T035 [US5] Configure command groups (Scaffolding, Building, Serving) via rootCmd.AddGroup() in cmd/root.go
 - [x] T036 [US5] Set GroupID on all commands: init+new → "scaffolding", build+watch+validate → "building", serve+api+mcp → "serving" in each cmd/*_cobra.go file
 - [x] T037 [P] [US5] Add Example field with usage examples to each Cobra command definition in cmd/init_cobra.go, cmd/build_cobra.go, cmd/serve_cobra.go, cmd/watch_cobra.go, cmd/validate_cobra.go
-- [x] T038 [US5] Verify Cobra's built-in typo suggestion works (SuggestionsMinimumDistance defaults to 2) — verified: "loko buidl" suggests "build"
+- [x] T038 [US5] Verify Cobra's built-in typo suggestion works (SuggestionsMinimumDistance defaults to 2) — verified: "ayida buidl" suggests "build"
 
-**Checkpoint**: `loko help` shows grouped commands. `loko buidl` suggests correction. Each `--help` shows examples.
+**Checkpoint**: `ayida help` shows grouped commands. `ayida buidl` suggests correction. Each `--help` shows examples.
 
 ---
 
@@ -119,7 +119,7 @@
 
 **Goal**: Support 2-level deep subcommands for future extensibility (export, graph).
 
-**Independent Test**: Run `loko export --help` — shows html/markdown/pdf subcommands. Run `loko export html` — executes HTML export.
+**Independent Test**: Run `ayida export --help` — shows html/markdown/pdf subcommands. Run `ayida export html` — executes HTML export.
 
 ### Implementation for User Story 3
 
@@ -127,17 +127,17 @@
 - [x] T040 [P] [US3] Create export html subcommand wrapping existing HTML build logic in cmd/export_cobra.go
 - [x] T041 [P] [US3] Create export markdown subcommand wrapping existing markdown build logic in cmd/export_cobra.go
 - [x] T042 [P] [US3] Create export pdf subcommand wrapping existing PDF build logic in cmd/export_cobra.go
-- [x] T043 [US3] Verify nested subcommands work with shell completions — `loko export <TAB>` shows html/markdown/pdf
+- [x] T043 [US3] Verify nested subcommands work with shell completions — `ayida export <TAB>` shows html/markdown/pdf
 
-**Checkpoint**: `loko export html`, `loko export markdown`, `loko export pdf` all work. 2-level subcommands functional.
+**Checkpoint**: `ayida export html`, `ayida export markdown`, `ayida export pdf` all work. 2-level subcommands functional.
 
 ---
 
 ## Phase 7: User Story 4 - Command Aliases (Priority: P3)
 
-**Goal**: Short aliases for common commands (e.g., `loko b` for `loko build`).
+**Goal**: Short aliases for common commands (e.g., `ayida b` for `ayida build`).
 
-**Independent Test**: Run `loko b` — executes build. Run `loko help b` — shows build help.
+**Independent Test**: Run `ayida b` — executes build. Run `ayida help b` — shows build help.
 
 ### Implementation for User Story 4
 
@@ -145,7 +145,7 @@
 - [x] T045 [US4] Load custom alias overrides from config file [aliases] section in cmd/root.go
 - [x] T046 [US4] Verify aliases appear in help output alongside full command names
 
-**Checkpoint**: `loko b` runs build. `loko --help` shows aliases.
+**Checkpoint**: `ayida b` runs build. `ayida --help` shows aliases.
 
 ---
 
@@ -155,7 +155,7 @@
 
 - [ ] T047 [P] Update README.md with new CLI usage, shell completion setup instructions, and XDG config paths (skipped — docs update deferred to user request)
 - [x] T048 Run go vet and golangci-lint, fix any issues across all modified files
-- [x] T049 Verify NFR-001: CLI startup time < 50ms with `time loko --version` (30ms first run)
+- [x] T049 Verify NFR-001: CLI startup time < 50ms with `time ayida --version` (30ms first run)
 - [x] T050 Run quickstart.md validation — verify all listed commands produce expected output
 
 ---
@@ -237,7 +237,7 @@ Developer C: US5 (Improved Help) → T035-T038
 1. Complete Phase 1: Setup (T001-T002)
 2. Complete Phase 2: Foundational — all commands migrated to Cobra (T003-T020)
 3. Complete Phase 3: US1 Shell Completions (T021-T026)
-4. **STOP and VALIDATE**: `loko completion bash` works, all commands have tab completion
+4. **STOP and VALIDATE**: `ayida completion bash` works, all commands have tab completion
 5. This is the minimum shippable increment — backward compatible with completions
 
 ### Incremental Delivery

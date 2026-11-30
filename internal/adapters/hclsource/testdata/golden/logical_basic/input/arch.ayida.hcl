@@ -1,6 +1,6 @@
 project "acme-payments" {
-  description  = "The happy path: this fixture must produce no diagnostics."
-  loko_version = "~> 1.0"
+  description   = "The happy path: this fixture must produce no diagnostics."
+  ayida_version = "~> 2.0"
 }
 
 locals {

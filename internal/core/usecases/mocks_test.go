@@ -3,7 +3,7 @@ package usecases
 import (
 	"context"
 
-	"github.com/madstone-tech/loko/internal/core/entities/arch"
+	"github.com/madstone-tech/ayida/v2/internal/core/entities/arch"
 )
 
 // stubSource is a concrete mock of the ArchitectureSource port. No mocking

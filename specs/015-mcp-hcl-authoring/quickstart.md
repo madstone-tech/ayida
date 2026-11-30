@@ -8,7 +8,7 @@ Each scenario names the requirement it proves. Tool shapes are in
 ## Prerequisites
 
 ```bash
-task build && export PATH="$PWD:$PATH"   # task build writes ./loko
+task build && export PATH="$PWD:$PATH"   # task build writes ./ayida
 FIX=testdata/projects/two-systems
 ```
 
@@ -16,9 +16,9 @@ FIX=testdata/projects/two-systems
 
 ```bash
 go test ./internal/mcp/tools/ -run 'TestDescribeTool|TestQueryTool|TestValidateTool' -count=1
-loko query dependents container.orders_db -p $FIX --transitive
-loko query path person.customer external.bank -p $FIX
-loko query coupling -p $FIX --limit 5
+ayida query dependents container.orders_db -p $FIX --transitive
+ayida query path person.customer external.bank -p $FIX
+ayida query coupling -p $FIX --limit 5
 ```
 
 **Expect**:
@@ -76,7 +76,7 @@ go test ./internal/mcp/tools/ -run TestToolsWriteOnlyHCL -count=1
 task audit-constitution
 ```
 
-**Expect**: every tool, driven against a fixture, creates or modifies only `*.loko.hcl` files, and
+**Expect**: every tool, driven against a fixture, creates or modifies only `*.ayida.hcl` files, and
 archcheck reports 0 violations.
 
 ## 7. CLI and MCP agree (US5, SC-006)

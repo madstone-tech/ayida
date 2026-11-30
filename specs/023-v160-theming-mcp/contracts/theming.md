@@ -68,7 +68,7 @@ Every rule here is additive. A theme written for 1.5 builds unchanged.
 
 ## T-6 Theme report
 
-- When `templates/` exists, `loko build` prints one line after the `built` line:
+- When `templates/` exists, `ayida build` prints one line after the `built` line:
 
   ```
   theme: templates/ (custom.css; fonts.css; layout.gohtml: brand, footer)

@@ -6,7 +6,7 @@ import (
 
 	"github.com/hashicorp/hcl/v2/hclwrite"
 
-	"github.com/madstone-tech/loko/internal/core/entities/arch"
+	"github.com/madstone-tech/ayida/v2/internal/core/entities/arch"
 )
 
 // TestDecoderAcceptsTheLanguageTable holds the decoder to arch.Language: an
@@ -21,7 +21,7 @@ func TestDecoderAcceptsTheLanguageTable(t *testing.T) {
 		t.Run(b.Name, func(t *testing.T) {
 			t.Parallel()
 			src := withUnknownAttr(t, b)
-			_, diags := loadSample(t, map[string]string{"a.loko.hcl": src})
+			_, diags := loadSample(t, map[string]string{"a.ayida.hcl": src})
 			want := "Supported attributes are: " + strings.Join(b.AttrNames(), ", ") + "."
 			for _, d := range diags {
 				if d.Code == arch.CodeUnknownAttribute && strings.Contains(d.Detail, `"zz_unknown"`) {
@@ -46,7 +46,7 @@ func TestLanguageExamplesDecode(t *testing.T) {
 			if got := string(hclwrite.Format([]byte(b.Example))); got != b.Example {
 				t.Errorf("example is not canonical:\n%s\nwant:\n%s", b.Example, got)
 			}
-			_, diags := loadSample(t, map[string]string{"a.loko.hcl": b.Example})
+			_, diags := loadSample(t, map[string]string{"a.ayida.hcl": b.Example})
 			for _, d := range diags {
 				if d.Severity == arch.SeverityError {
 					t.Errorf("%s: %s", d.Code, d.Detail)

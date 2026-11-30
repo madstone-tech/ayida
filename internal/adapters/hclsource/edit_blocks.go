@@ -5,7 +5,7 @@ import (
 
 	"github.com/hashicorp/hcl/v2/hclwrite"
 
-	"github.com/madstone-tech/loko/internal/core/entities/authoring"
+	"github.com/madstone-tech/ayida/v2/internal/core/entities/authoring"
 )
 
 // add creates a declaration: top-level ones in the file research R8 picks,
@@ -131,7 +131,7 @@ func (w *workspace) placement(e authoring.Edit) (string, error) {
 	if len(w.paths) > 0 {
 		return w.paths[0], nil
 	}
-	return "main.loko.hcl", nil
+	return "main.ayida.hcl", nil
 }
 
 func (w *workspace) addNested(e authoring.Edit, parent located, found bool, parentAddr, typ, label string) error {

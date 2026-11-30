@@ -6,14 +6,14 @@ import (
 	"path/filepath"
 	"sync"
 
-	"github.com/madstone-tech/loko/internal/core/entities/arch"
+	"github.com/madstone-tech/ayida/v2/internal/core/entities/arch"
 )
 
 // Diagnostics lets outer layers name the diagnostics type without importing
 // entities (Constitution, Dependency Direction).
 type Diagnostics = arch.Diagnostics
 
-// ServeDeps are the ports `loko serve` uses.
+// ServeDeps are the ports `ayida serve` uses.
 type ServeDeps struct {
 	Build   BuildDeps
 	Watcher ChangeWatcher

@@ -1,20 +1,20 @@
-# Validate a loko architecture and build its site.
+# Validate a ayida architecture and build its site.
 #
-# Copy to .gitlab-ci.yml and set LOKO_PROJECT to the directory holding your
-# *.loko.hcl files. The release image is distroless (no shell), so this job
-# installs loko with Go instead.
+# Copy to .gitlab-ci.yml and set AYIDA_PROJECT to the directory holding your
+# *.ayida.hcl files. The release image is distroless (no shell), so this job
+# installs ayida with Go instead.
 
 variables:
-  LOKO_PROJECT: architecture
+  AYIDA_PROJECT: architecture
 
 architecture:
   image: golang:1.27
   before_script:
-    - go install github.com/madstone-tech/loko@latest
+    - go install github.com/madstone-tech/ayida/v2@latest
   script:
-    - loko validate --strict -p "$LOKO_PROJECT"
-    - loko fmt --check -p "$LOKO_PROJECT"
-    - loko build -p "$LOKO_PROJECT" --out site
+    - ayida validate --strict -p "$AYIDA_PROJECT"
+    - ayida fmt --check -p "$AYIDA_PROJECT"
+    - ayida build -p "$AYIDA_PROJECT" --out site
   artifacts:
     paths:
       - site

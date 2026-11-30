@@ -33,7 +33,7 @@
 
 ### Content Quality - PASS
 - Specification focuses on what the system must do (unique node IDs, fast queries, type safety) without specifying how (no mention of Go data structures, specific libraries, or implementation patterns)
-- Written from user perspective (developers using loko, contributors reading code)
+- Written from user perspective (developers using ayida, contributors reading code)
 - All mandatory sections (User Scenarios, Requirements, Success Criteria) are complete
 
 ### Requirement Completeness - PASS

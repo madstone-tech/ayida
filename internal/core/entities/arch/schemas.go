@@ -8,7 +8,7 @@ package arch
 var commonElementAttrs = []LanguageAttr{
 	{Name: "description", Type: AttrString},
 	{Name: "docs", Type: AttrString,
-		Note: "markdown file, relative to the declaring file (docs/x.md next to architecture/x.loko.hcl is architecture/docs/x.md); the project root is a fallback"},
+		Note: "markdown file, relative to the declaring file (docs/x.md next to architecture/x.ayida.hcl is architecture/docs/x.md); the project root is a fallback"},
 	{Name: "owner", Type: AttrString},
 	{Name: "shape", Type: AttrString, Values: Shapes, Kinds: []string{string(KindContainer), string(KindExternal)}},
 	{Name: "tags", Type: AttrStringList},
@@ -97,11 +97,11 @@ var Language = []LanguageBlock{
 	{
 		Name: "project", Labels: []string{"name"}, In: []string{InFile},
 		Attrs: []LanguageAttr{
+			{Name: "ayida_version", Type: AttrString, Note: "version constraint, for example \"~> 2.0\""},
 			{Name: "description", Type: AttrString},
 			{Name: "footer", Type: AttrString, Note: "plain text shown by the built-in site footer"},
 			{Name: "ignore_warnings", Type: AttrStringList, Note: ignoreWarningsNote()},
 			{Name: "layout", Type: AttrString, Values: Layouts, Note: "layout engine for every diagram; elk by default"},
-			{Name: "loko_version", Type: AttrString, Note: "version constraint, for example \"~> 1.0\""},
 			{Name: "outside", Type: AttrString, Values: OutsideModes, Note: outsideNote},
 		},
 		Example: "project \"shop\" {\n  description = \"Online shop\"\n}\n",

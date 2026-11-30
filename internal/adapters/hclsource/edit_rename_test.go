@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/madstone-tech/loko/internal/core/entities/authoring"
+	"github.com/madstone-tech/ayida/v2/internal/core/entities/authoring"
 )
 
 func rename(t *testing.T, from, to string) authoring.Edit {
@@ -14,7 +14,7 @@ func rename(t *testing.T, from, to string) authoring.Edit {
 
 // TestRenameRewritesEveryReference: container.api is referenced as a parent
 // (component.handler), a relationship target (container.web.uses.api), an
-// instance's of (deploy.loko.hcl) and a view entry (views.loko.hcl).
+// instance's of (deploy.ayida.hcl) and a view entry (views.ayida.hcl).
 func TestRenameRewritesEveryReference(t *testing.T) {
 	t.Parallel()
 	root := handwrittenCopy(t)
@@ -25,7 +25,7 @@ func TestRenameRewritesEveryReference(t *testing.T) {
 	}
 	for _, f := range p.Files {
 		o, n := lines(f.Old), lines(f.New)
-		if f.Path == "main.loko.hcl" {
+		if f.Path == "main.ayida.hcl" {
 			n = n[:len(o)] // the appended moved block is checked below
 		}
 		if len(o) != len(n) {

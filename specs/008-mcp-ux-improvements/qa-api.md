@@ -10,7 +10,7 @@ All tests use `curl`. Default API port is `8081`.
 Start the API server against the fixture project:
 
 ```bash
-loko api --project ./test --port 8081 &
+ayida api --project ./test --port 8081 &
 export API_PID=$!
 export BASE=http://localhost:8081
 ```
@@ -46,11 +46,11 @@ curl -s $BASE/health | jq .
 
 ## T02 — GET /health (no auth required)
 
-If an API key is configured (`LOKO_API_KEY`), the health endpoint must still respond without auth:
+If an API key is configured (`AYIDA_API_KEY`), the health endpoint must still respond without auth:
 
 ```bash
 curl -s $BASE/health
-# Even with LOKO_API_KEY set, this must return 200
+# Even with AYIDA_API_KEY set, this must return 200
 ```
 
 **Pass criteria:**
@@ -151,7 +151,7 @@ curl -s -o /dev/null -w "%{http_code}" $BASE/api/v1/systems/Notification-Service
 ```bash
 curl -s -X POST $BASE/api/v1/build \
   -H "Content-Type: application/json" \
-  -d '{"format": "html", "output_dir": "/tmp/loko-qa-api-dist"}' | jq .
+  -d '{"format": "html", "output_dir": "/tmp/ayida-qa-api-dist"}' | jq .
 ```
 
 **Pass criteria:**
@@ -165,7 +165,7 @@ curl -s -X POST $BASE/api/v1/build \
 ```bash
 BUILD_ID=$(curl -s -X POST $BASE/api/v1/build \
   -H "Content-Type: application/json" \
-  -d '{"format": "html", "output_dir": "/tmp/loko-qa-api-dist"}' | jq -r '.build_id')
+  -d '{"format": "html", "output_dir": "/tmp/ayida-qa-api-dist"}' | jq -r '.build_id')
 echo "Build ID: $BUILD_ID"
 ```
 
@@ -183,7 +183,7 @@ curl -s $BASE/api/v1/build/$BUILD_ID | jq .
 - `build_id` matches the submitted ID
 - `status` is one of: `"building"`, `"complete"`, `"failed"`
 - When `status` = `"complete"`: `files_generated` ≥ 1
-- When `status` = `"complete"`: `/tmp/loko-qa-api-dist/index.html` exists on disk
+- When `status` = `"complete"`: `/tmp/ayida-qa-api-dist/index.html` exists on disk
 
 ---
 
@@ -360,11 +360,11 @@ time curl -s $BASE/api/v1/systems > /dev/null
 
 ---
 
-## T23 — API with auth (if LOKO_API_KEY is set)
+## T23 — API with auth (if AYIDA_API_KEY is set)
 
 ```bash
-export LOKO_API_KEY=test-secret-key-qa
-loko api --project ./test --port 18082 &
+export AYIDA_API_KEY=test-secret-key-qa
+ayida api --project ./test --port 18082 &
 API2_PID=$!
 sleep 1
 
@@ -380,7 +380,7 @@ curl -s -o /dev/null -w "%{http_code}" \
 curl -s -o /dev/null -w "%{http_code}" http://localhost:18082/health
 
 kill $API2_PID
-unset LOKO_API_KEY
+unset AYIDA_API_KEY
 ```
 
 **Pass criteria:**
@@ -388,7 +388,7 @@ unset LOKO_API_KEY
 - With key: HTTP 200
 - Health: HTTP 200 (no auth required)
 
-> **Skip this test** if `LOKO_API_KEY` is not documented as supported in the current build.
+> **Skip this test** if `AYIDA_API_KEY` is not documented as supported in the current build.
 
 ---
 
@@ -431,5 +431,5 @@ curl -s $BASE/health | jq .status
 
 ```bash
 kill $API_PID 2>/dev/null
-rm -rf /tmp/loko-qa-api-dist
+rm -rf /tmp/ayida-qa-api-dist
 ```

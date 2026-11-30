@@ -1,6 +1,6 @@
 name: Refresh Context7 docs
 
-# Re-index loko on Context7 (https://context7.com/madstone-tech/loko) when a
+# Re-index ayida on Context7 (https://context7.com/madstone-tech/ayida) when a
 # release is tagged, so assistants that fetch docs from it see the released
 # version rather than work in progress. What is indexed is set by
 # context7.json. Run it by hand from the Actions tab after a docs-only change.

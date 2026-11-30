@@ -1,4 +1,4 @@
-# Research & Analysis: loko v0.1.0
+# Research & Analysis: ayida v0.1.0
 
 **Created**: 2025-12-17  
 **Status**: Phase 0 Research Complete
@@ -9,7 +9,7 @@
 
 ### Go Language Choice ✅
 
-**Decision**: Go 1.25+ for loko core
+**Decision**: Go 1.25+ for ayida core
 
 **Rationale**:
 
@@ -18,7 +18,7 @@
 - Clean Architecture support (interfaces, dependency inversion)
 - Excellent CLI frameworks (Cobra)
 - Strong JSON support (native encoding/json)
-- Minimal dependencies philosophy aligns with loko Constitution
+- Minimal dependencies philosophy aligns with ayida Constitution
 
 **Risks**:
 
@@ -50,7 +50,7 @@
 
 - TOML human-readable format
 - Supports both local and global config
-- Hierarchical config (loko.toml overrides ~/.loko/config.toml)
+- Hierarchical config (ayida.toml overrides ~/.ayida/config.toml)
 
 **Design**: Adapter pattern (`internal/adapters/config/loader.go`)
 
@@ -60,8 +60,8 @@
 
 **Why**: Lipgloss for styled CLI output, Bubbletea for interactive prompts
 
-- Beautiful terminal output (matches loko's design philosophy)
-- Interactive CLI for `loko init` prompts
+- Beautiful terminal output (matches ayida's design philosophy)
+- Interactive CLI for `ayida init` prompts
 - Only used in CLI layer (not core business logic)
 
 **Usage**: `internal/ui/` package for formatting and styling
@@ -98,7 +98,7 @@
 
 - Pin D2 version in docs
 - Test on all platforms (CI)
-- Configurable timeout in loko.toml
+- Configurable timeout in ayida.toml
 
 ---
 
@@ -261,7 +261,7 @@
 - Business logic testable without I/O
 - Easy to swap implementations (e.g., different file storage)
 - Follows Dependency Inversion Principle
-- Aligns with loko Constitution (NFR-009: zero external deps in core)
+- Aligns with ayida Constitution (NFR-009: zero external deps in core)
 
 **Risks**:
 
@@ -280,7 +280,7 @@
 
 ```
 myproject/
-├── loko.toml              # Configuration
+├── ayida.toml              # Configuration
 ├── src/                   # Source files
 │   ├── context.md         # Context level
 │   ├── context.d2
@@ -401,7 +401,7 @@ Structure:
 
 **Design**:
 
-1. `loko serve` starts HTTP server on :8080
+1. `ayida serve` starts HTTP server on :8080
 2. Injects small JavaScript into HTML pages
 3. JavaScript opens WebSocket connection
 4. On file change, server notifies client
@@ -502,7 +502,7 @@ Go 1.23+
 2. **Watch latency**: File edit to browser refresh <500ms ✅
 3. **Memory**: <100MB for 50-system project ✅
 4. **Token efficiency**: <500 tokens for 20-system overview ✅
-5. **Scaffold time**: `loko init` → docs viewed in <2 minutes ✅
+5. **Scaffold time**: `ayida init` → docs viewed in <2 minutes ✅
 6. **LLM integration**: Claude can design architecture via MCP ✅
 
 ---

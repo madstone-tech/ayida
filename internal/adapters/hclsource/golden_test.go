@@ -10,14 +10,14 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/madstone-tech/loko/internal/core/entities/arch"
+	"github.com/madstone-tech/ayida/v2/internal/core/entities/arch"
 )
 
 var update = flag.Bool("update", false, "rewrite golden files from current behaviour")
 
 // Golden fixtures pair a source tree with the diagnostics it must produce.
 //
-// Each case is a directory under testdata/golden/<name>/ holding the *.loko.hcl
+// Each case is a directory under testdata/golden/<name>/ holding the *.ayida.hcl
 // inputs plus expected_diagnostics.json. Adding a language feature or a
 // validation rule means adding a case, which is what makes SC-004's coverage
 // claim checkable rather than aspirational.

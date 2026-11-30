@@ -173,7 +173,7 @@ layer_rules:
     deny:
       - "os/exec"
     message: |
-      Rendering is in-process and loko ships as a single binary with no runtime
+      Rendering is in-process and ayida ships as a single binary with no runtime
       dependency; no layer may start a process (FR-014, feature
       014-viewmodel-renderers, research R15).
 

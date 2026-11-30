@@ -7,12 +7,12 @@ import (
 	"strings"
 	"text/tabwriter"
 
-	"github.com/madstone-tech/loko/internal/adapters/encoding"
-	"github.com/madstone-tech/loko/internal/adapters/hclsource"
-	"github.com/madstone-tech/loko/internal/core/usecases"
+	"github.com/madstone-tech/ayida/v2/internal/adapters/encoding"
+	"github.com/madstone-tech/ayida/v2/internal/adapters/hclsource"
+	"github.com/madstone-tech/ayida/v2/internal/core/usecases"
 )
 
-// QueryOptions carries one `loko query` invocation.
+// QueryOptions carries one `ayida query` invocation.
 type QueryOptions struct {
 	Root    string
 	Format  string // text | json | toon

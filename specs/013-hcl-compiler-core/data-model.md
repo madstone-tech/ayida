@@ -310,7 +310,7 @@ one fixture (SC-004).
 | `unknown_block` | Block the language does not define | FR-018, FR-028 |
 | `unknown_attribute` | Attribute the language does not define | FR-028 |
 | `unknown_function` | Call outside the five of FR-017; detail names the five | FR-017a |
-| `version_unsatisfied` | `loko_version` constraint not met by the running tool | FR-028 |
+| `version_unsatisfied` | `ayida_version` constraint not met by the running tool | FR-028 |
 
 ### Warnings (FR-029)
 

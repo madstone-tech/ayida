@@ -7,9 +7,9 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/madstone-tech/loko/internal/adapters/encoding"
-	"github.com/madstone-tech/loko/internal/adapters/hclsource"
-	"github.com/madstone-tech/loko/internal/core/usecases"
+	"github.com/madstone-tech/ayida/v2/internal/adapters/encoding"
+	"github.com/madstone-tech/ayida/v2/internal/adapters/hclsource"
+	"github.com/madstone-tech/ayida/v2/internal/core/usecases"
 )
 
 // ExportOptions carries the parsed flags.
@@ -47,7 +47,7 @@ func runExportWith(ctx context.Context, opts ExportOptions) (int, error) {
 		return 1, err
 	}
 	// Warnings go to stderr even on success, so stdout carries only the
-	// artefact and `loko export --format json | conftest test -` works.
+	// artefact and `ayida export --format json | conftest test -` works.
 	if result.Diags != nil {
 		if renderErr := renderDiagnostics(opts, result); renderErr != nil {
 			return 1, renderErr

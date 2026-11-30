@@ -3,7 +3,7 @@ package hclsource
 import (
 	"github.com/hashicorp/hcl/v2"
 
-	"github.com/madstone-tech/loko/internal/core/entities/arch"
+	"github.com/madstone-tech/ayida/v2/internal/core/entities/arch"
 )
 
 // movedSchema: both attributes are required. HCL reports a missing one as

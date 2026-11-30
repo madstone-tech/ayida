@@ -22,12 +22,12 @@ minimum coverage).
 
 ---
 
-## `loko validate`
+## `ayida validate`
 
 Compiles the project and reports every diagnostic found in one run (FR-031, FR-034).
 
 ```
-loko validate [--strict] [--format text|json] [--path DIR]
+ayida validate [--strict] [--format text|json] [--path DIR]
 ```
 
 | Flag | Default | Behaviour |
@@ -42,7 +42,7 @@ Exit codes are identical whichever `--format` is chosen (FR-034a).
 
 ```
 Error: Unresolvable reference
-  on arch.loko.hcl line 14, column 16:
+  on arch.ayida.hcl line 14, column 16:
   14:     target = container.ordrs_db
                    ^^^^^^^^^^^^^^^^^^
   No element "container.ordrs_db" is declared. Did you mean "container.orders_db"?
@@ -55,12 +55,12 @@ Error: Unresolvable reference
 
 ---
 
-## `loko fmt`
+## `ayida fmt`
 
 Rewrites source canonically, preserving every comment and the declaration order (FR-035).
 
 ```
-loko fmt [--check] [--path DIR]
+ayida fmt [--check] [--path DIR]
 ```
 
 | Flag | Behaviour |
@@ -77,12 +77,12 @@ Guarantees:
 
 ---
 
-## `loko export`
+## `ayida export`
 
 Writes the compiled IR (FR-036).
 
 ```
-loko export [--format json|toon] [--out FILE] [--path DIR]
+ayida export [--format json|toon] [--out FILE] [--path DIR]
 ```
 
 | Flag | Default | Behaviour |
@@ -105,13 +105,13 @@ Consequence of the model replacement (research R9). Restored in the stages noted
 
 | Command | Status |
 |---|---|
-| `loko build` | Removed — returns with the renderer stage |
-| `loko serve` | Removed — returns with the renderer stage |
-| `loko watch` | Removed — folded into `serve` in the renderer stage |
-| `loko init` | Removed — returns with the renderer stage (research R10) |
-| `loko new system\|container\|component` | Removed permanently; authoring is editing source, or the MCP write tools from the authoring stage |
-| `loko api` | Removed permanently (FR-041) |
-| `loko validate --check-drift` | Removed permanently (FR-043) |
+| `ayida build` | Removed — returns with the renderer stage |
+| `ayida serve` | Removed — returns with the renderer stage |
+| `ayida watch` | Removed — folded into `serve` in the renderer stage |
+| `ayida init` | Removed — returns with the renderer stage (research R10) |
+| `ayida new system\|container\|component` | Removed permanently; authoring is editing source, or the MCP write tools from the authoring stage |
+| `ayida api` | Removed permanently (FR-041) |
+| `ayida validate --check-drift` | Removed permanently (FR-043) |
 
 Surviving after this stage: `validate`, `fmt`, `export`, `version`, `completion`, `mcp` (reduced tool
 set until the authoring stage).
@@ -120,7 +120,7 @@ set until the authoring stage).
 
 ## Global behaviour
 
-- **stdout carries the artefact; stderr carries diagnostics and progress.** `loko export --format
+- **stdout carries the artefact; stderr carries diagnostics and progress.** `ayida export --format
   json | conftest test -` must work without filtering, which is the zero-cost policy escape hatch the
   design relies on.
 - Colour is disabled when stdout is not a terminal or when `NO_COLOR` is set. Colour never appears in

@@ -26,7 +26,7 @@ bytes outside the edited declaration survive (FR-013). A new declaration is cano
 because it was formatted on its own before being spliced in. A changed attribute line is emitted in
 `hclwrite`'s canonical token form. *Amended (housekeeping, 2026-10-09):* after an update that
 changes it, the edited block itself is realigned as the formatter would (aligned `=`, comments
-kept); other blocks are never touched. `loko fmt` remains the way to realign a whole file.
+kept); other blocks are never touched. `ayida fmt` remains the way to realign a whole file.
 
 **Serialisation (implementation finding)**: `hclwrite.File.Bytes()` runs the formatter over the
 whole file, so it would realign lines nobody asked to change. The editor therefore always writes a
@@ -35,7 +35,7 @@ byte for byte. Tokens an edit creates carry no layout, so new code is formatted 
 nesting depth, parsed back, and spliced in.
 
 **Placement of a new attribute**: `hclwrite` can only append, so an attribute added to a block goes
-at the end of its body, after any nested blocks. It is valid HCL, and `loko fmt` does not reorder
+at the end of its body, after any nested blocks. It is valid HCL, and `ayida fmt` does not reorder
 it. A one-line block (`uses "x" { target = y }`) is expanded to the multi-line form first.
 
 **Guard**: before editing a file, the editor checks that its token stream reproduces `src`. A
@@ -217,7 +217,7 @@ budgets as a data and helper file. Each handler is ≤ 30 effective lines (Princ
 
 ## R8. Where a new declaration goes
 
-**Decision**: An explicit `file` (project-relative, ending `.loko.hcl`, inside the root) wins; it
+**Decision**: An explicit `file` (project-relative, ending `.ayida.hcl`, inside the root) wins; it
 may name a new file, which is created. Otherwise:
 - containers and components go in the file declaring their parent;
 - relationships go inside their source element's block;
@@ -258,13 +258,13 @@ lives in the source adapter's test package, because it needs real HCL.
 
 ---
 
-## R11. `loko query` (FR-028..FR-031)
+## R11. `ayida query` (FR-028..FR-031)
 
 **Decision**:
-- `loko query dependents|dependencies <address> [--transitive]`
-- `loko query path <from> <to>`
-- `loko query orphans`
-- `loko query coupling [--limit N]`
+- `ayida query dependents|dependencies <address> [--transitive]`
+- `ayida query path <from> <to>`
+- `ayida query orphans`
+- `ayida query coupling [--limit N]`
 
 Every form accepts `--format text|json|toon`. Each subcommand calls the same `usecases.Query`
 function as the MCP tool. A test compares the CLI and MCP outputs byte for byte in JSON for every
@@ -279,10 +279,10 @@ query kind (SC-006). An unknown address reuses the compiler's closest-match sugg
 
 1. **Static**: archcheck already bans the render adapters from `internal/mcp` (feature 014). The
    only adapters the MCP layer may write through are `hclsource` (the editor) and `encoding`.
-2. **Runtime**: the editor's commit refuses any path that is not a `*.loko.hcl` file inside the
+2. **Runtime**: the editor's commit refuses any path that is not a `*.ayida.hcl` file inside the
    root.
 3. **Test**: a tool-surface test drives every tool against a fixture and asserts that the only
-   files created or modified are `*.loko.hcl`.
+   files created or modified are `*.ayida.hcl`.
 
 ---
 

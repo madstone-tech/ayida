@@ -8,8 +8,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/madstone-tech/loko/internal/core/entities/arch"
-	"github.com/madstone-tech/loko/internal/core/entities/viewmodel"
+	"github.com/madstone-tech/ayida/v2/internal/core/entities/arch"
+	"github.com/madstone-tech/ayida/v2/internal/core/entities/viewmodel"
 )
 
 // TestValidationRuleCoverage is the mechanical check behind SC-004.
@@ -133,7 +133,7 @@ func codesFromCoreTests(t *testing.T) []string {
 	redundantRes, _ := ResolveModel(redundant)
 	collect(ValidateRedundantRelationships(redundant, redundantRes))
 
-	// Feature 017: ignore_warnings naming a code loko does not emit.
+	// Feature 017: ignore_warnings naming a code ayida does not emit.
 	ignoreDiags, _ := validateIgnoreWarnings(&arch.SourceModel{Project: arch.ProjectDecl{
 		Declared: true, IgnoreWarnings: []string{"no_such_code"}, IgnoreWarningsRange: at(1),
 	}})

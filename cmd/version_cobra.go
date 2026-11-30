@@ -10,7 +10,7 @@ var versionCmd = &cobra.Command{
 	Use:   "version",
 	Short: "Show version information",
 	RunE: func(cmd *cobra.Command, args []string) error {
-		fmt.Printf("loko %s (commit: %s, built: %s by %s)\n", appVersion, appCommit, appDate, appBuiltBy)
+		fmt.Printf("ayida %s (commit: %s, built: %s by %s)\n", appVersion, appCommit, appDate, appBuiltBy)
 		return nil
 	},
 }

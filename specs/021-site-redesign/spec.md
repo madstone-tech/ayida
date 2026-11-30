@@ -6,7 +6,7 @@
 
 **Status**: Draft
 
-**Input**: User description: seed prompt `docs/superpowers/specs/2026-10-28-021-site-redesign-seed.md`. Rework the generated HTML site (`loko build --format html`, `loko serve`) so a reader can tell, without the diagram, where an element sits, what it relates to and what it does. Restyle the site with Madstone branding. The project owner approved these decisions with mockups in brainstorming on 2026-10-27. The feature depends on 020 (diagram look): it reuses 020's icon set, kind palette and SVG selectors.
+**Input**: User description: seed prompt `docs/superpowers/specs/2026-10-28-021-site-redesign-seed.md`. Rework the generated HTML site (`ayida build --format html`, `ayida serve`) so a reader can tell, without the diagram, where an element sits, what it relates to and what it does. Restyle the site with Madstone branding. The project owner approved these decisions with mockups in brainstorming on 2026-10-27. The feature depends on 020 (diagram look): it reuses 020's icon set, kind palette and SVG selectors.
 
 ## Context
 
@@ -63,7 +63,7 @@ A reader moves through the model as a tree (people, systems, containers, compone
 
 **Acceptance Scenarios**:
 
-1. **Given** any page, **When** it loads, **Then** the sidebar shows the project name and description, a search box, an Architecture tree with 020's icons, a Views list below the tree, and a footer saying the pages are generated from `*.loko.hcl` and must be edited at the source.
+1. **Given** any page, **When** it loads, **Then** the sidebar shows the project name and description, a search box, an Architecture tree with 020's icons, a Views list below the tree, and a footer saying the pages are generated from `*.ayida.hcl` and must be edited at the source.
 2. **Given** the sidebar and any list on the site, **When** an element is shown, **Then** it shows its name, not its id.
 3. **Given** a component page, **When** it loads, **Then** the tree highlights the current element and expands its branch, and a breadcrumb runs up to the project (`order-management › API Gateway › Gateway › Router`).
 4. **Given** an element with siblings, **When** the reader presses → or ←, **Then** the site goes to the next or previous sibling. A pager at the bottom of the page offers the same moves.
@@ -123,7 +123,7 @@ A reader uses a screen reader, keyboard, reduced-motion setting, printer, phone,
 3. **Given** the reader prefers reduced motion, **When** the page loads, **Then** nothing blinks or animates. Without that preference, the cursor blink stops after a few seconds.
 4. **Given** a printed page, **When** it is printed, **Then** it uses the light palette, hides the sidebar, toggles and pager, places the rail under the prose, keeps cards, table rows and diagrams whole, and prints diagrams full-width as vectors without glows or the dot grid.
 5. **Given** a phone-width screen, **When** a page loads, **Then** the rail stacks under the description, the sidebar sits behind a menu button, and the page does not scroll sideways.
-6. **Given** no network, **When** the site is opened from disk or `loko serve`, **Then** every font, icon and script loads and the page looks the same as online.
+6. **Given** no network, **When** the site is opened from disk or `ayida serve`, **Then** every font, icon and script loads and the page looks the same as online.
 
 ---
 
@@ -150,7 +150,7 @@ A reader uses a screen reader, keyboard, reduced-motion setting, printer, phone,
 
 **Navigation (every page)**
 
-- **FR-001**: Every page MUST have a sidebar with the project name and description, a search box, an Architecture tree (people, systems, containers, components, each with its 020 icon), a Views list, and a footer saying the pages are generated from `*.loko.hcl` and must be edited at the source.
+- **FR-001**: Every page MUST have a sidebar with the project name and description, a search box, an Architecture tree (people, systems, containers, components, each with its 020 icon), a Views list, and a footer saying the pages are generated from `*.ayida.hcl` and must be edited at the source.
 - **FR-002**: Each page MUST include a pruned tree: the top-level elements, the children of each ancestor of the current element, and the current element's own children. The tree MUST highlight the current element with its branch expanded. A collapsed branch MUST link to its element's page, where that branch is expanded. The tree MUST work without scripts. On the index and view pages, the tree MUST show the top level only.
 - **FR-003**: Every page MUST have a breadcrumb that runs up to the project.
 - **FR-004**: Element pages MUST have a previous/next pager between siblings. The ← and → keys MUST do the same, except while focus is in a text field. The pager MUST NOT wrap from the last sibling to the first.
@@ -187,7 +187,7 @@ A reader uses a screen reader, keyboard, reduced-motion setting, printer, phone,
 
 - **FR-024**: The site MUST have light and dark themes. It MUST follow the system colour-scheme preference, and MUST use light when the preference cannot be determined (no preference, scripts off, print, older browsers).
 - **FR-025**: A toggle MUST let the reader override the theme, and the choice MUST persist across pages and reloads in that browser.
-- **FR-026**: The site MUST use the Madstone surfaces: dark page `#0F1117` and cards `#1A1D24`; light page `#F9FAFB` and white cards. The sidebar MUST be Bedrock `#1E1E1E` with a faint dot grid in both themes, with the Madstone Eye glyph and a `LOKO` wordmark at its top.
+- **FR-026**: The site MUST use the Madstone surfaces: dark page `#0F1117` and cards `#1A1D24`; light page `#F9FAFB` and white cards. The sidebar MUST be Bedrock `#1E1E1E` with a faint dot grid in both themes, with the Madstone Eye glyph and a `AYIDA` wordmark at its top.
 - **FR-027**: Cipher Green MUST be used only as a signal (active tree item, current sibling, accent bar, active toggles, hover and focus rings), never as a large fill. Links MUST use Signal Blue.
 - **FR-028**: The site MUST use small radii (6px cards, 4px buttons, 3px tags), borders for cards in dark mode, light shadows only in light mode, the brand glyphs `▸` `▾` `→`, sentence-case labels and no emoji.
 - **FR-029**: Element tiles and chips MUST use 020's kind palette and icons, and diagrams MUST sit on a light panel in both themes.
@@ -196,7 +196,7 @@ A reader uses a screen reader, keyboard, reduced-motion setting, printer, phone,
 
 **Accessibility**
 
-- **FR-032**: Every text colour in both themes MUST have at least 4.5:1 contrast with its background. In particular: the faintest text tone MUST be used only for decoration; light mode MUST show Cipher Green text as `#128200` or as a green rail beside dark text; light-mode links MUST use `#2D66AE`. These overrides MUST stay in loko and MUST NOT change the brand tokens.
+- **FR-032**: Every text colour in both themes MUST have at least 4.5:1 contrast with its background. In particular: the faintest text tone MUST be used only for decoration; light mode MUST show Cipher Green text as `#128200` or as a green rail beside dark text; light-mode links MUST use `#2D66AE`. These overrides MUST stay in ayida and MUST NOT change the brand tokens.
 - **FR-033**: The cursor blink MUST stop after a few seconds and MUST NOT run when the reader prefers reduced motion.
 - **FR-034**: Every focusable control MUST show a visible focus ring.
 - **FR-035**: Kind MUST be shown by colour, icon and text together, never by colour alone.
@@ -211,7 +211,7 @@ A reader uses a screen reader, keyboard, reduced-motion setting, printer, phone,
 
 - **FR-039**: The site MUST stay fully static and self-contained. Its scripts MUST stay small, with no third-party libraries, and cover only pan and zoom, the theme toggle, the tree, keyboard paging, the menu button and search.
 - **FR-040**: Two builds of the same project MUST produce byte-identical output on any machine.
-- **FR-041**: `loko serve` live reload MUST keep working.
+- **FR-041**: `ayida serve` live reload MUST keep working.
 - **FR-042**: Theme overrides in `<project>/templates/` (014) MUST keep working. Every block name in the 014 theme contract MUST still exist, so an override that defines only old block names still builds. New blocks MAY be added for the new sections (rail, tree, breadcrumb, pager, stat cards). Any block whose content or meaning changes MUST be listed in the changelog and recorded in a decision record, and the theme contract MUST be updated to list every block.
 - **FR-043**: Search, the markdown output, and MCP and CLI outputs MUST NOT change.
 - **FR-044**: The added asset weight of the site (fonts, brand assets, scripts and styles) MUST be measured and reported in the release notes. A test MUST fail if the fonts total more than 500 KB.
@@ -244,7 +244,7 @@ A reader uses a screen reader, keyboard, reduced-motion setting, printer, phone,
 
 - **Same chrome everywhere**: the seed proposed that the index and view pages get the element page's full chrome, and this spec adopts it (FR-006).
 - The approved mockups (`.superpowers/brainstorm/15936-1793152578/content/site-mockup-madstone-v4.html`, local only) are the visual reference where this spec is silent.
-- The brand source of truth is `../mdstn-branding` (`tokens/madstone.css`). Its fonts are OFL and its Eye glyph can be redistributed with loko under its licence.
+- The brand source of truth is `../mdstn-branding` (`tokens/madstone.css`). Its fonts are OFL and its Eye glyph can be redistributed with ayida under its licence.
 - The theme choice is stored in the reader's browser only. It is not a project setting.
 - Siblings of a top-level element are the other top-level elements of the same kind (people with people, systems with systems).
 - The fixed sibling order is the order the tree uses, which is the model's stable order.

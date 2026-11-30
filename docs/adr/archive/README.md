@@ -1,8 +1,8 @@
 # Archived ADRs
 
 Decisions from the 0.x proof of concept that v1 replaced. They are kept as history: each one's
-status names the ADR that superseded it. They describe the 0.x model (`loko.toml`, frontmatter,
-hand-written D2, the v0 MCP tools) and do not apply to current loko.
+status names the ADR that superseded it. They describe the 0.x model (`ayida.toml`, frontmatter,
+hand-written D2, the v0 MCP tools) and do not apply to current ayida.
 
 | ADR | Superseded by |
 |---|---|

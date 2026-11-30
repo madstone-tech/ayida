@@ -13,7 +13,7 @@ import (
 	"oss.terrastruct.com/d2/lib/svg"
 	"oss.terrastruct.com/d2/lib/textmeasure"
 
-	vm "github.com/madstone-tech/loko/internal/core/entities/viewmodel"
+	vm "github.com/madstone-tech/ayida/v2/internal/core/entities/viewmodel"
 )
 
 // rendered is one view through the emitter, d2 and the SVG pass.
@@ -114,7 +114,7 @@ func checkCards(t *testing.T, r rendered, notCards ...string) {
 			t.Errorf("%s: %d icons, want 1", id, n)
 		}
 		use, rect := firstTag(g, "use"), firstTag(g, "rect")
-		if attr(use, "href") != "#loko-icon-"+p.Icon || attr(use, "class") != "loko-icon" ||
+		if attr(use, "href") != "#ayida-icon-"+p.Icon || attr(use, "class") != "ayida-icon" ||
 			attr(use, "width") != "16" || attr(use, "height") != "16" || attr(use, "color") != p.Colour {
 			t.Errorf("%s: icon = %s", id, use)
 		}
@@ -139,7 +139,7 @@ func checkCards(t *testing.T, r rendered, notCards ...string) {
 			t.Errorf("%s: not a card, but has an icon or no group: %.200s", id, g)
 		}
 	}
-	defs := regexp.MustCompile(`<symbol id="loko-icon-([a-z-]+)"`).FindAllStringSubmatch(r.doc, -1)
+	defs := regexp.MustCompile(`<symbol id="ayida-icon-([a-z-]+)"`).FindAllStringSubmatch(r.doc, -1)
 	var got []string
 	for _, d := range defs {
 		got = append(got, d[1])
@@ -165,7 +165,7 @@ func TestSVGPassCards(t *testing.T) {
 		t.Errorf("api classes changed: %.120s", g)
 	}
 	if g := groupOf(r.doc, "system__shop.container__db"); !strings.Contains(g, "kind-container shape-database") ||
-		!strings.Contains(g, "#loko-icon-database") {
+		!strings.Contains(g, "#ayida-icon-database") {
 		t.Errorf("db group: %.200s", g)
 	}
 	reads := tspans(groupOf(r.doc, "system__shop.(container__api -> container__db)[0]"))
@@ -262,7 +262,7 @@ func TestSVGPassAddressAttribute(t *testing.T) {
 				t.Errorf("%s: card %s has no address in the plan", name, id)
 				continue
 			}
-			attr := `data-loko-address="` + svg.EscapeText(p.Address) + `"`
+			attr := `data-ayida-address="` + svg.EscapeText(p.Address) + `"`
 			g := groupOf(r.doc, id)
 			open := g[:strings.IndexByte(g, '>')]
 			if !strings.HasSuffix(open, `" `+attr) || strings.Count(open, `class="`) != 1 {
@@ -272,7 +272,7 @@ func TestSVGPassAddressAttribute(t *testing.T) {
 				t.Errorf("%s: %s appears %d times, want 1", name, attr, n)
 			}
 		}
-		if n := strings.Count(r.doc, "data-loko-address="); n != len(r.plan.Nodes) {
+		if n := strings.Count(r.doc, "data-ayida-address="); n != len(r.plan.Nodes) {
 			t.Errorf("%s: %d addressed groups, want %d (cards only)", name, n, len(r.plan.Nodes))
 		}
 	}

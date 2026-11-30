@@ -10,9 +10,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/madstone-tech/loko/internal/adapters/encoding"
-	"github.com/madstone-tech/loko/internal/core/usecases"
-	"github.com/madstone-tech/loko/internal/mcp/tools"
+	"github.com/madstone-tech/ayida/v2/internal/adapters/encoding"
+	"github.com/madstone-tech/ayida/v2/internal/core/usecases"
+	"github.com/madstone-tech/ayida/v2/internal/mcp/tools"
 )
 
 func callBuild(t *testing.T, root string, args map[string]any) map[string]any {
@@ -30,7 +30,7 @@ func callBuild(t *testing.T, root string, args map[string]any) map[string]any {
 	return m
 }
 
-// TestMCPBuildMatchesCLI is FR-015: the build tool writes what loko build
+// TestMCPBuildMatchesCLI is FR-015: the build tool writes what ayida build
 // writes, byte for byte, and returns a view inline exactly as on disk.
 func TestMCPBuildMatchesCLI(t *testing.T) {
 	t.Parallel()
@@ -86,7 +86,7 @@ func TestMCPBuildRefusals(t *testing.T) {
 	}
 
 	broken := copyFixture(t, "two-systems")
-	main := filepath.Join(broken, "main.loko.hcl")
+	main := filepath.Join(broken, "main.ayida.hcl")
 	src, _ := os.ReadFile(main)
 	if err := os.WriteFile(main, []byte(strings.Replace(string(src), "container.api", "container.apii", 1)), 0o644); err != nil {
 		t.Fatal(err)
@@ -125,7 +125,7 @@ func TestMCPBuildWideViewHint(t *testing.T) {
 	root := copyFixture(t, "first-run")
 	// Under elk, the default since 1.6.0, no view of first-run is wide
 	// enough for the hint (ADR-0022). Dagre draws system-tracking wide.
-	ws := filepath.Join(root, "architecture", "workspace.loko.hcl")
+	ws := filepath.Join(root, "architecture", "workspace.ayida.hcl")
 	src, err := os.ReadFile(ws)
 	if err != nil {
 		t.Fatal(err)

@@ -3,7 +3,7 @@ package hclsource
 import (
 	"github.com/hashicorp/hcl/v2"
 
-	"github.com/madstone-tech/loko/internal/core/entities/arch"
+	"github.com/madstone-tech/ayida/v2/internal/core/entities/arch"
 )
 
 // converter turns HCL's own positions and diagnostics into the plain core

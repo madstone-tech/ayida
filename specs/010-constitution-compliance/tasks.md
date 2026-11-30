@@ -20,7 +20,7 @@ description: "Task list for feature 010-constitution-compliance"
 
 ## Path Conventions
 
-- Go monorepo, paths relative to repo root (`/Users/andhi/code/mdstn/loko/`).
+- Go monorepo, paths relative to repo root (`/Users/andhi/code/mdstn/ayida/`).
 - Production code: `cmd/`, `internal/core/`, `internal/mcp/`, `internal/api/`, `internal/adapters/`, `tools/archcheck/`.
 - Tests live alongside production code as `*_test.go`; integration tests under `tests/integration/`.
 
@@ -85,7 +85,7 @@ description: "Task list for feature 010-constitution-compliance"
 
 ### Implementation for User Story 1
 
-- [X] T020 [P] [US1] Create `internal/core/usecases/scaffold_project.go` — top-level project scaffold (create root dir, write `loko.toml`, build top-level layout). Target ≤ 200 effective lines; consumes `ProjectRepository` and `TemplateEngine` ports
+- [X] T020 [P] [US1] Create `internal/core/usecases/scaffold_project.go` — top-level project scaffold (create root dir, write `ayida.toml`, build top-level layout). Target ≤ 200 effective lines; consumes `ProjectRepository` and `TemplateEngine` ports
 - [X] T021 [P] [US1] Create `internal/core/usecases/scaffold_system.go` — add-system flow extracted from `cmd/new.go`
 - [X] T022 [P] [US1] Create `internal/core/usecases/scaffold_container.go` — add-container flow extracted from `cmd/new.go`
 - [X] T023 [P] [US1] Create `internal/core/usecases/scaffold_component.go` — add-component flow extracted from `cmd/new.go`
@@ -243,7 +243,7 @@ Task: "Create internal/core/usecases/scaffold_component.go (T023)"
 
 1. Phase 1 (Setup) → Phase 2 (Foundational, capture baselines + extend archcheck) → Phase 3 (US1).
 2. **Stop and validate**: `cmd/new.go` and `cmd/build.go` are compliant; CLI golden tests pass byte-for-byte.
-3. Demo: same `loko new` and `loko build` outputs as `main`, but with `cmd/new.go` shrunk from 504 → ~120 lines and `cmd/build.go` shrunk from 251 → ~60 lines.
+3. Demo: same `ayida new` and `ayida build` outputs as `main`, but with `cmd/new.go` shrunk from 504 → ~120 lines and `cmd/build.go` shrunk from 251 → ~60 lines.
 
 ### Incremental delivery (recommended)
 

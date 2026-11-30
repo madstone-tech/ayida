@@ -7,12 +7,12 @@ import (
 	"slices"
 	"sort"
 
-	"github.com/madstone-tech/loko/internal/core/entities/arch"
-	"github.com/madstone-tech/loko/internal/core/entities/viewmodel"
+	"github.com/madstone-tech/ayida/v2/internal/core/entities/arch"
+	"github.com/madstone-tech/ayida/v2/internal/core/entities/viewmodel"
 )
 
 // Build renders the architecture and commits the artifacts to req.OutDir. It
-// is the single call `loko build` makes.
+// is the single call `ayida build` makes.
 //
 // The store is reached only when there are no errors, so a broken project
 // leaves the previous output exactly as it was (FR-024).

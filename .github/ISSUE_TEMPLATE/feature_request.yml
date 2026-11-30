@@ -22,7 +22,7 @@ body:
     attributes:
       label: Proposed Solution
       description: Describe the solution you'd like.
-      placeholder: It would be great if loko could...
+      placeholder: It would be great if ayida could...
     validations:
       required: true
 

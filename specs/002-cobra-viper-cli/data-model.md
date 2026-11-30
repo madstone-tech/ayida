@@ -47,13 +47,13 @@ Config
 
 ### XDGPaths (new entity)
 
-Resolves XDG-compliant paths for loko's data directories.
+Resolves XDG-compliant paths for ayida's data directories.
 
 ```
 XDGPaths
-├── ConfigHome: string  → $LOKO_CONFIG_HOME or $XDG_CONFIG_HOME/loko/ or ~/.config/loko/
-├── DataHome: string    → $XDG_DATA_HOME/loko/ or ~/.local/share/loko/
-├── CacheHome: string   → $XDG_CACHE_HOME/loko/ or ~/.cache/loko/
+├── ConfigHome: string  → $AYIDA_CONFIG_HOME or $XDG_CONFIG_HOME/ayida/ or ~/.config/ayida/
+├── DataHome: string    → $XDG_DATA_HOME/ayida/ or ~/.local/share/ayida/
+├── CacheHome: string   → $XDG_CACHE_HOME/ayida/ or ~/.cache/ayida/
 ├── ConfigFile(): string → ConfigHome/config.toml
 ├── ThemesDir(): string  → DataHome/themes/
 └── CacheDir(): string   → CacheHome/
@@ -61,9 +61,9 @@ XDGPaths
 
 **Resolution precedence for ConfigHome**:
 1. `--config` flag (if set, use parent directory)
-2. `LOKO_CONFIG_HOME` env var
-3. `XDG_CONFIG_HOME` env var + `/loko/`
-4. `~/.config/loko/` (default on all platforms)
+2. `AYIDA_CONFIG_HOME` env var
+3. `XDG_CONFIG_HOME` env var + `/ayida/`
+4. `~/.config/ayida/` (default on all platforms)
 
 **Validation rules**:
 - All paths must be absolute after resolution
@@ -100,7 +100,7 @@ main.go
         │     ├── resolves XDGPaths
         │     ├── loads global config (ReadInConfig)
         │     ├── merges project config (MergeInConfig)
-        │     ├── enables AutomaticEnv (LOKO_*)
+        │     ├── enables AutomaticEnv (AYIDA_*)
         │     └── binds persistent flags
         ├── PersistentFlags
         │     ├── --config (overrides config file path)
@@ -145,10 +145,10 @@ main.go
 
 ## TOML Config File Format
 
-### Global config (`~/.config/loko/config.toml`)
+### Global config (`~/.config/ayida/config.toml`)
 
 ```toml
-# Global loko configuration
+# Global ayida configuration
 # Values here apply to all projects unless overridden
 
 [d2]
@@ -171,7 +171,7 @@ api_port = 8081
 hot_reload = true
 ```
 
-### Project config (`./loko.toml`)
+### Project config (`./ayida.toml`)
 
 ```toml
 [project]
@@ -188,7 +188,7 @@ output = "./dist"
 theme = "dark"
 ```
 
-### Theme file (`~/.local/share/loko/themes/dark.toml`)
+### Theme file (`~/.local/share/ayida/themes/dark.toml`)
 
 ```toml
 [theme]
@@ -213,19 +213,19 @@ opacity = "1.0"
 
 | Viper Key | Env Var | Example |
 |-----------|---------|---------|
-| `d2.theme` | `LOKO_D2_THEME` | `LOKO_D2_THEME=dark` |
-| `d2.layout` | `LOKO_D2_LAYOUT` | `LOKO_D2_LAYOUT=dagre` |
-| `d2.cache` | `LOKO_D2_CACHE` | `LOKO_D2_CACHE=false` |
-| `output.dir` | `LOKO_OUTPUT_DIR` | `LOKO_OUTPUT_DIR=./build` |
-| `build.parallel` | `LOKO_BUILD_PARALLEL` | `LOKO_BUILD_PARALLEL=false` |
-| `build.max_workers` | `LOKO_BUILD_MAX_WORKERS` | `LOKO_BUILD_MAX_WORKERS=8` |
-| `server.serve_port` | `LOKO_SERVER_SERVE_PORT` | `LOKO_SERVER_SERVE_PORT=3000` |
+| `d2.theme` | `AYIDA_D2_THEME` | `AYIDA_D2_THEME=dark` |
+| `d2.layout` | `AYIDA_D2_LAYOUT` | `AYIDA_D2_LAYOUT=dagre` |
+| `d2.cache` | `AYIDA_D2_CACHE` | `AYIDA_D2_CACHE=false` |
+| `output.dir` | `AYIDA_OUTPUT_DIR` | `AYIDA_OUTPUT_DIR=./build` |
+| `build.parallel` | `AYIDA_BUILD_PARALLEL` | `AYIDA_BUILD_PARALLEL=false` |
+| `build.max_workers` | `AYIDA_BUILD_MAX_WORKERS` | `AYIDA_BUILD_MAX_WORKERS=8` |
+| `server.serve_port` | `AYIDA_SERVER_SERVE_PORT` | `AYIDA_SERVER_SERVE_PORT=3000` |
 
 Special path env vars (not Viper-managed):
 
 | Env Var | Purpose |
 |---------|---------|
-| `LOKO_CONFIG_HOME` | Override config directory path |
+| `AYIDA_CONFIG_HOME` | Override config directory path |
 | `XDG_CONFIG_HOME` | Standard XDG config path |
 | `XDG_DATA_HOME` | Standard XDG data path |
 | `XDG_CACHE_HOME` | Standard XDG cache path |

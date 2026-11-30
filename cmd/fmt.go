@@ -5,8 +5,8 @@ import (
 	"fmt"
 	"io"
 
-	"github.com/madstone-tech/loko/internal/adapters/hclsource"
-	"github.com/madstone-tech/loko/internal/core/usecases"
+	"github.com/madstone-tech/ayida/v2/internal/adapters/hclsource"
+	"github.com/madstone-tech/ayida/v2/internal/core/usecases"
 )
 
 // FmtOptions carries the parsed flags.
@@ -48,7 +48,7 @@ func runFmtWith(ctx context.Context, opts FmtOptions) (int, error) {
 
 	if opts.Check && len(result.Changed) > 0 {
 		if _, err := fmt.Fprintf(opts.Stderr,
-			"\n%d file(s) are not canonically formatted. Run `loko fmt` to fix them.\n",
+			"\n%d file(s) are not canonically formatted. Run `ayida fmt` to fix them.\n",
 			len(result.Changed)); err != nil {
 			return 1, err
 		}

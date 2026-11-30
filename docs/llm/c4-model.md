@@ -1,17 +1,17 @@
 # C4 Model Guide for LLMs
 
-The C4 knowledge needed to model an architecture in loko. The grammar itself is in the
+The C4 knowledge needed to model an architecture in ayida. The grammar itself is in the
 [language reference](../language.md); this page maps C4 onto it.
 
 ## What is the C4 model?
 
 A hierarchical way to describe software architecture, created by Simon Brown, with four levels of
-zoom: context, containers, components and code. loko models the first three and the deployment
-view. You declare elements once in `*.loko.hcl` files; loko derives the diagrams.
+zoom: context, containers, components and code. ayida models the first three and the deployment
+view. You declare elements once in `*.ayida.hcl` files; ayida derives the diagrams.
 
 ## Element kinds
 
-| C4 concept | loko block | Parent attribute | Example |
+| C4 concept | ayida block | Parent attribute | Example |
 |---|---|---|---|
 | Person (user, actor) | `person` | none | a customer, an operator |
 | Software system (yours) | `system` | none | "Payments" |
@@ -26,7 +26,7 @@ Addresses are `kind.name` (`container.api`). Names are unique per kind across th
 not per parent, so `container.api` in two systems is a `duplicate_declaration` error: name it
 `orders_api` and `billing_api`, and use `title` for the display name.
 
-## The levels and the views loko derives
+## The levels and the views ayida derives
 
 | Level | Question | Generated view |
 |---|---|---|
@@ -56,7 +56,7 @@ container "api" {
 ```
 
 An element stands for itself and everything inside it. In the example below, the relationship to
-the database is declared on a component, yet `loko query dependencies container.api` reports
+the database is declared on a component, yet `ayida query dependencies container.api` reports
 `container.orders_db`, and the container-level diagram draws the edge from `api`. So declare
 relationships at the most specific level you know.
 
@@ -147,7 +147,7 @@ This yields `landscape`, `system-orders` and `container-api` with no further dec
 3. **Don't over-decompose.** A container with one component needs none.
 4. **Describe responsibility, not implementation.** One or two sentences; put technology in
    `technology`, longer prose in a markdown file referenced by `docs = "./docs/<name>.md"`. An
-   element without one gets a `missing_docs` information line under `loko validate`, which `--strict`
+   element without one gets a `missing_docs` information line under `ayida validate`, which `--strict`
    treats as a warning (the example above omits them for brevity).
 5. **Every element should have a relationship.** An element with none is an `orphan_element`
    warning.
@@ -162,5 +162,5 @@ which compile every change before writing. See [MCP Integration](../mcp-integrat
 ## References
 
 - [C4 model](https://c4model.com/)
-- [loko language reference](../language.md)
+- [ayida language reference](../language.md)
 - [Architecture patterns in HCL](patterns.md)

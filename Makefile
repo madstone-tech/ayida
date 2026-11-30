@@ -1,14 +1,14 @@
 .PHONY: build test lint fmt clean install dev help audit-constitution audit-constitution-watch
 
 # Variables
-BINARY_NAME=loko
+BINARY_NAME=ayida
 VERSION=$(shell git describe --tags --always --dirty 2>/dev/null || echo "dev")
 BUILD_TIME=$(shell date -u '+%Y-%m-%d_%H:%M:%S')
 LDFLAGS=-ldflags "-X main.version=$(VERSION) -X main.buildTime=$(BUILD_TIME)"
 
 # Default target
 help:
-	@echo "loko - C4 Architecture Documentation Tool"
+	@echo "ayida - C4 Architecture Documentation Tool"
 	@echo ""
 	@echo "Usage:"
 	@echo "  make build      Build the binary"

@@ -3,8 +3,8 @@ package d2
 import (
 	"context"
 
-	vm "github.com/madstone-tech/loko/internal/core/entities/viewmodel"
-	"github.com/madstone-tech/loko/internal/core/usecases"
+	vm "github.com/madstone-tech/ayida/v2/internal/core/entities/viewmodel"
+	"github.com/madstone-tech/ayida/v2/internal/core/usecases"
 )
 
 // SourceBackend is the "d2" backend: one D2 source file per view.

@@ -3,11 +3,11 @@ package d2
 import (
 	"strconv"
 
-	vm "github.com/madstone-tech/loko/internal/core/entities/viewmodel"
+	vm "github.com/madstone-tech/ayida/v2/internal/core/entities/viewmodel"
 )
 
 // sequenceFlow is the root object holding a sequence diagram.
-const sequenceFlow = "loko-flow"
+const sequenceFlow = "ayida-flow"
 
 // emitSequence draws a dynamic view as a D2 sequence diagram (feature 019,
 // R7): one lifeline per element in the order it first takes part, then one

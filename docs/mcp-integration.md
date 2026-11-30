@@ -1,13 +1,13 @@
 # MCP Integration
 
-`loko mcp` runs a [Model Context Protocol](https://modelcontextprotocol.io/) server over stdio. An
+`ayida mcp` runs a [Model Context Protocol](https://modelcontextprotocol.io/) server over stdio. An
 assistant connected to it can learn the language, read your architecture, ask it questions, edit
 the HCL source and render it: safely, through eight tools.
 
 - **The language** (`schema`) lists every block, attribute and allowed value. The server's
   handshake instructions tell clients to call it before their first edit.
 - **Reads** (`describe`, `query`, `validate`) answer from the compiled architecture.
-- **Writes** (`apply_edit`, `move`, `fmt`) change `*.loko.hcl` files and nothing else. Every change
+- **Writes** (`apply_edit`, `move`, `fmt`) change `*.ayida.hcl` files and nothing else. Every change
   is compiled before it is saved; a change that would not compile is refused, and nothing is
   written.
 - **Rendering** (`build`) writes diagrams, markdown and a site into a directory inside the project.
@@ -18,22 +18,22 @@ Design notes are in [ADR-0014](adr/0014-hcl-authoring.md).
 
 ## Setup
 
-Install loko, then add it to your client's MCP configuration. For Claude Desktop
+Install ayida, then add it to your client's MCP configuration. For Claude Desktop
 (`~/Library/Application Support/Claude/claude_desktop_config.json` on macOS,
 `%APPDATA%\Claude\claude_desktop_config.json` on Windows):
 
 ```json
 {
   "mcpServers": {
-    "loko": {
-      "command": "loko",
+    "ayida": {
+      "command": "ayida",
       "args": ["mcp", "--project", "/path/to/your/architecture"]
     }
   }
 }
 ```
 
-For Claude Code: `claude mcp add loko -- loko mcp --project /path/to/your/architecture`.
+For Claude Code: `claude mcp add ayida -- ayida mcp --project /path/to/your/architecture`.
 
 The server registers eight tools, listed in name order.
 
@@ -69,7 +69,7 @@ allowed values and a note, and a minimal example; plus every `apply_edit` addres
 `error.reason: unknown_block` with the block names.
 
 Every result also carries `server_version`, the version of the serving binary — `dev` for a
-development build — so a client can tell a stale server from the file's `loko_version` constraint.
+development build — so a client can tell a stale server from the file's `ayida_version` constraint.
 The `view` block lists the reserved view names (`landscape`, `system-<name>`,
 `container-<name>`, `deployment-<environment>`): naming one of these replaces the view the
 compiler derives automatically, reported by `validate` as `view_shadowed`.
@@ -83,7 +83,7 @@ compiler derives automatically, reported by `validate` as `view_shadowed`.
 | `format` | `toon` | |
 
 Every result also carries the server's operating context: `server_version`, `root` (the resolved
-absolute project root the tools read and write inside) and `files` (the `*.loko.hcl` sources the
+absolute project root the tools read and write inside) and `files` (the `*.ayida.hcl` sources the
 compile actually read). An agent compares them against what it thinks it is driving before an
 edit lands.
 
@@ -93,7 +93,7 @@ ok: true
 level: summary
 server_version: 1.4.0
 root: /home/me/architecture
-files[#2]: main.loko.hcl, domains/payments.loko.hcl
+files[#2]: main.ayida.hcl, domains/payments.ayida.hcl
 project:
   name: two-systems
 counts[#5]{kind,count}:
@@ -127,7 +127,7 @@ relationship with no `kind` shows `sync`.
 
 An element stands for itself and everything inside it, so the dependents of `container.orders_db`
 include a component in another container that calls it. An unknown address returns
-`ok: false`, `error.reason: not_found` and up to three suggestions. `loko query` on the command
+`ok: false`, `error.reason: not_found` and up to three suggestions. `ayida query` on the command
 line gives the same answers.
 
 ## `validate`
@@ -165,7 +165,7 @@ Each edit:
   "clear": ["owner"],
   "cascade": false,
   "to": "component.api",
-  "file": "payments.loko.hcl",
+  "file": "payments.ayida.hcl",
   "binding": { "kind": "terraform", "index": 0 }
 }
 ```
@@ -180,12 +180,12 @@ Each edit:
 | binding | the instance's address, plus `binding.kind` (`terraform` or `cloudformation`) | exactly one of `address`, `addresses`, `tags` |
 | view | `view.payments` | `title` (not empty), `description`, `include` and `exclude` (lists of element addresses, written unquoted), `tags`, `direction` (`down`, `right`), `layout` (`dagre`, `elk`), `style` (`edges`, `sequence`; a view with steps only) |
 | step | `view.payments.step.charge` | `from` and `to` (required on add), `via`, `description`, `reply` (bool). On add, `before: "<label>"` inserts the step before that one; without it the step is appended |
-| project | `project` | on add: `name` (the label) and `file`, both required, and `description`; on update: `description`, `layout`, `loko_version`, `ignore_warnings` |
+| project | `project` | on add: `name` (the label) and `file`, both required, and `description`; on update: `description`, `layout`, `ayida_version`, `ignore_warnings` |
 
 - References (`system`, `container`, `target`, `of`) take an address string and are written as
   bare references, never quoted strings.
 - `docs` records a path only; the file it names is never created.
-- **Where new declarations go:** an explicit `file` (a new `*.loko.hcl` file is created); otherwise
+- **Where new declarations go:** an explicit `file` (a new `*.ayida.hcl` file is created); otherwise
   containers and components beside their parent, nested declarations inside their parent, and
   everything else in the file that declares the project.
 - **Removing** something still referred to is refused as `dangling_references`, listing every
@@ -247,7 +247,7 @@ Rewrites every reference in every file, changing only the reference itself, and 
 | `preview` | `false` | Return diffs; write nothing |
 | `diagnostics` | `changed` | `all` returns every diagnostic after formatting |
 
-Formats every `*.loko.hcl` file canonically, exactly as `loko fmt` does. It is a write like any
+Formats every `*.ayida.hcl` file canonically, exactly as `ayida fmt` does. It is a write like any
 other: refused as `stale_revision` if a file changed since your read, and queued with `apply_edit`.
 A file that does not parse is refused as `compile_errors` and nothing is formatted. The result has
 the `apply_edit` shape; nothing to format returns `noop: true`.
@@ -266,13 +266,13 @@ whitespace.
 | `out` | `dist` | Inside the project; anything else is refused as `path_refused` |
 | `inline` | | A view name, such as `system-shop`, whose diagram to return |
 | `inline_format` | `d2` | `d2` or `svg` |
-| `strict` | `false` | As `loko build --strict`: files are written, and warnings make `ok` false |
+| `strict` | `false` | As `ayida build --strict`: files are written, and warnings make `ok` false |
 | `ignore` | | As in `validate` |
 
-Writes what `loko build` writes, byte for byte, and returns `paths`, the count `written`, and
+Writes what `ayida build` writes, byte for byte, and returns `paths`, the count `written`, and
 `diagnostics`. With `inline`, `inline.content` is that view's diagram, so you can check it without
 reading files; an unknown view returns `inline_error` with the view names. A model with errors
-writes nothing. Like `loko build`, it removes only files a previous build wrote. A build with SVG
+writes nothing. Like `ayida build`, it removes only files a previous build wrote. A build with SVG
 output can return a `wide_view` information diagnostic for a view that renders too wide, naming its
 size and the `direction` or `layout` to try; `ignore: ["wide_view"]` leaves it out.
 
@@ -288,7 +288,7 @@ A refusal is a normal tool result with `ok: false`. Nothing was written.
 | `address_in_use` | An add or rename onto an address that is already declared |
 | `not_found` | The target does not exist |
 | `invalid_edit` | The edit itself is malformed; `edit` is its index in the batch, `detail` names the field |
-| `path_refused` | `file`, or `build`'s `out`, is outside the project, or `file` is not a `*.loko.hcl` file |
+| `path_refused` | `file`, or `build`'s `out`, is outside the project, or `file` is not a `*.ayida.hcl` file |
 | `project_exists` | The project is already declared; `detail` names the file |
 | `no_project` | An element was added before any `project` block; `detail` ends with the edit that creates it |
 

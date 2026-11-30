@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/madstone-tech/loko/internal/adapters/hclsource"
+	"github.com/madstone-tech/ayida/v2/internal/adapters/hclsource"
 )
 
 // schemaAttrs lists the attribute names the schema tool gives for one block.
@@ -33,7 +33,7 @@ func applyAndCheck(t *testing.T, c *mcpClient, root string, edit map[string]any,
 	if done := c.call("apply_edit", map[string]any{"base_revision": rev, "edits": []any{edit}}); done["ok"] != true {
 		t.Fatalf("apply %v: %v", edit, done)
 	}
-	src, err := os.ReadFile(filepath.Join(root, "main.loko.hcl"))
+	src, err := os.ReadFile(filepath.Join(root, "main.ayida.hcl"))
 	if err != nil {
 		t.Fatal(err)
 	}

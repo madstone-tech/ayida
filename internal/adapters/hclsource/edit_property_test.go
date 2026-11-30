@@ -13,9 +13,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/madstone-tech/loko/internal/core/entities/arch"
-	"github.com/madstone-tech/loko/internal/core/entities/authoring"
-	"github.com/madstone-tech/loko/internal/core/usecases"
+	"github.com/madstone-tech/ayida/v2/internal/core/entities/arch"
+	"github.com/madstone-tech/ayida/v2/internal/core/entities/authoring"
+	"github.com/madstone-tech/ayida/v2/internal/core/usecases"
 )
 
 // The round-trip property (research R10, SC-002, SC-003): for any sequence of

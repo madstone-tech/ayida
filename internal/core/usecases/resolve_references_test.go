@@ -3,7 +3,7 @@ package usecases
 import (
 	"testing"
 
-	"github.com/madstone-tech/loko/internal/core/entities/arch"
+	"github.com/madstone-tech/ayida/v2/internal/core/entities/arch"
 )
 
 // These tests construct SourceModel literals directly. No files, no parser:
@@ -11,7 +11,7 @@ import (
 // points at a rule, never at a parsing bug.
 
 func at(line int) arch.SourceRange {
-	return arch.SourceRange{File: "arch.loko.hcl", StartLine: line, StartColumn: 1, StartByte: line * 10}
+	return arch.SourceRange{File: "arch.ayida.hcl", StartLine: line, StartColumn: 1, StartByte: line * 10}
 }
 
 func ref(raw string, line int) arch.Reference {

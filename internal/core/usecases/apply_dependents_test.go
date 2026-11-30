@@ -5,8 +5,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/madstone-tech/loko/internal/core/entities/arch"
-	"github.com/madstone-tech/loko/internal/core/entities/authoring"
+	"github.com/madstone-tech/ayida/v2/internal/core/entities/arch"
+	"github.com/madstone-tech/ayida/v2/internal/core/entities/authoring"
 )
 
 // dependentsModel: container api (in system s) holds component h; web uses
@@ -24,7 +24,7 @@ func dependentsModel() *arch.SourceModel {
 	h.Relations = []arch.RelationDecl{{LocalName: "out", Target: ref("container.web", 6), Range: at(6)}}
 	return &arch.SourceModel{
 		Project:      arch.ProjectDecl{Name: "d", Declared: true, Range: at(1)},
-		Files:        []string{"a.loko.hcl"},
+		Files:        []string{"a.ayida.hcl"},
 		Elements:     []arch.ElementDecl{elem(arch.KindSystem, "s", 2), child(arch.KindContainer, "api", "system.s", 2), web, h},
 		Environments: []arch.EnvironmentDecl{envWithInstance("prod", []string{"vpc"}, "api", "container.api")},
 		Views:        []arch.ViewDecl{{Name: "v", Include: []arch.Reference{ref("container.api", 9)}, Range: at(9)}},

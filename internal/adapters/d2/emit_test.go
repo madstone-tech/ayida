@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	vm "github.com/madstone-tech/loko/internal/core/entities/viewmodel"
+	vm "github.com/madstone-tech/ayida/v2/internal/core/entities/viewmodel"
 )
 
 var update = flag.Bool("update", false, "rewrite golden files from current behaviour")
@@ -36,7 +36,7 @@ func emitCases() map[string]vm.ViewModel {
 	return map[string]vm.ViewModel{
 		"landscape": {
 			View:    vm.View{ID: "landscape", Kind: vm.KindLandscapeView},
-			Sources: []string{"main.loko.hcl"},
+			Sources: []string{"main.ayida.hcl"},
 			Nodes: []vm.Node{
 				node("external__bank", "element", "external", "Bank", ""),
 				node("person__customer", "element", "person", "Customer", ""),
@@ -50,7 +50,7 @@ func emitCases() map[string]vm.ViewModel {
 		},
 		"subject": {
 			View:    vm.View{ID: "system-shop", Kind: vm.KindSystemView, Subject: "system.shop"},
-			Sources: []string{"b.loko.hcl", "a.loko.hcl"},
+			Sources: []string{"b.ayida.hcl", "a.ayida.hcl"},
 			Nodes: []vm.Node{
 				api,
 				node("container__db", "element", "container", "DB", "system__shop"),
@@ -64,7 +64,7 @@ func emitCases() map[string]vm.ViewModel {
 		},
 		"deployment": {
 			View:    vm.View{ID: "deployment-prod", Kind: vm.KindDeploymentView, Subject: "deployment.prod"},
-			Sources: []string{"deploy.loko.hcl"},
+			Sources: []string{"deploy.ayida.hcl"},
 			Nodes: []vm.Node{
 				node("deployment__prod", "subject", "", "prod", ""),
 				node("deployment__prod__instance__api", "instance", "container", "api", "deployment__prod__node__a__b"),
@@ -75,7 +75,7 @@ func emitCases() map[string]vm.ViewModel {
 		"titled_view": {
 			View: vm.View{ID: "intake", Kind: vm.KindDeclaredView, Subject: "view.intake",
 				Title: "Intake only", TitleDeclared: true, Description: "What runs before routing."},
-			Sources: []string{"views.loko.hcl"},
+			Sources: []string{"views.ayida.hcl"},
 			Nodes: []vm.Node{
 				node("container__api", "element", "container", "API", ""),
 				node("container__db", "element", "container", "DB", ""),
@@ -84,7 +84,7 @@ func emitCases() map[string]vm.ViewModel {
 		},
 		"deployment_details": {
 			View:    vm.View{ID: "deployment-prod", Kind: vm.KindDeploymentView, Subject: "deployment.prod"},
-			Sources: []string{"deploy.loko.hcl"},
+			Sources: []string{"deploy.ayida.hcl"},
 			Nodes: []vm.Node{
 				node("deployment__prod", "subject", "", "prod", ""),
 				{ID: "deployment__prod__instance__api", Address: "deployment.prod.instance.api", Role: vm.RoleInstance,
@@ -129,7 +129,7 @@ func TestEmitViewTitle(t *testing.T) {
 	}
 	m.View.TitleDeclared = true
 	got := string(Emit(m))
-	for _, want := range []string{"\nloko-view-title: \"Intake only\" {\n", "  shape: text\n", "  near: top-center\n"} {
+	for _, want := range []string{"\nayida-view-title: \"Intake only\" {\n", "  shape: text\n", "  near: top-center\n"} {
 		if !strings.Contains(got, want) {
 			t.Errorf("titled D2 lacks %q\n%s", want, got)
 		}

@@ -1,19 +1,19 @@
-# The loko language
+# The ayida language
 
 **Status**: normative for v1.0 · **Syntax**: HCL v2 native
 
-You describe an architecture in `*.loko.hcl` files. This page is the complete grammar — every block,
+You describe an architecture in `*.ayida.hcl` files. This page is the complete grammar — every block,
 every attribute, every function. There is nothing else.
 
-Everything here is permanent surface for v1.x. Your files are the source of truth and loko has no
+Everything here is permanent surface for v1.x. Your files are the source of truth and ayida has no
 migration command, so a construct cannot be removed once it ships. That is why the language is
 smaller than you might expect.
 
-> **New here?** Write the example under [`project`](#project) into `arch.loko.hcl`, run
-> `loko validate`, and add blocks from this page one at a time. Every error names a file, a line,
+> **New here?** Write the example under [`project`](#project) into `arch.ayida.hcl`, run
+> `ayida validate`, and add blocks from this page one at a time. Every error names a file, a line,
 > and a column, and most name the thing you probably meant.
 
-Discovery: every file matching `*.loko.hcl` beneath the project root, recursively, merged into one
+Discovery: every file matching `*.ayida.hcl` beneath the project root, recursively, merged into one
 architecture (FR-001). Anything else under the root is ignored (FR-002). JSON syntax is not accepted.
 
 ---
@@ -44,8 +44,8 @@ from v1.0, so the error teaches rather than merely refuses.
 
 ```hcl
 project "acme-payments" {
-  description  = "Payment processing platform"
-  loko_version = "~> 1.0"
+  description   = "Payment processing platform"
+  ayida_version = "~> 2.0"
 }
 ```
 
@@ -55,14 +55,14 @@ project "acme-payments" {
 | `footer` | string: plain text shown by the built-in site footer | no |
 | `ignore_warnings` | list(string) of warning codes | no |
 | `layout` | `"dagre"` or `"elk"` | no |
-| `loko_version` | string constraint | no |
+| `ayida_version` | string constraint | no |
 | `outside` | `"expanded"` or `"collapsed"` | no |
 
 `ignore_warnings` leaves the named warning codes out of every run, `--strict` included, for
 example `["missing_docs"]` while prose is still being written. Only warnings can be ignored: an
 error code there is an `invalid_attribute_value` error, and an unknown code is an
 `unknown_warning_code` warning, so a release that retires a code does not break the project.
-`loko validate --ignore <code>` adds codes for one run.
+`ayida validate --ignore <code>` adds codes for one run.
 
 `layout` picks the layout engine for every diagram, generated or declared. A view can override it.
 `elk` is the default. It routes edges at right angles and packs dense views tightly, so labels
@@ -77,7 +77,7 @@ view" node, as in 1.5. A `deployment` block can set its own `outside`, which win
 project value. System, container and declared views always draw one shared outside node, so the
 `view` block does not take `outside` (ADR-0022).
 
-`loko_version` accepts `=`, `!=`, `>`, `>=`, `<`, `<=`, `~>`, and comma-separated conjunctions
+`ayida_version` accepts `=`, `!=`, `>`, `>=`, `<`, `<=`, `~>`, and comma-separated conjunctions
 (`">= 1.0, < 2.0"`). Unsatisfied → `version_unsatisfied` error (FR-028).
 
 ---
@@ -149,14 +149,14 @@ A `docs` path is relative to the directory of the file that declares the element
 subsystem's source file next to its documentation, and the link survives moving both together:
 
 ```hcl
-# architecture/payments/payments.loko.hcl
+# architecture/payments/payments.ayida.hcl
 system "payments" {
   docs = "docs/overview.md" # architecture/payments/docs/overview.md
 }
 ```
 
 A path may use `../` as long as it stays inside the project root. When nothing exists next to the
-declaring file, loko looks from the project root, the rule before 1.2. That still works, with a
+declaring file, ayida looks from the project root, the rule before 1.2. That still works, with a
 `docs_root_relative` information line giving the file-relative path to write instead.
 
 | Situation | Result |
@@ -183,8 +183,8 @@ and yields the address `container.api.uses.orders` (FR-024).
 | `tags` | list(string) | no |
 
 `kind` and `tags` change only how the relationship is drawn, never queries, which always follow
-the dependency from the declaring element to its target (see `loko query` in the
-[CLI reference](cli-reference.md#loko-query)):
+the dependency from the declaring element to its target (see `ayida query` in the
+[CLI reference](cli-reference.md#ayida-query)):
 
 - `async` is drawn with long dashes. Short dashes mean "leaves this view".
 - `trigger` says the declaring element is *invoked by* its target, such as a Lambda fed by a queue.
@@ -345,13 +345,13 @@ container and component views are laid out `down`, and the landscape and deploym
 the view uses `elk`.
 
 A view that renders at least 3,000 px wide and 2.5 times wider than tall gets a `wide_view`
-information line from `loko build`, naming its size and what to try: `direction` or
+information line from `ayida build`, naming its size and what to try: `direction` or
 `layout = "dagre"` on a declared view. For a generated one, `layout = "dagre"` on the project or a
 declared view of the same elements. Once a view sets its own direction or layout there is no hint:
 the author chose. The project's layout does not suppress the hint — it sets an engine for views
 that never declared one, and says nothing about a view's shape.
 
-Every reference must resolve. `loko build` renders each view as `diagrams/<label>.{d2,svg}` and a
+Every reference must resolve. `ayida build` renders each view as `diagrams/<label>.{d2,svg}` and a
 site page, alongside the views it derives automatically.
 
 **Selection.** The view shows:
@@ -434,7 +434,7 @@ both styles the view's page lists the steps in a table.
 
 A declared `view` whose label equals an automatic view's name replaces it, and a `view_shadowed`
 warning says so. The output layout is described in the
-[CLI reference](cli-reference.md#loko-build).
+[CLI reference](cli-reference.md#ayida-build).
 
 ---
 
@@ -501,7 +501,7 @@ the element, rewrite every reference to it, and append the block for you.
 
 1. Every block, attribute, and function above is permanent for v1.x. Removal requires a major version.
 2. Additions are minor-version changes; a file using a newer construct fails on an older tool with
-   `unknown_block` or `unknown_attribute`, which is why `loko_version` exists.
+   `unknown_block` or `unknown_attribute`, which is why `ayida_version` exists.
 3. Address forms are frozen (see the [compiler data model](../specs/013-hcl-compiler-core/data-model.md) §1). The diff stage depends on
    their stability, so changing one silently would make every historical comparison wrong.
 
@@ -509,12 +509,12 @@ the element, rewrite every reference to it, and append the block for you.
 
 ## A complete example
 
-Everything in this file compiles. `loko validate` reports no errors on it.
+Everything in this file compiles. `ayida validate` reports no errors on it.
 
 ```hcl
 project "acme-payments" {
-  description  = "Payment processing platform"
-  loko_version = "~> 1.0"
+  description   = "Payment processing platform"
+  ayida_version = "~> 2.0"
 }
 
 locals {
@@ -610,7 +610,7 @@ reconcile {
 
 ## Diagnostics
 
-`loko validate` reports every problem in one run, each with a code, a file, a line and a column.
+`ayida validate` reports every problem in one run, each with a code, a file, a line and a column.
 Errors stop the build and exit `1`. Warnings never block `build` or `serve`, but `--strict` turns
 them into a failing exit `2`. Information lines (`Info:`) are advice: they never change an exit
 code, `--strict` included, and are not counted as warnings. One exception: `missing_docs` is
@@ -632,22 +632,22 @@ A new model usually shows a few of these at once. This one has a typo in a refer
 that does not exist, an element nothing uses yet, and no prose:
 
 ```console
-$ loko validate
+$ ayida validate
 Error: Invalid shape
-  on main.loko.hcl:10:16:
+  on main.ayida.hcl:10:16:
   10 |   shape      = "cylinder"
                       ^^^^^^^^^^
   "cylinder" is not a valid shape. Allowed values: database, queue, topic,
   function, bucket.
 
 Error: Unresolvable reference
-  on main.loko.hcl:13:14:
+  on main.ayida.hcl:13:14:
   13 |     target = container.orders
                     ^^^^^^^^^^^^^^^^
   No element "container.orders" is declared. Did you mean container.orders_db?
 
 Warning: Element has no prose
-  on main.loko.hcl:7:1:
+  on main.ayida.hcl:7:1:
   7 | container "api" {
       ^^^^^^^^^^^^^^^
   container.api declares no docs file. Prose is what a diagram cannot carry.
@@ -655,7 +655,7 @@ Warning: Element has no prose
 …  (the same warning for system.shop and container.orders_db)
 
 Warning: Element has no relationships
-  on main.loko.hcl:17:1:
+  on main.ayida.hcl:17:1:
   17 | container "orders_db" {
        ^^^^^^^^^^^^^^^^^^^^^
   container.orders_db neither uses anything nor is used by anything. An
@@ -693,11 +693,11 @@ container "orders_db" {
 ```
 
 ```console
-$ loko validate --strict
+$ ayida validate --strict
 No problems found.
 ```
 
-Until every element has prose, `loko validate` (without `--strict`) exits `0` and `loko build` works;
+Until every element has prose, `ayida validate` (without `--strict`) exits `0` and `ayida build` works;
 only `--strict` fails on the warnings.
 
 **Errors**
@@ -705,7 +705,7 @@ only `--strict` fails on the warnings.
 | Code | Means | Fix |
 |---|---|---|
 | `syntax_error` | A file does not parse as HCL, or sets an argument twice | Fix the syntax at the reported position |
-| `no_source_found` | No `*.loko.hcl` file under the project root | Run from the project directory, or pass `-p` |
+| `no_source_found` | No `*.ayida.hcl` file under the project root | Run from the project directory, or pass `-p` |
 | `duplicate_declaration` | Two blocks share an address, or there is a second `project` block | Rename one, or merge them |
 | `unresolved_reference` | A reference names nothing that is declared | Fix the typo (a suggestion is usually given), or declare the element |
 | `wrong_reference_kind` | A reference resolves to the wrong kind, such as `system =` pointing at a container | Point it at an element of the required kind |
@@ -714,7 +714,7 @@ only `--strict` fails on the warnings.
 | `duplicate_claim` | Two instances bind the same physical resource | Bind each resource once |
 | `duplicate_instance_name` | Two instances share a name within one environment | Rename one |
 | `unknown_block`, `unknown_attribute`, `unknown_function` | Something the language does not define, including the deliberately excluded `for_each`, `dynamic`, `variable` and `module` | Remove it or correct its name |
-| `version_unsatisfied` | `loko_version` excludes this loko | Upgrade loko, or change the constraint |
+| `version_unsatisfied` | `ayida_version` excludes this ayida | Upgrade ayida, or change the constraint |
 | `invalid_attribute_value` | `shape`, `kind`, `direction`, `layout` or `outside` has a value outside its set, or `ignore_warnings` names an error code | Use a listed value; the message names them |
 | `shape_not_allowed` | `shape` on a person, system or component | Shapes are for containers and externals |
 | `empty_title` | `title = ""` | Remove it, or give it text |
@@ -737,7 +737,7 @@ only `--strict` fails on the warnings.
 | `view_empty` | A declared view selects nothing, so no diagram is produced | Check its `include`, `exclude` and `tags` |
 | `view_shadowed` | A declared view has the same name as an automatic view and replaces it | Rename the view to keep both |
 | `planned_instance_bound` | An instance marked `planned` has a binding | Remove `planned`: the infrastructure exists now |
-| `unknown_warning_code` | `ignore_warnings` names a code loko does not emit | Remove or correct it; the message lists the warning codes |
+| `unknown_warning_code` | `ignore_warnings` names a code ayida does not emit | Remove or correct it; the message lists the warning codes |
 | `step_unmatched` | No declared relationship connects a step's elements in its direction; the step is still drawn | Declare the relationship, or set `reply = true` for a reply |
 
 **Information**
@@ -746,7 +746,7 @@ only `--strict` fails on the warnings.
 |---|---|---|
 | `missing_docs` | An element other than an `external` has no `docs` file. This is the first line most new models see. Information by default; a warning under `--strict` | Add `docs = "./docs/<name>.md"`. Several small elements can share one file |
 | `docs_root_relative` | A `docs` path was found only from the project root | Write the file-relative path the message gives |
-| `wide_view` | A view rendered at least 3,000 px wide and 2.5 times wider than tall (`loko build` and MCP `build` only; the project's `layout` does not suppress it, a view's own `direction` or `layout` does) | Set `direction` or `layout = "dagre"` on the view; a generated view has no block, so declare a view of its elements and give it a direction |
+| `wide_view` | A view rendered at least 3,000 px wide and 2.5 times wider than tall (`ayida build` and MCP `build` only; the project's `layout` does not suppress it, a view's own `direction` or `layout` does) | Set `direction` or `layout = "dagre"` on the view; a generated view has no block, so declare a view of its elements and give it a direction |
 | `redundant_relationship` | A container and one of its own components use exactly the same target. The system view draws them as one edge and shows neither description. A component that uses a child of the target does not count. `--strict` does not change it | Remove the container relationship, or give it a different target |
 
 ---
@@ -755,14 +755,14 @@ only `--strict` fails on the warnings.
 
 | Command | What it does |
 |---|---|
-| `loko validate` | Compile and report every problem found, with file/line/column |
-| `loko validate --strict` | Warnings fail the run too |
-| `loko validate --format json` | Machine-readable diagnostics for CI |
-| `loko validate --summary` | One line per diagnostic code, with a count and the addresses |
-| `loko validate --ignore <code>` | Leave a warning or information code out of this run, `--strict` included |
-| `loko validate --severity warning` | Show errors and warnings, not information |
-| `loko fmt` | Rewrite source in canonical form |
-| `loko fmt --check` | List non-canonical files, write nothing, exit 1 |
-| `loko export --format json\|toon` | Write the compiled architecture |
+| `ayida validate` | Compile and report every problem found, with file/line/column |
+| `ayida validate --strict` | Warnings fail the run too |
+| `ayida validate --format json` | Machine-readable diagnostics for CI |
+| `ayida validate --summary` | One line per diagnostic code, with a count and the addresses |
+| `ayida validate --ignore <code>` | Leave a warning or information code out of this run, `--strict` included |
+| `ayida validate --severity warning` | Show errors and warnings, not information |
+| `ayida fmt` | Rewrite source in canonical form |
+| `ayida fmt --check` | List non-canonical files, write nothing, exit 1 |
+| `ayida export --format json\|toon` | Write the compiled architecture |
 
 Exit codes are `0` clean, `1` errors, `2` warnings under `--strict`. There are exactly three.

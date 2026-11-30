@@ -16,7 +16,7 @@
 
 ```text
 Info: Docs path resolved from the project root
-  on architecture/containers.loko.hcl line 5:
+  on architecture/containers.ayida.hcl line 5:
    5:   docs        = "architecture/docs/tracking.md"
 container.fetcher references "architecture/docs/tracking.md", found from the project root. Paths
 resolve from the declaring file first; write "docs/tracking.md" instead.
@@ -46,11 +46,11 @@ today.
 
 | Command | Gives `wide_view`? |
 |---|---|
-| `loko build` with SVG or HTML output | yes |
-| `loko build --format d2` (no layout) | no |
+| `ayida build` with SVG or HTML output | yes |
+| `ayida build --format d2` (no layout) | no |
 | MCP `build` | yes, in `diagnostics` |
-| `loko validate`, MCP `validate` | no: nothing is laid out |
-| `loko serve` | no: serve shows errors only (017) |
+| `ayida validate`, MCP `validate` | no: nothing is laid out |
+| `ayida serve` | no: serve shows errors only (017) |
 
 The `wide_view` detail names the view, its size and ratio, and what to try:
 

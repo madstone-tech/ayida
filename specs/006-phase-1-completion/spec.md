@@ -4,13 +4,13 @@
 **Created**: 2026-02-13  
 **Status**: Draft  
 **Target Release**: v0.2.0  
-**Input**: User description: "Complete loko v0.2.0 Phase 1 with production-ready polish, TOON v3.0 compliance, handler refactoring, search MCP tools, and CI/CD examples"
+**Input**: User description: "Complete ayida v0.2.0 Phase 1 with production-ready polish, TOON v3.0 compliance, handler refactoring, search MCP tools, and CI/CD examples"
 
 ---
 
 ## Overview
 
-This specification defines the requirements for completing loko Phase 1 (v0.2.0) to production-ready quality. The release focuses on:
+This specification defines the requirements for completing ayida Phase 1 (v0.2.0) to production-ready quality. The release focuses on:
 
 1. **Completing existing work** - TOON v3.0 compliance, handler refactoring, PDF graceful degradation, documentation polish
 2. **Adding high-value quick wins** - Search/filter MCP tools, CI/CD examples, OpenAPI serving
@@ -51,7 +51,7 @@ As a DevOps engineer, I want to validate architecture documentation in CI/CD pip
 
 1. **Given** GitHub Actions workflow configured, **When** PR contains orphaned references, **Then** workflow fails with exit code 1 and error details
 2. **Given** GitLab CI pipeline configured, **When** architecture validates successfully, **Then** docs artifacts are uploaded
-3. **Given** `loko validate --strict` flag, **When** architecture has warnings, **Then** command treats warnings as errors and exits non-zero
+3. **Given** `ayida validate --strict` flag, **When** architecture has warnings, **Then** command treats warnings as errors and exits non-zero
 4. **Given** Docker Compose dev environment, **When** developer edits architecture files, **Then** watch mode rebuilds within 500ms
 
 ---
@@ -60,7 +60,7 @@ As a DevOps engineer, I want to validate architecture documentation in CI/CD pip
 
 As a solution architect, I want to share architecture details with LLMs using TOON v3.0 format so I minimize token consumption and maximize what fits in context.
 
-**Why this priority**: Token efficiency is loko's core differentiator. TOON v3.0 compliance ensures interoperability and validates marketing claims.
+**Why this priority**: Token efficiency is ayida's core differentiator. TOON v3.0 compliance ensures interoperability and validates marketing claims.
 
 **Independent Test**: Export architecture in TOON format → official TOON parser successfully parses output → token count is 30-40% less than JSON.
 
@@ -73,26 +73,26 @@ As a solution architect, I want to share architecture details with LLMs using TO
 
 ---
 
-### User Story 4 - Developer Integrates loko API (Priority: P2)
+### User Story 4 - Developer Integrates ayida API (Priority: P2)
 
-As a developer building custom tooling, I want to discover and test the loko HTTP API using OpenAPI documentation so I can integrate architecture queries into my applications.
+As a developer building custom tooling, I want to discover and test the ayida HTTP API using OpenAPI documentation so I can integrate architecture queries into my applications.
 
 **Why this priority**: API discoverability accelerates integration. Swagger UI provides interactive testing without reading docs.
 
-**Independent Test**: Start `loko api` → navigate to `/api/docs` → use Swagger UI to test GET `/api/v1/systems` → receive valid JSON response.
+**Independent Test**: Start `ayida api` → navigate to `/api/docs` → use Swagger UI to test GET `/api/v1/systems` → receive valid JSON response.
 
 **Acceptance Scenarios**:
 
 1. **Given** API server running, **When** developer navigates to `/api/docs`, **Then** Swagger UI loads with full API documentation
 2. **Given** Swagger UI interactive testing, **When** developer tests authenticated endpoint, **Then** can add Bearer token and test successfully
 3. **Given** OpenAPI spec at `/api/v1/openapi.json`, **When** developer validates spec, **Then** `openapi-generator validate` passes
-4. **Given** API server help text, **When** developer runs `loko api --help`, **Then** OpenAPI/Swagger UI endpoints are documented
+4. **Given** API server help text, **When** developer runs `ayida api --help`, **Then** OpenAPI/Swagger UI endpoints are documented
 
 ---
 
 ### User Story 5 - Contributor Follows Clean Architecture (Priority: P2)
 
-As a loko contributor, I want all handlers to follow the constitution's thin-handler principle so I can understand the codebase quickly and know where business logic lives.
+As a ayida contributor, I want all handlers to follow the constitution's thin-handler principle so I can understand the codebase quickly and know where business logic lives.
 
 **Why this priority**: Code quality and maintainability. Technical debt compounds if not addressed before adding Phase 2 features (ADRs, Quality Attributes).
 
@@ -109,28 +109,28 @@ As a loko contributor, I want all handlers to follow the constitution's thin-han
 
 ### User Story 6 - User Builds PDF Without veve-cli (Priority: P3)
 
-As a user without veve-cli installed, I want to build HTML and Markdown documentation without errors so I can use loko immediately without installing optional dependencies.
+As a user without veve-cli installed, I want to build HTML and Markdown documentation without errors so I can use ayida immediately without installing optional dependencies.
 
 **Why this priority**: First-run experience. Users should get value immediately; PDF is nice-to-have, not required.
 
-**Independent Test**: Fresh install without veve-cli → `loko build` → HTML/Markdown succeed → clear message about optional PDF with install link.
+**Independent Test**: Fresh install without veve-cli → `ayida build` → HTML/Markdown succeed → clear message about optional PDF with install link.
 
 **Acceptance Scenarios**:
 
-1. **Given** veve-cli not installed, **When** user runs `loko build`, **Then** HTML/Markdown succeed with warning about skipped PDF
-2. **Given** veve-cli not installed, **When** user runs `loko build --format pdf`, **Then** helpful error message with installation instructions
-3. **Given** `--skip-pdf` flag, **When** user runs `loko build --skip-pdf`, **Then** no PDF warnings shown
-4. **Given** Docker image, **When** user runs loko container, **Then** veve-cli is pre-installed and PDF works
+1. **Given** veve-cli not installed, **When** user runs `ayida build`, **Then** HTML/Markdown succeed with warning about skipped PDF
+2. **Given** veve-cli not installed, **When** user runs `ayida build --format pdf`, **Then** helpful error message with installation instructions
+3. **Given** `--skip-pdf` flag, **When** user runs `ayida build --skip-pdf`, **Then** no PDF warnings shown
+4. **Given** Docker image, **When** user runs ayida container, **Then** veve-cli is pre-installed and PDF works
 
 ---
 
 ### User Story 7 - New User Completes MCP Setup (Priority: P2)
 
-As a new loko user, I want step-by-step MCP integration documentation with Claude Desktop so I can start designing architecture conversationally without trial and error.
+As a new ayida user, I want step-by-step MCP integration documentation with Claude Desktop so I can start designing architecture conversationally without trial and error.
 
-**Why this priority**: MCP is loko's hero feature. Poor onboarding means users miss the core value proposition.
+**Why this priority**: MCP is ayida's hero feature. Poor onboarding means users miss the core value proposition.
 
-**Independent Test**: New user follows MCP guide → configures Claude Desktop → chats "create a payment system" → loko scaffolds architecture → user views in browser.
+**Independent Test**: New user follows MCP guide → configures Claude Desktop → chats "create a payment system" → ayida scaffolds architecture → user views in browser.
 
 **Acceptance Scenarios**:
 
@@ -193,8 +193,8 @@ As a new loko user, I want step-by-step MCP integration documentation with Claud
 - **FR-024**: System MUST provide GitHub Actions workflow example in `examples/ci/`
 - **FR-025**: System MUST provide GitLab CI pipeline example in `examples/ci/`
 - **FR-026**: System MUST provide Docker Compose dev environment example
-- **FR-027**: `loko validate` MUST support `--strict` flag that treats warnings as errors
-- **FR-028**: `loko validate` MUST support `--exit-code` flag that returns non-zero on errors
+- **FR-027**: `ayida validate` MUST support `--strict` flag that treats warnings as errors
+- **FR-028**: `ayida validate` MUST support `--exit-code` flag that returns non-zero on errors
 - **FR-029**: CI examples MUST work on free tiers (GitHub Actions Free, GitLab Free)
 - **FR-030**: CI examples MUST be tested in real pipelines before release
 - **FR-031**: System MUST document CI/CD integration in `docs/guides/ci-cd-integration.md`
@@ -209,17 +209,17 @@ As a new loko user, I want step-by-step MCP integration documentation with Claud
 - **FR-037**: Swagger UI MUST work offline (no CDN dependencies)
 - **FR-038**: Swagger UI static assets MUST be embedded using `go:embed`
 - **FR-039**: API server startup time MUST not increase by more than 100ms
-- **FR-040**: `loko api --help` MUST mention OpenAPI/Swagger UI endpoints
+- **FR-040**: `ayida api --help` MUST mention OpenAPI/Swagger UI endpoints
 
 ### Functional Requirements - PDF Graceful Degradation
 
-- **FR-041**: `loko build` without veve-cli MUST build HTML/Markdown successfully
-- **FR-042**: `loko build` without veve-cli MUST show warning about skipped PDF with installation link
-- **FR-043**: `loko build --format pdf` without veve-cli MUST show error with veve-cli installation instructions
+- **FR-041**: `ayida build` without veve-cli MUST build HTML/Markdown successfully
+- **FR-042**: `ayida build` without veve-cli MUST show warning about skipped PDF with installation link
+- **FR-043**: `ayida build --format pdf` without veve-cli MUST show error with veve-cli installation instructions
 - **FR-044**: System MUST support `--skip-pdf` flag to suppress PDF warnings
 - **FR-045**: Docker image MUST include veve-cli by default
 - **FR-046**: Tests MUST cover both veve-cli present and absent scenarios
-- **FR-047**: Error messages MUST follow loko UI style (lipgloss formatting)
+- **FR-047**: Error messages MUST follow ayida UI style (lipgloss formatting)
 
 ### Functional Requirements - Documentation Polish
 
@@ -238,9 +238,9 @@ As a new loko user, I want step-by-step MCP integration documentation with Claud
 ### Functional Requirements - Rate Limiting & CORS (Optional)
 
 - **FR-059**: API server MAY provide rate limiting middleware (default: 100 req/min per IP)
-- **FR-060**: Rate limiting MAY be configurable via `loko.toml`: `[api] rate_limit = 100`
-- **FR-061**: CORS MAY be configurable via `loko.toml`: `[api] allowed_origins = [...]`
-- **FR-062**: Request timeout MAY be configurable via `loko.toml`: `[api] timeout = "30s"`
+- **FR-060**: Rate limiting MAY be configurable via `ayida.toml`: `[api] rate_limit = 100`
+- **FR-061**: CORS MAY be configurable via `ayida.toml`: `[api] allowed_origins = [...]`
+- **FR-062**: Request timeout MAY be configurable via `ayida.toml`: `[api] timeout = "30s"`
 - **FR-063**: Rate limit headers (`X-RateLimit-Limit`, `X-RateLimit-Remaining`) MAY be included in responses
 - **FR-064**: 429 Too Many Requests response MAY include Retry-After header
 - **FR-065**: Rate limiting MUST be disabled by default for local development

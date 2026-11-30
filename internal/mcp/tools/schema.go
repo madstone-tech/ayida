@@ -4,7 +4,7 @@ import (
 	"cmp"
 	"context"
 
-	"github.com/madstone-tech/loko/internal/core/usecases"
+	"github.com/madstone-tech/ayida/v2/internal/core/usecases"
 )
 
 // SchemaTool describes the architecture language: blocks, attributes, allowed

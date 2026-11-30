@@ -12,8 +12,8 @@
 
 ```bash
 # Clone repository
-git clone https://github.com/madstone-tech/loko.git
-cd loko
+git clone https://github.com/madstone-tech/ayida.git
+cd ayida
 
 # Checkout feature branch
 git checkout 007-ux-improvements
@@ -120,8 +120,8 @@ import (
     "context"
     "testing"
     
-    "github.com/madstone-tech/loko/internal/adapters/d2"
-    "github.com/madstone-tech/loko/internal/core/entities"
+    "github.com/madstone-tech/ayida/v2/internal/adapters/d2"
+    "github.com/madstone-tech/ayida/v2/internal/core/entities"
 )
 
 func TestParser_ParseRelationships(t *testing.T) {
@@ -184,7 +184,7 @@ import (
     "oss.terrastruct.com/d2/d2lib"
     "oss.terrastruct.com/d2/d2graph"
     
-    "github.com/madstone-tech/loko/internal/core/entities"
+    "github.com/madstone-tech/ayida/v2/internal/core/entities"
 )
 
 // Parser implements D2Parser using official D2 libraries.
@@ -500,7 +500,7 @@ var TechnologyPatterns = map[TemplateType][]string{
 ### Step 3: Test Custom Template
 
 ```bash
-loko new component test-comp --technology "my-tech"
+ayida new component test-comp --technology "my-tech"
 # Should create component with my-custom-template.md
 ```
 
@@ -542,7 +542,7 @@ task fmt
 make build
 
 # Or
-go build -o loko .
+go build -o ayida .
 ```
 
 ### Testing Changes Locally
@@ -552,11 +552,11 @@ go build -o loko .
 mkdir test-project
 cd test-project
 
-# Initialize loko project
-../loko init notification-service
+# Initialize ayida project
+../ayida init notification-service
 
 # Create component with new template
-../loko new component email-queue --technology "SQS"
+../ayida new component email-queue --technology "SQS"
 
 # Verify template used
 cat src/notification-service/message-queue/email-queue/component.md
@@ -570,10 +570,10 @@ cat src/notification-service/message-queue/email-queue/component.md
 
 ```bash
 # Enable debug logging
-export LOKO_LOG_LEVEL=debug
+export AYIDA_LOG_LEVEL=debug
 
 # Run command
-loko build
+ayida build
 
 # Check D2 parser output
 # Look for warnings like "Failed to parse D2 file..."

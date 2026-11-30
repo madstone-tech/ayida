@@ -6,8 +6,8 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/madstone-tech/loko/internal/core/entities"
-	"github.com/madstone-tech/loko/internal/core/usecases"
+	"github.com/madstone-tech/ayida/v2/internal/core/entities"
+	"github.com/madstone-tech/ayida/v2/internal/core/usecases"
 )
 
 // Generator generates D2 diagram source code from architecture entities.

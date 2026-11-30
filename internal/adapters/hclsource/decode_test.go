@@ -4,13 +4,13 @@ import (
 	"context"
 	"testing"
 
-	"github.com/madstone-tech/loko/internal/core/entities/arch"
+	"github.com/madstone-tech/ayida/v2/internal/core/entities/arch"
 )
 
 const sampleProject = `
 project "acme-payments" {
-  description  = "Payment processing platform"
-  loko_version = "~> 1.0"
+  description   = "Payment processing platform"
+  ayida_version = "~> 2.0"
 }
 
 locals {
@@ -93,7 +93,7 @@ func loadSample(t *testing.T, files map[string]string) (*arch.SourceModel, arch.
 func TestLoadFullProject(t *testing.T) {
 	t.Parallel()
 
-	model, diags := loadSample(t, map[string]string{"arch.loko.hcl": sampleProject})
+	model, diags := loadSample(t, map[string]string{"arch.ayida.hcl": sampleProject})
 
 	for _, d := range diags {
 		if d.Severity == arch.SeverityError {
@@ -104,8 +104,8 @@ func TestLoadFullProject(t *testing.T) {
 	if got, want := model.Project.Name, "acme-payments"; got != want {
 		t.Errorf("project name = %q, want %q", got, want)
 	}
-	if got, want := model.Project.Version, "~> 1.0"; got != want {
-		t.Errorf("loko_version = %q, want %q", got, want)
+	if got, want := model.Project.Version, "~> 2.0"; got != want {
+		t.Errorf("ayida_version = %q, want %q", got, want)
 	}
 	if got, want := len(model.Elements), 4; got != want {
 		t.Fatalf("got %d elements, want %d", got, want)
@@ -149,7 +149,7 @@ func TestLoadFullProject(t *testing.T) {
 func TestLoadDeploymentTree(t *testing.T) {
 	t.Parallel()
 
-	model, _ := loadSample(t, map[string]string{"arch.loko.hcl": sampleProject})
+	model, _ := loadSample(t, map[string]string{"arch.ayida.hcl": sampleProject})
 
 	if got, want := len(model.Environments), 1; got != want {
 		t.Fatalf("got %d environments, want %d", got, want)
@@ -199,7 +199,7 @@ func TestLoadDeploymentTree(t *testing.T) {
 func TestLoadViewsAndIgnores(t *testing.T) {
 	t.Parallel()
 
-	model, _ := loadSample(t, map[string]string{"arch.loko.hcl": sampleProject})
+	model, _ := loadSample(t, map[string]string{"arch.ayida.hcl": sampleProject})
 
 	if got, want := len(model.Views), 1; got != want {
 		t.Fatalf("got %d views, want %d", got, want)
@@ -229,11 +229,11 @@ func TestLoadMergesAcrossFiles(t *testing.T) {
 	t.Parallel()
 
 	model, diags := loadSample(t, map[string]string{
-		"z_gateway.loko.hcl": `container "gateway" {
+		"z_gateway.ayida.hcl": `container "gateway" {
   system = system.payments
   uses "api" { target = container.api }
 }`,
-		"a_core.loko.hcl": `project "p" {}
+		"a_core.ayida.hcl": `project "p" {}
 system "payments" {}
 container "api" { system = system.payments }`,
 	})
@@ -276,7 +276,7 @@ func TestUnknownConstructs(t *testing.T) {
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			t.Parallel()
-			_, diags := loadSample(t, map[string]string{"arch.loko.hcl": tt.src})
+			_, diags := loadSample(t, map[string]string{"arch.ayida.hcl": tt.src})
 
 			var match *arch.Diagnostic
 			for i, d := range diags {
@@ -308,7 +308,7 @@ func TestUnknownFunctionNamesTheFive(t *testing.T) {
 	t.Parallel()
 
 	_, diags := loadSample(t, map[string]string{
-		"arch.loko.hcl": `system "a" { description = format("%s", "x") }`,
+		"arch.ayida.hcl": `system "a" { description = format("%s", "x") }`,
 	})
 
 	for _, d := range diags {
@@ -329,8 +329,8 @@ func TestDuplicateProjectBlock(t *testing.T) {
 	t.Parallel()
 
 	_, diags := loadSample(t, map[string]string{
-		"a.loko.hcl": `project "one" {}`,
-		"b.loko.hcl": `project "two" {}`,
+		"a.ayida.hcl": `project "one" {}`,
+		"b.ayida.hcl": `project "two" {}`,
 	})
 
 	for _, d := range diags {
@@ -361,7 +361,7 @@ func indexOf(s, sub string) int {
 // T-3).
 func TestLoadProjectFooter(t *testing.T) {
 	t.Parallel()
-	model, diags := loadSample(t, map[string]string{"arch.loko.hcl": "project \"p\" {\n  footer = \"© Example Co.\"\n}\n"})
+	model, diags := loadSample(t, map[string]string{"arch.ayida.hcl": "project \"p\" {\n  footer = \"© Example Co.\"\n}\n"})
 	if diags.HasErrors() {
 		t.Fatalf("diagnostics: %v", diags)
 	}
@@ -374,7 +374,7 @@ func TestLoadProjectFooter(t *testing.T) {
 // with its range (contract R-3).
 func TestLoadOutside(t *testing.T) {
 	t.Parallel()
-	model, diags := loadSample(t, map[string]string{"arch.loko.hcl": "project \"p\" {\n  outside = \"collapsed\"\n}\n" +
+	model, diags := loadSample(t, map[string]string{"arch.ayida.hcl": "project \"p\" {\n  outside = \"collapsed\"\n}\n" +
 		"deployment \"prod\" {\n  outside = \"expanded\"\n}\n"})
 	if diags.HasErrors() {
 		t.Fatalf("diagnostics: %v", diags)

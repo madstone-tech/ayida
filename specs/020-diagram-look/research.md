@@ -4,9 +4,9 @@ Decisions made while planning feature 020, with the evidence behind each. The sp
 throughout was a throwaway patch of `internal/adapters/d2` rendered against
 `examples/microservices` on 2026-10-27; none of its code is kept.
 
-## R1. Icons are drawn by loko after d2 renders, not with d2's `icon:` attribute
+## R1. Icons are drawn by ayida after d2 renders, not with d2's `icon:` attribute
 
-**Decision**: The D2 source carries no `icon:`. After d2 renders the SVG, a loko pass inserts each
+**Decision**: The D2 source carries no `icon:`. After d2 renders the SVG, a ayida pass inserts each
 element's icon into its node group: one `<symbol>` per icon used in the diagram, defined once in a
 `<defs>` block, and one `<use>` per node, placed in the card's top-left corner inside the padding
 d2 already leaves.
@@ -179,7 +179,7 @@ records it.
 
 **Decision**: Copy the 10 icons from `lucide-static` (pinned version, recorded in the notice) into
 `internal/adapters/d2/icons/`, unmodified, with Lucide's `LICENSE` (ISC). At load time each file's
-inner elements become a `<symbol id="loko-icon-<name>" viewBox="0 0 24 24">`, wrapped in a `<g>`
+inner elements become a `<symbol id="ayida-icon-<name>" viewBox="0 0 24 24">`, wrapped in a `<g>`
 with Lucide's own root attributes (`fill="none" stroke="currentColor" stroke-width="2"
 stroke-linecap="round" stroke-linejoin="round"`). The `<use>` sets only `color`, the card's text
 colour. Putting the stroke attributes in the symbol, once per diagram, saves about 95 bytes per
@@ -187,7 +187,7 @@ card against setting them on every `<use>` (found while measuring SC-005).
 
 **Rationale**: FR-004 asks for the upstream files with their notice; embedding keeps the binary
 self-contained. The symbol ids are fixed strings, so output stays byte-identical (FR-015). d2
-prefixes its own ids with a diagram hash; `loko-icon-` cannot collide with them. When two
+prefixes its own ids with a diagram hash; `ayida-icon-` cannot collide with them. When two
 diagrams are inlined into one HTML page (021), identical ids define identical symbols, so a
 duplicate is harmless.
 

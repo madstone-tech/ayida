@@ -1,12 +1,12 @@
 project "order-management" {
-  description  = "A microservices-based order management system with event-driven communication"
-  loko_version = "~> 1.0"
+  description   = "A microservices-based order management system with event-driven communication"
+  ayida_version = "~> 2.0"
 }
 
 # Services are split across files, one per service:
-#   gateway.loko.hcl, users.loko.hcl, orders.loko.hcl, notifications.loko.hcl, platform.loko.hcl,
-#   and deployment.loko.hcl for the production environment.
-# loko merges every *.loko.hcl under the project root into one architecture.
+#   gateway.ayida.hcl, users.ayida.hcl, orders.ayida.hcl, notifications.ayida.hcl, platform.ayida.hcl,
+#   and deployment.ayida.hcl for the production environment.
+# ayida merges every *.ayida.hcl under the project root into one architecture.
 
 person "customer" {
   title       = "Customer"

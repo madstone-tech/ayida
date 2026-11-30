@@ -5,7 +5,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/madstone-tech/loko/internal/core/entities/arch"
+	"github.com/madstone-tech/ayida/v2/internal/core/entities/arch"
 )
 
 // writeTree materialises a map of relative path -> contents under a temp dir.
@@ -24,15 +24,15 @@ func writeTree(t *testing.T, files map[string]string) string {
 	return root
 }
 
-// TestDiscoverMergesNestedDirectories covers FR-001: every *.loko.hcl beneath
+// TestDiscoverMergesNestedDirectories covers FR-001: every *.ayida.hcl beneath
 // the root, at any depth, is discovered and merged into one architecture.
 func TestDiscoverMergesNestedDirectories(t *testing.T) {
 	t.Parallel()
 
 	root := writeTree(t, map[string]string{
-		"arch.loko.hcl":                  "",
-		"systems/payments.loko.hcl":      "",
-		"systems/deep/nested/x.loko.hcl": "",
+		"arch.ayida.hcl":                  "",
+		"systems/payments.ayida.hcl":      "",
+		"systems/deep/nested/x.ayida.hcl": "",
 	})
 
 	got, diags, err := Discover(root)
@@ -44,9 +44,9 @@ func TestDiscoverMergesNestedDirectories(t *testing.T) {
 	}
 
 	want := []string{
-		"arch.loko.hcl",
-		"systems/deep/nested/x.loko.hcl",
-		"systems/payments.loko.hcl",
+		"arch.ayida.hcl",
+		"systems/deep/nested/x.ayida.hcl",
+		"systems/payments.ayida.hcl",
 	}
 	assertPaths(t, got, want)
 }
@@ -56,20 +56,20 @@ func TestDiscoverIgnoresOtherFiles(t *testing.T) {
 	t.Parallel()
 
 	root := writeTree(t, map[string]string{
-		"arch.loko.hcl":      "",
-		"docs/payments.md":   "# prose",
-		"main.tf":            "",
-		"notes.hcl":          "", // .hcl but not *.loko.hcl
-		"loko.hcl":           "", // no leading name segment
-		"dist/out.d2":        "",
-		".hidden/x.loko.hcl": "",
+		"arch.ayida.hcl":      "",
+		"docs/payments.md":    "# prose",
+		"main.tf":             "",
+		"notes.hcl":           "", // .hcl but not *.ayida.hcl
+		"ayida.hcl":           "", // no leading name segment
+		"dist/out.d2":         "",
+		".hidden/x.ayida.hcl": "",
 	})
 
 	got, _, err := Discover(root)
 	if err != nil {
 		t.Fatalf("Discover: %v", err)
 	}
-	assertPaths(t, got, []string{"arch.loko.hcl"})
+	assertPaths(t, got, []string{"arch.ayida.hcl"})
 }
 
 // TestDiscoverSkipsGeneratedAndVCSDirs keeps a generated dist/ or a .git/
@@ -78,18 +78,18 @@ func TestDiscoverSkipsGeneratedAndVCSDirs(t *testing.T) {
 	t.Parallel()
 
 	root := writeTree(t, map[string]string{
-		"arch.loko.hcl":              "",
-		"dist/generated.loko.hcl":    "",
-		".git/hooks/sneaky.loko.hcl": "",
-		"vendor/dep/v.loko.hcl":      "",
-		"node_modules/n.loko.hcl":    "",
+		"arch.ayida.hcl":              "",
+		"dist/generated.ayida.hcl":    "",
+		".git/hooks/sneaky.ayida.hcl": "",
+		"vendor/dep/v.ayida.hcl":      "",
+		"node_modules/n.ayida.hcl":    "",
 	})
 
 	got, _, err := Discover(root)
 	if err != nil {
 		t.Fatalf("Discover: %v", err)
 	}
-	assertPaths(t, got, []string{"arch.loko.hcl"})
+	assertPaths(t, got, []string{"arch.ayida.hcl"})
 }
 
 // TestDiscoverNoSourceFound covers FR-005: an empty project gets a clear,
@@ -120,11 +120,11 @@ func TestDiscoverIsSorted(t *testing.T) {
 	t.Parallel()
 
 	root := writeTree(t, map[string]string{
-		"zeta.loko.hcl":     "",
-		"alpha.loko.hcl":    "",
-		"m/mid.loko.hcl":    "",
-		"beta.loko.hcl":     "",
-		"a/a/deep.loko.hcl": "",
+		"zeta.ayida.hcl":     "",
+		"alpha.ayida.hcl":    "",
+		"m/mid.ayida.hcl":    "",
+		"beta.ayida.hcl":     "",
+		"a/a/deep.ayida.hcl": "",
 	})
 
 	got, _, err := Discover(root)

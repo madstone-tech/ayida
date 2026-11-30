@@ -7,9 +7,9 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/madstone-tech/loko/internal/core/entities/arch"
-	"github.com/madstone-tech/loko/internal/core/entities/authoring"
-	"github.com/madstone-tech/loko/internal/core/entities/viewmodel"
+	"github.com/madstone-tech/ayida/v2/internal/core/entities/arch"
+	"github.com/madstone-tech/ayida/v2/internal/core/entities/authoring"
+	"github.com/madstone-tech/ayida/v2/internal/core/entities/viewmodel"
 )
 
 // diagramDir is where every view's diagram is written; a view's name is its
@@ -25,7 +25,7 @@ type ProjectBuildRequest struct {
 	OutDir  string
 	Formats []string
 	Ignore  []string
-	// Strict makes remaining warnings fail the build, as loko build --strict.
+	// Strict makes remaining warnings fail the build, as ayida build --strict.
 	Strict bool
 	// Inline names a view whose diagram is returned in the result.
 	Inline       string

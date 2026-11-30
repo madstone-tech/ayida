@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://loko.dev/schemas/ir/v1.json",
-  "title": "loko compiled architecture (IR)",
-  "description": "The output of `loko export --format json`. Every array is emitted in a defined sorted order; identical source yields byte-identical output (FR-040).",
+  "$id": "https://ayida.dev/schemas/ir/v1.json",
+  "title": "ayida compiled architecture (IR)",
+  "description": "The output of `ayida export --format json`. Every array is emitted in a defined sorted order; identical source yields byte-identical output (FR-040).",
   "type": "object",
   "required": ["schemaVersion", "project", "elements", "relationships", "environments", "views", "ignores"],
   "additionalProperties": false,
@@ -10,7 +10,7 @@
     "schemaVersion": {
       "type": "integer",
       "const": 1,
-      "description": "Shape of this document. Incremented only on an incompatible change, and deliberately independent of the loko release version so that releases which do not change the shape keep producing byte-identical exports (FR-036a). Consumers MUST check this before reading any other field and MUST refuse an unrecognised value (FR-036b)."
+      "description": "Shape of this document. Incremented only on an incompatible change, and deliberately independent of the ayida release version so that releases which do not change the shape keep producing byte-identical exports (FR-036a). Consumers MUST check this before reading any other field and MUST refuse an unrecognised value (FR-036b)."
     },
     "project": {
       "type": "object",
@@ -19,7 +19,7 @@
       "properties": {
         "name": { "type": "string" },
         "description": { "type": "string" },
-        "lokoVersion": { "type": "string", "description": "The raw constraint as authored, e.g. \"~> 1.0\"." }
+        "ayidaVersion": { "type": "string", "description": "The raw constraint as authored, e.g. \"~> 1.0\"." }
       }
     },
     "elements": {

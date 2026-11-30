@@ -6,8 +6,8 @@ import (
 	"strings"
 	"testing"
 
-	vm "github.com/madstone-tech/loko/internal/core/entities/viewmodel"
-	"github.com/madstone-tech/loko/internal/core/usecases"
+	vm "github.com/madstone-tech/ayida/v2/internal/core/entities/viewmodel"
+	"github.com/madstone-tech/ayida/v2/internal/core/usecases"
 )
 
 // sequenceCase is the checkout flow drawn as a sequence diagram: the web
@@ -25,7 +25,7 @@ func sequenceCase() vm.ViewModel {
 	return vm.ViewModel{
 		View: vm.View{ID: "checkout", Kind: vm.KindDeclaredView, Subject: "view.checkout", Style: "sequence",
 			Title: "Checkout", TitleDeclared: true, Direction: "down", Layout: "elk"},
-		Sources: []string{"main.loko.hcl"},
+		Sources: []string{"main.ayida.hcl"},
 		Nodes: []vm.Node{
 			n("container__web", "container", "web", "system__shop", vm.RoleElement),
 			n("external__payments", "external", "payments", "", vm.RoleElement),
@@ -46,8 +46,8 @@ func TestEmitSequence(t *testing.T) {
 	t.Parallel()
 	got := string(Emit(sequenceCase()))
 	for _, want := range []string{
-		"loko-view-title: \"Checkout\" {",
-		"loko-flow: \"\" {\n  shape: sequence_diagram\n",
+		"ayida-view-title: \"Checkout\" {",
+		"ayida-flow: \"\" {\n  shape: sequence_diagram\n",
 		"  \"person__customer\" -> \"container__web\": \"1\\nHTTPS\" {\n    style.stroke: \"#737373\"\n",
 		"  \"container__web\" -> \"external__payments\": \"2. Charge card\\nHTTPS\" {\n",
 		"  \"external__payments\" -> \"container__web\": \"3. Charged\" {\n    style.stroke: \"#737373\"\n    style.font-color: \"#3D3D3D\"\n    style.stroke-dash: 4\n  }\n",

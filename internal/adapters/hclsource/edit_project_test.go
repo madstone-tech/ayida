@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/madstone-tech/loko/internal/core/entities/authoring"
+	"github.com/madstone-tech/ayida/v2/internal/core/entities/authoring"
 )
 
 func addProject(t *testing.T, file string) authoring.Edit {
@@ -27,11 +27,11 @@ func planErr(t *testing.T, root string, e authoring.Edit) *authoring.EditError {
 func TestAddProjectInEmptyRoot(t *testing.T) {
 	t.Parallel()
 	root := t.TempDir()
-	plan, err := NewEditor().Plan(t.Context(), root, []authoring.Edit{addProject(t, "architecture/workspace.loko.hcl")})
+	plan, err := NewEditor().Plan(t.Context(), root, []authoring.Edit{addProject(t, "architecture/workspace.ayida.hcl")})
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(plan.Files) != 1 || plan.Files[0].Path != "architecture/workspace.loko.hcl" {
+	if len(plan.Files) != 1 || plan.Files[0].Path != "architecture/workspace.ayida.hcl" {
 		t.Fatalf("plan %+v", plan.Files)
 	}
 	if got, want := string(plan.Files[0].New), "project \"shop\" {\n  description = \"Online shop\"\n}\n"; got != want {
@@ -41,8 +41,8 @@ func TestAddProjectInEmptyRoot(t *testing.T) {
 
 func TestProjectEditRefusals(t *testing.T) {
 	t.Parallel()
-	root := writeTree(t, map[string]string{"main.loko.hcl": "project \"p\" {}\n"})
-	if ee := planErr(t, root, addProject(t, "other.loko.hcl")); ee.Reason != authoring.ReasonProjectExists || !strings.Contains(ee.Detail, "main.loko.hcl") {
+	root := writeTree(t, map[string]string{"main.ayida.hcl": "project \"p\" {}\n"})
+	if ee := planErr(t, root, addProject(t, "other.ayida.hcl")); ee.Reason != authoring.ReasonProjectExists || !strings.Contains(ee.Detail, "main.ayida.hcl") {
 		t.Errorf("second project: %v", ee)
 	}
 	empty := t.TempDir()
@@ -54,7 +54,7 @@ func TestProjectEditRefusals(t *testing.T) {
 
 func TestUpdateProject(t *testing.T) {
 	t.Parallel()
-	root := writeTree(t, map[string]string{"main.loko.hcl": "project \"p\" {\n  description = \"d\"\n}\n"})
+	root := writeTree(t, map[string]string{"main.ayida.hcl": "project \"p\" {\n  description = \"d\"\n}\n"})
 	e := mustEdit(t, authoring.Edit{Op: authoring.OpUpdate, Target: authoring.TargetProject, Address: "project",
 		Set: []authoring.Attr{set("ignore_warnings", l("missing_docs"))}})
 	plan, err := NewEditor().Plan(t.Context(), root, []authoring.Edit{e})

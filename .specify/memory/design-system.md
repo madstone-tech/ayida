@@ -1,6 +1,6 @@
 # Design System Tokens
 
-This document defines the design system tokens used for generating CSS variables in loko documentation.
+This document defines the design system tokens used for generating CSS variables in ayida documentation.
 
 ## Color Palette
 

@@ -3,10 +3,10 @@ package usecases
 import (
 	"context"
 
-	"github.com/madstone-tech/loko/internal/core/entities/authoring"
+	"github.com/madstone-tech/ayida/v2/internal/core/entities/authoring"
 )
 
-// Format canonicalises the project's source as `loko fmt` does, but as a
+// Format canonicalises the project's source as `ayida fmt` does, but as a
 // plan: previewed as diffs, or written through the editor with the same
 // revision check as any edit, so it cannot overwrite a change another client
 // just made (feature 017, FR-019). It queues with edits on the service.

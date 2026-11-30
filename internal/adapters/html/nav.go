@@ -6,13 +6,13 @@ import (
 	"html/template"
 	"strings"
 
-	vm "github.com/madstone-tech/loko/internal/core/entities/viewmodel"
+	vm "github.com/madstone-tech/ayida/v2/internal/core/entities/viewmodel"
 )
 
 // treeHTML renders a page's pruned Architecture tree (spec FR-001, FR-002).
 // It is built here rather than by a recursive template: the tree is on every
 // page, and template calls per node made large sites slow to rebuild in
-// `loko serve` (feature 021). A theme still replaces it by overriding nav.
+// `ayida serve` (feature 021). A theme still replaces it by overriding nav.
 func treeHTML(root string, nodes []vm.NavNode) template.HTML {
 	var b strings.Builder
 	b.WriteString(`<nav class="tree" aria-label="Architecture"><ul>`)

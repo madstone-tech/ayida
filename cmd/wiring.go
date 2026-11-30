@@ -3,16 +3,16 @@ package cmd
 import (
 	"path/filepath"
 
-	"github.com/madstone-tech/loko/internal/adapters/d2"
-	"github.com/madstone-tech/loko/internal/adapters/encoding"
-	"github.com/madstone-tech/loko/internal/adapters/hclsource"
-	"github.com/madstone-tech/loko/internal/adapters/html"
-	"github.com/madstone-tech/loko/internal/adapters/markdown"
-	"github.com/madstone-tech/loko/internal/adapters/outputdir"
-	"github.com/madstone-tech/loko/internal/adapters/projectfs"
-	"github.com/madstone-tech/loko/internal/core/usecases"
-	"github.com/madstone-tech/loko/internal/mcp"
-	"github.com/madstone-tech/loko/internal/mcp/tools"
+	"github.com/madstone-tech/ayida/v2/internal/adapters/d2"
+	"github.com/madstone-tech/ayida/v2/internal/adapters/encoding"
+	"github.com/madstone-tech/ayida/v2/internal/adapters/hclsource"
+	"github.com/madstone-tech/ayida/v2/internal/adapters/html"
+	"github.com/madstone-tech/ayida/v2/internal/adapters/markdown"
+	"github.com/madstone-tech/ayida/v2/internal/adapters/outputdir"
+	"github.com/madstone-tech/ayida/v2/internal/adapters/projectfs"
+	"github.com/madstone-tech/ayida/v2/internal/core/usecases"
+	"github.com/madstone-tech/ayida/v2/internal/mcp"
+	"github.com/madstone-tech/ayida/v2/internal/mcp/tools"
 )
 
 // newBuildDeps is the composition root for `build` and `serve`: the one
@@ -41,7 +41,7 @@ func newBuildDeps() usecases.BuildDeps {
 func newProseReader() usecases.ProseReader { return projectfs.Prose{} }
 
 // newAuthoringDeps is the composition root for reading and editing source:
-// the MCP tools and `loko query`. The source adapter is both the compiler's
+// the MCP tools and `ayida query`. The source adapter is both the compiler's
 // input and, with overlays, how an edit is compiled before it is written.
 func newAuthoringDeps(root string) usecases.AuthoringDeps {
 	return usecases.AuthoringDeps{

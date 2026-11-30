@@ -9,9 +9,9 @@
 
 ### User Story 1 - LLM receives compact query responses by default (Priority: P1)
 
-An LLM agent connected to loko's MCP server calls a read tool (e.g. `query_architecture`) to understand a project. Without changing how it calls the tool, it receives the answer in a token-efficient notation that conveys the same information in materially fewer tokens, leaving more of its context budget for reasoning.
+An LLM agent connected to ayida's MCP server calls a read tool (e.g. `query_architecture`) to understand a project. Without changing how it calls the tool, it receives the answer in a token-efficient notation that conveys the same information in materially fewer tokens, leaving more of its context budget for reasoning.
 
-**Why this priority**: This is the entire point of the feature — the read tools are the highest-volume, most-repeated calls an LLM makes against loko, and their responses dominate token spend. Shrinking them is the single largest token-efficiency lever in the product, and it delivers value even if nothing else in this feature lands.
+**Why this priority**: This is the entire point of the feature — the read tools are the highest-volume, most-repeated calls an LLM makes against ayida, and their responses dominate token spend. Shrinking them is the single largest token-efficiency lever in the product, and it delivers value even if nothing else in this feature lands.
 
 **Independent Test**: Call each of the seven read tools against the canonical test project with no `format` argument; confirm every response is returned in TOON and that the information content (every element, relationship, count, and field present in the JSON form) is preserved.
 

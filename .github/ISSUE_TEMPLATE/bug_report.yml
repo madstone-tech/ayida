@@ -23,8 +23,8 @@ body:
       label: Steps to Reproduce
       description: Steps to reproduce the behavior.
       placeholder: |
-        1. Run `loko init myproject`
-        2. Run `loko new system Foo`
+        1. Run `ayida init myproject`
+        2. Run `ayida new system Foo`
         3. See error...
     validations:
       required: true
@@ -48,8 +48,8 @@ body:
   - type: input
     id: version
     attributes:
-      label: loko Version
-      description: Output of `loko --version`
+      label: ayida Version
+      description: Output of `ayida --version`
       placeholder: "v0.1.0"
     validations:
       required: true

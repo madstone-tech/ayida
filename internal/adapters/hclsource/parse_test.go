@@ -5,7 +5,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/madstone-tech/loko/internal/core/entities/arch"
+	"github.com/madstone-tech/ayida/v2/internal/core/entities/arch"
 )
 
 // TestParseSyntaxErrorIsDistinct covers FR-028a: a file that does not parse is
@@ -15,7 +15,7 @@ func TestParseSyntaxErrorIsDistinct(t *testing.T) {
 	t.Parallel()
 
 	root := writeTree(t, map[string]string{
-		"broken.loko.hcl": "system \"oops\" {\n", // unclosed block
+		"broken.ayida.hcl": "system \"oops\" {\n", // unclosed block
 	})
 	files, _, err := Discover(root)
 	if err != nil {
@@ -35,8 +35,8 @@ func TestParseSyntaxErrorIsDistinct(t *testing.T) {
 		if d.Code != arch.CodeSyntaxError {
 			t.Errorf("code = %q, want %q", d.Code, arch.CodeSyntaxError)
 		}
-		if d.Range.File != "broken.loko.hcl" {
-			t.Errorf("range file = %q, want project-relative %q", d.Range.File, "broken.loko.hcl")
+		if d.Range.File != "broken.ayida.hcl" {
+			t.Errorf("range file = %q, want project-relative %q", d.Range.File, "broken.ayida.hcl")
 		}
 		if d.Range.StartLine < 1 {
 			t.Errorf("diagnostic has no line number: %+v", d)
@@ -51,9 +51,9 @@ func TestParseContinuesPastBadFile(t *testing.T) {
 	t.Parallel()
 
 	root := writeTree(t, map[string]string{
-		"a_broken.loko.hcl": "system \"oops\" {\n",
-		"b_good.loko.hcl":   "system \"payments\" {\n  description = \"fine\"\n}\n",
-		"c_broken.loko.hcl": "container \"x\" {{\n",
+		"a_broken.ayida.hcl": "system \"oops\" {\n",
+		"b_good.ayida.hcl":   "system \"payments\" {\n  description = \"fine\"\n}\n",
+		"c_broken.ayida.hcl": "container \"x\" {{\n",
 	})
 	files, _, err := Discover(root)
 	if err != nil {
@@ -63,15 +63,15 @@ func TestParseContinuesPastBadFile(t *testing.T) {
 	p := newParser(root)
 	parsed, diags := p.parseAll(files)
 
-	if len(parsed) != 1 || parsed[0].rel != "b_good.loko.hcl" {
-		t.Fatalf("got %d parsed files, want only b_good.loko.hcl", len(parsed))
+	if len(parsed) != 1 || parsed[0].rel != "b_good.ayida.hcl" {
+		t.Fatalf("got %d parsed files, want only b_good.ayida.hcl", len(parsed))
 	}
 
 	seen := map[string]bool{}
 	for _, d := range diags {
 		seen[d.Range.File] = true
 	}
-	for _, want := range []string{"a_broken.loko.hcl", "c_broken.loko.hcl"} {
+	for _, want := range []string{"a_broken.ayida.hcl", "c_broken.ayida.hcl"} {
 		if !seen[want] {
 			t.Errorf("no diagnostic for %s; a bad file must not mask its siblings", want)
 		}
@@ -84,7 +84,7 @@ func TestParseRangesAreProjectRelative(t *testing.T) {
 	t.Parallel()
 
 	root := writeTree(t, map[string]string{
-		"nested/dir/x.loko.hcl": "system \"a\" {\n  bad =\n}\n",
+		"nested/dir/x.ayida.hcl": "system \"a\" {\n  bad =\n}\n",
 	})
 	files, _, err := Discover(root)
 	if err != nil {
@@ -99,7 +99,7 @@ func TestParseRangesAreProjectRelative(t *testing.T) {
 		if filepath.IsAbs(d.Range.File) {
 			t.Errorf("range file %q is absolute", d.Range.File)
 		}
-		if got, want := d.Range.File, "nested/dir/x.loko.hcl"; got != want {
+		if got, want := d.Range.File, "nested/dir/x.ayida.hcl"; got != want {
 			t.Errorf("range file = %q, want %q (forward slashes on every platform)", got, want)
 		}
 	}
@@ -112,13 +112,13 @@ func TestParseUnreadableFile(t *testing.T) {
 	t.Parallel()
 
 	root := writeTree(t, map[string]string{
-		"locked.loko.hcl": "system \"a\" {}\n",
-		"open.loko.hcl":   "system \"b\" {}\n",
+		"locked.ayida.hcl": "system \"a\" {}\n",
+		"open.ayida.hcl":   "system \"b\" {}\n",
 	})
-	if err := os.Chmod(filepath.Join(root, "locked.loko.hcl"), 0o000); err != nil {
+	if err := os.Chmod(filepath.Join(root, "locked.ayida.hcl"), 0o000); err != nil {
 		t.Fatalf("chmod: %v", err)
 	}
-	t.Cleanup(func() { _ = os.Chmod(filepath.Join(root, "locked.loko.hcl"), 0o644) })
+	t.Cleanup(func() { _ = os.Chmod(filepath.Join(root, "locked.ayida.hcl"), 0o644) })
 
 	files, _, err := Discover(root)
 	if err != nil {
@@ -126,8 +126,8 @@ func TestParseUnreadableFile(t *testing.T) {
 	}
 	parsed, diags := newParser(root).parseAll(files)
 
-	if len(parsed) != 1 || parsed[0].rel != "open.loko.hcl" {
-		t.Errorf("got %d parsed files, want only open.loko.hcl", len(parsed))
+	if len(parsed) != 1 || parsed[0].rel != "open.ayida.hcl" {
+		t.Errorf("got %d parsed files, want only open.ayida.hcl", len(parsed))
 	}
 	if !diags.HasErrors() {
 		t.Error("unreadable file produced no diagnostic")

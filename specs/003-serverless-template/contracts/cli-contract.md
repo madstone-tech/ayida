@@ -5,7 +5,7 @@
 
 ## Modified Commands
 
-### `loko new system <name> [-template <template-name>]`
+### `ayida new system <name> [-template <template-name>]`
 
 | Parameter | Type | Default | Description |
 |-----------|------|---------|-------------|
@@ -16,11 +16,11 @@
 - If template directory not found: error with list of available templates
 - Template affects both `.md` and `.d2` content generation
 
-### `loko new container <name> -parent <system> [-template <template-name>]`
+### `ayida new container <name> -parent <system> [-template <template-name>]`
 
 Same `-template` flag as above.
 
-### `loko new component <name> -parent <container> [-template <template-name>]`
+### `ayida new component <name> -parent <container> [-template <template-name>]`
 
 Same `-template` flag as above.
 
@@ -28,9 +28,9 @@ Same `-template` flag as above.
 
 | Variable | Purpose | Priority |
 |----------|---------|----------|
-| `LOKO_TEMPLATE_DIR` | Override template search path entirely | Highest (overrides flag) |
+| `AYIDA_TEMPLATE_DIR` | Override template search path entirely | Highest (overrides flag) |
 
-## Configuration (`loko.toml`)
+## Configuration (`ayida.toml`)
 
 ```toml
 # Optional: set project-wide default template
@@ -49,4 +49,4 @@ template = "serverless"  # or "standard-3layer" (default)
 
 - All commands work identically without `-template` flag (default: `standard-3layer`)
 - Existing projects are unaffected
-- `LOKO_TEMPLATE_DIR` continues to work as before
+- `AYIDA_TEMPLATE_DIR` continues to work as before

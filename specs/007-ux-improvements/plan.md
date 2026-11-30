@@ -5,7 +5,7 @@
 
 ## Summary
 
-Implement critical UX improvements discovered during real-world usage of loko v0.2.0:
+Implement critical UX improvements discovered during real-world usage of ayida v0.2.0:
 
 1. **Functional Relationship Subsystem**: Parse relationships from frontmatter and D2 files into the architecture graph to make 4 MCP tools (`find_relationships`, `query_dependencies`, `query_related_components`, `analyze_coupling`) functional.
 
@@ -146,7 +146,7 @@ specs/007-ux-improvements/
 ### Source Code (repository root)
 
 ```text
-# loko follows Single Project structure (CLI tool with embedded servers)
+# ayida follows Single Project structure (CLI tool with embedded servers)
 
 internal/
 ├── core/                           # ZERO external dependencies
@@ -223,7 +223,7 @@ docs/guides/
 └── data-model.md                   # NEW - Source of truth hierarchy
 ```
 
-**Structure Decision**: Single project structure maintained. loko is a CLI tool with embedded MCP/API servers. New D2 parsing adapter fits within `internal/adapters/d2/`, template selection in `internal/core/entities/`, following existing patterns.
+**Structure Decision**: Single project structure maintained. ayida is a CLI tool with embedded MCP/API servers. New D2 parsing adapter fits within `internal/adapters/d2/`, template selection in `internal/core/entities/`, following existing patterns.
 
 ---
 
@@ -337,8 +337,8 @@ No violations - table not needed. All gates pass.
 - **Feature Spec**: `specs/007-ux-improvements/spec.md`
 - **Constitution**: `.specify/memory/constitution.md` v1.0.0
 - **Feedback Sources**:
-  - `test/loko-mcp-feedback.md` - Real-world MCP usage
-  - `test/loko-product-feedback.md` - Real-world product feedback
+  - `test/ayida-mcp-feedback.md` - Real-world MCP usage
+  - `test/ayida-product-feedback.md` - Real-world product feedback
 - **Related Features**:
   - `specs/006-phase-1-completion/` - MVP Phase 1 (completed)
 - **External Dependencies**:

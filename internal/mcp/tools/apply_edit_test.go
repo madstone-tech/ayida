@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/madstone-tech/loko/internal/adapters/encoding"
+	"github.com/madstone-tech/ayida/v2/internal/adapters/encoding"
 )
 
 // readRevision returns the revision from a validate call.
@@ -30,7 +30,7 @@ func TestApplyEditTool(t *testing.T) {
 	svc, enc := newService(root), encoding.NewEncoder()
 	apply, validate := NewApplyEditTool(svc, enc), NewValidateTool(svc, enc)
 	rev := readRevision(t, validate)
-	mainBefore, _ := os.ReadFile(filepath.Join(root, "main.loko.hcl"))
+	mainBefore, _ := os.ReadFile(filepath.Join(root, "main.ayida.hcl"))
 
 	preview := callJSON(t, apply, map[string]any{"base_revision": rev, "preview": true, "edits": []any{
 		edit("add", "element", "container.cache", "set", map[string]any{"system": "system.shop", "technology": "Redis"}),
@@ -40,7 +40,7 @@ func TestApplyEditTool(t *testing.T) {
 		!strings.Contains(files[0].(map[string]any)["diff"].(string), "+container \"cache\" {") {
 		t.Fatalf("preview: %v", preview)
 	}
-	if now, _ := os.ReadFile(filepath.Join(root, "main.loko.hcl")); string(now) != string(mainBefore) {
+	if now, _ := os.ReadFile(filepath.Join(root, "main.ayida.hcl")); string(now) != string(mainBefore) {
 		t.Fatal("preview wrote to disk")
 	}
 
@@ -70,7 +70,7 @@ func TestApplyEditTool(t *testing.T) {
 	if done["ok"] != true || done["revision"] == rev {
 		t.Fatalf("apply: %v", done)
 	}
-	if now, _ := os.ReadFile(filepath.Join(root, "main.loko.hcl")); !strings.Contains(string(now), "target = container.cache") {
+	if now, _ := os.ReadFile(filepath.Join(root, "main.ayida.hcl")); !strings.Contains(string(now), "target = container.cache") {
 		t.Error("the edit was not written")
 	}
 	if v := callJSON(t, validate, map[string]any{}); v["ok"] != true {

@@ -5,24 +5,24 @@ From an empty directory to a rendered, queryable architecture in five minutes.
 ## Installation
 
 ```bash
-brew install --cask madstone-tech/tap/loko          # macOS and Linux
-go install github.com/madstone-tech/loko@latest     # needs Go 1.27 or later
-loko --version
+brew install --cask madstone-tech/tap/ayida          # macOS and Linux
+go install github.com/madstone-tech/ayida/v2@latest     # needs Go 1.27 or later
+ayida --version
 ```
 
 Or run the image without installing anything:
 
 ```bash
-docker run --rm -v "$PWD:/workspace" ghcr.io/madstone-tech/loko:latest validate
+docker run --rm -v "$PWD:/workspace" ghcr.io/madstone-tech/ayida:latest validate
 ```
 
-Nothing else is needed: diagrams render inside loko, so there is no `d2` to install.
+Nothing else is needed: diagrams render inside ayida, so there is no `d2` to install.
 
 ## Create Your First Project
 
 ### 1. Describe the architecture
 
-Create a directory and an `arch.loko.hcl` file in it:
+Create a directory and an `arch.ayida.hcl` file in it:
 
 ```hcl
 project "payments" {
@@ -61,13 +61,13 @@ component "handler" {
 }
 ```
 
-Every `*.loko.hcl` file beneath the directory is part of the architecture. The full grammar is in
+Every `*.ayida.hcl` file beneath the directory is part of the architecture. The full grammar is in
 [the language reference](language.md).
 
 ### 2. Check it
 
 ```bash
-loko validate
+ayida validate
 ```
 
 Every problem is reported in one run with file, line and column.
@@ -75,33 +75,33 @@ Every problem is reported in one run with file, line and column.
 ### 3. Format it
 
 ```bash
-loko fmt
+ayida fmt
 ```
 
 ### 4. Ask it questions
 
 ```bash
-loko query dependents container.db             # what breaks if the database is down
-loko query path person.customer container.db   # how a request reaches it
-loko query orphans                             # elements with no relationships
+ayida query dependents container.db             # what breaks if the database is down
+ayida query path person.customer container.db   # how a request reaches it
+ayida query orphans                             # elements with no relationships
 ```
 
-`loko export --format json` (or `toon`) writes the whole compiled architecture.
+`ayida export --format json` (or `toon`) writes the whole compiled architecture.
 
 ### 5. Build documentation
 
 ```bash
 # Diagrams (D2 and SVG), markdown and a site, into ./dist — no configuration
-loko build
+ayida build
 
 # Only the site (SVG is added because the site embeds it)
-loko build --format html
+ayida build --format html
 
 # Build into another directory
-loko build --out public
+ayida build --out public
 ```
 
-No separate `d2` installation is needed: diagrams render inside loko.
+No separate `d2` installation is needed: diagrams render inside ayida.
 
 To make diagrams read like hand-drawn ones, give elements a `title`, give data stores and queues a
 `shape`, and mark event flows `kind = "async"`:
@@ -122,14 +122,14 @@ See [rendering attributes](language.md#logical-elements) in the language referen
 
 ```bash
 # Build in memory, serve on loopback, reload the browser on every save
-loko serve
+ayida serve
 
 # Open http://127.0.0.1:8080 in your browser
 ```
 
 ## Output
 
-`loko build` writes:
+`ayida build` writes:
 
 ```
 dist/
@@ -140,28 +140,28 @@ dist/
 ├── diagrams/<view>.d2
 ├── diagrams/<view>.svg
 └── md/                     # the same content as markdown
-.dist.loko/
-└── manifest                # the files loko owns; only these are ever pruned
+.dist.ayida/
+└── manifest                # the files ayida owns; only these are ever pruned
 ```
 
 `dist/` holds generated files only, so you can publish it as it is. The manifest stays in
-`.dist.loko/` beside it. Add `.dist.loko/` to `.gitignore` when you do not commit `dist/`.
+`.dist.ayida/` beside it. Add `.dist.ayida/` to `.gitignore` when you do not commit `dist/`.
 
 Every file opens with a notice naming the source it came from. Rebuilding an unchanged
 architecture changes nothing, so `dist/` can be committed.
 
 ## Watch Mode
 
-`loko serve` watches for you: it rebuilds whenever an architecture file, a prose file it references,
+`ayida serve` watches for you: it rebuilds whenever an architecture file, a prose file it references,
 or a theme override changes, and shows compile errors in the browser until you fix them. There is
-no separate `loko watch`.
+no separate `ayida watch`.
 
 ## Validation
 
 Check your architecture for issues:
 
 ```bash
-loko validate
+ayida validate
 ```
 
 It reports unresolved references, wrong parents, containment cycles and unknown blocks as errors,
@@ -170,11 +170,11 @@ warnings. Add `--strict` to make warnings fail, missing prose included.
 
 ## Using with Claude (MCP)
 
-loko includes an MCP server, so an assistant can describe, query and edit the architecture:
+ayida includes an MCP server, so an assistant can describe, query and edit the architecture:
 
 ```bash
-# Register loko with Claude Code
-claude mcp add loko -- loko mcp --project /path/to/your/architecture
+# Register ayida with Claude Code
+claude mcp add ayida -- ayida mcp --project /path/to/your/architecture
 ```
 
 See the [MCP Integration Guide](mcp-integration.md) for setup instructions.
@@ -189,24 +189,24 @@ See the [MCP Integration Guide](mcp-integration.md) for setup instructions.
 
 | Command | Description |
 |---------|-------------|
-| `loko validate` | Compile and report diagnostics |
-| `loko fmt` | Canonical formatting (`--check` for CI) |
-| `loko query` | Dependents, dependencies, paths, orphans, coupling |
-| `loko export` | Compiled architecture as JSON or TOON |
-| `loko build` | Render diagrams, markdown and a site into `dist/` |
-| `loko build --format md` | Markdown only (adds the SVG it embeds) |
-| `loko serve` | Preview server with live reload |
-| `loko mcp` | Start MCP server |
+| `ayida validate` | Compile and report diagnostics |
+| `ayida fmt` | Canonical formatting (`--check` for CI) |
+| `ayida query` | Dependents, dependencies, paths, orphans, coupling |
+| `ayida export` | Compiled architecture as JSON or TOON |
+| `ayida build` | Render diagrams, markdown and a site into `dist/` |
+| `ayida build --format md` | Markdown only (adds the SVG it embeds) |
+| `ayida serve` | Preview server with live reload |
+| `ayida mcp` | Start MCP server |
 
 ## Getting Help
 
 ```bash
 # General help
-loko --help
+ayida --help
 
 # Command-specific help
-loko build --help
-loko serve --help
+ayida build --help
+ayida serve --help
 ```
 
-For issues and feature requests, visit: https://github.com/madstone-tech/loko/issues
+For issues and feature requests, visit: https://github.com/madstone-tech/ayida/issues

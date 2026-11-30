@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	vm "github.com/madstone-tech/loko/internal/core/entities/viewmodel"
+	vm "github.com/madstone-tech/ayida/v2/internal/core/entities/viewmodel"
 )
 
 // titled gives container.api a title everywhere it appears, and tags one of

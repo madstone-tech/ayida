@@ -4,7 +4,7 @@ import (
 	"os"
 	"testing"
 
-	"github.com/madstone-tech/loko/internal/core/entities/arch"
+	"github.com/madstone-tech/ayida/v2/internal/core/entities/arch"
 )
 
 // TestResolveDocs covers each row of the docs resolution rule (feature 018,
@@ -30,21 +30,21 @@ func TestResolveDocs(t *testing.T) {
 		via              arch.DocsVia
 		cands            [2]string
 	}{
-		{"file", "architecture/a.loko.hcl", "docs/near.md", "architecture/docs/near.md", arch.DocsFile,
+		{"file", "architecture/a.ayida.hcl", "docs/near.md", "architecture/docs/near.md", arch.DocsFile,
 			[2]string{"architecture/docs/near.md", "docs/near.md"}},
-		{"root", "architecture/a.loko.hcl", "architecture/docs/rooted.md", "architecture/docs/rooted.md", arch.DocsRoot,
+		{"root", "architecture/a.ayida.hcl", "architecture/docs/rooted.md", "architecture/docs/rooted.md", arch.DocsRoot,
 			[2]string{"architecture/architecture/docs/rooted.md", "architecture/docs/rooted.md"}},
-		{"both", "architecture/a.loko.hcl", "docs/both.md", "architecture/docs/both.md", arch.DocsBoth,
+		{"both", "architecture/a.ayida.hcl", "docs/both.md", "architecture/docs/both.md", arch.DocsBoth,
 			[2]string{"architecture/docs/both.md", "docs/both.md"}},
-		{"missing", "architecture/a.loko.hcl", "docs/none.md", "", arch.DocsMissing,
+		{"missing", "architecture/a.ayida.hcl", "docs/none.md", "", arch.DocsMissing,
 			[2]string{"architecture/docs/none.md", "docs/none.md"}},
-		{"leaves the root", "a.loko.hcl", "../outside.md", "", arch.DocsMissing,
+		{"leaves the root", "a.ayida.hcl", "../outside.md", "", arch.DocsMissing,
 			[2]string{"../outside.md", "../outside.md"}},
-		{"parent within the root", "architecture/a.loko.hcl", "../top.md", "top.md", arch.DocsFile,
+		{"parent within the root", "architecture/a.ayida.hcl", "../top.md", "top.md", arch.DocsFile,
 			[2]string{"top.md", "../top.md"}},
-		{"declared at the root", "main.loko.hcl", "architecture/docs/near.md", "architecture/docs/near.md", arch.DocsFile,
+		{"declared at the root", "main.ayida.hcl", "architecture/docs/near.md", "architecture/docs/near.md", arch.DocsFile,
 			[2]string{"architecture/docs/near.md", "architecture/docs/near.md"}},
-		{"declared at the root, as written", "main.loko.hcl", "./top.md", "./top.md", arch.DocsFile,
+		{"declared at the root, as written", "main.ayida.hcl", "./top.md", "./top.md", arch.DocsFile,
 			[2]string{"top.md", "top.md"}},
 	}
 	for _, tt := range tests {
@@ -60,9 +60,9 @@ func TestResolveDocs(t *testing.T) {
 func TestLoadResolvesDocs(t *testing.T) {
 	t.Parallel()
 	root := writeTree(t, map[string]string{
-		"main.loko.hcl":              "project \"p\" {}\n",
-		"payments/payments.loko.hcl": "system \"payments\" {\n  docs = \"docs/overview.md\"\n}\n",
-		"payments/docs/overview.md":  "# Payments\n",
+		"main.ayida.hcl":              "project \"p\" {}\n",
+		"payments/payments.ayida.hcl": "system \"payments\" {\n  docs = \"docs/overview.md\"\n}\n",
+		"payments/docs/overview.md":   "# Payments\n",
 	})
 	m, diags, err := New().Load(t.Context(), root)
 	if err != nil || len(diags) != 0 {

@@ -9,15 +9,15 @@ import (
 	"testing"
 	"time"
 
-	"github.com/madstone-tech/loko/internal/core/entities/arch"
-	"github.com/madstone-tech/loko/internal/core/entities/viewmodel"
+	"github.com/madstone-tech/ayida/v2/internal/core/entities/arch"
+	"github.com/madstone-tech/ayida/v2/internal/core/entities/viewmodel"
 )
 
 // smallModel is a valid source model: one system with one container.
 func smallModel() *arch.SourceModel {
 	return &arch.SourceModel{
 		Project: arch.ProjectDecl{Name: "p", Declared: true, Range: at(1)},
-		Files:   []string{"arch.loko.hcl"},
+		Files:   []string{"arch.ayida.hcl"},
 		Elements: []arch.ElementDecl{
 			{Kind: arch.KindSystem, Name: "s", Range: at(2)},
 			{Kind: arch.KindContainer, Name: "c", Range: at(3), Parent: ref("system.s", 4)},
@@ -101,7 +101,7 @@ func TestBuildArtifactsCompileErrorsRenderNothing(t *testing.T) {
 
 func TestBuildArtifactsNothingToDraw(t *testing.T) {
 	t.Parallel()
-	model := &arch.SourceModel{Project: arch.ProjectDecl{Name: "p", Declared: true, Range: at(1)}, Files: []string{"arch.loko.hcl"}}
+	model := &arch.SourceModel{Project: arch.ProjectDecl{Name: "p", Declared: true, Range: at(1)}, Files: []string{"arch.ayida.hcl"}}
 	f := newBuildFixture(model)
 	res, err := BuildArtifacts(context.Background(), f.deps, BuildRequest{Root: ".", Formats: []string{"svg"}})
 	if err != nil {

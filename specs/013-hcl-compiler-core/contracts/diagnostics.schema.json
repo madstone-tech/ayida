@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://loko.dev/schemas/diagnostics/v1.json",
-  "title": "loko diagnostics",
-  "description": "The output of `loko validate --format json` (FR-030a, FR-034a). Exists so that continuous-integration annotation and the later authoring stage never parse human-readable console text, which would break the first time a message is reworded.",
+  "$id": "https://ayida.dev/schemas/diagnostics/v1.json",
+  "title": "ayida diagnostics",
+  "description": "The output of `ayida validate --format json` (FR-030a, FR-034a). Exists so that continuous-integration annotation and the later authoring stage never parse human-readable console text, which would break the first time a message is reworded.",
   "type": "object",
   "required": ["schemaVersion", "diagnostics", "summary"],
   "additionalProperties": false,

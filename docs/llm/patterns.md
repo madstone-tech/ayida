@@ -1,7 +1,7 @@
-# Architecture Patterns in loko
+# Architecture Patterns in ayida
 
-How common architecture patterns look in loko's HCL. Each snippet compiles when placed in a
-project with a `project` block: `loko validate` reports no errors. The snippets omit `docs` and
+How common architecture patterns look in ayida's HCL. Each snippet compiles when placed in a
+project with a `project` block: `ayida validate` reports no errors. The snippets omit `docs` and
 some relationships for brevity, so expect `missing_docs` information lines and `orphan_element`
 warnings. The grammar is in the [language reference](../language.md)
 and the C4 mapping in [c4-model.md](c4-model.md).
@@ -264,7 +264,7 @@ container "analytics" {
 }
 ```
 
-`loko query dependents container.order_events` then lists every publisher and subscriber.
+`ayida query dependents container.order_events` then lists every publisher and subscriber.
 
 ## Data patterns
 
@@ -320,7 +320,7 @@ container "queries" {
 
 ### Saga (orchestrated)
 
-An orchestrator depends on each participant. Put compensation steps in `description`; loko does
+An orchestrator depends on each participant. Put compensation steps in `description`; ayida does
 not model step order.
 
 ```hcl
@@ -439,14 +439,14 @@ view "pci-scope" {
 
 | Question | Command (or MCP `query` kind) |
 |---|---|
-| What breaks if this changes? | `loko query dependents container.orders_db --transitive` |
-| What does this service rely on? | `loko query dependencies system.orders` |
-| How does a request reach this? | `loko query path person.client container.orders_api` |
-| What is unconnected? | `loko query orphans` |
-| Where is coupling concentrated? | `loko query coupling` |
-| Which views does the build make? | `loko query views` |
-| Which containers exist? | `loko query elements --kind container` (MCP `element_kind`) |
-| Which relationships exist, and of which kind? | `loko query relationships` |
+| What breaks if this changes? | `ayida query dependents container.orders_db --transitive` |
+| What does this service rely on? | `ayida query dependencies system.orders` |
+| How does a request reach this? | `ayida query path person.client container.orders_api` |
+| What is unconnected? | `ayida query orphans` |
+| Where is coupling concentrated? | `ayida query coupling` |
+| Which views does the build make? | `ayida query views` |
+| Which containers exist? | `ayida query elements --kind container` (MCP `element_kind`) |
+| Which relationships exist, and of which kind? | `ayida query relationships` |
 
 Signs of trouble:
 

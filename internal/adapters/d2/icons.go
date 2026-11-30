@@ -5,7 +5,7 @@ import (
 	"strings"
 	"sync"
 
-	vm "github.com/madstone-tech/loko/internal/core/entities/viewmodel"
+	vm "github.com/madstone-tech/ayida/v2/internal/core/entities/viewmodel"
 )
 
 // The icons are Lucide's, copied unmodified from lucide-static v1.62.0
@@ -42,7 +42,7 @@ var iconSymbols = sync.OnceValue(func() map[string]string {
 			panic(err)
 		}
 		name := strings.TrimSuffix(e.Name(), ".svg")
-		out[name] = `<symbol id="loko-icon-` + name + `" viewBox="0 0 24 24"><g ` + lucideStroke + `>` +
+		out[name] = `<symbol id="ayida-icon-` + name + `" viewBox="0 0 24 24"><g ` + lucideStroke + `>` +
 			svgInner(string(data)) + `</g></symbol>`
 	}
 	return out

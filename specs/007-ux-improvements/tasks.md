@@ -155,8 +155,8 @@ This document breaks down the implementation of UX improvements into concrete, e
 **Goal**: Auto-select component templates based on technology field with 7 template types
 
 **Independent Test Criteria**:
-- `loko new component --technology "DynamoDB"` creates component with datastore template
-- `loko new component --template datastore` overrides pattern matching
+- `ayida new component --technology "DynamoDB"` creates component with datastore template
+- `ayida new component --template datastore` overrides pattern matching
 - All 7 templates exist and are valid
 
 ### Tests First (TDD)
@@ -181,7 +181,7 @@ This document breaks down the implementation of UX improvements into concrete, e
 
 - [X] T054 [US2.1] Implement TemplateRegistry adapter with GetTemplatePath() and ValidateTemplate() methods in internal/adapters/ason/template_registry.go
 - [X] T055 [US2.1] Enhance CreateComponent use case to call SelectTemplate() and inject TemplateRegistry in internal/core/usecases/create_component.go
-- [X] T056 [US2.1] Add --template flag to `loko new component` command for override in cmd/new.go
+- [X] T056 [US2.1] Add --template flag to `ayida new component` command for override in cmd/new.go
 - [X] T057 [US2.1] Wire TemplateRegistry to CreateComponent use case in main.go
 
 ### Verification
@@ -197,7 +197,7 @@ This document breaks down the implementation of UX improvements into concrete, e
 **Goal**: Render D2 diagram preview during component creation
 
 **Independent Test Criteria**:
-- `loko new component --preview` displays rendered D2 diagram
+- `ayida new component --preview` displays rendered D2 diagram
 - MCP create_component tool returns diagram preview in response
 
 ### Tests First (TDD)
@@ -209,7 +209,7 @@ This document breaks down the implementation of UX improvements into concrete, e
 
 - [ ] T063 [P] [US2.2] Create RenderDiagramPreview use case (calls d2 CLI with --sketch flag) in internal/core/usecases/render_diagram_preview.go
 - [ ] T064 [US2.2] Implement ASCII preview renderer in internal/adapters/d2/preview_renderer.go
-- [ ] T065 [US2.2] Add --preview flag to `loko new component` command in cmd/new.go
+- [ ] T065 [US2.2] Add --preview flag to `ayida new component` command in cmd/new.go
 - [ ] T066 [US2.2] Enhance MCP create_component tool to call RenderDiagramPreview and include in response in internal/mcp/tools/create_component.go
 
 ### Verification
@@ -223,7 +223,7 @@ This document breaks down the implementation of UX improvements into concrete, e
 **Goal**: Auto-populate component/container tables in documentation
 
 **Independent Test Criteria**:
-- `loko build_docs` regenerates component tables in container.md
+- `ayida build_docs` regenerates component tables in container.md
 - Tables include Name, Technology, Description from frontmatter
 - Manual "Notes" section preserved
 
@@ -252,7 +252,7 @@ This document breaks down the implementation of UX improvements into concrete, e
 **Goal**: Detect inconsistencies between D2 and frontmatter with severity levels
 
 **Independent Test Criteria**:
-- `loko validate --check-drift` reports description mismatches (WARNING)
+- `ayida validate --check-drift` reports description mismatches (WARNING)
 - Reports missing components in D2 (ERROR)
 - Reports orphaned relationships in frontmatter (ERROR)
 - Exit code 1 for errors, 0 for warnings only
@@ -269,7 +269,7 @@ This document breaks down the implementation of UX improvements into concrete, e
 - [ ] T081 [US3.2] Implement description mismatch detection (compare D2 tooltip to frontmatter description) in internal/core/usecases/detect_drift.go
 - [ ] T082 [US3.2] Implement missing component detection (D2 references non-existent component) in internal/core/usecases/detect_drift.go
 - [ ] T083 [US3.2] Implement orphaned relationship detection (frontmatter relationship to deleted component) in internal/core/usecases/detect_drift.go
-- [ ] T084 [US3.2] Add --check-drift flag to `loko validate` command in cmd/validate.go
+- [ ] T084 [US3.2] Add --check-drift flag to `ayida validate` command in cmd/validate.go
 - [ ] T085 [US3.2] Format drift warnings in validation output (human-readable + JSON support) in cmd/validate.go
 - [ ] T086 [US3.2] Wire DetectDrift use case to validate command in cmd/validate.go
 

@@ -1,10 +1,10 @@
-/* Example Co. branding for loko (feature 023 theming API).
+/* Example Co. branding for ayida (feature 023 theming API).
    Loaded after style.css. It resets the built-in tokens to a forest-green
    and amber palette on warm paper.
 
    Light mode: warm paper backgrounds, forest-green links, amber accents.
    Dark mode: deep green backgrounds (#121A15, #1B2620) with amber links.
-   Diagrams keep loko's light paper: SVG colours are fixed by the d2 backend
+   Diagrams keep ayida's light paper: SVG colours are fixed by the d2 backend
    and cannot be themed through templates/.
    Text contrast passes WCAG AA in both modes. The lowest pair is muted
    text #66736A on #FFFFFF at 4.97:1.

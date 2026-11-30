@@ -3,7 +3,7 @@ package usecases
 import (
 	"sync"
 
-	"github.com/madstone-tech/loko/internal/core/entities/authoring"
+	"github.com/madstone-tech/ayida/v2/internal/core/entities/authoring"
 )
 
 // revisionsKept bounds the memory: a token older than this many reads is

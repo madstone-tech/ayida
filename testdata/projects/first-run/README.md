@@ -3,7 +3,7 @@
 The shape of the model in [the first-run report](../../../specs/017-mcp-validation-ergonomics/first-run-report.md):
 one system with 12 containers, 3 people, 7 third-party systems declared as `system` (as the
 reporter did), 8 deployment instances with no binding, and 22 relationships, split across
-`architecture/*.loko.hcl`.
+`architecture/*.ayida.hcl`.
 
 Feature 017 measures SC-002 to SC-004 against it. `../first-run-remodelled` is the same model with
 the third-party systems as `external` and the unbuilt instances marked `planned = true`.

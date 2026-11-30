@@ -1,1 +1,1 @@
-No *.loko.hcl anywhere under this root.
+No *.ayida.hcl anywhere under this root.

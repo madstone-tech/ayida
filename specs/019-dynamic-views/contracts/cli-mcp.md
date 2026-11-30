@@ -29,7 +29,7 @@ Each view in `views` gains `style` (when set) and `steps`:
 ]}
 ```
 
-## `query` and `loko query`
+## `query` and `ayida query`
 
 New kind `flows`: `query kind=flows address=container.fetcher` lists the dynamic views and steps
 the element takes part in, directly or through a contained element, sorted by view and number.

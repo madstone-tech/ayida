@@ -1,6 +1,6 @@
 package usecases
 
-import "github.com/madstone-tech/loko/internal/core/entities/arch"
+import "github.com/madstone-tech/ayida/v2/internal/core/entities/arch"
 
 // buildSteps compiles a dynamic view's steps in declaration order, numbered
 // from 1: order is a flow's meaning, so steps are not sorted by address

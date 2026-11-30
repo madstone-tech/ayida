@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/madstone-tech/loko/internal/core/usecases"
+	"github.com/madstone-tech/ayida/v2/internal/core/usecases"
 )
 
 // TestBuildTheme is US7 end to end: an override from a directory outside the
@@ -160,7 +160,7 @@ func TestBuildThemeAssets(t *testing.T) {
 	}
 
 	invalid := map[string]string{"templates/assets/link.svg": "link"}
-	if err := os.Symlink(filepath.Join(root, "main.loko.hcl"), filepath.Join(root, "templates", "assets", "link.svg")); err != nil {
+	if err := os.Symlink(filepath.Join(root, "main.ayida.hcl"), filepath.Join(root, "templates", "assets", "link.svg")); err != nil {
 		t.Fatal(err)
 	}
 	if caseSensitive(t, root) {

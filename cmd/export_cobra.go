@@ -6,7 +6,7 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/madstone-tech/loko/internal/core/usecases"
+	"github.com/madstone-tech/ayida/v2/internal/core/usecases"
 )
 
 var (
@@ -27,9 +27,9 @@ Nothing is written when compilation reports errors: an existing --out file is
 left untouched rather than replaced with a partial export.
 
 The artefact goes to stdout and diagnostics to stderr, so this works unfiltered:
-  loko export --format json | conftest test -`,
+  ayida export --format json | conftest test -`,
 	GroupID:       "building",
-	Example:       "  loko export\n  loko export --format toon\n  loko export --out dist/ir.json",
+	Example:       "  ayida export\n  ayida export --format toon\n  ayida export --out dist/ir.json",
 	SilenceUsage:  true,
 	SilenceErrors: true,
 	RunE:          runExport,

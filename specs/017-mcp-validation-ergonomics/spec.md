@@ -6,7 +6,7 @@
 
 **Status**: Draft
 
-**Input**: A first modelling session through `loko mcp` (loko 1.0.1) by an AI coding assistant,
+**Input**: A first modelling session through `ayida mcp` (ayida 1.0.1) by an AI coding assistant,
 reported in [first-run-report.md](first-run-report.md). The model compiled, but getting there cost
 far more turns than it should have:
 
@@ -43,7 +43,7 @@ in 1.0.2. Report items #4, #6, #7 and #10 are deferred to feature 018, and #5 (d
 
 ### User Story 1 - Learn the language from the server (Priority: P1)
 
-An assistant connects to `loko mcp` for the first time. Before writing anything, it asks the server
+An assistant connects to `ayida mcp` for the first time. Before writing anything, it asks the server
 what the language contains: which blocks exist and how they nest, which attributes each one takes
 and which values they allow, how `apply_edit` addresses are written, and how `docs` paths resolve.
 It then writes a correct model without a single refused edit caused by a wrong guess about the
@@ -118,7 +118,7 @@ An assistant that has no shell access edits a model through MCP, then renders it
 diagram, and formats the source, all through MCP tools.
 
 **Why this priority**: today such a client can change the model but never see the result. Clients
-with a shell can already run `loko build` and `loko fmt`, so this matters less than Stories 1 and 2.
+with a shell can already run `ayida build` and `ayida fmt`, so this matters less than Stories 1 and 2.
 
 **Independent Test**: through MCP alone, build a fixture project and format a deliberately
 misformatted file; compare the written output and formatted source with what the CLI produces.
@@ -126,18 +126,18 @@ misformatted file; compare the written output and formatted source with what the
 **Acceptance Scenarios**:
 
 1. **Given** a valid model, **When** a client calls the build tool with formats and an output
-   directory, **Then** the same files `loko build` would write are written, and the response lists
+   directory, **Then** the same files `ayida build` would write are written, and the response lists
    their paths.
 2. **Given** a client asks for one view inline, **When** the build tool returns, **Then** the
    response includes that view's diagram source or image, so the client can inspect it without
    reading files.
 3. **Given** a model with errors, **When** the build tool is called, **Then** nothing is written
-   and the diagnostics are returned, as `loko build` does.
+   and the diagnostics are returned, as `ayida build` does.
 4. **Given** an output directory outside the project, **When** the build tool is called, **Then**
    the call is refused and nothing is written.
 5. **Given** a misformatted source file, **When** the format tool is called in preview mode,
    **Then** it returns the change as a diff and writes nothing; **When** it is called to apply,
-   **Then** the file is rewritten exactly as `loko fmt` would rewrite it.
+   **Then** the file is rewritten exactly as `ayida fmt` would rewrite it.
 
 ---
 
@@ -173,7 +173,7 @@ then add a person and a system; validate reports no errors.
 
 - The language tool is called with the name of a block that does not exist: the refusal lists the
   block names that do.
-- Validate is given an ignore code that is not a warning loko emits: it is refused and lists the
+- Validate is given an ignore code that is not a warning ayida emits: it is refused and lists the
   warning codes, so a typo cannot silently ignore nothing.
 - A summary is requested for a model with no diagnostics: it says so in one line.
 - A project-level warning setting names a code that no longer exists (after an upgrade): validate
@@ -200,7 +200,7 @@ then add a person and a system; validate reports no errors.
   refusal messages use, so the three cannot disagree. A test MUST fail when they do.
 - **FR-005**: The server's handshake MUST carry instructions that point clients to the tool before
   their first edit.
-- **FR-006**: The answer MUST be byte-stable for a given loko version, like every other loko output.
+- **FR-006**: The answer MUST be byte-stable for a given ayida version, like every other ayida output.
 
 **Warning ergonomics (Story 2)**
 
@@ -215,31 +215,31 @@ then add a person and a system; validate reports no errors.
   NOT change the exit code.
 - **FR-011**: Validate MUST offer an option to ignore named warning codes. Ignored warnings MUST be
   left out of the output and MUST NOT count towards strict mode. Ignoring an error code, or a code
-  loko does not emit, MUST be refused with the list of warning codes.
-- **FR-012**: The ignore option MUST also apply to `loko build`, so strict builds and strict
+  ayida does not emit, MUST be refused with the list of warning codes.
+- **FR-012**: The ignore option MUST also apply to `ayida build`, so strict builds and strict
   validation agree.
 - **FR-013**: MCP diagnostics MUST, by default, give the file and line of each diagnostic and no
   other position fields. A client MUST be able to ask for full ranges, which are then given exactly
   as in 1.0.2. CLI output is unchanged.
 - **FR-014**: The `project` block MUST accept a list of warning codes to switch off for every run,
-  with the same rules as FR-011, except that a code loko does not emit is reported as a warning
+  with the same rules as FR-011, except that a code ayida does not emit is reported as a warning
   rather than refused (so an upgrade that retires a code does not break the project). Per-run
   ignore options add to the project's list.
 
 **Render and format through MCP (Story 3)**
 
 - **FR-015**: The MCP server MUST offer a build tool that takes output formats, an output directory
-  and an optional view, writes exactly what `loko build` writes for the same inputs, and returns the
+  and an optional view, writes exactly what `ayida build` writes for the same inputs, and returns the
   written paths.
 - **FR-016**: The build tool MUST optionally return one named view's diagram inline, as diagram
   source or as an image.
 - **FR-017**: The build tool MUST refuse an output directory outside the project root and MUST
-  follow the same ownership rules as `loko build` for the output directory (it never removes files
+  follow the same ownership rules as `ayida build` for the output directory (it never removes files
   it did not write).
 - **FR-018**: The build tool MUST write nothing when the model has errors, and return the
   diagnostics.
 - **FR-019**: The MCP server MUST offer a format tool that previews the formatting change as a diff,
-  or applies it, with the same result as `loko fmt`. Applying MUST use the same revision check as
+  or applies it, with the same result as `ayida fmt`. Applying MUST use the same revision check as
   `apply_edit`, so it cannot overwrite a concurrent change.
 
 **Empty-project bootstrap (Story 4)**
@@ -295,11 +295,11 @@ then add a person and a system; validate reports no errors.
 
 ## Assumptions
 
-- The language description covers loko 1.x as shipped plus this feature's planned marker. Attributes
+- The language description covers ayida 1.x as shipped plus this feature's planned marker. Attributes
   added in feature 018 extend it automatically, because it is derived from the language definition
   (FR-004).
-- The build tool writes to the same default output directory as `loko build` when none is given.
-- The image returned inline by the build tool is the same SVG `loko build` writes; no new image
+- The build tool writes to the same default output directory as `ayida build` when none is given.
+- The image returned inline by the build tool is the same SVG `ayida build` writes; no new image
   format is added.
 - The new planned-marker warning follows existing naming (for example `planned_instance_bound`) and
   is a warning, not an error.

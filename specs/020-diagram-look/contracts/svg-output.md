@@ -18,12 +18,12 @@ markdown output, and user CSS (014 FR-018).
 ## New
 
 1. **Icon definitions.** When the diagram has at least one element card, the SVG contains one
-   `<defs>` block holding a `<symbol id="loko-icon-<name>" viewBox="0 0 24 24">` for each icon it
+   `<defs>` block holding a `<symbol id="ayida-icon-<name>" viewBox="0 0 24 24">` for each icon it
    uses, and no others. `<name>` is one of: `user`, `boxes`, `container`, `blocks`, `globe`,
    `database`, `list-ordered`, `megaphone`, `square-function`, `archive`. Each symbol wraps the
    Lucide drawing in a `<g>` with Lucide's stroke attributes and `stroke="currentColor"`.
 2. **One icon per card.** Each element and instance node group contains exactly one
-   `<use class="loko-icon" href="#loko-icon-<name>" …>` positioned 4px inside the card's top-left
+   `<use class="ayida-icon" href="#ayida-icon-<name>" …>` positioned 4px inside the card's top-left
    corner, 16×16, with `color` set to the card's text colour. Boundary and outside node groups
    contain none.
 3. **Label line styles.** In an element card's `<text>`, each `<tspan>` carries an inline `style`
@@ -47,13 +47,13 @@ markdown output, and user CSS (014 FR-018).
 | `g.kind-<kind>` | an element or instance card of that kind |
 | `g.tag-<tag>` | a card carrying that tag |
 | `g.<base64 path>` | one specific node (021 highlights an element this way) |
-| `use.loko-icon` | every card icon |
+| `use.ayida-icon` | every card icon |
 | `g.shape-<shape>` | a card whose element declares that shape |
-| `g[data-loko-address="<address>"]` | the card of one element (added by feature 021, [svg-address.md](../../021-site-redesign/contracts/svg-address.md)) |
+| `g[data-ayida-address="<address>"]` | the card of one element (added by feature 021, [svg-address.md](../../021-site-redesign/contracts/svg-address.md)) |
 
 ## D2 source (`diagrams/<view>.d2`)
 
 - Valid input for the d2 CLI (checked with v0.9.0 during planning).
 - Same cards (rounded, `border-radius: 6`), palette, edge colours, label text and classes (including
-  `shape-<shape>`) as the SVG; no icons and no line styles, which only loko's SVG pass adds (FR-016
+  `shape-<shape>`) as the SVG; no icons and no line styles, which only ayida's SVG pass adds (FR-016
   as amended).

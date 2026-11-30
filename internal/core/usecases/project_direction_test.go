@@ -3,7 +3,7 @@ package usecases
 import (
 	"testing"
 
-	"github.com/madstone-tech/loko/internal/core/entities/arch"
+	"github.com/madstone-tech/ayida/v2/internal/core/entities/arch"
 )
 
 // TestViewDirections is FR-005 / research R5: top-down for container (system-*),

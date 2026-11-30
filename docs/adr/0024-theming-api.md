@@ -15,7 +15,7 @@ six problems (feedback items 7, 8, 9, 11, 12 and 13):
 - The interface text and the code text used one variable, `--font-mono`. To change the
   interface font, the team redefined the font of each interface selector in `custom.css`.
 - The logo was inside the `nav` block. To change the logo, the team copied the whole `nav` block.
-  The copy goes out of date when loko changes the sidebar.
+  The copy goes out of date when ayida changes the sidebar.
 - The footer text was in the `footer` block. To change one sentence, the team overrode a
   template.
 - The build did not say that it applied a theme. A theme in the wrong directory failed silently.
@@ -41,7 +41,7 @@ six problems (feedback items 7, 8, 9, 11, 12 and 13):
    markup. The value goes through the declaration, the IR, the projection header and the
    authoring edit schema, so the MCP `schema` tool and `apply_edit` know it.
 
-4. **T-6 Theme report.** When `templates/` holds a theme file, `loko build` prints one line after
+4. **T-6 Theme report.** When `templates/` holds a theme file, `ayida build` prints one line after
    the `built` line, for example
    `theme: templates/ (custom.css; layout.gohtml: brand, footer)`. The build use case lists the
    files. The html backend adds the blocks that each template file defines, because only that

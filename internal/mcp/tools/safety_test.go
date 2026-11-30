@@ -11,7 +11,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/madstone-tech/loko/internal/adapters/encoding"
+	"github.com/madstone-tech/ayida/v2/internal/adapters/encoding"
 )
 
 // handwritten copies the comment-heavy, deliberately non-canonical fixture.
@@ -59,10 +59,10 @@ func TestRefusedWritesChangeNothing(t *testing.T) {
 		"stale revision": {edit: edit("update", "element", "system.shop", "set", map[string]any{"owner": "x"}),
 			stale: true, reason: "stale_revision"},
 		"dangling removal": {edit: edit("remove", "element", "container.api"), reason: "dangling_references"},
-		"refused path":     {edit: edit("add", "element", "system.x", "file", "../outside.loko.hcl"), reason: "path_refused"},
+		"refused path":     {edit: edit("add", "element", "system.x", "file", "../outside.ayida.hcl"), reason: "path_refused"},
 		"another file has a syntax error": {
 			prepare: func(t *testing.T, root string) {
-				if err := os.WriteFile(filepath.Join(root, "broken.loko.hcl"), []byte("system \"oops\" {\n"), 0o644); err != nil {
+				if err := os.WriteFile(filepath.Join(root, "broken.ayida.hcl"), []byte("system \"oops\" {\n"), 0o644); err != nil {
 					t.Fatal(err)
 				}
 			},
@@ -78,7 +78,7 @@ func TestRefusedWritesChangeNothing(t *testing.T) {
 				tc.prepare(t, root)
 			}
 			if tc.stale {
-				p := filepath.Join(root, "main.loko.hcl")
+				p := filepath.Join(root, "main.ayida.hcl")
 				b, _ := os.ReadFile(p)
 				_ = os.WriteFile(p, append(b, []byte("\n# edited by hand meanwhile\n")...), 0o644)
 			}
@@ -98,7 +98,7 @@ func TestRefusedWritesChangeNothing(t *testing.T) {
 }
 
 // TestToolsWriteOnlyHCL is SC-005, FR-026 and FR-026a: driving every tool,
-// with every kind of edit, creates or changes nothing but *.loko.hcl files,
+// with every kind of edit, creates or changes nothing but *.ayida.hcl files,
 // and setting docs never creates the file it names.
 func TestToolsWriteOnlyHCL(t *testing.T) {
 	t.Parallel()
@@ -119,7 +119,7 @@ func TestToolsWriteOnlyHCL(t *testing.T) {
 		{edit("add", "binding", "deployment.dev.instance.cache", "binding", map[string]any{"kind": "terraform"},
 			"set", map[string]any{"address": "module.cache"})},
 		{edit("update", "element", "system.shop", "set", map[string]any{"docs": "docs/shop/index.md"}, "clear", []any{"owner"})},
-		{edit("add", "element", "system.extra", "file", "more/extra.loko.hcl")},
+		{edit("add", "element", "system.extra", "file", "more/extra.ayida.hcl")},
 		{edit("remove", "element", "container.cache", "cascade", true)},
 		{edit("remove", "environment", "deployment.dev", "cascade", true)},
 	}
@@ -136,7 +136,7 @@ func TestToolsWriteOnlyHCL(t *testing.T) {
 	}
 	after := tree(t, root)
 	for _, p := range slices.Sorted(maps.Keys(after)) {
-		if before[p] != after[p] && !strings.HasSuffix(p, ".loko.hcl") {
+		if before[p] != after[p] && !strings.HasSuffix(p, ".ayida.hcl") {
 			t.Errorf("a tool wrote %s, which is not architecture source", p)
 		}
 	}
@@ -145,7 +145,7 @@ func TestToolsWriteOnlyHCL(t *testing.T) {
 			t.Errorf("setting docs created %s (FR-026a)", p)
 		}
 	}
-	if _, ok := after["more/extra.loko.hcl"]; !ok {
+	if _, ok := after["more/extra.ayida.hcl"]; !ok {
 		t.Error("an explicit file was not created")
 	}
 }
@@ -159,7 +159,7 @@ func TestStaleRevisionIsPerFile(t *testing.T) {
 	svc, enc := newService(root), encoding.NewEncoder()
 	apply := NewApplyEditTool(svc, enc)
 	old := readRevision(t, NewValidateTool(svc, enc))
-	views := filepath.Join(root, "views.loko.hcl")
+	views := filepath.Join(root, "views.ayida.hcl")
 	theirs := "# reviewed by hand\nview \"payments-path\" {\n  include = [system.payments, container.api]\n}\n"
 	if err := os.WriteFile(views, []byte(theirs), 0o644); err != nil {
 		t.Fatal(err)
@@ -169,7 +169,7 @@ func TestStaleRevisionIsPerFile(t *testing.T) {
 		edit("remove", "element", "container.api", "cascade", true),
 	}})
 	r, _ := stale["refusal"].(map[string]any)
-	if stale["ok"] != false || r["reason"] != "stale_revision" || !strings.Contains(r["detail"].(string), "views.loko.hcl") {
+	if stale["ok"] != false || r["reason"] != "stale_revision" || !strings.Contains(r["detail"].(string), "views.ayida.hcl") {
 		t.Fatalf("edit touching the changed file: %v", stale)
 	}
 	if b, _ := os.ReadFile(views); string(b) != theirs {

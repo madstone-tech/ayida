@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/madstone-tech/loko/internal/mcp"
+	"github.com/madstone-tech/ayida/v2/internal/mcp"
 )
 
 // MCPCommand runs the MCP server over stdio.

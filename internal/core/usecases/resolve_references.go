@@ -3,7 +3,7 @@ package usecases
 import (
 	"fmt"
 
-	"github.com/madstone-tech/loko/internal/core/entities/arch"
+	"github.com/madstone-tech/ayida/v2/internal/core/entities/arch"
 )
 
 // Resolved holds the outcome of resolution, keyed by the address of the thing

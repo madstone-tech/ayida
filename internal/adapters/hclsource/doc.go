@@ -1,5 +1,5 @@
-// Package hclsource is the HCL front end for the loko compiler: it discovers
-// *.loko.hcl files, parses them, evaluates scalar attributes, extracts
+// Package hclsource is the HCL front end for the ayida compiler: it discovers
+// *.ayida.hcl files, parses them, evaluates scalar attributes, extracts
 // references as static traversals, and emits an unresolved entities.SourceModel
 // plus diagnostics.
 //

@@ -4,8 +4,8 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/madstone-tech/loko/internal/core/entities/arch"
-	"github.com/madstone-tech/loko/internal/core/entities/viewmodel"
+	"github.com/madstone-tech/ayida/v2/internal/core/entities/arch"
+	"github.com/madstone-tech/ayida/v2/internal/core/entities/viewmodel"
 )
 
 // contextIR is feature 021's page-context fixture:
@@ -147,12 +147,12 @@ func TestPageSourcesWiden(t *testing.T) {
 	t.Parallel()
 	pages := pagesFor(t, contextIR(), nil)
 	got := pages["component.cache"].SiteSources
-	for _, want := range []string{"component.loko.hcl", "container.loko.hcl", "system.loko.hcl"} {
+	for _, want := range []string{"component.ayida.hcl", "container.ayida.hcl", "system.ayida.hcl"} {
 		if !slices.Contains(got, want) {
 			t.Errorf("cache site sources %v lack %s (parent, ancestors and siblings it depicts)", got, want)
 		}
 	}
-	if s := pages["component.cache"].Sources; !slices.Equal(s, []string{"component.loko.hcl"}) {
+	if s := pages["component.cache"].Sources; !slices.Equal(s, []string{"component.ayida.hcl"}) {
 		t.Errorf("Sources = %v; it feeds the markdown notice and must not widen (FR-043)", s)
 	}
 }

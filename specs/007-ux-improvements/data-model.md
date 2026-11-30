@@ -385,7 +385,7 @@ type TemplateRegistry interface {
 ### Component Creation with Template Selection
 
 ```
-1. User: loko new component --technology "DynamoDB"
+1. User: ayida new component --technology "DynamoDB"
 2. CLI: Parse flags → technology = "DynamoDB"
 3. Use Case: SelectTemplate("DynamoDB", nil) → TemplateDatastore
 4. Use Case: registry.GetTemplatePath(TemplateDatastore) → "templates/component/datastore.md"
@@ -398,7 +398,7 @@ type TemplateRegistry interface {
 ### Relationship Parsing & Union Merge
 
 ```
-1. Trigger: loko build (or MCP query_architecture)
+1. Trigger: ayida build (or MCP query_architecture)
 2. Use Case: Load all component frontmatter → extract relationships map
 3. Use Case: Load all component D2 files → parse relationships
 4. Use Case: Union merge:
@@ -412,7 +412,7 @@ type TemplateRegistry interface {
 ### Drift Detection
 
 ```
-1. User: loko validate --check-drift
+1. User: ayida validate --check-drift
 2. Use Case: For each component:
    a. Load frontmatter description
    b. Parse D2 file tooltip
@@ -542,7 +542,7 @@ type TemplateRegistry interface {
 
 - Component Entity: `internal/core/entities/component.go` (existing)
 - Graph Entity: `internal/core/entities/graph.go` (existing)
-- loko Constitution: `.specify/memory/constitution.md` v1.0.0
+- ayida Constitution: `.specify/memory/constitution.md` v1.0.0
 - D2 Language Reference: https://d2lang.com/tour/intro
 
 ---

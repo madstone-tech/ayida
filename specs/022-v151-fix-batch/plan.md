@@ -9,7 +9,7 @@
 Five defect fixes from the third-party feedback report, shipped as patch 1.5.1:
 
 1. The ownership manifest moves out of the output directory into a state directory
-   `.<base>.loko` next to it (`.dist.loko` for the default `dist`), with a 1.5.0
+   `.<base>.ayida` next to it (`.dist.ayida` for the default `dist`), with a 1.5.0
    fallback and success-only legacy retirement (issue 15).
 2. Root CLI help gains a documentation pointer naming `docs/language.md` (issue 16).
 3. The unknown-block error for `dynamic` names the supported construct: a `view`
@@ -27,7 +27,7 @@ Patch discipline (spec FR-008): see spec Assumptions; enforced by task T020.
 **Primary Dependencies**: hcl/v2 (source), cobra (CLI), toon-go (encoding) — no new
 dependencies; all fixes touch existing packages only.
 
-**Storage**: File system only. One new directory per project: `.<base>.loko`
+**Storage**: File system only. One new directory per project: `.<base>.ayida`
 beside the output directory, holding one file: `manifest`.
 
 **Testing**: `go test` table-driven with `t.Parallel()`; golden files under

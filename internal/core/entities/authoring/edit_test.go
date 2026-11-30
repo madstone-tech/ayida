@@ -24,7 +24,7 @@ func TestNewEditAccepts(t *testing.T) {
 		{Op: OpUpdate, Target: TargetElement, Address: "container.api", Clear: []string{"owner"}},
 		{Op: OpRemove, Target: TargetElement, Address: "container.api", Cascade: true},
 		{Op: OpRename, Target: TargetElement, Address: "container.api", To: "component.api"},
-		{Op: OpAdd, Target: TargetElement, Address: "system.x", File: "sub/x.loko.hcl"},
+		{Op: OpAdd, Target: TargetElement, Address: "system.x", File: "sub/x.ayida.hcl"},
 	}
 	for _, e := range ok {
 		if _, err := NewEdit(e); err != nil {
@@ -43,7 +43,7 @@ func TestNewEditRejects(t *testing.T) {
 		{"rename a relationship", Edit{Op: OpRename, Target: TargetRelationship, Address: "container.a.uses.b", To: "container.a.uses.c"}, "op"},
 		{"cascade on update", Edit{Op: OpUpdate, Target: TargetElement, Address: "system.s", Cascade: true, Clear: []string{"owner"}}, "cascade"},
 		{"to on add", Edit{Op: OpAdd, Target: TargetElement, Address: "system.s", To: "system.t"}, "to"},
-		{"file on update", Edit{Op: OpUpdate, Target: TargetElement, Address: "system.s", File: "x.loko.hcl", Clear: []string{"owner"}}, "file"},
+		{"file on update", Edit{Op: OpUpdate, Target: TargetElement, Address: "system.s", File: "x.ayida.hcl", Clear: []string{"owner"}}, "file"},
 		{"bad element kind", Edit{Op: OpAdd, Target: TargetElement, Address: "service.s"}, "address"},
 		{"bad name", Edit{Op: OpAdd, Target: TargetElement, Address: "system.1abc"}, "address"},
 		{"relationship form", Edit{Op: OpAdd, Target: TargetRelationship, Address: "container.a.calls.b", Set: []Attr{{"target", ref("container.b")}}}, "address"},
@@ -60,8 +60,8 @@ func TestNewEditRejects(t *testing.T) {
 		{"binding kind", Edit{Op: OpAdd, Target: TargetBinding, Address: "deployment.p.instance.a",
 			Binding: BindingRef{Kind: "pulumi"}, Set: []Attr{{"address", str("a")}}}, "binding.kind"},
 		{"file extension", Edit{Op: OpAdd, Target: TargetElement, Address: "system.s", File: "x.hcl"}, "file"},
-		{"file absolute", Edit{Op: OpAdd, Target: TargetElement, Address: "system.s", File: "/x.loko.hcl"}, "file"},
-		{"file escapes root", Edit{Op: OpAdd, Target: TargetElement, Address: "system.s", File: "../x.loko.hcl"}, "file"},
+		{"file absolute", Edit{Op: OpAdd, Target: TargetElement, Address: "system.s", File: "/x.ayida.hcl"}, "file"},
+		{"file escapes root", Edit{Op: OpAdd, Target: TargetElement, Address: "system.s", File: "../x.ayida.hcl"}, "file"},
 		{"empty update", Edit{Op: OpUpdate, Target: TargetElement, Address: "system.s"}, "set"},
 		{"rename to itself", Edit{Op: OpRename, Target: TargetElement, Address: "system.s", To: "system.s"}, "to"},
 		{"rename to non-element", Edit{Op: OpRename, Target: TargetElement, Address: "system.s", To: "deployment.s"}, "to"},
@@ -121,11 +121,11 @@ func TestPlannedInstance(t *testing.T) {
 func TestProjectTarget(t *testing.T) {
 	t.Parallel()
 	ok := []Edit{
-		{Op: OpAdd, Target: TargetProject, Address: "project", File: "architecture.loko.hcl",
+		{Op: OpAdd, Target: TargetProject, Address: "project", File: "architecture.ayida.hcl",
 			Set: []Attr{{"name", str("shop")}, {"description", str("Online shop")}}},
 		{Op: OpUpdate, Target: TargetProject, Address: "project",
 			Set: []Attr{{"layout", str("elk")}, {"ignore_warnings", list("missing_docs")}}},
-		{Op: OpUpdate, Target: TargetProject, Address: "project", Clear: []string{"loko_version"}},
+		{Op: OpUpdate, Target: TargetProject, Address: "project", Clear: []string{"ayida_version"}},
 	}
 	for _, e := range ok {
 		if _, err := NewEdit(e); err != nil {
@@ -133,9 +133,9 @@ func TestProjectTarget(t *testing.T) {
 		}
 	}
 	bad := map[string]Edit{
-		"add without name": {Op: OpAdd, Target: TargetProject, Address: "project", File: "a.loko.hcl"},
+		"add without name": {Op: OpAdd, Target: TargetProject, Address: "project", File: "a.ayida.hcl"},
 		"add without file": {Op: OpAdd, Target: TargetProject, Address: "project", Set: []Attr{{"name", str("shop")}}},
-		"bad name":         {Op: OpAdd, Target: TargetProject, Address: "project", File: "a.loko.hcl", Set: []Attr{{"name", str("a b")}}},
+		"bad name":         {Op: OpAdd, Target: TargetProject, Address: "project", File: "a.ayida.hcl", Set: []Attr{{"name", str("a b")}}},
 		"update name":      {Op: OpUpdate, Target: TargetProject, Address: "project", Set: []Attr{{"name", str("x")}}},
 		"remove":           {Op: OpRemove, Target: TargetProject, Address: "project"},
 		"bad address":      {Op: OpUpdate, Target: TargetProject, Address: "project.shop", Set: []Attr{{"layout", str("elk")}}},

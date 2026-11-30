@@ -7,8 +7,8 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/madstone-tech/loko/internal/adapters/hclsource"
-	"github.com/madstone-tech/loko/internal/core/usecases"
+	"github.com/madstone-tech/ayida/v2/internal/adapters/hclsource"
+	"github.com/madstone-tech/ayida/v2/internal/core/usecases"
 )
 
 // BuildOptions carries the parsed flags.
@@ -56,7 +56,7 @@ func runBuildWith(ctx context.Context, opts BuildOptions) (int, error) {
 }
 
 // buildOutDir: an explicit --out is used as typed, relative to the working
-// directory as `loko export --out` is; the default lives in the project.
+// directory as `ayida export --out` is; the default lives in the project.
 func buildOutDir(opts BuildOptions) string {
 	if opts.Out != "" {
 		return opts.Out

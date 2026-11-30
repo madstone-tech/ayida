@@ -101,7 +101,7 @@ func wideCopy(t *testing.T) string {
 		t.Fatal(err)
 	}
 	extra := "view \"portal-right\" {\n  include   = [system.portal]\n  direction = \"right\"\n}\n"
-	if err := os.WriteFile(filepath.Join(root, "wide.loko.hcl"), []byte(extra), 0o644); err != nil {
+	if err := os.WriteFile(filepath.Join(root, "wide.ayida.hcl"), []byte(extra), 0o644); err != nil {
 		t.Fatal(err)
 	}
 	return filepath.Join(buildFixture(t, root), "diagrams", "portal-right.svg")

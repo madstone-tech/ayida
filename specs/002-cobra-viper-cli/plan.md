@@ -5,13 +5,13 @@
 
 ## Summary
 
-Migrate loko's CLI from manual `flag.FlagSet` parsing (~377 lines in `main.go`) to Cobra/Viper framework. This enables shell completions, hierarchical XDG-compliant configuration (`CLI flags > env vars > project config > global config > defaults`), command groups in help, and typo suggestions. XDG paths used on all platforms with lazy directory creation.
+Migrate ayida's CLI from manual `flag.FlagSet` parsing (~377 lines in `main.go`) to Cobra/Viper framework. This enables shell completions, hierarchical XDG-compliant configuration (`CLI flags > env vars > project config > global config > defaults`), command groups in help, and typo suggestions. XDG paths used on all platforms with lazy directory creation.
 
 ## Technical Context
 
 **Language/Version**: Go 1.25
 **Primary Dependencies**: spf13/cobra v1.10.2, spf13/viper v1.21.0 (new); charmbracelet/lipgloss, fsnotify (existing)
-**Storage**: Filesystem — XDG dirs (`~/.config/loko/`, `~/.local/share/loko/`, `~/.cache/loko/`) + project `loko.toml`
+**Storage**: Filesystem — XDG dirs (`~/.config/ayida/`, `~/.local/share/ayida/`, `~/.cache/ayida/`) + project `ayida.toml`
 **Testing**: `go test`, table-driven tests, `t.Setenv()` for XDG path tests
 **Target Platform**: Linux, macOS, Windows WSL (XDG paths on all)
 **Project Type**: Single CLI binary
@@ -54,9 +54,9 @@ cmd/
 ├── root.go                      # NEW: Root command, persistent flags, initConfig()
 ├── init.go                      # MODIFIED: Cobra command wrapping existing InitCommand
 ├── new.go                       # MODIFIED: Parent command for new subcommands
-├── new_system.go                # NEW: loko new system (extracted from new.go)
-├── new_container.go             # NEW: loko new container (extracted from new.go)
-├── new_component.go             # NEW: loko new component (extracted from new.go)
+├── new_system.go                # NEW: ayida new system (extracted from new.go)
+├── new_container.go             # NEW: ayida new container (extracted from new.go)
+├── new_component.go             # NEW: ayida new component (extracted from new.go)
 ├── build.go                     # MODIFIED: Cobra command wrapping existing BuildCommand
 ├── serve.go                     # MODIFIED: Cobra command wrapping existing ServeCommand
 ├── watch.go                     # MODIFIED: Cobra command wrapping existing WatchCommand
@@ -65,7 +65,7 @@ cmd/
 ├── api.go                       # MODIFIED: Cobra command wrapping existing APICommand
 ├── d2_generator.go              # MODIFIED: Cobra command (if exposed as CLI)
 ├── completion.go                # NEW: Customize built-in completion command
-└── version.go                   # NEW: loko version command
+└── version.go                   # NEW: ayida version command
 
 internal/
 ├── core/

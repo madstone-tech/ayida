@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/madstone-tech/loko/internal/core/entities/arch"
+	"github.com/madstone-tech/ayida/v2/internal/core/entities/arch"
 )
 
 // TestConnectivityPropagatesToAncestors: a system whose containers are wired
@@ -83,7 +83,7 @@ func TestDocsDiagnostics(t *testing.T) {
 	t.Parallel()
 	doc := func(via arch.DocsVia, docs, path string, cands [2]string) arch.ElementDecl {
 		e := elem(arch.KindSystem, "s", 1)
-		e.Range.File = "architecture/s.loko.hcl"
+		e.Range.File = "architecture/s.ayida.hcl"
 		e.AttrRanges = map[string]arch.SourceRange{"docs": at(2)}
 		e.Docs, e.DocsVia, e.DocsPath, e.DocsCandidates = docs, via, path, cands
 		return e
