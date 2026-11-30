@@ -11,6 +11,7 @@ import (
 	"time"
 
 	"github.com/go-git/go-git/v5"
+	"github.com/go-git/go-git/v5/plumbing"
 	"github.com/go-git/go-git/v5/plumbing/object"
 )
 
@@ -80,4 +81,36 @@ func Commit(t testing.TB, dir string, files map[string]string) string {
 		t.Fatalf("git commit: %v", err)
 	}
 	return h.String()
+}
+
+// Ref points the full reference name, for example refs/heads/feature,
+// refs/tags/v1.0.0 or refs/remotes/origin/main, at the HEAD commit of the
+// repository at dir.
+func Ref(t testing.TB, dir, name string) {
+	t.Helper()
+	repo, err := git.PlainOpen(dir)
+	if err != nil {
+		t.Fatalf("git open: %v", err)
+	}
+	head, err := repo.Head()
+	if err != nil {
+		t.Fatalf("git rev-parse HEAD: %v", err)
+	}
+	if err := repo.Storer.SetReference(plumbing.NewHashReference(plumbing.ReferenceName(name), head.Hash())); err != nil {
+		t.Fatalf("git update-ref %s: %v", name, err)
+	}
+}
+
+// SymbolicRef points the full reference name at target, as a clone points
+// refs/remotes/origin/HEAD at the default branch of the remote.
+func SymbolicRef(t testing.TB, dir, name, target string) {
+	t.Helper()
+	repo, err := git.PlainOpen(dir)
+	if err != nil {
+		t.Fatalf("git open: %v", err)
+	}
+	ref := plumbing.NewSymbolicReference(plumbing.ReferenceName(name), plumbing.ReferenceName(target))
+	if err := repo.Storer.SetReference(ref); err != nil {
+		t.Fatalf("git symbolic-ref %s: %v", name, err)
+	}
 }
