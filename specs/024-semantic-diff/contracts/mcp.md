@@ -10,6 +10,7 @@
 | `to` | string | files on disk | Newer revision. Omit for the files on disk. |
 | `from_export` | string | | Export path, relative to the project root. Refused with `from` or `to`. |
 | `detail` | `compact` \| `full` | `compact` | `full` returns the CLI JSON shape of [diff-result.md](diff-result.md). |
+| `ranges` | `line` \| `full` | `line` | Diagnostics of a `does_not_compile` error: `line` gives the compact form (severity, code, detail, address, `file:line`), `full` adds the summary and full source ranges. The same argument and shapes as every tool that returns diagnostics (constitution principle VI, ADR-0016). |
 | `format` | `toon` \| `json` | `toon` | Encoding, as on every tool (ADR-0011). |
 
 `from` and `to` map to the CLI range: both set is `<from>..<to>`, only `from`
@@ -47,9 +48,11 @@ Rules:
 ## M-3. Errors
 
 An input failure is an in-band result, not a JSON-RPC error:
-`error: {side, input, reason, message}` (D-2 rule 8). `from_export` that
-resolves outside the project root fails with reason `export_outside_root` and
-the message `"<path>" is outside the project root`.
+`error: {side, input, reason, message, diagnostics}` (D-2 rule 8).
+`diagnostics` appears for `does_not_compile` only: the side's first five
+errors, shaped by `ranges` (M-1). `from_export` that resolves outside the
+project root fails with reason `export_outside_root` and the message
+`"<path>" is outside the project root`.
 
 ## M-4. Registration and docs
 

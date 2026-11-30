@@ -268,6 +268,9 @@ JSON when the call sets `format`.
 - **FR-012**: `ayida diff <revA>..<revB>` MUST compare two revisions.
   `ayida diff <rev>` MUST compare a revision with the files on disk.
   `ayida diff` with no revision MUST compare `HEAD` with the files on disk.
+  As in `git diff`, `<revA>..` MUST compare `<revA>` with `HEAD`, and
+  `..<revB>` MUST compare `HEAD` with `<revB>`. A three-dot range
+  (`<revA>...<revB>`) MUST be refused.
 - **FR-013**: Revisions MUST accept commit identifiers, branch names and tag
   names.
 - **FR-014**: The diff MUST read old revisions without an external `git`
@@ -317,7 +320,8 @@ JSON when the call sets `format`.
 ### Key Entities
 
 - **Side**: one input of a comparison: a revision, the files on disk, or an
-  export file. A side compiles to one architecture.
+  export file. A side compiles to one architecture. In output, the files on
+  disk are named `worktree`, and a revision is a `commit` side.
 - **Change**: one difference between the two sides. It has a class, an address,
   an old address (for `renamed` only), details, and a blast radius.
 - **Detail**: one changed value: an attribute name with its old and new value,
@@ -346,8 +350,10 @@ JSON when the call sets `format`.
   `git` program.
 - **SC-006**: For the same two sides, the changelog, the JSON output and the MCP
   tool list the same changes.
-- **SC-007**: A reviewer can name the changed elements of a pull request and
-  their dependents from the diff alone, without reading the HCL text diff.
+- **SC-007**: In each scenario fixture, the text output names every changed
+  address and, for each element or relationship change, the count and the
+  addresses of its dependents, so a reviewer needs no other source. A test
+  checks the text output of each fixture against these addresses.
 
 ## Assumptions
 

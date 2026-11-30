@@ -43,7 +43,10 @@ return this shape. Keys are camelCase, as in `QueryResult`.
    `node` for an instance's placement group, `of` for an instance's element,
    `attributes.<key>` for an instance attribute, `ignore_warnings` for the
    project's ignore list.
-8. With an input failure, the result holds only `error`:
+8. With an input failure, the result holds only `error`. For
+   `does_not_compile`, `error.diagnostics` lists the side's first five errors.
+   CLI output carries full ranges. The MCP tool shapes them by its `ranges`
+   argument ([mcp.md](mcp.md) M-1).
 
 ```json
 {"error": {"side": "from", "input": "v9.9", "reason": "unknown_revision",
