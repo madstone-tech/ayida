@@ -83,6 +83,11 @@ linters:
               desc: >-
                 No layer may start a process: rendering is in-process and ayida
                 ships as a single binary (FR-014, feature 014).
+            - pkg: "github.com/go-git/go-git/v5"
+              desc: >-
+                go-git is confined to internal/adapters/gitrepo, the only
+                importer; history is read through the HistoryReader port
+                (feature 024, research R13).
 
         outer-no-parser-or-renderer:
           list-mode: lax

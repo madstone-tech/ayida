@@ -282,3 +282,46 @@ func projectBuildRequest(args map[string]any) (usecases.ProjectBuildRequest, err
 	req.Ignore, err = strList(args, "ignore")
 	return req, err
 }
+
+// diffArgs are the diff tool's decoded arguments.
+type diffArgs struct {
+	req    usecases.DiffRequest
+	full   bool // detail: "full"
+	ranges bool // ranges: "full"
+	format string
+}
+
+// diffRequest decodes the diff tool's arguments (contracts/mcp.md M-1): from
+// and to give the range of `ayida diff`, and from_export replaces both.
+func diffRequest(args map[string]any) (diffArgs, error) {
+	var (
+		a        diffArgs
+		from, to string
+		err      error
+	)
+	if from, err = optStr(args, "from", ""); err != nil {
+		return a, err
+	}
+	if to, err = optStr(args, "to", ""); err != nil {
+		return a, err
+	}
+	if a.req.FromExport, err = optStr(args, "from_export", ""); err != nil {
+		return a, err
+	}
+	switch {
+	case a.req.FromExport != "" && (from != "" || to != ""):
+		return a, argError("from_export", "compares an export with the files on disk; leave out from and to")
+	case to != "":
+		a.req.Range = from + ".." + to
+	default:
+		a.req.Range = from
+	}
+	if a.full, err = enumArg(args, "detail", "compact", "full"); err != nil {
+		return a, err
+	}
+	if a.ranges, err = fullRanges(args); err != nil {
+		return a, err
+	}
+	a.format, err = formatArg(args)
+	return a, err
+}

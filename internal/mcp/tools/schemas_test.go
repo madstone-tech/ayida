@@ -23,6 +23,7 @@ func TestSchemasMatchContract(t *testing.T) {
 		"schema":     {SchemaSchema, []string{}, []string{"block", "format"}},
 		"fmt":        {FmtSchema, []string{"base_revision"}, []string{"base_revision", "diagnostics", "format", "preview", "ranges"}},
 		"build":      {BuildSchema, []string{}, []string{"format", "formats", "ignore", "inline", "inline_format", "out", "ranges", "strict"}},
+		"diff":       {DiffSchema, []string{}, []string{"detail", "format", "from", "from_export", "ranges", "to"}},
 	}
 	for name, tt := range tests {
 		if _, err := json.Marshal(tt.schema); err != nil {

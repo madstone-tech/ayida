@@ -6,9 +6,13 @@ All types are immutable values. Every slice is sorted before it leaves the
 package that builds it, so each encoder produces byte-identical output
 (FR-022).
 
-## Entity layer: `internal/core/entities/archdiff`
+## Comparison: `internal/core/usecases/diff_*.go`
 
-Imports the standard library and `internal/core/entities/arch` only.
+Amended on 2026-11-30: this section first placed the comparison in an entity
+package. The entity layer may import the standard library only, so the types
+live in the use-case layer. The names are `ChangeClass` (constants
+`ClassAdded` to `ClassRebound`), `ChangeFamily`, `ChangeDetail`, `Change` and
+`NewChange`. The rename map and `compareIRs` are unexported (research R6).
 
 ### Class
 

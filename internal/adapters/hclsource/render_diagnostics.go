@@ -34,7 +34,7 @@ func NewRenderer(sources map[string][]byte, colour bool) *Renderer {
 // NewRendererForRoot reads the discovered files so a caller that did not run
 // the parser itself can still render snippets.
 func NewRendererForRoot(root string, colour bool) (*Renderer, error) {
-	files, _, err := Discover(root)
+	files, _, err := DiscoverDir(root)
 	if err != nil {
 		return nil, err
 	}

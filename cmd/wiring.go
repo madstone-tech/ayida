@@ -5,6 +5,7 @@ import (
 
 	"github.com/madstone-tech/ayida/v2/internal/adapters/d2"
 	"github.com/madstone-tech/ayida/v2/internal/adapters/encoding"
+	"github.com/madstone-tech/ayida/v2/internal/adapters/gitrepo"
 	"github.com/madstone-tech/ayida/v2/internal/adapters/hclsource"
 	"github.com/madstone-tech/ayida/v2/internal/adapters/html"
 	"github.com/madstone-tech/ayida/v2/internal/adapters/markdown"
@@ -53,6 +54,19 @@ func newAuthoringDeps(root string) usecases.AuthoringDeps {
 	}
 }
 
+// newDiffDeps is the composition root for `diff`, `changelog` and the MCP
+// diff tool (feature 024). One hclsource loader reads the disk and commit
+// snapshots, so both sides discover files and resolve docs the same way.
+func newDiffDeps() usecases.DiffDeps {
+	src := hclsource.New()
+	return usecases.DiffDeps{
+		Source:    src,
+		Snapshots: src,
+		History:   gitrepo.NewReader(),
+		Exports:   encoding.ExportFile{},
+	}
+}
+
 // newMCPTools builds the MCP tools (FR-027) around one authoring service,
 // so every write to the project queues on the same mutex (FR-017). The tools
 // echo serverInfo so a client can detect a stale server or a misdirected
@@ -74,5 +88,6 @@ func newMCPTools(root string) []mcp.Tool {
 		tools.NewSchemaTool(enc, appVersion),
 		tools.NewBuildTool(svc, newBuildDeps(), enc),
 		tools.NewFmtTool(svc, enc),
+		tools.NewDiffTool(newDiffDeps(), root, buildVersion(), enc),
 	}
 }

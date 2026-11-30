@@ -26,6 +26,9 @@ layers:
       # like d2, and no layer may start a process (FR-014).
       - "github.com/yuin/goldmark/**"
       - "os/exec"
+      # R13 (feature 024-semantic-diff): go-git is confined to
+      # internal/adapters/gitrepo, the only importer.
+      - "github.com/go-git/go-git/v5/**"
     description: >
       Entity layer is the innermost ring; pure structs and validation rules.
       May import only the Go standard library.
@@ -45,6 +48,9 @@ layers:
       # like d2, and no layer may start a process (FR-014).
       - "github.com/yuin/goldmark/**"
       - "os/exec"
+      # R13 (feature 024-semantic-diff): go-git is confined to
+      # internal/adapters/gitrepo, the only importer.
+      - "github.com/go-git/go-git/v5/**"
     description: >
       Use-case layer orchestrates entities through ports. May import entities
       and the standard library only. Adapters, mcp, api, cmd are forbidden.
@@ -87,6 +93,9 @@ layers:
       # like d2, and no layer may start a process (FR-014).
       - "github.com/yuin/goldmark/**"
       - "os/exec"
+      # R13 (feature 024-semantic-diff): go-git is confined to
+      # internal/adapters/gitrepo, the only importer.
+      - "github.com/go-git/go-git/v5/**"
     description: >
       MCP server may import core, adapters, and its own sub-packages. May not
       import api or cmd.
@@ -107,6 +116,9 @@ layers:
       # like d2, and no layer may start a process (FR-014).
       - "github.com/yuin/goldmark/**"
       - "os/exec"
+      # R13 (feature 024-semantic-diff): go-git is confined to
+      # internal/adapters/gitrepo, the only importer.
+      - "github.com/go-git/go-git/v5/**"
     description: >
       HTTP API server may import core, adapters, and its own sub-packages. May
       not import mcp or cmd.
@@ -129,6 +141,9 @@ layers:
       # like d2, and no layer may start a process (FR-014).
       - "github.com/yuin/goldmark/**"
       - "os/exec"
+      # R13 (feature 024-semantic-diff): go-git is confined to
+      # internal/adapters/gitrepo, the only importer.
+      - "github.com/go-git/go-git/v5/**"
     description: >
       CLI is the outer composition root. May import any internal layer.
       MUST NOT import internal/core/entities directly — instead obtain entity

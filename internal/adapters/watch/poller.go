@@ -87,7 +87,7 @@ func snapshot(spec usecases.WatchSpec) map[string]stamp {
 			snap[path] = stamp{info.Size(), info.ModTime().UnixNano()}
 		}
 	}
-	if files, _, err := hclsource.Discover(spec.Root); err == nil {
+	if files, _, err := hclsource.DiscoverDir(spec.Root); err == nil {
 		for _, f := range files {
 			add(f.Abs)
 		}

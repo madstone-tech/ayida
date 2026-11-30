@@ -1,8 +1,7 @@
 package hclsource
 
 import (
-	"os"
-	"path/filepath"
+	"io/fs"
 	"slices"
 	"strings"
 
@@ -31,15 +30,19 @@ type parser struct {
 	// after locals are gathered across every file, so a local declared in one
 	// file is usable from another.
 	evalCtx *hcl.EvalContext
+	// fsys is the project, read by project-relative name: the disk through
+	// os.Root, or a commit snapshot (feature 024, R2).
+	fsys fs.FS
 	// overlay holds in-memory file contents, keyed by project-relative path,
-	// that take precedence over disk (LoadOverlay).
+	// that take precedence over fsys (LoadOverlay).
 	overlay map[string][]byte
 }
 
-func newParser(root string) *parser {
+func newParser(root string, fsys fs.FS) *parser {
 	return &parser{
 		hcl:  hclparse.NewParser(),
 		conv: converter{root: root},
+		fsys: fsys,
 	}
 }
 
@@ -96,12 +99,12 @@ func (p *parser) read(f SourceFile) ([]byte, error) {
 	if src, ok := p.overlay[f.Rel]; ok {
 		return src, nil
 	}
-	return os.ReadFile(f.Abs)
+	return fs.ReadFile(p.fsys, f.Rel)
 }
 
 // applyOverlay installs the overlay and adds the overlay-only paths to the
 // discovered file list, keeping it sorted by relative path.
-func (p *parser) applyOverlay(root string, files []SourceFile, overlay []authoring.FileContent) []SourceFile {
+func (p *parser) applyOverlay(files []SourceFile, overlay []authoring.FileContent) []SourceFile {
 	if len(overlay) == 0 {
 		return files
 	}
@@ -109,7 +112,7 @@ func (p *parser) applyOverlay(root string, files []SourceFile, overlay []authori
 	for _, o := range overlay {
 		p.overlay[o.Path] = o.New
 		if !slices.ContainsFunc(files, func(f SourceFile) bool { return f.Rel == o.Path }) {
-			files = append(files, SourceFile{Rel: o.Path, Abs: filepath.Join(root, filepath.FromSlash(o.Path))})
+			files = append(files, SourceFile{Rel: o.Path})
 		}
 	}
 	slices.SortFunc(files, func(a, b SourceFile) int { return strings.Compare(a.Rel, b.Rel) })

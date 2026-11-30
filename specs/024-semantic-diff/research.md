@@ -145,6 +145,14 @@ behind three surfaces.
 compare rules with side loading, and the use-case file budget (200 lines) would
 force several files that each hold part of both jobs.
 
+**Amendment (2026-11-30, implementation)**: The comparison moved to
+`internal/core/usecases` (`diff_change.go`, `diff_rename.go`, `diff_detail.go`,
+`diff_compare*.go`). The `core/entities` layer rule and the constitution allow
+the standard library only, so an entity package cannot import `arch`. No other
+entity package imports `arch`, and `viewmodel` does not. Every file stays under
+the 200-line budget. The types are `usecases.Change`, `ChangeClass`,
+`ChangeFamily` and `ChangeDetail`. ADR-0025 records the decision.
+
 ## R7. Matching rules
 
 **Decision**:

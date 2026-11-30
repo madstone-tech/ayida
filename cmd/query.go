@@ -37,7 +37,7 @@ func runQueryWith(ctx context.Context, opts QueryOptions) (int, error) {
 		return usecases.ExitErrors, err
 	case opts.Format == formatJSON || opts.Format == formatTOON:
 		res.ShapeDiagnostics(true) // the CLI keeps full ranges (feature 017, R7)
-		return writeEncoded(opts, res)
+		return usecases.ExitSuccess, writeEncoded(opts.Stdout, opts.Format, res)
 	}
 	return usecases.ExitSuccess, writeQueryText(opts.Stdout, res)
 }
@@ -70,22 +70,20 @@ func queryErrorText(req usecases.QueryRequest, e *usecases.ReadError) string {
 	return msg
 }
 
-// writeEncoded prints the result as the MCP tool would return it, plus a
-// final newline.
-func writeEncoded(opts QueryOptions, res *usecases.QueryResult) (int, error) {
+// writeEncoded prints a result as the MCP tool would return it, plus a final
+// newline. format is json or toon.
+func writeEncoded(w io.Writer, format string, v any) error {
 	enc := encoding.NewEncoder()
 	encode := enc.EncodeJSON
-	if opts.Format == formatTOON {
+	if format == formatTOON {
 		encode = enc.EncodeTOON
 	}
-	b, err := encode(res)
+	b, err := encode(v)
 	if err != nil {
-		return usecases.ExitErrors, fmt.Errorf("encoding result: %w", err)
+		return fmt.Errorf("encoding result: %w", err)
 	}
-	if _, err := fmt.Fprintf(opts.Stdout, "%s\n", b); err != nil {
-		return usecases.ExitErrors, err
-	}
-	return usecases.ExitSuccess, nil
+	_, err = fmt.Fprintf(w, "%s\n", b)
+	return err
 }
 
 // writeQueryText prints a compact table for people.

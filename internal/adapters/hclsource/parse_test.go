@@ -17,12 +17,12 @@ func TestParseSyntaxErrorIsDistinct(t *testing.T) {
 	root := writeTree(t, map[string]string{
 		"broken.ayida.hcl": "system \"oops\" {\n", // unclosed block
 	})
-	files, _, err := Discover(root)
+	files, _, err := DiscoverDir(root)
 	if err != nil {
 		t.Fatalf("Discover: %v", err)
 	}
 
-	p := newParser(root)
+	p := newParser(root, os.DirFS(root))
 	parsed, diags := p.parseAll(files)
 
 	if len(parsed) != 0 {
@@ -55,12 +55,12 @@ func TestParseContinuesPastBadFile(t *testing.T) {
 		"b_good.ayida.hcl":   "system \"payments\" {\n  description = \"fine\"\n}\n",
 		"c_broken.ayida.hcl": "container \"x\" {{\n",
 	})
-	files, _, err := Discover(root)
+	files, _, err := DiscoverDir(root)
 	if err != nil {
 		t.Fatalf("Discover: %v", err)
 	}
 
-	p := newParser(root)
+	p := newParser(root, os.DirFS(root))
 	parsed, diags := p.parseAll(files)
 
 	if len(parsed) != 1 || parsed[0].rel != "b_good.ayida.hcl" {
@@ -86,12 +86,12 @@ func TestParseRangesAreProjectRelative(t *testing.T) {
 	root := writeTree(t, map[string]string{
 		"nested/dir/x.ayida.hcl": "system \"a\" {\n  bad =\n}\n",
 	})
-	files, _, err := Discover(root)
+	files, _, err := DiscoverDir(root)
 	if err != nil {
 		t.Fatalf("Discover: %v", err)
 	}
 
-	_, diags := newParser(root).parseAll(files)
+	_, diags := newParser(root, os.DirFS(root)).parseAll(files)
 	if len(diags) == 0 {
 		t.Fatal("expected a syntax diagnostic")
 	}
@@ -120,11 +120,11 @@ func TestParseUnreadableFile(t *testing.T) {
 	}
 	t.Cleanup(func() { _ = os.Chmod(filepath.Join(root, "locked.ayida.hcl"), 0o644) })
 
-	files, _, err := Discover(root)
+	files, _, err := DiscoverDir(root)
 	if err != nil {
 		t.Fatalf("Discover: %v", err)
 	}
-	parsed, diags := newParser(root).parseAll(files)
+	parsed, diags := newParser(root, os.DirFS(root)).parseAll(files)
 
 	if len(parsed) != 1 || parsed[0].rel != "open.ayida.hcl" {
 		t.Errorf("got %d parsed files, want only open.ayida.hcl", len(parsed))

@@ -18,6 +18,10 @@ type CompileRequest struct {
 	// Ignore lists warning codes to leave out for this run, on top of the
 	// project's ignore_warnings (feature 017).
 	Ignore []string
+	// SkipVersionCheck leaves out the ayida_version check. Only Diff sets it,
+	// for a commit side: a commit written for an older release still parses
+	// (feature 024, research R9).
+	SkipVersionCheck bool
 }
 
 // CompileResult is everything one compilation produced.
@@ -61,7 +65,9 @@ func CompileArchitecture(ctx context.Context, src ArchitectureSource, req Compil
 	// The version constraint is checked first so an incompatible project says
 	// so plainly, rather than burying it under errors caused by language
 	// features this build does not understand.
-	diags = append(diags, ValidateProjectVersion(model, req.BuildVersion)...)
+	if !req.SkipVersionCheck {
+		diags = append(diags, ValidateProjectVersion(model, req.BuildVersion)...)
+	}
 
 	res, resolveDiags := ResolveModel(model)
 	diags = append(diags, resolveDiags...)

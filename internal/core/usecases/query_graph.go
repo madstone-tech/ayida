@@ -13,15 +13,29 @@ import (
 // relationship. It is the same lifting rule views use.
 type queryGraph struct {
 	parent map[arch.Address]arch.Address
+	// children lists the elements directly inside each element.
+	children map[arch.Address][]arch.Address
 	// rels are sorted by address, self-relationships dropped: they make an
 	// element neither depend on itself nor be coupled to itself.
 	rels []arch.Relationship
+	// outgoing and incoming index rels by source and by target, so direct
+	// visits only the relationships of start's subtree and a closure runs in
+	// O(V + E) (feature 024, research R8).
+	outgoing, incoming map[arch.Address][]int
 }
 
 func newQueryGraph(ir *arch.IR) *queryGraph {
-	g := &queryGraph{parent: make(map[arch.Address]arch.Address, len(ir.Elements))}
+	g := &queryGraph{
+		parent:   make(map[arch.Address]arch.Address, len(ir.Elements)),
+		children: make(map[arch.Address][]arch.Address),
+		outgoing: make(map[arch.Address][]int),
+		incoming: make(map[arch.Address][]int),
+	}
 	for _, e := range ir.Elements {
 		g.parent[e.Address] = e.Parent
+		if e.Parent != "" {
+			g.children[e.Parent] = append(g.children[e.Parent], e.Address)
+		}
 	}
 	for _, r := range ir.Relationships {
 		if r.Source != r.Target {
@@ -29,6 +43,10 @@ func newQueryGraph(ir *arch.IR) *queryGraph {
 		}
 	}
 	slices.SortFunc(g.rels, func(a, b arch.Relationship) int { return cmp.Compare(a.Address, b.Address) })
+	for i, r := range g.rels {
+		g.outgoing[r.Source] = append(g.outgoing[r.Source], i)
+		g.incoming[r.Target] = append(g.incoming[r.Target], i)
+	}
 	return g
 }
 
@@ -47,13 +65,23 @@ func (g *queryGraph) within(a, root arch.Address) bool {
 // start's subtree are not counted.
 func (g *queryGraph) direct(start arch.Address, dependents bool) []arch.Address {
 	var out []arch.Address
-	for _, r := range g.rels {
-		near, far := r.Source, r.Target
+	seen := map[arch.Address]bool{}
+	for stack := []arch.Address{start}; len(stack) > 0; {
+		near := stack[len(stack)-1]
+		stack = append(stack[:len(stack)-1], g.children[near]...)
+		idx := g.outgoing[near]
 		if dependents {
-			near, far = far, near
+			idx = g.incoming[near]
 		}
-		if g.within(near, start) && !g.within(far, start) && !slices.Contains(out, far) {
-			out = append(out, far)
+		for _, i := range idx {
+			far := g.rels[i].Target
+			if dependents {
+				far = g.rels[i].Source
+			}
+			if !seen[far] && !g.within(far, start) {
+				seen[far] = true
+				out = append(out, far)
+			}
 		}
 	}
 	slices.Sort(out)

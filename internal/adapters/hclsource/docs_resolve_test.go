@@ -48,7 +48,7 @@ func TestResolveDocs(t *testing.T) {
 			[2]string{"top.md", "top.md"}},
 	}
 	for _, tt := range tests {
-		path, via, cands := resolveDocs(r, tt.file, tt.docs)
+		path, via, cands := resolveDocs(r.FS(), tt.file, tt.docs)
 		if path != tt.path || via != tt.via || cands != tt.cands {
 			t.Errorf("%s: resolveDocs(%q, %q) = %q, %s, %q; want %q, %s, %q",
 				tt.name, tt.file, tt.docs, path, via, cands, tt.path, tt.via, tt.cands)

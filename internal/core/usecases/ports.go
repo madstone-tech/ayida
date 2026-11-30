@@ -2,7 +2,9 @@ package usecases
 
 import (
 	"context"
+	"errors"
 	"fmt"
+	"io/fs"
 
 	"github.com/madstone-tech/ayida/v2/internal/core/entities/arch"
 	"github.com/madstone-tech/ayida/v2/internal/core/entities/authoring"
@@ -65,6 +67,49 @@ type OverlaySource interface {
 	ArchitectureSource
 	LoadOverlay(ctx context.Context, root string, overlay []authoring.FileContent) (*arch.SourceModel, arch.Diagnostics, error)
 }
+
+// ---------------------------------------------------------------------------
+// Diff ports (feature 024-semantic-diff, data-model "Ports")
+// ---------------------------------------------------------------------------
+
+// Snapshot is the project directory of one commit, read in process.
+type Snapshot struct {
+	// Commit is the full commit hash.
+	Commit string
+	// Path is the project directory relative to the repository root, with
+	// forward slashes; "." at the root.
+	Path string
+	// FS holds the files under Path in the commit, by project-relative name.
+	FS fs.FS
+}
+
+// HistoryReader reads the project directory of a commit without a git
+// program (FR-014). Errors wrap ErrNoRepository, ErrUnknownRevision or
+// ErrMissingObject, so the caller maps them without reading message text.
+// Reading a file of the snapshot can also wrap ErrMissingObject.
+type HistoryReader interface {
+	Snapshot(ctx context.Context, root, rev string) (Snapshot, error)
+}
+
+// SnapshotSource loads a project from a file system, with the same discovery
+// and docs rules as ArchitectureSource on disk (research R2).
+type SnapshotSource interface {
+	LoadFS(ctx context.Context, fsys fs.FS) (*arch.SourceModel, arch.Diagnostics, error)
+}
+
+// ExportReader reads a JSON export of the IR. With confine, path must resolve
+// inside root, else the error wraps ErrExportOutsideRoot.
+type ExportReader interface {
+	ReadExport(ctx context.Context, root, path string, confine bool) (*arch.IR, error)
+}
+
+// Errors of the diff ports.
+var (
+	ErrNoRepository      = errors.New("not inside a git repository")
+	ErrUnknownRevision   = errors.New("unknown revision")
+	ErrMissingObject     = errors.New("missing git object")
+	ErrExportOutsideRoot = errors.New("export is outside the project root")
+)
 
 // SourceEditor turns validated edits into new file contents. It never writes
 // until Commit, and Commit writes only *.ayida.hcl files inside root (FR-026).

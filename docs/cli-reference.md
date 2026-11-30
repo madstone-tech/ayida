@@ -2,8 +2,8 @@
 
 Complete reference for all `ayida` commands and flags.
 
-The commands are `validate`, `fmt`, `query`, `export`, `build`, `serve`, `mcp`, `version` and
-`completion`. Live rebuilding is part of `serve`; there is no separate watch command.
+The commands are `validate`, `fmt`, `query`, `export`, `diff`, `changelog`, `build`, `serve`, `mcp`,
+`version` and `completion`. Live rebuilding is part of `serve`; there is no separate watch command.
 
 **Exit codes**, for every command: `0` success; `1` errors; `2` warnings when `--strict` is
 given.
@@ -184,11 +184,11 @@ ayida mcp [flags]
 claude mcp add ayida -- ayida mcp --project /path/to/your/architecture
 ```
 
-The server registers eight tools: `schema` describes the language; `describe`, `query` and
-`validate` read the compiled architecture; `apply_edit`, `move` and `fmt` edit the HCL source,
-compiling every change before anything is written; `build` renders into a directory inside the
-project. Writes touch `*.ayida.hcl` files only, and `build` its output directory. See
-[MCP Integration](./mcp-integration.md) for setup and every tool's arguments.
+The server registers nine tools. `schema` describes the language. `describe`, `query` and
+`validate` read the compiled architecture, and `diff` compares two revisions of it. `apply_edit`,
+`move` and `fmt` edit the HCL source, and compile every change before they write anything. `build`
+renders into a directory inside the project. Writes touch `*.ayida.hcl` files only, and `build` its
+output directory. See [MCP Integration](./mcp-integration.md) for setup and every tool's arguments.
 
 ---
 
@@ -275,6 +275,212 @@ ayida export [flags]
 |------|------|---------|-------------|
 | `--format` | string | `json` | Export format: `json`, `toon` |
 | `--out` | string | stdout | Output file. Nothing is written when compilation reports errors |
+
+---
+
+## ayida diff
+
+Compare two revisions of the architecture by address. The result lists each change and the
+elements that depend on it.
+
+```bash
+ayida diff [<range>] [--from-export <file>] [--format text|json|toon]
+```
+
+**Flags**:
+
+| Flag | Type | Default | Description |
+|------|------|---------|-------------|
+| `--format` | string | `text` | `text` prints one line for each change. `json` and `toon` print the full result, with the details and the addresses of the blast radius |
+| `--from-export` | string | | A JSON export to use as the older side. The files on disk are the newer side. See [Compare with an export](#compare-with-an-export) |
+
+**Ranges**:
+
+| `<range>` | Older side | Newer side |
+|---|---|---|
+| (none) | `HEAD` | files on disk |
+| `<rev>` | `<rev>` | files on disk |
+| `<a>..<b>` | `<a>` | `<b>` |
+| `<a>..` | `<a>` | `HEAD` |
+| `..<b>` | `HEAD` | `<b>` |
+
+A revision is a commit hash (full or short), a branch name, a tag name or a remote branch. Each
+can have a `~` or `^` suffix, for example `main~1` or `HEAD^`. A three-dot range such as
+`main...HEAD` fails with `merge-base ranges (a...b) are not supported`.
+
+With no range, `ayida diff` compares the last commit with the files on disk. The result shows the
+architecture changes that you did not commit yet. With one revision, the command compares that
+revision with the files on disk. For example, `ayida diff main` shows all changes since `main`,
+committed or not.
+
+ayida reads the repository history in process. It does not need a `git` program, so `ayida diff`
+also works in the container image.
+
+**A project in a subdirectory**: ayida finds the repository from the project directory. It reads
+each revision at the same path, relative to the repository root. Thus
+`ayida diff -p examples/microservices main` compares `examples/microservices` in `main` with
+`examples/microservices` on disk. Linked worktrees also work.
+
+**Old commits**: a commit side compiles without the `ayida_version` check, so an old commit still
+compiles. The files on disk keep the check, as in `ayida validate`.
+
+```bash
+ayida diff
+ayida diff main
+ayida diff v2.0.0..v2.1.0
+ayida diff --format json HEAD~1..HEAD
+ayida diff --from-export release-1.json
+```
+
+### What is a change
+
+| Marker | Class | Meaning |
+|---|---|---|
+| `+` | added | The declaration is on the newer side only |
+| `-` | removed | The declaration is on the older side only. The relationships of a removed element show as removed, each at its own address |
+| `=` | renamed | A `moved` block renamed the element. A chain `a` to `b` to `c` gives one rename, from `a` to `c` |
+| `>` | rewired | A relationship at the same address has a new `target` |
+| `~` | attribute changed | An attribute has a new value. A move to a different parent is a change to `system` (container) or `container` (component). A new `of` or `node` on an instance is also an attribute change |
+| `@` | rebound | The bindings of an instance changed |
+
+The comparison covers the project block, elements, relationships, deployment environments,
+placement groups, instances, declared views and their steps. Formatting, comments, declaration
+order, the file that holds a declaration, and source positions are never changes. A rename
+without a `moved` block shows as one removed element and one added element.
+
+**Blast radius**: for each element change and relationship change, the result lists every element
+that depends on it, at any depth. A relationship change uses its source element. The containment
+rule is the same as in `ayida query dependents --transitive`. A removed change uses the older side.
+All other changes use the newer side. Changes to other declarations have no blast radius.
+
+### Text output
+
+```text
+diff main..HEAD (d33935a..e1c87e7)
++ container.dlq_worker
+- container.legacy_cron
+= container.api -> container.payments_api
+  ! 2 dependents: container.web, person.customer
+> container.payments_api.uses.orders  target: container.orders_db -> container.orders_aurora
+  ! 2 dependents: container.web, person.customer
+~ container.payments_api  technology: "Lambda (Node)" -> "Lambda (Go)"
+  ! 2 dependents: container.web, person.customer
+~ container.worker  system: system.payments -> system.ledger
+@ deployment.prod.instance.api  binding: +terraform module.payments.*, -terraform module.api.*
+7 changes: 1 added, 1 removed, 1 renamed, 1 rewired, 2 attribute changed, 1 rebound
+```
+
+- The header names the two sides. A commit side also shows its short hash in parentheses. The
+  files on disk are named `worktree`, and an export side uses its path.
+- Each change is one line: the marker, the address, and then the details. The changes are in class
+  order, then in address order.
+- A `!` line under a change lists its dependents.
+- The last line counts the changes for each class. When there are no changes, the only line after
+  the header is `No architecture changes.`
+- The output is the same, byte for byte, for the same inputs. It has no colour.
+
+### Compare with an export
+
+`--from-export <file>` uses a JSON export (`ayida export --format json`) as the older side. The
+files on disk are the newer side. This form does not need a repository, so you can compare with an
+export that you kept from a release.
+
+```bash
+ayida export --format json --out release-1.json
+ayida diff --from-export release-1.json
+```
+
+A range together with `--from-export` is an error:
+`--from-export compares against the files on disk; remove "<range>"`. An export with a
+`schemaVersion` that this version of ayida does not support is an error that names the version.
+
+### Errors
+
+**Exit codes**: `0` when the comparison succeeds, with or without changes. `1` when a range,
+revision, export or side fails. There is no other exit code, and there is no `--strict` flag.
+
+With `--format text`, an error writes nothing to standard output. Standard error gets
+`Error: <message>`. When a side does not compile, one line follows for each of its first five
+errors: `<file>:<line>: <severity> <code>: <summary>`.
+
+With `--format json` or `toon`, standard output gets a result that holds only `error`, with
+`side`, `input`, `reason` and `message`. For a side that does not compile, `diagnostics` lists its
+first five errors with full ranges. Standard error stays empty.
+
+| Reason | Message |
+|---|---|
+| `bad_range` | `"<range>" is not a range: use <rev>, <a>..<b>, <a>.. or ..<b>` |
+| `no_repository` | `<dir> is not inside a git repository; use --from-export to compare against an export` |
+| `unknown_revision` | `revision "<rev>" not found in <repo>` |
+| `missing_object` | `revision "<rev>" is not complete in <repo> (shallow clone?)` |
+| `no_source` | `revision "<rev>" has no *.ayida.hcl files at <path>` |
+| `does_not_compile` | `<side name> does not compile (<n> errors)` |
+| `bad_export` | `<file>: <decode error>` |
+
+A shallow clone in CI can miss the older commit. Fetch the history that the range needs, for
+example with `fetch-depth: 0` in `actions/checkout`.
+
+---
+
+## ayida changelog
+
+Print the changes of `ayida diff` as markdown, for release notes.
+
+```bash
+ayida changelog [<range>] [--from-export <file>]
+```
+
+**Flags**:
+
+| Flag | Type | Default | Description |
+|------|------|---------|-------------|
+| `--from-export` | string | | A JSON export to use as the older side, as in `ayida diff --from-export` |
+
+The command takes the same ranges as [`ayida diff`](#ayida-diff). It lists exactly the changes of
+`ayida diff --format json`. Each class that has changes gets one section, in class order: Added,
+Removed, Renamed, Rewired, Changed attributes and Rebound. The title names the two sides without
+commit hashes. When there are no changes, the document is the title and `No architecture changes.`
+The output is the same, byte for byte, for the same inputs.
+
+```bash
+ayida changelog v2.0.0..v2.1.0
+ayida changelog main > CHANGES.md
+ayida changelog --from-export release-1.json
+```
+
+```markdown
+# Architecture changes: main..worktree
+
+7 changes: 1 added, 1 removed, 1 renamed, 1 rewired, 2 attribute changed, 1 rebound.
+
+## Added
+
+- `container.dlq_worker` (container). Affects 1 element: `container.web`.
+
+## Removed
+
+- `container.legacy_cron` (container).
+
+## Renamed
+
+- `container.api` to `container.payments_api` (container). Affects 2 elements: `container.web`, `person.customer`.
+
+## Rewired
+
+- `container.payments_api.uses.orders`: target `container.orders_db` to `container.orders_aurora`. Affects 2 elements: `container.web`, `person.customer`.
+
+## Changed attributes
+
+- `container.payments_api`: technology "Lambda (Node)" to "Lambda (Go)". Affects 2 elements: `container.web`, `person.customer`.
+- `container.worker`: system `system.payments` to `system.ledger`.
+
+## Rebound
+
+- `deployment.prod.instance.api`: binding added `terraform module.payments.*`, removed `terraform module.api.*`.
+```
+
+**Exit codes**: `0` when the comparison succeeds, with or without changes. `1` when a range,
+revision, export or side fails. The command reports errors as `ayida diff --format text` does.
 
 ---
 

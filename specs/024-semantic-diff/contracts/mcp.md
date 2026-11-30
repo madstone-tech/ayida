@@ -28,11 +28,11 @@ counts:
   rewired: 1
   attribute_changed: 1
   rebound: 0
-changes[4]{class,address,old,summary,blast}:
-  added,container.dlq_worker,,,1
-  renamed,container.payments_api,container.api,,2
-  rewired,container.payments_api.uses.orders,,target: container.orders_db -> container.orders_aurora,2
-  attribute_changed,container.worker,,system: system.payments -> system.ledger; tags: +batch -cron,0
+changes[#4]{class,address,old,summary,blast}:
+  added,container.dlq_worker,"","",1
+  renamed,container.payments_api,container.api,"",2
+  rewired,container.payments_api.uses.orders,"","target: container.orders_db -> container.orders_aurora",2
+  attribute_changed,container.worker,"","system: system.payments -> system.ledger; tags: +batch, -cron",0
 ```
 
 Rules:

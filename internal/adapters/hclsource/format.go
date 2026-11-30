@@ -65,7 +65,7 @@ func (f *Formatter) run(_ context.Context, root string, write bool) ([]string, a
 // differs, in Discover's sorted order. A file that does not parse is reported
 // and left out.
 func scan(root string) ([]authoring.FileContent, arch.Diagnostics, error) {
-	files, diags, err := Discover(root)
+	files, diags, err := DiscoverDir(root)
 	if err != nil {
 		return nil, diags, err
 	}

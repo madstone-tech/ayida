@@ -23,7 +23,7 @@ func NewEditor() *Editor { return &Editor{} }
 
 // Revision hashes every discovered source file.
 func (e *Editor) Revision(_ context.Context, root string) (authoring.Revision, error) {
-	files, _, err := Discover(root)
+	files, _, err := DiscoverDir(root)
 	if err != nil {
 		return authoring.Revision{}, err
 	}

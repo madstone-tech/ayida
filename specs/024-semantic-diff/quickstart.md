@@ -14,8 +14,7 @@ names the requirement or success criterion that it checks.
 ## 1. Automated checks
 
 ```bash
-go test ./internal/core/entities/archdiff/...   # class rules, rename chains, list details
-go test ./internal/core/usecases/ -run 'Diff|Changelog|Query'
+go test ./internal/core/usecases/ -run 'Compare|Change|Rename|Diff|Changelog|Query'
 go test ./internal/adapters/gitrepo/... ./internal/adapters/hclsource/...
 go test ./cmd/ -run 'Diff|Changelog|CommandSurface|MCPToolSet'
 task lint && task audit-constitution
@@ -37,7 +36,7 @@ git init -q && git add . && git commit -qm base
 | Format only | `ayida fmt` after you add blank lines and move a block to another file | `No architecture changes.` (FR-007, SC-002) |
 | Attribute | Change one container's `technology` | One `~` line with `technology: "<old>" -> "<new>"` and a `!` blast radius line (FR-006, FR-009) |
 | Rename with `moved` | Run the MCP `move` tool, or rename by hand and add a `moved` block | One `=` line `<old> -> <new>`. No `+` or `-` line for its relationships (FR-002, FR-003) |
-| Rename without `moved` | Rename by hand, no `moved` block | One `+` and one `-` line (spec scenario 1.2) |
+| Rename without `moved` | Rename by hand, no `moved` block | One `+` and one `-` line (spec scenario 1.2), plus one change for each reference to the element: `>` for a relationship target, `~` with `of:` for an instance |
 | Rewire | Change one `uses` block's `target` | One `>` line with `target:` (FR-004) |
 | Parent move | Change a container's `system` | One `~` line with `system:` (FR-008) |
 | Binding | Change one instance's binding address | One `@` line with `binding:` (FR-004) |

@@ -153,12 +153,14 @@ layer_rules:
       - "github.com/zclconf/go-cty/**"
       - "oss.terrastruct.com/d2/**"
       - "github.com/yuin/goldmark/**"
+      - "github.com/go-git/go-git/v5/**"
     message: |
       The HCL, cty, d2, and goldmark libraries are confined to internal/adapters/** so the
       compiler core stays free of its parsing and rendering dependencies
-      (FR-044, feature 013-hcl-compiler-core). These are third-party paths, not
-      module-internal ones, so archcheck expresses them as
-      forbiddenExternalImports; AllowedImports governs internal imports only.
+      (FR-044, feature 013-hcl-compiler-core). go-git is confined to
+      internal/adapters/gitrepo (feature 024-semantic-diff, research R13). These
+      are third-party paths, not module-internal ones, so archcheck expresses them
+      as forbiddenExternalImports; AllowedImports governs internal imports only.
 
   - name: outer-no-cross-talk
     applies_to: [cli_handler, mcp_tool, api_handler]

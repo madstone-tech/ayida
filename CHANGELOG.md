@@ -8,8 +8,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 The project is now **ayida**. The next release is 2.0.0, because the rename changes names that
-projects, scripts and themes refer to. The language, the diagnostics and the rendered output do
-not change in other ways.
+projects, scripts and themes refer to. The release also adds the semantic diff (feature 024). Apart
+from these changes, the language, the diagnostics and the rendered output stay the same.
+
+### Added
+
+- **`ayida diff`.** The command compiles two revisions of the architecture and compares them by
+  address. Each change is added, removed, renamed (through a `moved` block), rewired, attribute
+  changed or rebound, and lists the elements that depend on it. The range is `<rev>`, `<a>..<b>`,
+  `<a>..` or `..<b>`. With no range, the command compares `HEAD` with the files on disk.
+  `--from-export` compares a JSON export with the files on disk, without a repository. Formatting,
+  comments, declaration order and the file that holds a declaration are not changes. ayida reads
+  the history in process, so the command needs no `git` program, also in the container image.
+  Output is text, JSON or TOON. The exit code is `0` when the comparison succeeds, with or without
+  changes, and `1` when an input fails ([ADR-0025](docs/adr/0025-semantic-diff.md)).
+- **`ayida changelog`.** The command prints the changes of `ayida diff` as markdown, with one
+  section for each class of change, for release notes. It takes the same inputs as `ayida diff`.
+- **MCP `diff` tool.** The ninth tool gives the diff to assistants. By default, it compares `HEAD`
+  with the files on disk and returns the counts and one compact row for each change.
+  `detail: "full"` returns the `ayida diff --format json` shape.
 
 ### Changed
 
@@ -24,6 +41,8 @@ not change in other ways.
   `ayida-address`, `ayida-blink`, `ayida-focus`, `ayida-flow`, `ayida-icon-*` and
   `ayida-view-title`, the `ayida-theme` storage key, and the `window.AYIDA_SEARCH` index. A theme
   that styles the old class names must change them.
+- **`ayida query dependents --transitive` is faster on large models**, and so is
+  `dependencies --transitive`. The results do not change.
 
 ### Removed
 
