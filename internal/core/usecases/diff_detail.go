@@ -2,6 +2,7 @@ package usecases
 
 import (
 	"encoding/json"
+	"maps"
 	"slices"
 	"strconv"
 	"strings"
@@ -62,15 +63,14 @@ func (d *changeDetails) addrs(attr string, old, new []arch.Address) {
 // "<attr>.<key>" (contracts/diff-result.md D-2 rule 7).
 func (d *changeDetails) values(attr string, old, new []arch.Attribute) {
 	o, n := valueMap(old), valueMap(new)
-	keys := make([]string, 0, len(o)+len(n))
-	for k := range o {
-		keys = append(keys, k)
-	}
+	keys := slices.Collect(maps.Keys(o))
 	for k := range n {
-		keys = append(keys, k)
+		if _, both := o[k]; !both {
+			keys = append(keys, k)
+		}
 	}
 	slices.Sort(keys)
-	for _, k := range slices.Compact(keys) {
+	for _, k := range keys {
 		if o[k] != n[k] {
 			*d = append(*d, ChangeDetail{Attribute: attr + "." + k, Old: o[k], New: n[k]})
 		}
