@@ -26,6 +26,8 @@ command exits 1, which is the form a CI job needs.`,
 	SilenceUsage:  true,
 	SilenceErrors: true,
 	RunE:          runFmt,
+
+	ValidArgsFunction: cobra.NoFileCompletions,
 }
 
 func init() {

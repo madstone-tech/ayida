@@ -32,12 +32,18 @@ written to disk.`,
 	SilenceUsage:  true,
 	SilenceErrors: true,
 	RunE:          runServe,
+
+	ValidArgsFunction: cobra.NoFileCompletions,
 }
 
 func init() {
 	rootCmd.AddCommand(serveCmd)
 	serveCmd.Flags().StringVar(&serveHost, "host", "127.0.0.1", "Interface to listen on; 0.0.0.0 inside a container")
 	serveCmd.Flags().IntVar(&servePort, "port", 8080, "Port to listen on")
+	completeFlag(serveCmd, "host", completeOneOf(
+		cobra.CompletionWithDesc("127.0.0.1", "this machine only"),
+		cobra.CompletionWithDesc("0.0.0.0", "every interface, inside a container")))
+	completeFlag(serveCmd, "port", cobra.NoFileCompletions)
 }
 
 func runServe(cmd *cobra.Command, _ []string) error {

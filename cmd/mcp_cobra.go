@@ -13,11 +13,14 @@ var mcpCmd = &cobra.Command{
 	Long:    "Start the Model Context Protocol server for LLM integration via stdio.",
 	GroupID: "serving",
 	RunE:    runMCP,
+
+	ValidArgsFunction: cobra.NoFileCompletions,
 }
 
 func init() {
 	rootCmd.AddCommand(mcpCmd)
 	mcpCmd.Flags().String("env", "", "environment variable (KEY=VALUE)")
+	completeFlag(mcpCmd, "env", cobra.NoFileCompletions)
 }
 
 func runMCP(cmd *cobra.Command, args []string) error {

@@ -33,6 +33,8 @@ The artefact goes to stdout and diagnostics to stderr, so this works unfiltered:
 	SilenceUsage:  true,
 	SilenceErrors: true,
 	RunE:          runExport,
+
+	ValidArgsFunction: cobra.NoFileCompletions,
 }
 
 func init() {
@@ -41,6 +43,7 @@ func init() {
 		"Output encoding: json or toon")
 	exportCmd.Flags().StringVar(&exportOut, "out", "",
 		"Destination file (default: stdout)")
+	completeFlag(exportCmd, "format", completeOneOf(usecases.ExportFormats()...))
 }
 
 func runExport(cmd *cobra.Command, _ []string) error {
