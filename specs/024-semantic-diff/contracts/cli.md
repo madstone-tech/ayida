@@ -69,13 +69,22 @@ Rules:
 
 The `DiffResult` of [diff-result.md](diff-result.md), complete: details and
 blast radius addresses. JSON is the encoder's compact form followed by a
-newline, as in `ayida query --format json`.
+newline, as in `ayida query --format json`. Diagnostics in an error always
+carry full ranges (constitution principle VI).
 
 ## C-5. Errors
 
-On a failure, nothing goes to standard output. Standard error gets one line,
-`Error: <message>`, and for `does_not_compile` the compact diagnostics, one per
-line. Messages:
+Every failure exits with `1`.
+
+- **Text output**: nothing goes to standard output. Standard error gets one
+  line, `Error: <message>`, and for `does_not_compile` one line per diagnostic,
+  `<file>:<line>: <severity> <code>: <summary>`.
+- **JSON or TOON output**: standard output gets the result with only `error`
+  (D-2 rule 8), including `diagnostics` with full ranges for
+  `does_not_compile`. Standard error stays empty, so a script reads one
+  document.
+
+Messages:
 
 | Reason | Message |
 |---|---|

@@ -44,12 +44,12 @@ Do these edits in story order so they do not conflict:
 **Purpose**: Start from a green baseline, add the dependency, and fence it in.
 
 - [ ] T001 Record the baseline on branch `024-semantic-diff`: run `go test ./...`, `golangci-lint run ./...` and `task audit-constitution`, and confirm `git status` is clean
-- [ ] T002 Add `github.com/go-git/go-git/v5@v5.19.3` with `go get`, then `go mod tidy`, in `go.mod` and `go.sum` (research R1). Do not add any import yet; T014 is the first importer
+- [ ] T002 Run `go list -m -versions github.com/go-git/go-git/v5` and confirm that v5.19.3 is still the latest stable v5 release; if a newer v5 patch exists, use it and record it in research R1. Do not change `go.mod` here: `go mod tidy` removes a module that nothing imports, so the `go get` runs in T014 with the first import
 - [ ] T003 [P] Deny `github.com/go-git/go-git/v5/**` in `forbiddenExternalImports` of the `core/entities`, `core/usecases`, `mcp`, `api` and `cmd` layers in `tools/archcheck/rules.yaml`, with a `desc` that names `internal/adapters/gitrepo` as the only importer (research R13)
 - [ ] T004 [P] Add `github.com/go-git/go-git/v5` to the shared `&deny-parser-renderer` deny list in `.golangci.yml`, with the same `desc` as T003
-- [ ] T005 [P] Amend `.specify/memory/constitution.md` to 1.5.2: add a go-git row to "External Dependencies" (port `HistoryReader`, adapter `adapters/gitrepo/`), add `gitrepo/` to "File Organization", remove the `ui/  # Lipgloss styles` line and the "TUI/styling: Lipgloss" stack entry (both deleted in `e1c87e7`), and update the Sync Impact Report header and the version line (research R14)
+- [ ] T005 [P] Amend `.specify/memory/constitution.md` to 1.5.2: add a go-git row to "External Dependencies" (port `HistoryReader`, adapter `adapters/gitrepo/`), add `gitrepo/` under adapters and `archdiff/` under entities in "File Organization", remove the `ui/  # Lipgloss styles` line and the "TUI/styling: Lipgloss" stack entry (both deleted in `e1c87e7`), and update the Sync Impact Report header and the version line (research R14)
 
-**Checkpoint**: `task audit-constitution` and `golangci-lint run ./...` still pass. The dependency is present and unused.
+**Checkpoint**: `task audit-constitution` and `golangci-lint run ./...` still pass. The go-git version is confirmed. T014 adds it to `go.mod` with its first import.
 
 ---
 
@@ -75,17 +75,17 @@ Do these edits in story order so they do not conflict:
 
 ### Git access (research R1, R3, R4)
 
-- [ ] T014 [P] Create the test helper `internal/adapters/gitrepo/gitrepotest/repo.go`: `NewRepo(t testing.TB, commits ...map[string]string) (dir string, hashes []string)` initialises a repository in `t.TempDir()` with go-git and commits each file map in order (research R12)
-- [ ] T015 [P] Write tests in `internal/adapters/gitrepo/reader_test.go` (expect RED), using `gitrepotest`: `Snapshot` resolves `HEAD`, `HEAD~1`, a branch, a tag and a short hash; a project subdirectory gives `Path` relative to the worktree root, also through a symbolic link to the directory; an unknown revision wraps `ErrUnknownRevision`; a directory outside any repository wraps `ErrNoRepository`; reading a file outside the subtree gives `fs.ErrNotExist`
-- [ ] T016 [P] Write tests in `internal/adapters/gitrepo/treefs_test.go` (expect RED): `fstest.TestFS` passes on a snapshot with nested directories; `fs.ValidPath` rejects `../x` and absolute names
-- [ ] T017 Implement `treeFS` in `internal/adapters/gitrepo/treefs.go`: `fs.FS`, `fs.ReadDirFS` and `fs.StatFS` over one `*object.Tree`, listing entries on demand and reading a blob only on `Open` (research R3)
-- [ ] T018 Implement `Reader` in `internal/adapters/gitrepo/reader.go`: `PlainOpenWithOptions{DetectDotGit: true, EnableDotGitCommonDir: true}`, the project path from `filepath.EvalSymlinks` on the worktree root and the root, `ResolveRevision`, the commit tree, `Tree(path)` for a subdirectory, and the typed errors of T011 (an object-not-found while reading maps to `ErrMissingObject`). Confirm T015 and T016 pass
+- [ ] T014 [P] Create the test helper `internal/adapters/gitrepo/gitrepotest/repo.go`: `NewRepo(t testing.TB, commits ...map[string]string) (dir string, hashes []string)` initialises a repository in `t.TempDir()` with go-git and commits each file map in order (research R12). This is the first go-git import: run `go get github.com/go-git/go-git/v5@v5.19.3` (or the version from T002) and `go mod tidy` in this task
+- [ ] T015 [P] Write tests in `internal/adapters/gitrepo/reader_test.go` (expect RED), using `gitrepotest`: `Snapshot` resolves `HEAD`, `HEAD~1`, a branch, a tag and a short hash; a project subdirectory gives `Path` relative to the worktree root, also through a symbolic link to the directory; an unknown revision wraps `ErrUnknownRevision`; a directory outside any repository wraps `ErrNoRepository`; reading a file outside the subtree gives `fs.ErrNotExist`; after deleting the loose object file of one `*.ayida.hcl` blob under `.git/objects/`, reading that file wraps `ErrMissingObject` (spec edge case "shallow clone"). Add `internal/adapters/gitrepo/leak_main_test.go` with `func TestMain(m *testing.M) { leakcheck.Main(m) }` (constitution quality gate, research R13)
+- [ ] T016 [P] Write tests in `internal/adapters/gitrepo/treefs_test.go` (expect RED): `fstest.TestFS` passes on a snapshot with nested directories; `fs.ValidPath` rejects `../x` and absolute names; a symbolic link to a file inside the subtree reads the target's bytes; a symbolic link that leaves the subtree, a missing target and a link loop each give `fs.ErrNotExist`; a submodule (gitlink) entry is not listed (research R3)
+- [ ] T017 Implement `treeFS` in `internal/adapters/gitrepo/treefs.go`: `fs.FS`, `fs.ReadDirFS` and `fs.StatFS` over one `*object.Tree`, listing entries on demand and reading a blob only on `Open`. Follow a symbolic link (mode `120000`) only when its target stays inside the subtree, "up to 40 hops", and skip gitlinks (mode `160000`) (research R3)
+- [ ] T018 Implement `Reader` in `internal/adapters/gitrepo/reader.go`: `PlainOpenWithOptions{DetectDotGit: true, EnableDotGitCommonDir: true}`, the project path from `filepath.EvalSymlinks` on the worktree root and the root, `ResolveRevision`, the commit tree, `Tree(path)` for a subdirectory, and the typed errors of T011 (go-git's object-not-found error while reading a tree or blob maps to `ErrMissingObject`). Confirm T015 and T016 pass
 
 ### Comparison engine: `internal/core/entities/archdiff` (research R6, R7)
 
 - [ ] T019 [P] Write tests in `internal/core/entities/archdiff/change_test.go` (expect RED): `Classes()` returns `added, removed, renamed, rewired, attribute_changed, rebound` in that order; `NewChange` refuses "a `renamed` change without `OldAddress`, a `rewired` change without a `target` detail, and a `rebound` change outside the `instance` family"
 - [ ] T020 [P] Write tests in `internal/core/entities/archdiff/rename_test.go` (expect RED): a chain `a → b`, `b → c` resolves `a` to `c`; a cycle stops; `Rewrite` changes `container.api`, the source segment of `container.api.uses.orders`, and the element segment of a step address, and leaves `deployment.prod.instance.api` alone
-- [ ] T021 [P] Write tests in `internal/core/entities/archdiff/compare_logical_test.go` (expect RED), building IRs with `arch.NewIR`: identical IRs give no change; different `Range` only gives no change; added and removed elements; a rename through `moved` gives one `renamed` change and no change for its relationships; a rename without `moved` gives `added` plus `removed`; a renamed element with a new `technology` gives `renamed` plus `attribute_changed` at the new address; a new `Target` gives `rewired` with one `target` detail, and a new `description` on the same relationship gives a separate `attribute_changed`; a container with a new parent gives `attribute_changed` on `system`, a component on `container` (FR-008); `tags` give `Added`/`Removed`; a removed element's relationships are each `removed`; a new `ignore_warnings` list on the project
+- [ ] T021 [P] Write tests in `internal/core/entities/archdiff/compare_logical_test.go` (expect RED), building IRs with `arch.NewIR`: identical IRs give no change; different `Range` only gives no change; added and removed elements; a rename through `moved` gives one `renamed` change and no change for its relationships; a rename without `moved` gives `added` plus `removed`; a rename that changes the kind (`container.api` to `component.api` through `moved`) gives one `renamed` change with `Kind` `component`, `OldAddress` `container.api`, and no change for its relationships (spec edge case); a renamed element with a new `technology` gives `renamed` plus `attribute_changed` at the new address; a new `Target` gives `rewired` with one `target` detail, and a new `description` on the same relationship gives a separate `attribute_changed`; a container with a new parent gives `attribute_changed` on `system`, a component on `container` (FR-008); `tags` give `Added`/`Removed`; a removed element's relationships are each `removed`; a new `ignore_warnings` list on the project
 - [ ] T022 [P] Write tests in `internal/core/entities/archdiff/compare_deployment_test.go` (expect RED): environment attribute changes; group added and removed; an instance with new claims gives one `rebound` change with a `binding` detail ("claims as `<kind> <selector>`"); a new `Of` gives `attribute_changed` on `of`; a new `PlacedIn` gives `attribute_changed` on `node`; instance attributes compare by key as `attributes.<key>`; a renamed element referenced by `Of` gives no instance change
 - [ ] T023 [P] Write tests in `internal/core/entities/archdiff/compare_views_test.go` (expect RED): declared view added and removed; `include`/`exclude` list details; a step added, removed and changed at its own address; a renamed element in a view include gives no view change
 - [ ] T024 Implement `internal/core/entities/archdiff/change.go`: `Class`, `Classes()`, `Class.Order()`, `Family` (`project`, `element`, `relationship`, `environment`, `group`, `instance`, `view`, `step`), `Detail`, `Change` with `json` and `toon` tags per contracts/diff-result.md D-1 (omit empty optional keys), and `NewChange`
@@ -105,7 +105,7 @@ Do these edits in story order so they do not conflict:
 
 ### Diff use case
 
-- [ ] T035 Write tests in `internal/core/usecases/diff_test.go` (expect RED), with concrete port doubles: `ParseRange` for the six rows of research R5 and refusals of `a...b` and `a..b..c`; two commit sides compile through `SnapshotSource` with `SkipVersionCheck`; an older side that does not compile gives `DiffError{Reason: "does_not_compile"}` with at most five compact diagnostics; `ErrUnknownRevision`, `ErrNoRepository` and `ErrMissingObject` map to `unknown_revision`, `no_repository` and `missing_object`; a snapshot with no source gives `no_source`; `Counts` always holds all six classes
+- [ ] T035 Write tests in `internal/core/usecases/diff_test.go` (expect RED), with concrete port doubles: `ParseRange` for the six rows of research R5 and refusals of `a...b` and `a..b..c`; two commit sides compile through `SnapshotSource` with `SkipVersionCheck`; an older side that does not compile gives `DiffError{Reason: "does_not_compile"}` whose `Diags` holds at most five error diagnostics with their full ranges, `ShapeDiagnostics(false)` gives the compact `DiagnosticView` form and `ShapeDiagnostics(true)` the full form (constitution principle VI); `ErrUnknownRevision`, `ErrNoRepository` and `ErrMissingObject` map to `unknown_revision`, `no_repository` and `missing_object`; a snapshot with no source gives `no_source`; `Counts` always holds all six classes
 - [ ] T036 Implement `internal/core/usecases/diff.go`: `Side` (`kind`, `name`, `commit`, `path`), `DiffCounts` (a struct with six fields, keys per D-2 rule 2), `DiffError` (reasons `bad_range`, `no_repository`, `unknown_revision`, `missing_object`, `no_source`, `does_not_compile`, `bad_export`, `export_outside_root`), `DiffRequest`, `DiffResult`, `DiffDeps`, `ParseRange`, and `Diff` (load sides, `archdiff.Compare`, `addBlastRadius`, count). `Diff` stays at most 60 lines
 - [ ] T037 Implement the commit side in `internal/core/usecases/diff_sides.go`: `HistoryReader.Snapshot`, then `CompileArchitecture` through a small `ArchitectureSource` wrapper over `SnapshotSource.LoadFS`, then `BuildIR`. Confirm T035 passes
 
@@ -122,8 +122,8 @@ Do these edits in story order so they do not conflict:
 ### Tests for User Story 1
 
 - [ ] T038 [P] [US1] Create the scenario fixtures under `testdata/diff/`, each with `old/` and `new/` trees of `*.ayida.hcl` files: `rename-moved`, `rename-no-moved`, `rewire`, `attribute`, `parent-move`, `rebound`, `format-only` (reformatting, reordered declarations, edited comments) and `file-move` (a declaration moved to another file)
-- [ ] T039 [US1] Write `cmd/diff_scenarios_test.go` (expect RED): for each fixture, build a repository with `gitrepotest.NewRepo(old, new)`, run `runDiffWith` on `<first>..<second>` with `--format json`, and compare with `testdata/diff/<fixture>/expected.json` (`-update` writes it). Assert by hand, before the first `-update`, that `format-only` and `file-move` have empty `changes` (SC-002) and that each roadmap scenario has exactly its expected change (SC-001, spec scenarios 1.1 to 1.6)
-- [ ] T040 [P] [US1] Write `cmd/diff_text_test.go` (expect RED): the text output of a fixed `DiffResult` matches contracts/cli.md C-3 byte for byte: header with short hashes, markers `+ - = > ~ @`, `(unset)`, list details `+v, -v`, the `!` blast line with `dependent`/`dependents`, the footer, and `No architecture changes.` for an empty diff
+- [ ] T039 [US1] Write `cmd/diff_scenarios_test.go` (expect RED): for each fixture, build a repository with `gitrepotest.NewRepo(old, new)`, run `runDiffWith` on `<first>..<second>` with `--format json`, and compare with `testdata/diff/<fixture>/expected.json` (`-update` writes it). Assert by hand, before the first `-update`, that `format-only` and `file-move` have empty `changes` (SC-002) and that each roadmap scenario has exactly its expected change (SC-001, spec scenarios 1.1 to 1.6). For each fixture, also run the text format and assert that every changed address and every blast radius address of the JSON appears in the text, with the matching dependent count (SC-007)
+- [ ] T040 [P] [US1] Write `internal/core/usecases/diff_text_test.go` (expect RED): `RenderDiffText` on a fixed `DiffResult` matches contracts/cli.md C-3 byte for byte: header with short hashes, markers `+ - = > ~ @`, `(unset)`, list details `+v, -v`, the `!` blast line with `dependent`/`dependents`, the footer, and `No architecture changes.` for an empty diff
 - [ ] T041 [P] [US1] Write `cmd/diff_determinism_test.go` (expect RED): ten runs of `ayida diff --format text|json|toon` on the `attribute` fixture give identical bytes (SC-003)
 - [ ] T042 [P] [US1] Update `cmd/root_test.go` (expect RED): `TestCommandSurface` wants `diff`; `TestRemovedCommandsStayRemoved` drops its `"diff"` entry
 
@@ -131,8 +131,8 @@ Do these edits in story order so they do not conflict:
 
 - [ ] T043 [US1] Add `newDiffDeps(root string) usecases.DiffDeps` to `cmd/wiring.go` with `hclsource.New()` as `Source` and `Snapshots`, and `gitrepo.NewReader()` as `History`
 - [ ] T044 [US1] Create `cmd/diff_cobra.go`: `diff [<range>]` in the `building` group, `--format text|json|toon` (default `text`), `SilenceUsage` and `SilenceErrors`, exit with the code from `runDiffWith` (contracts/cli.md C-1, C-2)
-- [ ] T045 [US1] Create `cmd/diff.go`: `DiffOptions` and `runDiffWith(ctx, opts) (int, error)`: call `usecases.Diff`; on `DiffResult.Error`, write `Error: <message>` and any compact diagnostics to standard error and return `1`; for `json`/`toon`, encode the full result with `encoding.NewEncoder()` followed by a newline; else call the text writer. At most 50 effective lines
-- [ ] T046 [US1] Create `cmd/diff_text.go`: the text writer of contracts/cli.md C-3. Confirm T039 to T042 pass, then run `-update` once and review every `expected.json` against spec scenarios 1.1 to 1.7
+- [ ] T045 [US1] Create `cmd/diff.go`: `DiffOptions` and `runDiffWith(ctx, opts) (int, error)`: call `usecases.Diff`; on `DiffResult.Error` in text format, write `Error: <message>` and one line per diagnostic (`<file>:<line>: <severity> <code>: <summary>`) to standard error; on `DiffResult.Error` in `json`/`toon`, call `ShapeDiagnostics(true)` and write the encoded result to standard output (contracts/cli.md C-5); return `1` in both cases; on success, encode the full result with `encoding.NewEncoder()` followed by a newline for `json`/`toon`, else write the bytes of `usecases.RenderDiffText`. `cmd/diff.go` imports no `internal/core/entities/**` package. At most 50 effective lines
+- [ ] T046 [US1] Implement `RenderDiffText(res *DiffResult) []byte` in `internal/core/usecases/diff_text.go` per contracts/cli.md C-3. Confirm T039 to T042 pass, then run `-update` once and review every `expected.json` against spec scenarios 1.1 to 1.7
 - [ ] T047 [US1] Add the `## ayida diff` section to `docs/cli-reference.md` (synopsis, range table, `--format`, exit codes, a text example) and add `diff` to the command list at the top
 
 **Checkpoint**: US1 is usable on its own: `ayida diff a..b` works in any repository.
@@ -210,14 +210,14 @@ Do these edits in story order so they do not conflict:
 ### Tests for User Story 5
 
 - [ ] T062 [P] [US5] Write `internal/core/usecases/diff_compact_test.go` (expect RED): `CompactDiff` gives `from`/`to` strings with short hashes, `counts` first, and one row per change with `class`, `address`, `old`, `summary` (the text detail form) and `blast` (a count), per contracts/mcp.md M-2
-- [ ] T063 [P] [US5] Write `internal/mcp/tools/diff_test.go` (expect RED): no arguments compares `HEAD` with the files on disk; `from` alone and `from` with `to`; `from_export` with `from` is refused; `from_export: "../x.json"` gives the in-band `export_outside_root` error; `detail: "full"` and `format: "json"` give the D-1 shape; an unknown revision is an in-band `error`, not a JSON-RPC error
+- [ ] T063 [P] [US5] Write `internal/mcp/tools/diff_test.go` (expect RED): no arguments compares `HEAD` with the files on disk; `from` alone and `from` with `to`; `from_export` with `from` is refused; `from_export: "../x.json"` gives the in-band `export_outside_root` error; `detail: "full"` and `format: "json"` give the D-1 shape; an unknown revision is an in-band `error`, not a JSON-RPC error; an older revision that does not compile returns `error.diagnostics` in the compact form by default and with full ranges when the call sets `ranges: "full"`, and `ranges: "bogus"` is refused (contracts/mcp.md M-1, M-3)
 - [ ] T064 [P] [US5] Update `cmd/mcp_tools_test.go` (expect RED): `TestMCPToolSet` wants `diff`
 
 ### Implementation for User Story 5
 
 - [ ] T065 [US5] Implement `CompactDiff(res *DiffResult) CompactDiffResult` in `internal/core/usecases/diff_compact.go`, with `json` and `toon` tags so toon-go writes one uniform `changes` table
-- [ ] T066 [US5] Add `DiffSchema` (`from`, `to`, `from_export`, `detail` enum `compact|full` default `compact`, `format`) to `internal/mcp/tools/schemas.go`, and `diffRequest(args)` to `internal/mcp/tools/helpers.go` (contracts/mcp.md M-1)
-- [ ] T067 [US5] Create `DiffTool` in `internal/mcp/tools/diff.go`: `Name() "diff"`, the description of contracts/mcp.md M-4, `Call` at most 30 effective lines (parse, `usecases.Diff` with `ConfineExport: true`, `CompactDiff` unless `detail: "full"`, `encodeResult`)
+- [ ] T066 [US5] Add `DiffSchema` (`from`, `to`, `from_export`, `detail` enum `compact|full` default `compact`, the shared `rangesProp`, and the shared `formatProp`) to `internal/mcp/tools/schemas.go`, and `diffRequest(args)` to `internal/mcp/tools/helpers.go` (contracts/mcp.md M-1)
+- [ ] T067 [US5] Create `DiffTool` in `internal/mcp/tools/diff.go`: `Name() "diff"`, the description of contracts/mcp.md M-4, `Call` at most 30 effective lines (parse, `usecases.Diff` with `ConfineExport: true`, `res.ShapeDiagnostics(fullRanges(args))`, `CompactDiff` unless `detail: "full"`, `encodeResult`)
 - [ ] T068 [US5] Register `tools.NewDiffTool(newDiffDeps(root), enc)` in `newMCPTools` in `cmd/wiring.go`. Confirm T062 to T064 pass
 - [ ] T069 [US5] Update `docs/mcp-integration.md`: "nine tools", add `diff` to the read tools list, and add a `## diff` section with the argument table and a compact example
 
@@ -279,6 +279,11 @@ graph LR
 
 Tests first (expect RED), then the use case, then the command or tool, then the docs.
 
+### Accepted decisions from the analysis
+
+- US2 depends on US1 through `cmd/diff.go` and `diff_sides.go`. Both stories are P1 and ship together, so US2 is not released alone.
+- T070 does not enforce the 5 s budget when `CI=true`, as `cmd/build_perf_test.go` does not. SC-004 is defined for a developer laptop, and shared CI machines give unstable times.
+
 ---
 
 ## Parallel Examples
@@ -304,7 +309,7 @@ T014 → T018   internal/adapters/gitrepo
 
 ```text
 T038 testdata/diff fixtures
-T040 cmd/diff_text_test.go
+T040 internal/core/usecases/diff_text_test.go
 T041 cmd/diff_determinism_test.go
 T042 cmd/root_test.go
 ```
@@ -352,4 +357,4 @@ US3 and US4 both edit `docs/cli-reference.md` and `cmd/diff.go`. Merge those two
 | SC-001, SC-002 | T038, T039 |
 | SC-003 | T041 |
 | SC-004 | T032, T070 |
-| SC-007 | T046 (text review), T076 |
+| SC-007 | T039 (text assertions per fixture), T040 |

@@ -80,6 +80,17 @@ paths outside the subtree, and it validates every name with `fs.ValidPath`.
 the loader never opens. Reading only `*.ayida.hcl` blobs and the `docs`
 candidates keeps memory proportional to the source.
 
+Entries that are not regular files follow fixed rules, so a commit reads the
+same bytes as the disk:
+
+- **Symbolic link** (mode `120000`): the adapter follows it when the target,
+  resolved against the link's directory, stays inside the project subtree, up
+  to 40 hops. A target outside the subtree, a missing target or a loop gives
+  `fs.ErrNotExist`. On disk, `os.Root` refuses a link that escapes the root in
+  the same way, so both sides see the same file set.
+- **Submodule** (gitlink, mode `160000`): skipped. It has no blob, and
+  submodules are out of scope (spec assumption).
+
 **Alternatives considered**: Read every blob into a map at once. It is
 simpler, but it reads binary assets that the diff does not need.
 
@@ -193,13 +204,18 @@ linear scan per node, and it adds a cache to keep correct.
 
 ## R9. Compiling a historical side
 
-**Decision**: Each commit side and the export side compile without the
-`ayida_version` check. `CompileRequest` gains `SkipVersionCheck bool`, and only
-`usecases.Diff` sets it, for commit sides. The disk side keeps the check, as
+**Decision**: Each commit side compiles without the `ayida_version` check.
+(An export side is already compiled, so no check applies.) `CompileRequest`
+gains `SkipVersionCheck bool`, and only `usecases.Diff` sets it, for commit
+sides. The disk side keeps the check, as
 `validate` does. A side with error diagnostics fails the diff with the side
-name, the reason, and its first five errors in the compact form (severity,
-code, summary, `file:line`). A commit side has no source snippets, because the
-diagnostics renderer reads files from the disk.
+name, the reason, and its first five error diagnostics. The result keeps the
+full diagnostics and shapes them per surface, as `query` does: CLI JSON and
+TOON carry full ranges (constitution principle VI), the MCP tool gives the
+compact form unless the call sets `ranges: "full"`, and the CLI text output
+prints one line per diagnostic (`file:line: severity code: summary`). A commit
+side has no source snippets, because the diagnostics renderer reads files from
+the disk.
 
 **Rationale**: `ValidateProjectVersion` (`validate_structure.go:168`) turns a
 constraint that the running binary does not satisfy into an error. A commit
@@ -229,7 +245,11 @@ newer side's moves apply (spec assumption).
   added, `-` removed, `=` renamed, `>` rewired, `~` attribute changed, `@`
   rebound. A blast radius follows on an indented `!` line. A header names both
   sides, and a footer gives the counts. See
-  [contracts/cli.md](contracts/cli.md).
+  [contracts/cli.md](contracts/cli.md). The pure function
+  `usecases.RenderDiffText(res *DiffResult) []byte` builds it, next to
+  `RenderChangelog`. The CLI only writes the bytes, because the `cmd` layer may
+  not import `internal/core/entities/**` and so cannot switch on
+  `archdiff.Class` values.
 - **JSON and TOON** (`--format`): the full `DiffResult`, with details and blast
   radius addresses. See [contracts/diff-result.md](contracts/diff-result.md).
 - **MCP** (TOON default): counts first, then one compact row per change with a
@@ -269,9 +289,14 @@ can import go-git, and `cmd` tests may import adapters.
 - `archdiff` splits by family: `change.go`, `rename.go`, `compare.go`,
   `compare_logical.go`, `compare_deployment.go`, `compare_views.go`,
   `detail.go`.
-- The CLI handlers `runDiffWith` and `runChangelogWith` stay under 50 lines,
-  with the text writer in `cmd/diff_text.go`. The MCP `diff.Call` stays under
-  30 lines with argument parsing in `helpers.go`.
+- The CLI handlers `runDiffWith` and `runChangelogWith` stay under 50 lines.
+  They write the bytes of `usecases.RenderDiffText` and `RenderChangelog`
+  (`diff_text.go`, `changelog.go`), so `cmd` needs no `archdiff` import. The
+  MCP `diff.Call` stays under 30 lines with argument parsing in `helpers.go`.
+- `internal/adapters/gitrepo/leak_main_test.go` runs `leakcheck.Main`, so a
+  goroutine that go-git starts and leaves running fails the tests (constitution
+  quality gate). Whether go-git starts goroutines while it reads packs is not
+  verified; the test costs nothing if it does not.
 
 ## R14. ADR and constitution
 

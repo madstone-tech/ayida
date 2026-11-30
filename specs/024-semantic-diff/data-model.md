@@ -126,15 +126,21 @@ than one `..`.
 | `Changes` | `changes` | Sorted changes, with blast radius. |
 | `Error` | `error` | In-band failure (`DiffError`). When set, the other fields are empty. |
 
+`DiffResult.ShapeDiagnostics(full bool)` fills `Error.Diagnostics` from
+`Error.Diags`, with the existing `shapedOrNil` helper, as `QueryResult` does
+(`validate_filter.go:138`). The CLI JSON and TOON output calls it with
+`full = true`. The MCP tool calls it with the value of its `ranges` argument.
+
 ### DiffError
 
-| Field | Rule |
-|---|---|
-| `Side` | `from` or `to`. Empty for an argument error. |
-| `Input` | The revision or export path that failed. |
-| `Reason` | One of `bad_range`, `no_repository`, `unknown_revision`, `missing_object`, `no_source`, `does_not_compile`, `bad_export`, `export_outside_root`. |
-| `Message` | A sentence that names the input and the reason (FR-017). |
-| `Diagnostics` | `does_not_compile` only: the first five errors in compact form. |
+| Field | JSON / TOON key | Rule |
+|---|---|---|
+| `Side` | `side` | `from` or `to`. Empty for an argument error. |
+| `Input` | `input` | The revision or export path that failed. |
+| `Reason` | `reason` | One of `bad_range`, `no_repository`, `unknown_revision`, `missing_object`, `no_source`, `does_not_compile`, `bad_export`, `export_outside_root`. |
+| `Message` | `message` | A sentence that names the input and the reason (FR-017). |
+| `Diags` | (not encoded) | `does_not_compile` only: the side's first five error diagnostics, sorted with `SortedForOutput`. The limit is a count only. Each diagnostic keeps its full range. |
+| `Diagnostics` | `diagnostics` | `[]DiagnosticView`, filled by `ShapeDiagnostics`. Omitted when empty. |
 
 ### Ports (added to `ports.go`)
 
@@ -166,6 +172,7 @@ the MCP edit revision.
 | Function | Rule |
 |---|---|
 | `Diff(ctx, deps DiffDeps, req DiffRequest) (*DiffResult, error)` | Loads both sides, compiles each, calls `archdiff.Compare`, adds blast radii, counts. The `error` return is for programming faults only. Input failures are `DiffResult.Error`. |
+| `RenderDiffText(res *DiffResult) []byte` | Text per [contracts/cli.md](contracts/cli.md) C-3. Pure. The CLI writes the bytes and never imports `archdiff`. |
 | `RenderChangelog(res *DiffResult) []byte` | Markdown per [contracts/changelog.md](contracts/changelog.md). Pure. |
 | `CompactDiff(res *DiffResult) CompactDiffResult` | The MCP default shape per [contracts/mcp.md](contracts/mcp.md). Pure. |
 
@@ -173,14 +180,14 @@ the MCP edit revision.
 
 | Type | Change |
 |---|---|
-| `CompileRequest` | `SkipVersionCheck bool`. Only `Diff` sets it, for commit and export sides. |
+| `CompileRequest` | `SkipVersionCheck bool`. Only `Diff` sets it, for commit sides. |
 | `queryGraph` | Built with children and incoming indexes. `closure` runs in O(V + E). Same results for `query`. |
 
 ## Adapter layer
 
 | Package | New or changed |
 |---|---|
-| `internal/adapters/gitrepo` (new) | `Reader` implements `HistoryReader`. `treeFS` implements `fs.FS`, `fs.ReadDirFS`, `fs.StatFS` over one git tree. |
+| `internal/adapters/gitrepo` (new) | `Reader` implements `HistoryReader`. `treeFS` implements `fs.FS`, `fs.ReadDirFS`, `fs.StatFS` over one git tree. It follows a symbolic link only when the target stays inside the subtree (at most 40 hops) and skips submodule entries (research R3). |
 | `internal/adapters/gitrepo/gitrepotest` (new) | `NewRepo(t, commits ...map[string]string) (dir string, hashes []string)`. Test helper only. |
 | `internal/adapters/hclsource` | `Discover(fsys fs.FS)`, `LoadFS`, `resolveAllDocs` over `fs.FS`. `Load` and `LoadOverlay` use `os.Root.FS()`. |
 | `internal/adapters/encoding` | `ExportFile` implements `ExportReader` with `DecodeIRJSON`. |

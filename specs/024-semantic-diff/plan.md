@@ -57,8 +57,8 @@ functions at most 30, CLI handler functions at most 50. go-git is denied in
 every layer except `adapters`. No `os/exec`.
 
 **Scale/Scope**: 5 stories, 26 requirements, 7 success criteria. About 3 new
-packages (`archdiff`, `gitrepo`, `gitrepotest`), 4 new use-case files, 2 CLI
-commands, 1 MCP tool, 1 ADR, 4 contracts, 7 scenario goldens.
+packages (`archdiff`, `gitrepo`, `gitrepotest`), 6 new use-case files, 2 CLI
+commands, 1 MCP tool, 1 ADR, 4 contracts, 8 scenario goldens.
 
 ## Constitution Check
 
@@ -68,7 +68,7 @@ commands, 1 MCP tool, 1 ADR, 4 contracts, 7 scenario goldens.
 |---|---|---|
 | I. Clean Architecture | PASS | The comparison is in entities, the orchestration in use cases. go-git, file reading and HCL stay in adapters. `cmd` and `internal/mcp` call `usecases.Diff` and present its result. |
 | II. Interface-First | PASS | Three new ports in `ports.go`: `HistoryReader`, `SnapshotSource`, `ExportReader`. Wiring in `cmd/wiring.go`. |
-| III. Thin Handlers | PASS, with care | `runDiffWith` and `runChangelogWith` parse, call `Diff`, and write. The text writer is in `cmd/diff_text.go`. MCP argument parsing is in `helpers.go`. |
+| III. Thin Handlers | PASS, with care | `runDiffWith` and `runChangelogWith` parse, call `Diff`, and write the bytes of `RenderDiffText` or `RenderChangelog`. `cmd` never imports `archdiff` (the layer rule forbids entities in `cmd`). MCP argument parsing is in `helpers.go`. |
 | IV. Entity Validation | PASS | `archdiff.NewChange` guards the change invariants. `ParseRange` validates the range in the use case, as `QueryRequest` validation does today. |
 | V. Test-First | COMMITTED | Each task writes its failing test first. Spec scenarios map to `cmd/diff_scenarios_test.go`. |
 | VI. Token Efficiency | PASS | MCP defaults to a compact TOON table with counts first. `detail: "full"` gives the complete shape. The tool is new, so no existing output loses information. |
@@ -114,12 +114,13 @@ internal/core/usecases/
 ├── diff_sides.go (new)                     # load a commit, the disk, an export; compile
 ├── diff_blast.go (new)                     # blast radius over the indexed graph
 ├── diff_compact.go (new)                   # CompactDiff (MCP default shape)
+├── diff_text.go (new)                      # RenderDiffText (contracts/cli.md C-3)
 ├── changelog.go (new)                      # RenderChangelog
 ├── compile_architecture.go                 # CompileRequest.SkipVersionCheck
 └── query_graph.go                          # children and incoming indexes
 internal/adapters/gitrepo/                  # new, the only go-git importer
 ├── reader.go                               # Reader: open repo, resolve rev, project path
-├── treefs.go                               # treeFS: fs.FS, ReadDirFS, StatFS over a tree
+├── treefs.go                               # treeFS: fs.FS, ReadDirFS, StatFS over a tree; symlink and gitlink rules
 └── gitrepotest/repo.go                     # test helper: NewRepo
 internal/adapters/hclsource/
 ├── discover.go                             # Discover(fsys fs.FS)
@@ -134,14 +135,14 @@ internal/mcp/tools/
 cmd/
 ├── diff_cobra.go, changelog_cobra.go (new) # flags, registration (building group)
 ├── diff.go (new)                           # runDiffWith, runChangelogWith
-├── diff_text.go (new)                      # text writer (contracts/cli.md C-3)
+├── diff_test.go, changelog_test.go (new)   # end-to-end with gitrepotest repositories
 ├── wiring.go                               # newDiffDeps, newMCPTools adds diff
 ├── root_test.go, mcp_tools_test.go         # surface tests
 ├── diff_scenarios_test.go (new)            # SC-001, SC-002 goldens
 └── diff_perf_test.go (new)                 # SC-004
-testdata/diff/<scenario>/{old,new,expected.json}   # 5 roadmap scenarios + 2 formatting cases
+testdata/diff/<scenario>/{old,new,expected.json}   # 5 roadmap scenarios, rebound, 2 formatting cases
 tools/archcheck/rules.yaml, .golangci.yml   # deny go-git outside adapters
-.specify/memory/constitution.md             # 1.5.2: go-git row; drop ui/ and Lipgloss
+.specify/memory/constitution.md             # 1.5.2: go-git row, gitrepo/ and archdiff/; drop ui/ and Lipgloss
 docs/
 ├── adr/0025-semantic-diff.md (new)
 ├── cli-reference.md, mcp-integration.md, roadmap.md
