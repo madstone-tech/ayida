@@ -9,6 +9,7 @@ Task-oriented guides. The references they build on are the
 | [CI/CD Integration](ci-cd-integration.md) | `fmt --check`, `validate --strict`, JSON diagnostics, building the site, GitHub Actions and GitLab CI |
 | [Site theming](site-theming.md) | Overriding the site's stylesheet, scripts and templates from `templates/` |
 | [TOON Format](toon-format-guide.md) | The token-efficient output format used by MCP reads, `query` and `export` |
+| [Upgrading to 2.0](upgrading-to-2.0.md) | Moving a loko 1.6 project, theme, CI pipeline and MCP client to ayida 2.0 |
 
 Notes for assistants and agents working on a ayida project are in [`docs/llm/`](../llm/):
 [C4 model](../llm/c4-model.md) and [architecture patterns](../llm/patterns.md), both in HCL.

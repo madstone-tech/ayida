@@ -62,7 +62,8 @@ docker run --rm -v "$PWD:/workspace" ghcr.io/madstone-tech/ayida:latest build
 ```
 
 Release archives for Linux, macOS and Windows are on the
-[releases page](https://github.com/madstone-tech/ayida/releases).
+[releases page](https://github.com/madstone-tech/ayida/releases). Coming from loko 1.6? Follow
+[Upgrading to 2.0](docs/guides/upgrading-to-2.0.md).
 
 ### Write an architecture
 
