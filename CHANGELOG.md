@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.1.0] - 2026-12-01
+
+Shell completion now completes values, not only names. The language, the diagnostics and the
+rendered output do not change.
+
 ### Added
 
 - **Value completion.** The shell completion scripts now complete the values that arguments and
@@ -17,6 +22,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   without arguments no longer completes file names. Bash completion now shows descriptions, as
   zsh, fish and PowerShell already did: generate the bash script again to get them. The other
   scripts ask `ayida` for the values, so they need no change.
+
+### Changed
+
+- **A build without release version information checks `ayida_version` as 2.1.0.** This applies
+  to `go install github.com/madstone-tech/ayida/v2@v2.1.0` and to a local build. In 2.0.0 such a
+  build checked constraints as 2.0.0, so it refused a project that required `"~> 2.1"`.
+
+### Fixed
+
+- **The CI guide pinned image tags that do not exist.** The `docker run` examples in
+  [CI/CD Integration](docs/guides/ci-cd-integration.md) used `ghcr.io/madstone-tech/ayida:v1.0`,
+  but the ayida image has only 2.x tags. The examples now pin `v2.1`.
 
 ## [2.0.0] - 2026-11-30
 
@@ -526,7 +543,8 @@ of truth and shares no file format with it; [ADR-0012](docs/adr/0012-hcl-source-
 explains why. The 0.x tags stay installable, and their notes are in the
 [GitHub releases](https://github.com/madstone-tech/loko/releases) and this file's git history.
 
-[Unreleased]: https://github.com/madstone-tech/ayida/compare/v2.0.0...HEAD
+[Unreleased]: https://github.com/madstone-tech/ayida/compare/v2.1.0...HEAD
+[2.1.0]: https://github.com/madstone-tech/ayida/compare/v2.0.0...v2.1.0
 [2.0.0]: https://github.com/madstone-tech/ayida/releases/tag/v2.0.0
 [1.6.0]: https://github.com/madstone-tech/loko/compare/v1.5.1...v1.6.0
 [1.5.1]: https://github.com/madstone-tech/loko/compare/v1.5.0...v1.5.1
