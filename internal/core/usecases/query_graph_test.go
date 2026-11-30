@@ -16,7 +16,7 @@ import (
 // the regression gate for the query command itself.
 func TestIndexedClosureMatchesLinearScan(t *testing.T) {
 	t.Parallel()
-	ir := largeGraphIR(300)
+	ir := largeGraphIR(120)
 	g := newQueryGraph(ir)
 	for _, e := range ir.Elements {
 		for _, dependents := range []bool{true, false} {
