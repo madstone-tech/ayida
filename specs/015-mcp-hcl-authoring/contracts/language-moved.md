@@ -20,7 +20,7 @@ moved {
 
 - Moves are carried into the IR as `moves` (sorted by `from`, omitted when empty). They do not
   affect views, rendering or queries; the stage-4 diff engine consumes them.
-- `loko fmt` formats `moved` blocks like any other block.
+- `ayida fmt` formats `moved` blocks like any other block.
 - Chained renames (`a → b`, later `b → c`) are valid: each block is checked against the current
   declarations.
 - Renaming back to a former address removes the block that recorded the move away from it;

@@ -32,7 +32,7 @@ Output:
     Errors         []error  // non-fatal errors (e.g., diagram warnings)
 
 Preconditions:
-    - ProjectRoot contains a valid loko.toml
+    - ProjectRoot contains a valid ayida.toml
     - At least one system exists
 
 Postconditions:
@@ -41,7 +41,7 @@ Postconditions:
     - Site index generated (if HTML format)
 
 Error Cases:
-    - ErrProjectNotFound: no loko.toml at ProjectRoot
+    - ErrProjectNotFound: no ayida.toml at ProjectRoot
     - ErrD2NotAvailable: d2 binary not installed
     - ErrInvalidFormat: unknown format string
 ```
@@ -67,7 +67,7 @@ Output:
     Stats   ValidationStats    // counts by severity
 
 Preconditions:
-    - ProjectRoot contains a valid loko.toml
+    - ProjectRoot contains a valid ayida.toml
 
 Postconditions:
     - All systems, containers, components checked
@@ -76,7 +76,7 @@ Postconditions:
     - C4 hierarchy violations identified
 
 Error Cases:
-    - ErrProjectNotFound: no loko.toml at ProjectRoot
+    - ErrProjectNotFound: no ayida.toml at ProjectRoot
 ```
 
 ---

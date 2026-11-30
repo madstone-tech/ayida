@@ -1,4 +1,4 @@
-// Package cmd implements the loko CLI commands using Cobra.
+// Package cmd implements the ayida CLI commands using Cobra.
 package cmd
 
 import (
@@ -15,28 +15,25 @@ var (
 	appBuiltBy = "unknown"
 )
 
-// Persistent flag values accessible to all subcommands.
-var (
-	ProjectRoot string
-	Verbose     bool
-)
+// ProjectRoot is the --project persistent flag, shared by every subcommand.
+var ProjectRoot string
 
 // rootCmd is the base command when called without any subcommands.
 var rootCmd = &cobra.Command{
-	Use:   "loko",
+	Use:   "ayida",
 	Short: "Guardian of Architectural Wisdom",
-	Long: `loko compiles a C4 software architecture from HCL.
+	Long: `ayida compiles a C4 software architecture from HCL.
 
-You describe the architecture once, in *.loko.hcl files: the people, systems,
+You describe the architecture once, in *.ayida.hcl files: the people, systems,
 containers and components, the relationships between them, and the environments
-they run in. loko resolves every reference at compile time, so a broken
+they run in. ayida resolves every reference at compile time, so a broken
 relationship is an error with a file, line and column rather than a diagram that
 has quietly gone stale.
 
 Everything else is a projection of the compiled result. Nothing generated is
 ever edited by hand.
 
-Documentation is in the docs/ directory of the loko repository. The language
+Documentation is in the docs/ directory of the ayida repository. The language
 reference is docs/language.md.`,
 	SilenceUsage: true,
 }
@@ -44,7 +41,6 @@ reference is docs/language.md.`,
 func init() {
 	// Persistent flags available to all subcommands.
 	rootCmd.PersistentFlags().StringVarP(&ProjectRoot, "project", "p", ".", "project root directory")
-	rootCmd.PersistentFlags().BoolVarP(&Verbose, "verbose", "v", false, "enable verbose output (env: LOKO_VERBOSE)")
 
 	// Command groups for organized help output.
 	// The "scaffolding" group went with the scaffolding commands in feature
@@ -71,6 +67,6 @@ func SetVersionInfo(version, commit, date, builtBy string) {
 
 	rootCmd.Version = version
 	rootCmd.SetVersionTemplate(
-		fmt.Sprintf("loko %s (commit: %s, built: %s by %s)\n", version, commit, date, builtBy),
+		fmt.Sprintf("ayida %s (commit: %s, built: %s by %s)\n", version, commit, date, builtBy),
 	)
 }

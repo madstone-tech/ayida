@@ -9,7 +9,7 @@ import (
 // instance.planned and project.ignore_warnings.
 func TestDecodeWarningControls(t *testing.T) {
 	t.Parallel()
-	model, diags := loadSample(t, map[string]string{"arch.loko.hcl": `project "p" {
+	model, diags := loadSample(t, map[string]string{"arch.ayida.hcl": `project "p" {
   ignore_warnings = ["missing_docs", "orphan_element"]
 }
 

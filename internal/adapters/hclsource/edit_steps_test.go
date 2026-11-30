@@ -4,7 +4,7 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/madstone-tech/loko/internal/core/entities/authoring"
+	"github.com/madstone-tech/ayida/v2/internal/core/entities/authoring"
 )
 
 const stepSource = `project "p" {}
@@ -43,8 +43,8 @@ view "flow" {
 
 func stepEdit(t *testing.T, e authoring.Edit) string {
 	t.Helper()
-	root := writeTree(t, map[string]string{"main.loko.hcl": stepSource})
-	return string(changedFile(t, planOne(t, root, mustEdit(t, e)), "main.loko.hcl").New)
+	root := writeTree(t, map[string]string{"main.ayida.hcl": stepSource})
+	return string(changedFile(t, planOne(t, root, mustEdit(t, e)), "main.ayida.hcl").New)
 }
 
 func addStep(label, before string) authoring.Edit {
@@ -94,7 +94,7 @@ func TestEditStepsInsertBefore(t *testing.T) {
 	if mid := stepEdit(t, addStep("mid", "again")); !contains(mid, "    to   = container.api\n  }\n\n  step \"mid\" {\n    from = container.api\n    to   = container.web\n  }\n\n  step \"again\" {") {
 		t.Errorf("insert before again:\n%s", mid)
 	}
-	root := writeTree(t, map[string]string{"main.loko.hcl": stepSource})
+	root := writeTree(t, map[string]string{"main.ayida.hcl": stepSource})
 	_, err := NewEditor().Plan(t.Context(), root, []authoring.Edit{mustEdit(t, addStep("x", "nope"))})
 	var ee *authoring.EditError
 	if !errors.As(err, &ee) || ee.Reason != authoring.ReasonNotFound {

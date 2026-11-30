@@ -3,7 +3,7 @@
 **Feature Branch**: `008-mcp-ux-improvements`  
 **Created**: 2026-02-19  
 **Status**: Draft  
-**Input**: User feedback from real-world Loko MCP session documenting a Go/AWS serverless project (Agwe) — 6 usability gaps identified across relationship tooling, diagram initialization, validation messaging, batch operations, error surfacing, and graph query reliability.
+**Input**: User feedback from real-world Ayida MCP session documenting a Go/AWS serverless project (Agwe) — 6 usability gaps identified across relationship tooling, diagram initialization, validation messaging, batch operations, error surfacing, and graph query reliability.
 
 ## Clarifications
 
@@ -11,7 +11,7 @@
 
 - Q: Where should relationships be persisted on disk? → A: Dedicated system-level file — a `relationships.toml` per system directory holding all relationships for that system.
 - Q: When a container or component is deleted, what happens to relationships referencing it? → A: Auto-remove — all relationships referencing the deleted element are removed from `relationships.toml` automatically.
-- Q: What role does the `veve` CLI play in the diagram generation pipeline for relationship-driven diagram updates? → A: PDF export only — `veve` is not involved in D2 diagram writes; diagram files are written directly by loko.
+- Q: What role does the `veve` CLI play in the diagram generation pipeline for relationship-driven diagram updates? → A: PDF export only — `veve` is not involved in D2 diagram writes; diagram files are written directly by ayida.
 - Q: How should the in-memory ArchitectureGraph cache be invalidated when relationships are written? → A: Eager invalidation — invalidate the cache immediately on every `create_relationship` or `delete_relationship` call; next read triggers a full rebuild.
 - Q: Should isolated_component suppression be project-wide or per-container when no relationships exist? → A: Project-wide — suppress all isolated_component findings when relationships.toml contains zero relationships across the entire project.
 

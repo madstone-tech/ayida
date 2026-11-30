@@ -13,7 +13,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/madstone-tech/loko/internal/core/usecases"
+	"github.com/madstone-tech/ayida/v2/internal/core/usecases"
 )
 
 const fixtures = "../testdata/projects"
@@ -59,11 +59,11 @@ var projectOpen = regexp.MustCompile(`(?m)^project\s+"[^"]+"\s*\{[ \t]*(\})?[ \t
 func dagreFixture(t *testing.T, name string) string {
 	t.Helper()
 	root := copyFixture(t, name)
-	files, err := filepath.Glob(filepath.Join(root, "*.loko.hcl"))
+	files, err := filepath.Glob(filepath.Join(root, "*.ayida.hcl"))
 	if err != nil {
 		t.Fatal(err)
 	}
-	more, _ := filepath.Glob(filepath.Join(root, "*", "*.loko.hcl"))
+	more, _ := filepath.Glob(filepath.Join(root, "*", "*.ayida.hcl"))
 	for _, f := range append(files, more...) {
 		b, err := os.ReadFile(f)
 		if err != nil {
@@ -188,7 +188,7 @@ func TestBuildCompileErrorLeavesOutputUntouched(t *testing.T) {
 	}
 	before := hashTree(t, out)
 
-	f := filepath.Join(root, "main.loko.hcl")
+	f := filepath.Join(root, "main.ayida.hcl")
 	src := readString(t, f)
 	if err := os.WriteFile(f, []byte(strings.Replace(src, "container.orders_db", "container.nope", 1)), 0o644); err != nil {
 		t.Fatal(err)
@@ -197,7 +197,7 @@ func TestBuildCompileErrorLeavesOutputUntouched(t *testing.T) {
 	if r.code != usecases.ExitErrors {
 		t.Errorf("exit = %d, want %d", r.code, usecases.ExitErrors)
 	}
-	if !strings.Contains(r.stderr, "main.loko.hcl:") {
+	if !strings.Contains(r.stderr, "main.ayida.hcl:") {
 		t.Errorf("diagnostics lack a source position:\n%s", r.stderr)
 	}
 	if after := hashTree(t, out); !reflect.DeepEqual(before, after) {

@@ -4,8 +4,8 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/madstone-tech/loko/internal/core/entities/arch"
-	"github.com/madstone-tech/loko/internal/core/entities/authoring"
+	"github.com/madstone-tech/ayida/v2/internal/core/entities/arch"
+	"github.com/madstone-tech/ayida/v2/internal/core/entities/authoring"
 )
 
 // expansion is a batch with cascades expanded. origin maps each edit back to

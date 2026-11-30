@@ -65,7 +65,7 @@
         }
       ],
       "sources": [
-        "main.loko.hcl"
+        "main.ayida.hcl"
       ],
       "diagramPath": "diagrams/landscape.svg",
       "pagePath": "view/landscape.html",
@@ -217,7 +217,7 @@
         }
       ],
       "sources": [
-        "main.loko.hcl"
+        "main.ayida.hcl"
       ],
       "diagramPath": "diagrams/system-shop.svg",
       "pagePath": "view/system-shop.html",
@@ -358,7 +358,7 @@
         }
       ],
       "sources": [
-        "main.loko.hcl"
+        "main.ayida.hcl"
       ],
       "diagramPath": "diagrams/deployment-dev.svg",
       "pagePath": "view/deployment-dev.html",
@@ -544,7 +544,7 @@
         }
       ],
       "sources": [
-        "main.loko.hcl"
+        "main.ayida.hcl"
       ],
       "diagramPath": "diagrams/deployment-prod.svg",
       "pagePath": "view/deployment-prod.html",
@@ -676,7 +676,7 @@
         }
       ],
       "sources": [
-        "main.loko.hcl"
+        "main.ayida.hcl"
       ],
       "diagramPath": "diagrams/request_path.svg",
       "pagePath": "view/request_path.html",
@@ -745,7 +745,7 @@
       "diagram": "system-shop",
       "pagePath": "element/container/api.html",
       "sources": [
-        "main.loko.hcl"
+        "main.ayida.hcl"
       ],
       "ancestors": [
         {
@@ -849,11 +849,11 @@
       },
       "contextDiagram": "system-shop",
       "source": {
-        "file": "main.loko.hcl",
+        "file": "main.ayida.hcl",
         "line": 22
       },
       "siteSources": [
-        "main.loko.hcl"
+        "main.ayida.hcl"
       ]
     },
     {
@@ -893,7 +893,7 @@
       "diagram": "system-shop",
       "pagePath": "element/container/orders.html",
       "sources": [
-        "main.loko.hcl"
+        "main.ayida.hcl"
       ],
       "ancestors": [
         {
@@ -975,11 +975,11 @@
       },
       "contextDiagram": "system-shop",
       "source": {
-        "file": "main.loko.hcl",
+        "file": "main.ayida.hcl",
         "line": 40
       },
       "siteSources": [
-        "main.loko.hcl"
+        "main.ayida.hcl"
       ]
     },
     {
@@ -1019,7 +1019,7 @@
       "diagram": "system-shop",
       "pagePath": "element/container/receipts.html",
       "sources": [
-        "main.loko.hcl"
+        "main.ayida.hcl"
       ],
       "ancestors": [
         {
@@ -1094,11 +1094,11 @@
       },
       "contextDiagram": "system-shop",
       "source": {
-        "file": "main.loko.hcl",
+        "file": "main.ayida.hcl",
         "line": 49
       },
       "siteSources": [
-        "main.loko.hcl"
+        "main.ayida.hcl"
       ]
     },
     {
@@ -1128,7 +1128,7 @@
       "diagram": "landscape",
       "pagePath": "element/person/customer.html",
       "sources": [
-        "main.loko.hcl"
+        "main.ayida.hcl"
       ],
       "neighbours": [
         {
@@ -1148,11 +1148,11 @@
       ],
       "contextDiagram": "landscape",
       "source": {
-        "file": "main.loko.hcl",
+        "file": "main.ayida.hcl",
         "line": 5
       },
       "siteSources": [
-        "main.loko.hcl"
+        "main.ayida.hcl"
       ]
     },
     {
@@ -1198,15 +1198,15 @@
       "diagram": "system-shop",
       "pagePath": "element/system/shop.html",
       "sources": [
-        "main.loko.hcl"
+        "main.ayida.hcl"
       ],
       "contextDiagram": "landscape",
       "source": {
-        "file": "main.loko.hcl",
+        "file": "main.ayida.hcl",
         "line": 16
       },
       "siteSources": [
-        "main.loko.hcl"
+        "main.ayida.hcl"
       ]
     }
   ],
@@ -1285,6 +1285,6 @@
     "infos": 0
   },
   "sources": [
-    "main.loko.hcl"
+    "main.ayida.hcl"
   ]
 }

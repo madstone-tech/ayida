@@ -90,7 +90,7 @@ queries keep using the name.
 output look like a debugging dump rather than documentation.
 
 **Independent Test**: Set titles on three elements and build. Their boxes, page headings and
-markdown headings show the titles; `loko query` output and exports still show addresses.
+markdown headings show the titles; `ayida query` output and exports still show addresses.
 
 **Acceptance Scenarios**:
 

@@ -8,9 +8,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/madstone-tech/loko/internal/adapters/encoding"
-	"github.com/madstone-tech/loko/internal/adapters/hclsource"
-	"github.com/madstone-tech/loko/internal/core/usecases"
+	"github.com/madstone-tech/ayida/v2/internal/adapters/encoding"
+	"github.com/madstone-tech/ayida/v2/internal/adapters/hclsource"
+	"github.com/madstone-tech/ayida/v2/internal/core/usecases"
 )
 
 // fixture copies a test project into a temp dir so a test may change it.
@@ -132,7 +132,7 @@ func TestQueryTool(t *testing.T) {
 func TestValidateToolReportsPositions(t *testing.T) {
 	t.Parallel()
 	root := fixture(t, "two-systems")
-	main := filepath.Join(root, "main.loko.hcl")
+	main := filepath.Join(root, "main.ayida.hcl")
 	src, _ := os.ReadFile(main)
 	broken := strings.Replace(string(src), "target      = container.api", "target      = container.apii", 1)
 	if err := os.WriteFile(main, []byte(broken), 0o644); err != nil {
@@ -145,12 +145,12 @@ func TestValidateToolReportsPositions(t *testing.T) {
 		t.Fatalf("validate on a broken project: %v", got)
 	}
 	first := diags[0].(map[string]any)
-	if at, _ := first["at"].(string); !strings.HasPrefix(at, "main.loko.hcl:") || first["range"] != nil {
+	if at, _ := first["at"].(string); !strings.HasPrefix(at, "main.ayida.hcl:") || first["range"] != nil {
 		t.Errorf("compact diagnostic (feature 017): %v", first)
 	}
 	full := callJSON(t, NewValidateTool(svc, enc), map[string]any{"ranges": "full"})
 	r := full["diagnostics"].([]any)[0].(map[string]any)["range"].(map[string]any)
-	if r["file"] != "main.loko.hcl" || r["startLine"].(float64) == 0 {
+	if r["file"] != "main.ayida.hcl" || r["startLine"].(float64) == 0 {
 		t.Errorf("diagnostic range: %v", r)
 	}
 	desc := callJSON(t, NewDescribeTool(svc, enc, ServerInfo{Version: "1.0.0", Root: "."}), map[string]any{})

@@ -3,7 +3,7 @@ package usecases
 import (
 	"sort"
 
-	"github.com/madstone-tech/loko/internal/core/entities/arch"
+	"github.com/madstone-tech/ayida/v2/internal/core/entities/arch"
 )
 
 // buildEnvironments produces the sorted environment slice.

@@ -9,7 +9,7 @@
 
 ## Context
 
-An assistant modelled a 12-container system through `loko mcp` (1.0.1) and reported its session.
+An assistant modelled a 12-container system through `ayida mcp` (1.0.1) and reported its session.
 The model compiled, but:
 
 - the assistant learned the language from refusals: about eight refused `apply_edit` previews

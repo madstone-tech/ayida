@@ -3,7 +3,7 @@ package hclsource
 import (
 	"github.com/hashicorp/hcl/v2"
 
-	"github.com/madstone-tech/loko/internal/core/entities/arch"
+	"github.com/madstone-tech/ayida/v2/internal/core/entities/arch"
 )
 
 // decodeSteps reads a view's step blocks in declaration order: a step's

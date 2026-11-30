@@ -3,11 +3,11 @@ package devserver
 import "bytes"
 
 // reloadScript is added to HTML responses at serve time only. Built
-// artifacts never contain it, so `loko build` output stays exactly what
+// artifacts never contain it, so `ayida build` output stays exactly what
 // `serve` shows, minus this one element.
 const reloadScript = `<script>
 (function () {
-  var es = new EventSource("/_loko/events");
+  var es = new EventSource("/_ayida/events");
   es.addEventListener("reload", function () { window.location.reload(); });
 })();
 </script>

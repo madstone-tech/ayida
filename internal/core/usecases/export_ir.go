@@ -4,7 +4,7 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/madstone-tech/loko/internal/core/entities/arch"
+	"github.com/madstone-tech/ayida/v2/internal/core/entities/arch"
 )
 
 // ExportFormat names an output encoding.

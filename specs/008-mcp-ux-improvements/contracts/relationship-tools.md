@@ -18,7 +18,7 @@ These contracts define the input schema, output shape, and error behaviour for t
   "properties": {
     "project_root": {
       "type": "string",
-      "description": "Root directory of the loko project (default: '.')"
+      "description": "Root directory of the ayida project (default: '.')"
     },
     "system_name": {
       "type": "string",
@@ -99,7 +99,7 @@ These contracts define the input schema, output shape, and error behaviour for t
   "properties": {
     "project_root": {
       "type": "string",
-      "description": "Root directory of the loko project"
+      "description": "Root directory of the ayida project"
     },
     "system_name": {
       "type": "string",
@@ -174,7 +174,7 @@ These contracts define the input schema, output shape, and error behaviour for t
   "properties": {
     "project_root": {
       "type": "string",
-      "description": "Root directory of the loko project"
+      "description": "Root directory of the ayida project"
     },
     "system_name": {
       "type": "string",

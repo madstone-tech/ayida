@@ -62,7 +62,7 @@ The field names `Other`, `Description`, `Technology` and `Tags` match `RelationR
 
 | Field | Type | Notes |
 |---|---|---|
-| File | string | Project-relative path, e.g. `services/gateway.loko.hcl` |
+| File | string | Project-relative path, e.g. `services/gateway.ayida.hcl` |
 | Line | int | 1-based line of the block's start; 0 when unknown |
 
 ## NavNode (new) and Projection.Nav

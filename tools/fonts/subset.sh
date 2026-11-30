@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Regenerates the site's bundled fonts (feature 021, research R6). Maintainers
-# run it by hand; `loko build` never does. It downloads pinned OFL sources,
+# run it by hand; `ayida build` never does. It downloads pinned OFL sources,
 # checks their SHA-256, instances the variable fonts at the weights the theme
 # uses and subsets them to Latin WOFF2. Commit what it writes.
 #

@@ -1,4 +1,4 @@
-// Command archcheck audits the loko repository's Go source tree against the
+// Command archcheck audits the ayida repository's Go source tree against the
 // Clean Architecture constitution defined in structural-rules.yaml. It checks
 // layer-import rules, file-size budgets, and function-size budgets, and emits
 // a human-readable text report (stderr) and an optional JSON report file.

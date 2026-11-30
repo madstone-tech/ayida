@@ -48,8 +48,8 @@ type Project struct {
 	Description string `json:"description,omitempty" toon:"description,omitempty"`
 	// Footer is plain text the built-in site footer shows.
 	Footer string `json:"footer,omitempty" toon:"footer,omitempty"`
-	// LokoVersion is the raw constraint as authored, e.g. "~> 1.0".
-	LokoVersion string `json:"lokoVersion,omitempty" toon:"lokoVersion,omitempty"`
+	// AyidaVersion is the raw constraint as authored, e.g. "~> 2.0".
+	AyidaVersion string `json:"ayidaVersion,omitempty" toon:"ayidaVersion,omitempty"`
 	// Layout is the authored default layout engine for every view.
 	Layout string `json:"layout,omitempty" toon:"layout,omitempty"`
 	// Outside is the authored outside endpoint mode of deployment views.

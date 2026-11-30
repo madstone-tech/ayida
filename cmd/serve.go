@@ -11,10 +11,10 @@ import (
 	"path/filepath"
 	"syscall"
 
-	"github.com/madstone-tech/loko/internal/adapters/devserver"
-	"github.com/madstone-tech/loko/internal/adapters/hclsource"
-	"github.com/madstone-tech/loko/internal/adapters/watch"
-	"github.com/madstone-tech/loko/internal/core/usecases"
+	"github.com/madstone-tech/ayida/v2/internal/adapters/devserver"
+	"github.com/madstone-tech/ayida/v2/internal/adapters/hclsource"
+	"github.com/madstone-tech/ayida/v2/internal/adapters/watch"
+	"github.com/madstone-tech/ayida/v2/internal/core/usecases"
 )
 
 // ServeOptions carries the parsed flags.
@@ -89,7 +89,7 @@ func describeDiagnostics(opts ServeOptions) func(usecases.Diagnostics) string {
 	}
 }
 
-// newServeDeps wires the ports `loko serve` adds to the build's.
+// newServeDeps wires the ports `ayida serve` adds to the build's.
 func newServeDeps(server *devserver.Server, opts ServeOptions) usecases.ServeDeps {
 	return usecases.ServeDeps{
 		Build:    newBuildDeps(),

@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"slices"
 
-	"github.com/madstone-tech/loko/internal/core/entities/arch"
+	"github.com/madstone-tech/ayida/v2/internal/core/entities/arch"
 )
 
 // ValidateMoved checks the moved blocks (contracts/language-moved.md): from

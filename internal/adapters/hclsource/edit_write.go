@@ -10,12 +10,12 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/madstone-tech/loko/internal/core/entities/authoring"
+	"github.com/madstone-tech/ayida/v2/internal/core/entities/authoring"
 )
 
 // Commit writes every changed file in the plan, or none (FR-012a). It refuses
 // with stale_revision if a file the plan changes differs on disk from base,
-// and with path_refused for anything but *.loko.hcl inside root.
+// and with path_refused for anything but *.ayida.hcl inside root.
 //
 // Each file is first written to a temporary sibling, so a failure while
 // writing leaves the originals untouched; only then are the temporaries

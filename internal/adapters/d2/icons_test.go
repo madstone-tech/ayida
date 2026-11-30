@@ -4,8 +4,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/madstone-tech/loko/internal/core/entities/arch"
-	vm "github.com/madstone-tech/loko/internal/core/entities/viewmodel"
+	"github.com/madstone-tech/ayida/v2/internal/core/entities/arch"
+	vm "github.com/madstone-tech/ayida/v2/internal/core/entities/viewmodel"
 )
 
 // TestIconTableComplete is FR-017: every shape and kind the language accepts
@@ -64,7 +64,7 @@ func TestIconSymbols(t *testing.T) {
 	for name := range names {
 		s := iconSymbol(name)
 		// Lucide's stroke attributes, with the stroke in the <use>'s color.
-		prefix := `<symbol id="loko-icon-` + name + `" viewBox="0 0 24 24"><g fill="none" stroke="currentColor"` +
+		prefix := `<symbol id="ayida-icon-` + name + `" viewBox="0 0 24 24"><g fill="none" stroke="currentColor"` +
 			` stroke-width="2" stroke-linecap="round" stroke-linejoin="round">`
 		if !strings.HasPrefix(s, prefix) || !strings.HasSuffix(s, "</g></symbol>") {
 			t.Errorf("%s: symbol = %.200q", name, s)

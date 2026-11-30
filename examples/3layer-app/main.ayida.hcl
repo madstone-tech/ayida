@@ -1,7 +1,7 @@
 project "ecommerce-platform" {
-  description  = "A three-tier e-commerce application with frontend, backend API and database tiers"
-  loko_version = "~> 1.0"
-  layout       = "elk"
+  description   = "A three-tier e-commerce application with frontend, backend API and database tiers"
+  ayida_version = "~> 2.0"
+  layout        = "elk"
 }
 
 person "customer" {

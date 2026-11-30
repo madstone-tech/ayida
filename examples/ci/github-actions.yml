@@ -1,20 +1,20 @@
-# Validate a loko architecture and build its site.
+# Validate a ayida architecture and build its site.
 #
 # Copy to .github/workflows/architecture.yml in your repository and set
-# LOKO_PROJECT to the directory holding your *.loko.hcl files.
+# AYIDA_PROJECT to the directory holding your *.ayida.hcl files.
 
 name: Architecture
 
 on:
   pull_request:
     paths:
-      - "**/*.loko.hcl"
+      - "**/*.ayida.hcl"
       - "**/*.md"
   push:
     branches: [main]
 
 env:
-  LOKO_PROJECT: architecture
+  AYIDA_PROJECT: architecture
 
 permissions:
   contents: read
@@ -29,19 +29,19 @@ jobs:
         with:
           go-version: stable
 
-      - name: Install loko
-        run: go install github.com/madstone-tech/loko@latest
+      - name: Install ayida
+        run: go install github.com/madstone-tech/ayida/v2@latest
 
       # --strict: warnings (missing docs, orphans, unbound instances...) fail the run.
       # Exit codes: 0 clean, 1 errors, 2 warnings.
       - name: Validate
-        run: loko validate --strict -p "$LOKO_PROJECT"
+        run: ayida validate --strict -p "$AYIDA_PROJECT"
 
       - name: Check formatting
-        run: loko fmt --check -p "$LOKO_PROJECT"
+        run: ayida fmt --check -p "$AYIDA_PROJECT"
 
       - name: Build site
-        run: loko build -p "$LOKO_PROJECT" --out site
+        run: ayida build -p "$AYIDA_PROJECT" --out site
 
       - uses: actions/upload-artifact@v7
         with:
@@ -58,9 +58,9 @@ jobs:
 
       - name: Validate and build
         run: |
-          docker run --rm -v "$PWD:/workspace" ghcr.io/madstone-tech/loko:latest \
-            validate --strict -p "$LOKO_PROJECT"
-          docker run --rm -v "$PWD:/workspace" ghcr.io/madstone-tech/loko:latest \
-            fmt --check -p "$LOKO_PROJECT"
+          docker run --rm -v "$PWD:/workspace" ghcr.io/madstone-tech/ayida:latest \
+            validate --strict -p "$AYIDA_PROJECT"
+          docker run --rm -v "$PWD:/workspace" ghcr.io/madstone-tech/ayida:latest \
+            fmt --check -p "$AYIDA_PROJECT"
           docker run --rm -v "$PWD:/workspace" --user "$(id -u):$(id -g)" \
-            ghcr.io/madstone-tech/loko:latest build -p "$LOKO_PROJECT" --out site
+            ghcr.io/madstone-tech/ayida:latest build -p "$AYIDA_PROJECT" --out site

@@ -7,19 +7,19 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/madstone-tech/loko/internal/core/entities/arch"
-	"github.com/madstone-tech/loko/internal/core/usecases"
+	"github.com/madstone-tech/ayida/v2/internal/core/entities/arch"
+	"github.com/madstone-tech/ayida/v2/internal/core/usecases"
 )
 
 func sampleIR() *arch.IR {
 	return arch.NewIR(
-		arch.Project{Name: "acme", Description: "A & B <test>", LokoVersion: "~> 1.0"},
+		arch.Project{Name: "acme", Description: "A & B <test>", AyidaVersion: "~> 2.0"},
 		[]arch.Element{
 			{Address: "container.api", Kind: arch.KindContainer, Name: "api",
 				Parent: "system.payments", Tags: []string{"pci", "public"},
-				Range: arch.SourceRange{File: "a.loko.hcl", StartLine: 1, StartColumn: 1, EndLine: 1, EndColumn: 9}},
+				Range: arch.SourceRange{File: "a.ayida.hcl", StartLine: 1, StartColumn: 1, EndLine: 1, EndColumn: 9}},
 			{Address: "system.payments", Kind: arch.KindSystem, Name: "payments",
-				Range: arch.SourceRange{File: "a.loko.hcl", StartLine: 10, StartColumn: 1, EndLine: 10, EndColumn: 9}},
+				Range: arch.SourceRange{File: "a.ayida.hcl", StartLine: 10, StartColumn: 1, EndLine: 10, EndColumn: 9}},
 		},
 		[]arch.Relationship{
 			{Address: "container.api.uses.db", Source: "container.api", Target: "system.payments", LocalName: "db"},

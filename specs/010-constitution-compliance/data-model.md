@@ -22,7 +22,7 @@ This document models the conceptual entities the structural compliance check ope
 - `cobra_wiring` — filename matches `*_cobra.go`. Subject to layer rules but **not** size budgets.
 - `test_file` — filename matches `*_test.go`. Exempt from production-code size budgets; subject to a separate (more generous) test-file budget — initial value: **none** (no budget on test files in 1.0 of this rule set; revisit if test files become a problem).
 - `generated` — file's first non-blank line matches the `// Code generated .* DO NOT EDIT\.` regex. Subject to layer rules but **not** size budgets.
-- `other` — anything not matching the above (e.g., `tools/archcheck/` files themselves, `cmd/loko/main.go`, package-private test helpers). Subject to layer rules only.
+- `other` — anything not matching the above (e.g., `tools/archcheck/` files themselves, `cmd/ayida/main.go`, package-private test helpers). Subject to layer rules only.
 
 **Derivation**: The audit tool's `categorize(path string, header []byte) SourceFileCategory` function applies the rules above in priority order (generated > test > cobra-wiring > data-file > path-based bucket).
 
@@ -46,12 +46,12 @@ This document models the conceptual entities the structural compliance check ope
 **Rule set** (initial, mirrors constitution v1.2.0 dependency table):
 | Rule | Applies to | Deny pattern | Notes |
 |------|------------|--------------|-------|
-| `entities-pure` | `entity` | `github.com/madstone-io/loko/internal/**` | Entities import stdlib only |
-| `usecases-only-entities` | `use_case` | `github.com/madstone-io/loko/internal/**` except `…/internal/core/entities/**` | |
-| `adapters-only-core` | `adapter` | `github.com/madstone-io/loko/internal/mcp/**`, `…/internal/api/**`, `github.com/madstone-io/loko/cmd/**` | |
-| `outer-no-entities` (CLI) | `cli_handler` | `github.com/madstone-io/loko/internal/core/entities/**` | Constitution v1.1.0 |
-| `outer-no-entities` (MCP) | `mcp_tool` | `github.com/madstone-io/loko/internal/core/entities/**` | Constitution v1.2.0 — new |
-| `outer-no-entities` (API) | `api_handler` | `github.com/madstone-io/loko/internal/core/entities/**` | Constitution v1.2.0 — new |
+| `entities-pure` | `entity` | `github.com/madstone-io/ayida/internal/**` | Entities import stdlib only |
+| `usecases-only-entities` | `use_case` | `github.com/madstone-io/ayida/internal/**` except `…/internal/core/entities/**` | |
+| `adapters-only-core` | `adapter` | `github.com/madstone-io/ayida/internal/mcp/**`, `…/internal/api/**`, `github.com/madstone-io/ayida/cmd/**` | |
+| `outer-no-entities` (CLI) | `cli_handler` | `github.com/madstone-io/ayida/internal/core/entities/**` | Constitution v1.1.0 |
+| `outer-no-entities` (MCP) | `mcp_tool` | `github.com/madstone-io/ayida/internal/core/entities/**` | Constitution v1.2.0 — new |
+| `outer-no-entities` (API) | `api_handler` | `github.com/madstone-io/ayida/internal/core/entities/**` | Constitution v1.2.0 — new |
 | `outer-no-cross-talk` | `cli_handler`, `mcp_tool`, `api_handler` | The two **other** outer packages (e.g., MCP files must not import API, etc.) | |
 
 **Invariants**:
@@ -157,5 +157,5 @@ SuppressionEntry ── targets ──> (rule_name, file [, function]) ──> s
 ## What is *not* modelled here
 
 - **Domain entities** (`System`, `Container`, `Component`, `Relationship`) — these are unchanged by the refactor. They live in `internal/core/entities/` and are subject to the entity file-size budget but otherwise untouched.
-- **External configuration** — the audit tool reads only its own rule and suppression files; it does not consume `loko.toml`.
+- **External configuration** — the audit tool reads only its own rule and suppression files; it does not consume `ayida.toml`.
 - **Persistence** — the audit tool is stateless; violation reports are written to stdout (or a CI artefact) but never persisted in a database.

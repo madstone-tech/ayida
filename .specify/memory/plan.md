@@ -1,4 +1,4 @@
-# loko Implementation Plan
+# ayida Implementation Plan
 
 > Generated: 2024-12-17
 > Updated: 2026-02-06
@@ -81,7 +81,7 @@ Extract business logic from bloated handlers into use cases:
 
 **Blocked by**: Phase 2 (handler refactoring creates the use cases that Phase 3 needs)
 
-**Goal**: `loko init` and `loko new` commands work end-to-end via proper use cases.
+**Goal**: `ayida init` and `ayida new` commands work end-to-end via proper use cases.
 
 After Phase 2, these use cases should exist:
 - CreateSystem (extracted from `cmd/new.go`)
@@ -95,7 +95,7 @@ Phase 3 wires them up with proper adapters:
 
 ## Phase 4: Build Pipeline
 
-**Goal**: `loko build`, `loko serve`, `loko watch` work end-to-end.
+**Goal**: `ayida build`, `ayida serve`, `ayida watch` work end-to-end.
 
 After Phase 2, BuildDocs use case should exist (extracted from `cmd/build.go`).
 
@@ -139,7 +139,7 @@ CLI → CreateSystem UC → FileSystem Adapter → Files on Disk
                      → ason Adapter → Template Rendering
 ```
 
-**Milestone**: `loko new system PaymentService` works
+**Milestone**: `ayida new system PaymentService` works
 
 ### Slice 3: Build Docs (Phase 4)
 
@@ -148,7 +148,7 @@ CLI → BuildDocs UC → D2 Adapter → SVG Files
                   → HTML Builder → Static Site
 ```
 
-**Milestone**: `loko build && loko serve` shows docs
+**Milestone**: `ayida build && ayida serve` shows docs
 
 ### Slice 4: MCP (Phase 5)
 

@@ -6,7 +6,7 @@ Superseded by [ADR-0012](../0012-hcl-source-of-truth.md). v1 replaced the v0.2 g
 
 ## Context
 
-The loko architecture documentation system uses a directed graph to model C4 architecture relationships. As projects grew to include multiple systems, we encountered node ID collisions when different systems used components with the same names (e.g., "auth" component in both "backend" and "admin" systems). Additionally, the graph's thread safety model, lifecycle, and relationship scope needed clear documentation to prevent misuse.
+The ayida architecture documentation system uses a directed graph to model C4 architecture relationships. As projects grew to include multiple systems, we encountered node ID collisions when different systems used components with the same names (e.g., "auth" component in both "backend" and "admin" systems). Additionally, the graph's thread safety model, lifecycle, and relationship scope needed clear documentation to prevent misuse.
 
 Key issues motivating this ADR:
 1. **Node ID Collisions**: Component names like "auth" or "database" are common across systems, causing silent data loss when stored in a map with non-unique keys
@@ -82,7 +82,7 @@ graph.AddNode(newNode)  // ❌ Breaks immutability contract
 
 **Example Flow**:
 ```
-User edits loko.toml
+User edits ayida.toml
   ↓
 Claude Code detects file change
   ↓

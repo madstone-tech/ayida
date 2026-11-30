@@ -5,7 +5,7 @@ import (
 	"os"
 	"slices"
 
-	"github.com/madstone-tech/loko/internal/core/usecases"
+	"github.com/madstone-tech/ayida/v2/internal/core/usecases"
 
 	"github.com/spf13/cobra"
 )
@@ -33,14 +33,14 @@ Exit codes:
   0  answered
   1  the project does not compile, or an address is unknown`,
 	GroupID: "building",
-	Example: `  loko query dependents container.orders_db
-  loko query dependencies container.web --transitive
-  loko query path person.customer external.bank
-  loko query orphans
-  loko query coupling --limit 10 --format json
-  loko query views
-  loko query elements --kind container
-  loko query relationships --format json`,
+	Example: `  ayida query dependents container.orders_db
+  ayida query dependencies container.web --transitive
+  ayida query path person.customer external.bank
+  ayida query orphans
+  ayida query coupling --limit 10 --format json
+  ayida query views
+  ayida query elements --kind container
+  ayida query relationships --format json`,
 }
 
 func init() {

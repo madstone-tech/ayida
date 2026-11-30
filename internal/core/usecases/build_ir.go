@@ -4,7 +4,7 @@ import (
 	"cmp"
 	"sort"
 
-	"github.com/madstone-tech/loko/internal/core/entities/arch"
+	"github.com/madstone-tech/ayida/v2/internal/core/entities/arch"
 )
 
 // BuildIR turns a resolved SourceModel into the immutable compiled value.
@@ -25,12 +25,12 @@ func BuildIR(model *arch.SourceModel, res *Resolved) *arch.IR {
 
 	ir := arch.NewIR(
 		arch.Project{
-			Name:        model.Project.Name,
-			Description: model.Project.Description,
-			Footer:      model.Project.Footer,
-			LokoVersion: model.Project.Version,
-			Layout:      model.Project.Layout,
-			Outside:     model.Project.Outside,
+			Name:         model.Project.Name,
+			Description:  model.Project.Description,
+			Footer:       model.Project.Footer,
+			AyidaVersion: model.Project.Version,
+			Layout:       model.Project.Layout,
+			Outside:      model.Project.Outside,
 		},
 		elements,
 		relationships,

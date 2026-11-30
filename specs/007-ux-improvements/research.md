@@ -81,7 +81,7 @@ func (p *Parser) ParseRelationships(ctx context.Context, d2Source string) ([]ent
 1. **Machine Learning / AI Classification**
    - Rejected: Overkill, requires training data, non-deterministic, YAGNI
    
-2. **Configuration File (loko.toml)**
+2. **Configuration File (ayida.toml)**
    - Rejected: Adds user complexity, hardcoded defaults sufficient for v0.2.0
    - Future: Can add config override in v0.3.0 if requested
    
@@ -341,8 +341,8 @@ type Registry struct {
 
 - D2 Go Libraries: https://pkg.go.dev/oss.terrastruct.com/d2
 - D2 Language Reference: https://d2lang.com/tour/intro
-- loko Constitution: `.specify/memory/constitution.md` v1.0.0
-- Real-World Feedback: `test/loko-mcp-feedback.md`, `test/loko-product-feedback.md`
+- ayida Constitution: `.specify/memory/constitution.md` v1.0.0
+- Real-World Feedback: `test/ayida-mcp-feedback.md`, `test/ayida-product-feedback.md`
 
 ---
 

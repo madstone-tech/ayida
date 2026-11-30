@@ -5,7 +5,7 @@ import (
 	"context"
 	"slices"
 
-	"github.com/madstone-tech/loko/internal/core/entities/arch"
+	"github.com/madstone-tech/ayida/v2/internal/core/entities/arch"
 )
 
 // DescribeRequest asks for the project at one level of detail, optionally
@@ -26,7 +26,7 @@ type DescribeResult struct {
 	// MCP handshake reports "dev" for the same case.
 	ServerVersion string `json:"server_version" toon:"server_version"`
 	Root          string `json:"root" toon:"root"`
-	// Files are the *.loko.hcl sources the compile read, relative to Root.
+	// Files are the *.ayida.hcl sources the compile read, relative to Root.
 	Files         []string           `json:"files,omitempty" toon:"files,omitempty"`
 	Project       ProjectInfo        `json:"project" toon:"project"`
 	Counts        []KindCount        `json:"counts,omitempty" toon:"counts,omitempty"`
@@ -43,7 +43,7 @@ type DescribeResult struct {
 
 // Describe compiles the project and describes it. A project that does not
 // compile returns its diagnostics and no data (FR-007). Files reports the
-// *.loko.hcl sources the compile read, successful or not.
+// *.ayida.hcl sources the compile read, successful or not.
 func Describe(ctx context.Context, deps AuthoringDeps, req DescribeRequest) (*DescribeResult, error) {
 	ir, res, err := compileIR(ctx, deps)
 	if err != nil {

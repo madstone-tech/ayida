@@ -44,7 +44,7 @@ is non-negotiable. A test task always comes before the implementation it covers:
 
 **Purpose**: the fixture every story uses.
 
-- [X] T001 Create `testdata/projects/dynamic-views/` (README, `main.loko.hcl`, `docs/*.md` for every element so the fixture has no `missing_docs`): a `shop` system with containers `web`, `api`, `queue` (shape `queue`), `worker` (shape `function`) and `db` (shape `database`); `api` has components `handler` and `repo`; a `customer` person and a `payments` external. Relationships: customer → web, web → api, api → payments, `repo` → db (component level), api → queue, worker `uses` queue with `kind = "trigger"`, worker → db. **No** `step` block yet: the fixture's pre-feature build is the byte-identity baseline. Filled in by T013 and T024.
+- [X] T001 Create `testdata/projects/dynamic-views/` (README, `main.ayida.hcl`, `docs/*.md` for every element so the fixture has no `missing_docs`): a `shop` system with containers `web`, `api`, `queue` (shape `queue`), `worker` (shape `function`) and `db` (shape `database`); `api` has components `handler` and `repo`; a `customer` person and a `payments` external. Relationships: customer → web, web → api, api → payments, `repo` → db (component level), api → queue, worker `uses` queue with `kind = "trigger"`, worker → db. **No** `step` block yet: the fixture's pre-feature build is the byte-identity baseline. Filled in by T013 and T024.
 
 ---
 
@@ -88,7 +88,7 @@ Steps table, the export; every other fixture byte-identical.
 
 ### Implementation for User Story 1
 
-- [X] T013 [US1] Decode `step` blocks and `style` in `decodeView`, `internal/adapters/hclsource/decode_project.go` (record `IncludeRange`, `ExcludeRange`, `TagsRange`, `StyleRange`); add `blockStep` and `stepAttrs` in `internal/adapters/hclsource/schema.go`. Then add `view "checkout"` (steps: customer → web, web → api, api → payments with description "Charge card", and `repo` → db via the component relationship, written as `api` → `db`) to `testdata/projects/dynamic-views/main.loko.hcl`.
+- [X] T013 [US1] Decode `step` blocks and `style` in `decodeView`, `internal/adapters/hclsource/decode_project.go` (record `IncludeRange`, `ExcludeRange`, `TagsRange`, `StyleRange`); add `blockStep` and `stepAttrs` in `internal/adapters/hclsource/schema.go`. Then add `view "checkout"` (steps: customer → web, web → api, api → payments with description "Charge card", and `repo` → db via the component relationship, written as `api` → `db`) to `testdata/projects/dynamic-views/main.ayida.hcl`.
 - [X] T014 [US1] Declare each step address in `internal/core/usecases/symbol_table.go` (kind `step`, noun "Step"); resolve `from`/`to` against `logicalKinds` and `via` against the relationship kind in `internal/core/usecases/resolve_references.go`, storing results in new `Resolved.StepFrom`, `StepTo`, `StepVia` maps keyed by step address.
 - [X] T015 [US1] Build IR `View.Steps` (and `Style`) in `buildViews`, `internal/core/usecases/build_ir.go`, in declaration order with `Number` = position; `Relationship` is filled by T021 (empty until then).
 - [X] T016 [US1] Add `View.Style` (`json:"style,omitempty"`) in `internal/core/entities/viewmodel/view.go` and `ViewModel.Steps []StepRow` with `StepRow{Number, Name, From, To LinkRef, FromNode, ToNode, Text, Technology, Reply}` (JSON per data-model.md) in `internal/core/entities/viewmodel/model.go`; set `Style` for declared views in `internal/core/usecases/resolve_views.go` and skip the `view_empty` selection check for views with steps.
@@ -116,7 +116,7 @@ Steps table, the export; every other fixture byte-identical.
 ### Implementation for User Story 2
 
 - [X] T023 [US2] Implement `ValidateSteps` in a new `internal/core/usecases/validate_steps.go` (selection rules and matching, `related` via `Resolved.Parent`, trigger swap as in `liftEdges`), call it from `CompileArchitecture` in `internal/core/usecases/compile_architecture.go` after resolution and before ignore lists, and the `style` enum check in `ValidateRenderAttributes` (`internal/core/usecases/validate_render_attrs.go`); expose the matched relationship to `BuildIR` (a `Resolved.StepRelationship` map) and set `Step.Relationship`.
-- [X] T024 [US2] Add to `testdata/projects/dynamic-views/main.loko.hcl` a view `async_order` (api → queue, queue → worker over the trigger relationship, worker → db) and confirm the fixture validates clean. The error cases stay in the T020 and T021 table tests; no fixture directory is added for them.
+- [X] T024 [US2] Add to `testdata/projects/dynamic-views/main.ayida.hcl` a view `async_order` (api → queue, queue → worker over the trigger relationship, worker → db) and confirm the fixture validates clean. The error cases stay in the T020 and T021 table tests; no fixture directory is added for them.
 - [X] T025 [US2] Run the suite and the snapshot comparison; confirm `TestValidationRuleCoverage` passes with no pending codes.
 
 **Checkpoint**: US1 and US2 work; quickstart §2 passes.
@@ -133,13 +133,13 @@ same Steps table.
 
 ### Tests for User Story 3
 
-- [X] T026 [P] [US3] Write failing tests in `internal/adapters/d2/emit_sequence_test.go`: a view model with `View.Style = "sequence"` emits a root `loko-flow` object with `shape: sequence_diagram`, actors in `Steps` order (first appearance), edges in step order labelled `<n>. <text>` with `stroke-dash` on replies, no boundary nodes, the canvas title when declared, and no `direction` or `layout-engine` lines; a D2 golden `dynamic_sequence.d2`; an SVG test rendering it under dagre and ELK where the step texts appear top to bottom in order.
+- [X] T026 [P] [US3] Write failing tests in `internal/adapters/d2/emit_sequence_test.go`: a view model with `View.Style = "sequence"` emits a root `ayida-flow` object with `shape: sequence_diagram`, actors in `Steps` order (first appearance), edges in step order labelled `<n>. <text>` with `stroke-dash` on replies, no boundary nodes, the canvas title when declared, and no `direction` or `layout-engine` lines; a D2 golden `dynamic_sequence.d2`; an SVG test rendering it under dagre and ELK where the step texts appear top to bottom in order.
 - [X] T027 [P] [US3] Write a failing test in `internal/core/usecases/wide_view_test.go`: a sequence-style view never gets `wide_view`.
 
 ### Implementation for User Story 3
 
 - [X] T028 [US3] Implement `emitSequence` in a new `internal/adapters/d2/emit_sequence.go` and dispatch to it from `Emit` in `internal/adapters/d2/emit.go` when `m.View.Style == "sequence"`.
-- [X] T029 [US3] Skip sequence-style views in `WideViewHints`, `internal/core/usecases/wide_view.go`; add `view "checkout_sequence"` (the `checkout` steps plus a `reply = true` step payments → api) with `style = "sequence"` to `testdata/projects/dynamic-views/main.loko.hcl`; regenerate that fixture's goldens after review and confirm the Steps tables of `checkout` and `checkout_sequence` match row for row.
+- [X] T029 [US3] Skip sequence-style views in `WideViewHints`, `internal/core/usecases/wide_view.go`; add `view "checkout_sequence"` (the `checkout` steps plus a `reply = true` step payments → api) with `style = "sequence"` to `testdata/projects/dynamic-views/main.ayida.hcl`; regenerate that fixture's goldens after review and confirm the Steps tables of `checkout` and `checkout_sequence` match row for row.
 
 **Checkpoint**: US1–US3 work; quickstart §3 passes.
 
@@ -162,7 +162,7 @@ research R9, R10; contracts/cli-mcp.md).
 
 - [X] T033 [US4] Locate steps under their view in `internal/adapters/hclsource/edit_locate.go` (`view.<view>.step.<label>`), and implement add (append or `before`, by removing the later step blocks and re-appending them), update and remove in a new `internal/adapters/hclsource/edit_steps.go`, dispatched from `add`/`update`/`remove` in `internal/adapters/hclsource/edit_blocks.go`.
 - [X] T034 [US4] Add `step` to the MCP `target` enum and a `before` string property to the edit schema in `internal/mcp/tools/schemas.go`, parse it in `internal/mcp/tools/helpers.go`, and pass it through `usecases` to the adapter.
-- [X] T035 [US4] Add `Style` and `Steps []StepInfo` to `ViewInfo` in `internal/core/usecases/describe_types.go`, filled in `internal/core/usecases/describe.go`; implement kind `flows` in a new `internal/core/usecases/query_flows.go`, dispatched from `internal/core/usecases/query.go`; add `flows` to the MCP `query` kind enum in `internal/mcp/tools/schemas.go` and a `loko query flows <address>` subcommand in `cmd/query_cobra.go`.
+- [X] T035 [US4] Add `Style` and `Steps []StepInfo` to `ViewInfo` in `internal/core/usecases/describe_types.go`, filled in `internal/core/usecases/describe.go`; implement kind `flows` in a new `internal/core/usecases/query_flows.go`, dispatched from `internal/core/usecases/query.go`; add `flows` to the MCP `query` kind enum in `internal/mcp/tools/schemas.go` and a `ayida query flows <address>` subcommand in `cmd/query_cobra.go`.
 - [X] T036 [US4] Run the suite, lint and audit; confirm the snapshot comparison.
 
 **Checkpoint**: all four stories work; quickstart §4 passes.
@@ -171,13 +171,13 @@ research R9, R10; contracts/cli-mcp.md).
 
 ## Phase 7: Polish & Cross-Cutting Concerns
 
-- [X] T037 [P] Document dynamic views in `docs/language.md` (a `view` subsection: steps, matching, replies, styles, the three codes in the diagnostics tables), `docs/cli-reference.md` (`loko query flows`) and `docs/mcp-integration.md` (`step` target, `before`, `describe` steps, `query` `flows`).
+- [X] T037 [P] Document dynamic views in `docs/language.md` (a `view` subsection: steps, matching, replies, styles, the three codes in the diagnostics tables), `docs/cli-reference.md` (`ayida query flows`) and `docs/mcp-integration.md` (`step` target, `before`, `describe` steps, `query` `flows`).
 - [X] T038 [P] Write `docs/adr/0018-dynamic-views.md` (research R12): steps inside `view` rather than a new block, labels, the matching rule (containment, drawn direction, explicit replies), the two styles.
 - [X] T039 [P] Add an `[Unreleased]` entry to `CHANGELOG.md` (Added: `step` blocks and `view.style`, the three codes, the `step` edit target with `before`, `query flows`, steps in `describe`).
 - [X] T040 Update `docs/roadmap.md` (019 shipped; semantic diff next).
 - [X] T041 Extend `TestPerformanceBuild` in `cmd/build_perf_test.go` (the 1,000-element benchmark, under 10 seconds per feature 014 SC-006) with a generated 40-step flow over the benchmark's elements, and assert the build still completes in under 10 seconds (SC-006).
 - [X] T042 Run `make test`, `go test -race ./...`, `make lint`, `make audit-constitution`, `go test -cover ./internal/core/...`; confirm the determinism job and every export, D2, markdown and HTML golden of fixtures without steps is unchanged (SC-005), and exit codes of `validate` and `build` on every example and fixture match 1.2.0.
-- [X] T043 Walk `specs/019-dynamic-views/quickstart.md` end to end against `./loko`; record any deviation in an "Implementation notes" section at the end of this file.
+- [X] T043 Walk `specs/019-dynamic-views/quickstart.md` end to end against `./ayida`; record any deviation in an "Implementation notes" section at the end of this file.
 
 ---
 
@@ -238,7 +238,7 @@ land.
 
 ## Implementation notes
 
-Recorded while implementing (T043 walked quickstart.md against `./loko`; every scenario passes:
+Recorded while implementing (T043 walked quickstart.md against `./ayida`; every scenario passes:
 §1 and §2.1–§2.4 and §3 by hand on a copy of `first-run`, §2.5 and §4 through
 `TestMCPMoveRewritesSteps` and `TestMCPAuthorFlow`).
 

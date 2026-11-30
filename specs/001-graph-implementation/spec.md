@@ -11,7 +11,7 @@
 
 When a developer works on a project with multiple systems that have components with similar names (e.g., "Auth" component in both "Backend" and "Admin" systems), the architecture graph should correctly represent all components without silent failures or data loss.
 
-**Why this priority**: This is a correctness bug that silently corrupts the graph, leading to incorrect validation results, missing relationships in MCP queries, and unreliable coupling analysis. This affects the core functionality of loko.
+**Why this priority**: This is a correctness bug that silently corrupts the graph, leading to incorrect validation results, missing relationships in MCP queries, and unreliable coupling analysis. This affects the core functionality of ayida.
 
 **Independent Test**: Can be fully tested by creating a project with two systems, each containing a component with the same name, then verifying that both components appear in the graph with their relationships intact.
 

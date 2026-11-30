@@ -5,8 +5,8 @@ import (
 	"sort"
 	"testing"
 
-	"github.com/madstone-tech/loko/internal/core/entities/arch"
-	"github.com/madstone-tech/loko/internal/core/entities/viewmodel"
+	"github.com/madstone-tech/ayida/v2/internal/core/entities/arch"
+	"github.com/madstone-tech/ayida/v2/internal/core/entities/viewmodel"
 )
 
 func nodeIndex(vm viewmodel.ViewModel) map[string]viewmodel.Node {
@@ -107,7 +107,7 @@ func TestProjectSystemView(t *testing.T) {
 	if got := edgeIDs(vm); !reflect.DeepEqual(got, wantEdges) {
 		t.Errorf("edges = %v, want %v", got, wantEdges)
 	}
-	if !reflect.DeepEqual(vm.Sources, []string{"component.loko.hcl", "container.loko.hcl", "person.loko.hcl", "system.loko.hcl"}) {
+	if !reflect.DeepEqual(vm.Sources, []string{"component.ayida.hcl", "container.ayida.hcl", "person.ayida.hcl", "system.ayida.hcl"}) {
 		// Sources come from provenance; with none supplied they fall back to
 		// the ranges recorded on IR elements.
 		t.Errorf("sources = %v", vm.Sources)

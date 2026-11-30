@@ -150,8 +150,8 @@ func checkFile(e Edit) error {
 	}
 	f := e.File
 	switch {
-	case !strings.HasSuffix(f, ".loko.hcl"):
-		return fieldError("file", "%q must end in .loko.hcl", f)
+	case !strings.HasSuffix(f, ".ayida.hcl"):
+		return fieldError("file", "%q must end in .ayida.hcl", f)
 	case path.IsAbs(f) || strings.HasPrefix(f, `\`) || strings.Contains(f, ":"):
 		return fieldError("file", "%q must be relative to the project root", f)
 	case path.Clean(f) != f || f == ".." || strings.HasPrefix(f, "../") || strings.Contains(f, `\`):

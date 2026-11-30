@@ -2,7 +2,7 @@
 **Branch:** `008-mcp-ux-improvements` | **Date:** 2026-02-20
 
 All tests use the notification-service fixture project under `test/src/`.  
-Run the MCP server with: `loko mcp --project ./test`
+Run the MCP server with: `ayida mcp --project ./test`
 
 ---
 
@@ -12,10 +12,10 @@ Before running any test, verify the server starts cleanly:
 
 ```bash
 echo '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2024-11-05","capabilities":{},"clientInfo":{"name":"qa","version":"1.0"}}}' \
-  | loko mcp --project ./test
+  | ayida mcp --project ./test
 ```
 
-**Expected:** JSON response with `"result"` containing `"serverInfo": {"name":"loko"}` and no error. A blank line on stderr signals ready.
+**Expected:** JSON response with `"result"` containing `"serverInfo": {"name":"ayida"}` and no error. A blank line on stderr signals ready.
 
 ---
 

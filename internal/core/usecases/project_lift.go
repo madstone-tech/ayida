@@ -5,8 +5,8 @@ import (
 	"fmt"
 	"sort"
 
-	"github.com/madstone-tech/loko/internal/core/entities/arch"
-	"github.com/madstone-tech/loko/internal/core/entities/viewmodel"
+	"github.com/madstone-tech/ayida/v2/internal/core/entities/arch"
+	"github.com/madstone-tech/ayida/v2/internal/core/entities/viewmodel"
 )
 
 // resolveFunc maps a relationship endpoint to the nodes that represent it in

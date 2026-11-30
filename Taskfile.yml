@@ -3,7 +3,7 @@
 version: "3"
 
 vars:
-  BINARY_NAME: loko
+  BINARY_NAME: ayida
   VERSION:
     sh: git describe --tags --always --dirty 2>/dev/null || echo "dev"
   BUILD_TIME:
@@ -45,7 +45,7 @@ tasks:
       - golangci-lint run
 
   audit-constitution:
-    desc: Enforce loko constitution — layer-import rules + file/function-size budgets.
+    desc: Enforce ayida constitution — layer-import rules + file/function-size budgets.
     cmds:
       - go run ./tools/archcheck
 
@@ -61,7 +61,7 @@ tasks:
       - rm -f {{.BINARY_NAME}}
       - rm -f coverage.out coverage.html
       - rm -rf dist/
-      - rm -rf {{.GOPATH}}/bin/loko
+      - rm -rf {{.GOPATH}}/bin/ayida
 
   install:
     desc: Install to GOPATH/bin

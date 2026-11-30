@@ -3,7 +3,7 @@ package encoding
 import (
 	"encoding/json"
 
-	"github.com/madstone-tech/loko/internal/core/entities/arch"
+	"github.com/madstone-tech/ayida/v2/internal/core/entities/arch"
 )
 
 // DiagnosticsSchemaVersion is the shape of machine-readable diagnostic output.

@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/madstone-tech/loko/internal/adapters/encoding"
+	"github.com/madstone-tech/ayida/v2/internal/adapters/encoding"
 )
 
 func TestArgumentHelpers(t *testing.T) {

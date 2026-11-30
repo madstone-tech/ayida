@@ -28,16 +28,16 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       
-      - name: Install loko
+      - name: Install ayida
         run: |
-          curl -L https://github.com/madstone-tech/loko/releases/latest/download/loko-linux-amd64 -o loko
-          chmod +x loko
+          curl -L https://github.com/madstone-tech/ayida/releases/latest/download/ayida-linux-amd64 -o ayida
+          chmod +x ayida
       
       - name: Validate Architecture
-        run: ./loko validate --strict --exit-code
+        run: ./ayida validate --strict --exit-code
       
       - name: Build Documentation
-        run: ./loko build --format html
+        run: ./ayida build --format html
       
       - name: Upload Artifacts
         uses: actions/upload-artifact@v4
@@ -104,14 +104,14 @@ Validation failed with 1 warning (strict mode enabled)
 
 ---
 
-### Test Scenario 4: loko Installation Failure
+### Test Scenario 4: ayida Installation Failure
 
-**Given**: loko binary download URL returns 404
+**Given**: ayida binary download URL returns 404
 
 **When**: Workflow executes
 
 **Then**:
-- Step "Install loko" fails
+- Step "Install ayida" fails
 - Workflow status: ❌ Failure
 - Clear error message about download failure
 - Troubleshooting guidance in logs
@@ -128,10 +128,10 @@ Validation failed with 1 warning (strict mode enabled)
 ```yaml
 validate-architecture:
   stage: test
-  image: ghcr.io/madstone-tech/loko:latest
+  image: ghcr.io/madstone-tech/ayida:latest
   script:
-    - loko validate --strict --exit-code
-    - loko build --format html
+    - ayida validate --strict --exit-code
+    - ayida build --format html
   artifacts:
     paths:
       - dist/
@@ -168,14 +168,14 @@ validate-architecture:
 
 ### Test Scenario 3: Docker Image Not Found
 
-**Given**: GitLab CI attempts to pull `ghcr.io/madstone-tech/loko:latest` but image doesn't exist
+**Given**: GitLab CI attempts to pull `ghcr.io/madstone-tech/ayida:latest` but image doesn't exist
 
 **When**: Pipeline executes
 
 **Then**:
 - Job fails at image pull stage
 - Pipeline status: ❌ Failed
-- Error: `Error response from daemon: manifest for ghcr.io/madstone-tech/loko:latest not found`
+- Error: `Error response from daemon: manifest for ghcr.io/madstone-tech/ayida:latest not found`
 
 ---
 
@@ -189,8 +189,8 @@ validate-architecture:
 ```yaml
 version: '3.8'
 services:
-  loko:
-    image: ghcr.io/madstone-tech/loko:latest
+  ayida:
+    image: ghcr.io/madstone-tech/ayida:latest
     volumes:
       - .:/workspace
     working_dir: /workspace
@@ -207,7 +207,7 @@ services:
 
 **Then**:
 - Container starts successfully
-- loko watch mode activates
+- ayida watch mode activates
 - Documentation server available at http://localhost:8080
 - Logs show: `✓ Serving at http://localhost:8080`
 
@@ -215,7 +215,7 @@ services:
 
 ### Test Scenario 2: File Change Detection
 
-**Given**: loko container running in watch mode
+**Given**: ayida container running in watch mode
 
 **When**: User edits `src/System/system.md`
 
@@ -230,7 +230,7 @@ services:
 
 ### Test Scenario 3: Volume Mount
 
-**Given**: loko container running
+**Given**: ayida container running
 
 **When**: User creates new file `src/NewSystem/system.md` on host
 
@@ -287,7 +287,7 @@ git push origin test-ci-workflow
 
 **Breakdown**:
 - Checkout code: < 10s
-- Install loko: < 20s
+- Install ayida: < 20s
 - Validate: < 30s
 - Build: < 60s
 - Upload artifacts: < 10s

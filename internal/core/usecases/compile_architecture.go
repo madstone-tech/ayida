@@ -5,15 +5,15 @@ import (
 	"fmt"
 	"slices"
 
-	"github.com/madstone-tech/loko/internal/core/entities/arch"
+	"github.com/madstone-tech/ayida/v2/internal/core/entities/arch"
 )
 
 // CompileRequest names what to compile and against which build version.
 type CompileRequest struct {
 	// Root is the project directory to discover source beneath.
 	Root string
-	// BuildVersion is the running loko version, checked against the project's
-	// loko_version constraint.
+	// BuildVersion is the running ayida version, checked against the project's
+	// ayida_version constraint.
 	BuildVersion string
 	// Ignore lists warning codes to leave out for this run, on top of the
 	// project's ignore_warnings (feature 017).

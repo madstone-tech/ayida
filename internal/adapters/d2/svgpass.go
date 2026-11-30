@@ -138,7 +138,7 @@ func applyGroup(out *bytes.Buffer, rest []byte, g groupPlan, fontHash string) []
 }
 
 // writeAddress copies the rest of a card's class attribute and adds its
-// data-loko-address after it (feature 021, research R2), returning what
+// data-ayida-address after it (feature 021, research R2), returning what
 // follows.
 func writeAddress(out *bytes.Buffer, rest []byte, address string) []byte {
 	q := bytes.IndexByte(rest, '"')
@@ -146,7 +146,7 @@ func writeAddress(out *bytes.Buffer, rest []byte, address string) []byte {
 		return rest
 	}
 	out.Write(rest[:q+1])
-	out.WriteString(` data-loko-address="` + svg.EscapeText(address) + `"`)
+	out.WriteString(` data-ayida-address="` + svg.EscapeText(address) + `"`)
 	return rest[q+1:]
 }
 
@@ -184,7 +184,7 @@ func floatAttr(tag []byte, prefix string) (float64, bool) {
 const iconInset, iconSize = 4, "16"
 
 func writeIcon(out *bytes.Buffer, g groupPlan, x, y float64) {
-	out.WriteString(`<use class="loko-icon" href="#loko-icon-` + g.icon + `" x="` + formatFloat(x+iconInset) +
+	out.WriteString(`<use class="ayida-icon" href="#ayida-icon-` + g.icon + `" x="` + formatFloat(x+iconInset) +
 		`" y="` + formatFloat(y+iconInset) + `" width="` + iconSize + `" height="` + iconSize +
 		`" color="` + g.colour + `"/>`)
 }

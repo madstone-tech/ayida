@@ -83,13 +83,13 @@ is visibly heavier than the kind line, and the kind line visibly smaller than th
 
 ---
 
-### User Story 2 - Share a diagram outside loko (Priority: P1)
+### User Story 2 - Share a diagram outside ayida (Priority: P1)
 
 An architect drops a rendered SVG into a pull request, a wiki page, a slide or a PDF. It looks
-the same there as in loko's own site: the icons and the text hierarchy survive, nothing is
+the same there as in ayida's own site: the icons and the text hierarchy survive, nothing is
 fetched from the network, and the text stays real, selectable text.
 
-**Why this priority**: Diagrams are committed and embedded; a look that only works inside loko's
+**Why this priority**: Diagrams are committed and embedded; a look that only works inside ayida's
 site would be a regression from today.
 
 **Independent Test**: Open a rendered SVG directly in a browser with the network disabled, and
@@ -202,7 +202,7 @@ no larger than today's boxes for the same label, within the tolerance in SC-004.
 
 - **FR-003**: Icons MUST be drawn in the card's text colour (white on dark fills, near-black on
   the light component fill).
-- **FR-004**: Icons MUST be the upstream Lucide files, shipped inside loko with the Lucide
+- **FR-004**: Icons MUST be the upstream Lucide files, shipped inside ayida with the Lucide
   licence notice, and embedded in each SVG so that no file or network resource is referenced.
 - **FR-005**: An element card's label MUST read, top to bottom: the name (or title) in bold; a
   small, letter-spaced kind line made of the kind in capitals and, when present, the technology
@@ -239,9 +239,9 @@ no larger than today's boxes for the same label, within the tolerance in SC-004.
   current shape and dashed treatment.
 - **FR-014**: The `kind-*` and `tag-*` classes MUST stay on the same nodes as today.
 - **FR-015**: Output MUST stay byte-identical across runs and machines for the same input.
-- **FR-016**: The D2 source loko writes (`.d2` files) MUST stay valid input for the d2 command-line
+- **FR-016**: The D2 source ayida writes (`.d2` files) MUST stay valid input for the d2 command-line
   tool and produce the same cards, palette and label text when rendered by it. Icons and the label
-  line styles are added only to loko's SVG output (planning, research R1: d2's own icon attribute
+  line styles are added only to ayida's SVG output (planning, research R1: d2's own icon attribute
   enlarges every card, so icons are drawn after rendering). A node with a declared `shape` MUST
   carry a `shape-<shape>` class in the `.d2` output, so the shape stays in the source (research R12).
 - **FR-017**: Every kind and shape the language accepts MUST have an icon; a test MUST fail when
@@ -287,9 +287,9 @@ no larger than today's boxes for the same label, within the tolerance in SC-004.
   theme files) is out of scope; FR-011 only keeps the door open.
 - The light "paper" background stays; diagrams are shown on a light panel in both site themes
   (021), so no dark-aware diagram is needed yet.
-- The d2 command-line tool (checked with v0.9.0) compiles loko's `.d2` output; icons are not
+- The d2 command-line tool (checked with v0.9.0) compiles ayida's `.d2` output; icons are not
   part of that output (FR-016, research R1).
-- Lucide's ISC licence permits bundling and modification; its notice ships with loko.
+- Lucide's ISC licence permits bundling and modification; its notice ships with ayida.
 - The markdown output embeds or links the same SVGs and needs no change of its own.
 - Golden SVG files in the tests are regenerated and reviewed as part of this feature; that every
   diagram changes is expected.

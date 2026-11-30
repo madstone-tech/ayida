@@ -1,12 +1,12 @@
-// Package main is the entry point for the loko CLI.
-// loko is a C4 model architecture documentation tool.
+// Package main is the entry point for the ayida CLI.
+// ayida is a C4 model architecture documentation tool.
 package main
 
 import (
 	"fmt"
 	"os"
 
-	"github.com/madstone-tech/loko/cmd"
+	"github.com/madstone-tech/ayida/v2/cmd"
 )
 
 var (
@@ -24,7 +24,7 @@ func main() {
 		// to reach the user, so they are printed here, at the process
 		// boundary — a command that exits non-zero with no message is worse
 		// than no error handling at all.
-		fmt.Fprintln(os.Stderr, "loko: "+err.Error())
+		fmt.Fprintln(os.Stderr, "ayida: "+err.Error())
 		os.Exit(1)
 	}
 }

@@ -2,8 +2,8 @@
 
 ## What a manual stdio smoke test would entail
 
-A full end-to-end smoke test would start the loko MCP server in stdio mode
-(`loko mcp`), then send JSON-RPC `tools/call` requests over stdin and assert
+A full end-to-end smoke test would start the ayida MCP server in stdio mode
+(`ayida mcp`), then send JSON-RPC `tools/call` requests over stdin and assert
 correct JSON responses on stdout — covering happy paths, missing-required-field
 errors, and not-found suggestions for each of the 20 tools registered in
 `internal/mcp/tools/registry.go`. The session would also verify that

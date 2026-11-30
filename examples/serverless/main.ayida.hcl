@@ -1,10 +1,10 @@
 project "order-processing" {
-  description  = "Serverless order processing on AWS Lambda, API Gateway, SQS and DynamoDB"
-  loko_version = "~> 1.0"
+  description   = "Serverless order processing on AWS Lambda, API Gateway, SQS and DynamoDB"
+  ayida_version = "~> 2.0"
 }
 
-# Lambda functions live in functions.loko.hcl and the production environment in
-# deployment.loko.hcl. loko merges every *.loko.hcl under the project root.
+# Lambda functions live in functions.ayida.hcl and the production environment in
+# deployment.ayida.hcl. ayida merges every *.ayida.hcl under the project root.
 
 person "customer" {
   title       = "Customer"

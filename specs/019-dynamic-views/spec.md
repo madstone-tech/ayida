@@ -126,7 +126,7 @@ and the export are unchanged apart from the style.
 
 ### User Story 4 - Assistants author flows through MCP (Priority: P3)
 
-An assistant using `loko mcp` learns the dynamic view's shape from the `schema` tool, creates a
+An assistant using `ayida mcp` learns the dynamic view's shape from the `schema` tool, creates a
 view and appends, inserts (before a named step), changes and removes steps with `apply_edit`, with the same preview, revision
 check and refusals as every other edit, and finds the flow through `describe` and `query`.
 

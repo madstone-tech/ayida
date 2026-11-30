@@ -5,7 +5,7 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/madstone-tech/loko/internal/core/entities/arch"
+	"github.com/madstone-tech/ayida/v2/internal/core/entities/arch"
 )
 
 func compileWith(t *testing.T, src stubSource, version string) *CompileResult {

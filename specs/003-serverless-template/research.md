@@ -57,16 +57,16 @@ In `cmd/new.go`, before falling back to the hardcoded D2 generators, try to rend
 ## R4: Template Selection Mechanism
 
 ### Decision
-Add a `-template` flag to `cmd/new.go` (and corresponding field on `NewCommand`). Default value: `standard-3layer`. The build command should read the template from `loko.toml` config or environment variable.
+Add a `-template` flag to `cmd/new.go` (and corresponding field on `NewCommand`). Default value: `standard-3layer`. The build command should read the template from `ayida.toml` config or environment variable.
 
 ### Rationale
 - Per-entity template selection allows mixed architectures in one project
 - Default preserves backward compatibility
-- `loko.toml` can specify a project-wide default template
-- Environment variable `LOKO_TEMPLATE_DIR` already exists in `build.go` as precedent
+- `ayida.toml` can specify a project-wide default template
+- Environment variable `AYIDA_TEMPLATE_DIR` already exists in `build.go` as precedent
 
 ### Alternatives Considered
-- **Project-level only** (in `loko.toml`): Too rigid - projects may have both serverless and traditional systems
+- **Project-level only** (in `ayida.toml`): Too rigid - projects may have both serverless and traditional systems
 - **Interactive prompt**: Adds friction for automation/scripting
 - **Auto-detection**: No reliable way to detect architecture style
 

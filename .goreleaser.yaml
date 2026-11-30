@@ -1,4 +1,4 @@
-# GoReleaser configuration for loko
+# GoReleaser configuration for ayida
 # https://goreleaser.com/customization/
 #
 # Validate:        goreleaser check
@@ -6,15 +6,15 @@
 
 version: 2
 
-project_name: loko
+project_name: ayida
 
 before:
   hooks:
     - go mod tidy
 
 builds:
-  - id: loko
-    binary: loko
+  - id: ayida
+    binary: ayida
     main: .
     env:
       - CGO_ENABLED=0
@@ -37,10 +37,10 @@ builds:
 
 # One macOS binary for Intel and Apple silicon.
 universal_binaries:
-  - id: loko_universal
-    ids: [loko]
+  - id: ayida_universal
+    ids: [ayida]
     replace: true
-    name_template: loko
+    name_template: ayida
     mod_timestamp: "{{ .CommitTimestamp }}"
 
 archives:
@@ -106,51 +106,48 @@ changelog:
 release:
   github:
     owner: madstone-tech
-    name: loko
+    name: ayida
   prerelease: auto
   mode: replace
   header: |
-    ## 🪇 loko {{ .Tag }}
+    ## ayida {{ .Tag }}
 
-    loko compiles a C4 software architecture from HCL into diagrams, markdown, a site, queries
-    and an MCP server for assistants. See the [changelog](https://github.com/madstone-tech/loko/blob/{{ .Tag }}/CHANGELOG.md).
+    ayida compiles a C4 software architecture from HCL into diagrams, markdown, a site, queries
+    and an MCP server for assistants. See the [changelog](https://github.com/madstone-tech/ayida/blob/{{ .Tag }}/CHANGELOG.md).
 
     ### Install
 
     ```bash
     # Homebrew (macOS and Linux)
-    brew install --cask madstone-tech/tap/loko
+    brew install --cask madstone-tech/tap/ayida
 
     # Go
-    go install github.com/madstone-tech/loko@{{ .Tag }}
+    go install github.com/madstone-tech/ayida/v2@{{ .Tag }}
 
     # Docker
-    docker run --rm -v "$PWD:/workspace" ghcr.io/madstone-tech/loko:{{ .Tag }} build
+    docker run --rm -v "$PWD:/workspace" ghcr.io/madstone-tech/ayida:{{ .Tag }} build
     ```
 
-    Or download an archive below and put `loko` on your `PATH`. Verify with `loko --version`.
+    Or download an archive below and put `ayida` on your `PATH`. Verify with `ayida --version`.
   footer: |
-    **Full Changelog**: https://github.com/madstone-tech/loko/compare/{{ .PreviousTag }}...{{ .Tag }}
-
-    ---
-    *🪇 "Papa Loko, you're the wind, pushing us, and we become butterflies."*
+    **Full Changelog**: https://github.com/madstone-tech/ayida/compare/{{ .PreviousTag }}...{{ .Tag }}
 
 # Homebrew: a cask in madstone-tech/homebrew-tap (casks replaced formulae for
 # pre-built binaries in GoReleaser v2.10).
 homebrew_casks:
-  - name: loko
+  - name: ayida
     repository:
       owner: madstone-tech
       name: homebrew-tap
       token: "{{ .Env.HOMEBREW_TAP_TOKEN }}"
     directory: Casks
-    homepage: https://github.com/madstone-tech/loko
+    homepage: https://github.com/madstone-tech/ayida
     description: Compile C4 software architecture from HCL into diagrams, docs and queries
     license: BUSL-1.1
-    binaries: [loko]
+    binaries: [ayida]
     # Generated from the binary itself, so completions always match the release.
     # The cobra format already supplies "completion <shell>"; adding it as args
-    # runs "loko completion completion bash", which fails.
+    # runs "ayida completion completion bash", which fails.
     generate_completions_from_executable:
       shell_parameter_format: cobra
       shells: [bash, zsh, fish]
@@ -159,18 +156,18 @@ homebrew_casks:
         # The binary is not notarized; without this, Gatekeeper blocks it.
         install: |
           if OS.mac?
-            system_command "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "#{staged_path}/loko"]
+            system_command "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "#{staged_path}/ayida"]
           end
 
 # Multi-platform image on GHCR: one buildx build for every platform, pushed
 # as a single manifest list (replaces dockers + docker_manifests).
 # CI needs docker/setup-buildx-action and a GHCR login before GoReleaser.
 dockers_v2:
-  - id: loko
-    ids: [loko]
+  - id: ayida
+    ids: [ayida]
     dockerfile: Dockerfile.release
     images:
-      - ghcr.io/madstone-tech/loko
+      - ghcr.io/madstone-tech/ayida
     tags:
       - "{{ .Tag }}"
       - "{{ if not .Prerelease }}v{{ .Major }}.{{ .Minor }}{{ end }}"
@@ -181,8 +178,8 @@ dockers_v2:
     labels:
       org.opencontainers.image.title: "{{ .ProjectName }}"
       org.opencontainers.image.description: Compile C4 software architecture from HCL
-      org.opencontainers.image.url: https://github.com/madstone-tech/loko
-      org.opencontainers.image.source: https://github.com/madstone-tech/loko
+      org.opencontainers.image.url: https://github.com/madstone-tech/ayida
+      org.opencontainers.image.source: https://github.com/madstone-tech/ayida
       org.opencontainers.image.version: "{{ .Version }}"
       org.opencontainers.image.revision: "{{ .FullCommit }}"
       org.opencontainers.image.created: "{{ .CommitDate }}"

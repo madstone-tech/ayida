@@ -3,7 +3,7 @@
     "severity": "error",
     "code": "unknown_attribute",
     "summary": "Unsupported attribute",
-    "file": "arch.loko.hcl",
+    "file": "arch.ayida.hcl",
     "line": 4,
     "column": 3
   },
@@ -11,7 +11,7 @@
     "severity": "error",
     "code": "unknown_function",
     "summary": "Unknown function",
-    "file": "arch.loko.hcl",
+    "file": "arch.ayida.hcl",
     "line": 8,
     "column": 17
   },
@@ -19,7 +19,7 @@
     "severity": "error",
     "code": "unknown_block",
     "summary": "Unsupported block type",
-    "file": "arch.loko.hcl",
+    "file": "arch.ayida.hcl",
     "line": 11,
     "column": 1
   },
@@ -27,7 +27,7 @@
     "severity": "error",
     "code": "unknown_block",
     "summary": "Unsupported block type",
-    "file": "arch.loko.hcl",
+    "file": "arch.ayida.hcl",
     "line": 13,
     "column": 1
   }

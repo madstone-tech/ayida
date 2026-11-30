@@ -19,7 +19,7 @@ description: "Task list for feature 009 — Constitution Compliance Refactor"
 
 ## Path Conventions
 
-- Repository root: `/Users/andhi/code/mdstn/loko/`
+- Repository root: `/Users/andhi/code/mdstn/ayida/`
 - Audit binary: `tools/archcheck/`
 - Rule set (canonical): `specs/009-constitution-compliance/contracts/structural-rules.yaml`
 - Constitution: `.specify/memory/constitution.md` (v1.1.0, amended 2026-05-08)
@@ -94,7 +94,7 @@ description: "Task list for feature 009 — Constitution Compliance Refactor"
 
 **Goal**: `cmd/new.go` (356 effective lines, multiple oversized handler functions) and `cmd/build.go` (232 effective lines) are decomposed so every handler function is ≤ 50 effective lines, with all scaffolding and build orchestration moved into core use cases.
 
-**Independent Test**: Run `make audit-constitution`. Zero `function-size` violations under `cmd/new.go` or `cmd/build.go`. `make test` passes. Manual smoke: `loko new project foo && loko build` produces the same files and console output as before the refactor.
+**Independent Test**: Run `make audit-constitution`. Zero `function-size` violations under `cmd/new.go` or `cmd/build.go`. `make test` passes. Manual smoke: `ayida new project foo && ayida build` produces the same files and console output as before the refactor.
 
 ### Use-case prerequisites for cmd/new.go (split scaffold_entity.go)
 
@@ -110,7 +110,7 @@ description: "Task list for feature 009 — Constitution Compliance Refactor"
 
 - [x] T031 [US1] Refactor `cmd/new.go` so each Cobra `RunE` handler ≤ 50 effective lines: extract input parsing into named helpers (still in `cmd/new.go`), call the new `scaffold_*.go` use cases, format output via existing renderers. Preserve the public command surface (flags, exit codes, output text). The refactor is also the natural place to remove the direct `internal/core/entities` import per FR-008 (cmd-only); use the use-case return types or adapter outputs instead
 - [x] T032 [US1] Run `make audit-constitution` and confirm zero violations on `cmd/new.go` (function-size AND layer); run `make test` and confirm `cmd/new_test.go` (if present) and any e2e tests still pass
-- [x] T033 [US1] Manual smoke: `go run . new project /tmp/loko-test-001` and diff output against pre-refactor reference (capture in `specs/009-constitution-compliance/manual-smoke.md`)
+- [x] T033 [US1] Manual smoke: `go run . new project /tmp/ayida-test-001` and diff output against pre-refactor reference (capture in `specs/009-constitution-compliance/manual-smoke.md`)
 
 ### Use-case prerequisites for cmd/build.go (entry-point clean-up of build_docs.go)
 
@@ -130,7 +130,7 @@ description: "Task list for feature 009 — Constitution Compliance Refactor"
 
 **Goal**: Layer-import violations are detected by `make audit-constitution` (already functional from Foundational) AND by `make lint` (`golangci-lint depguard`); a deliberate violation on a throwaway branch fails both checks with actionable messages. Per FR-008 (cmd-only under v1.1.0), the layer rules forbid `cmd/` from importing `internal/core/entities` directly; mcp and api are not subject to that restriction in this feature.
 
-**Independent Test**: On a scratch branch, add `import "github.com/madstone-tech/loko/internal/core/entities"` to `cmd/root.go`. Run `make audit-constitution` — fails with a `layer` violation message naming `cmd/root.go`, `entities`, and the `cmd` rule. Run `make lint` — `depguard` fails likewise. Revert the change; both pass.
+**Independent Test**: On a scratch branch, add `import "github.com/madstone-tech/ayida/v2/internal/core/entities"` to `cmd/root.go`. Run `make audit-constitution` — fails with a `layer` violation message naming `cmd/root.go`, `entities`, and the `cmd` rule. Run `make lint` — `depguard` fails likewise. Revert the change; both pass.
 
 ### Wire depguard
 
@@ -182,7 +182,7 @@ description: "Task list for feature 009 — Constitution Compliance Refactor"
 - [x] T058 [US3] Run `make audit-constitution` on `internal/mcp/tools/`. For each remaining `function-size` violation: either move presentation logic into a helper in `internal/mcp/tools/helpers.go`, or extract domain logic into a use case (creating `internal/core/usecases/<verb>_<noun>.go` if no existing use case fits)
 - [x] T059 [US3] Move the inline preview-generation logic from `internal/mcp/tools/create_component.go` into a dedicated use case (`internal/core/usecases/preview_component.go`) and call it from the tool handler
 - [x] T060 [US3] Run `make audit-constitution` and confirm zero `function-size` violations under `internal/mcp/tools/`; run `make test` and confirm all MCP tool tests pass
-- [x] T061 [US3] Smoke: drive each MCP tool via `loko mcp` over stdio with a captured before/after request set (write the captures to `specs/009-constitution-compliance/mcp-smoke/`); diff responses byte-for-byte modulo `generated_at` timestamps
+- [x] T061 [US3] Smoke: drive each MCP tool via `ayida mcp` over stdio with a captured before/after request set (write the captures to `specs/009-constitution-compliance/mcp-smoke/`); diff responses byte-for-byte modulo `generated_at` timestamps
 
 **Checkpoint**: MCP tool handlers are thin protocol adapters. Story 3 is complete.
 

@@ -4,14 +4,14 @@
 
 ## Root help (user-facing text)
 
-`loko --help` must let a new reader find the documentation in one step.
+`ayida --help` must let a new reader find the documentation in one step.
 
 **Rule CLI-1**: The root help body (`rootCmd.Long`) carries one sentence pointing
 at the repository `docs/` directory and naming `docs/language.md` as the full
-`*.loko.hcl` language reference.
+`*.ayida.hcl` language reference.
 
 **Rule CLI-2**: No subcommand's help repeats the pointer. The root help is the
-single home (`loko build --help` etc. stay unchanged).
+single home (`ayida build --help` etc. stay unchanged).
 
 **Rule CLI-3**: The help text follows the ASD-STE100 style used elsewhere in the
 CLI: short sentences, active voice, no contractions.
@@ -21,7 +21,7 @@ CLI: short sentences, active voice, no contractions.
 **Rule LANG-1**: The unknown-block error for `dynamic` keeps its existing
 diagnostic code, position and first sentence. A second sentence in the same
 detail string names the construct the author most likely wants. HCL `dynamic`
-generates nested blocks, but an author who types it in loko usually means a C4
+generates nested blocks, but an author who types it in ayida usually means a C4
 dynamic view (`docs/language.md`, "Dynamic views"):
 
 ```

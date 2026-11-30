@@ -5,7 +5,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/madstone-tech/loko/internal/adapters/encoding"
+	"github.com/madstone-tech/ayida/v2/internal/adapters/encoding"
 )
 
 const misformatted = "system \"s\" {\ndescription=\"x\"\n}\n"
@@ -13,7 +13,7 @@ const misformatted = "system \"s\" {\ndescription=\"x\"\n}\n"
 func TestFmtTool(t *testing.T) {
 	t.Parallel()
 	root := fixture(t, "two-systems")
-	path := filepath.Join(root, "extra.loko.hcl")
+	path := filepath.Join(root, "extra.ayida.hcl")
 	if err := os.WriteFile(path, []byte(misformatted), 0o644); err != nil {
 		t.Fatal(err)
 	}

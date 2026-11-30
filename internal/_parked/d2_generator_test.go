@@ -3,9 +3,9 @@ package d2_test
 import (
 	"testing"
 
-	"github.com/madstone-tech/loko/internal/adapters/d2"
-	"github.com/madstone-tech/loko/internal/core/entities"
-	"github.com/madstone-tech/loko/internal/core/usecases"
+	"github.com/madstone-tech/ayida/v2/internal/adapters/d2"
+	"github.com/madstone-tech/ayida/v2/internal/core/entities"
+	"github.com/madstone-tech/ayida/v2/internal/core/usecases"
 )
 
 // TestGeneratorImplementsInterface verifies that Generator implements DiagramGenerator.

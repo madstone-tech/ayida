@@ -6,7 +6,7 @@ import (
 	"slices"
 	"strings"
 
-	vm "github.com/madstone-tech/loko/internal/core/entities/viewmodel"
+	vm "github.com/madstone-tech/ayida/v2/internal/core/entities/viewmodel"
 )
 
 // NodePlan is what the SVG pass adds to one element or instance card: its
@@ -16,7 +16,7 @@ type NodePlan struct {
 	Colour string
 	Lines  []LineRole
 	// Address is the node's model address, written on its group as
-	// data-loko-address (feature 021, contracts/svg-address.md).
+	// data-ayida-address (feature 021, contracts/svg-address.md).
 	Address string
 }
 

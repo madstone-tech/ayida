@@ -1,7 +1,7 @@
 # Manual Verification: Site Redesign
 
 **Purpose**: the browser checks from quickstart §5–§6 that automated tests do not cover.
-**Run**: 2026-10-28, headless Chromium through Chrome DevTools, against `loko serve` on
+**Run**: 2026-10-28, headless Chromium through Chrome DevTools, against `ayida serve` on
 `examples/microservices` (live-reload check on a scratch copy).
 
 ## Checked
@@ -10,7 +10,7 @@
   The only failure was a missing meta description, since added (`head` block).
 - [x] Dark and light follow `prefers-color-scheme`. The toggle switches the theme, and the choice
   persists across pages and reloads. Toggling back to the system theme removes the stored choice.
-- [x] In context: one inline SVG per element page, exactly one `loko-focus` card, other nodes
+- [x] In context: one inline SVG per element page, exactly one `ayida-focus` card, other nodes
   faded (all 23 component and container pages in microservices).
 - [x] Zoom: four wheel steps on the 7,026-px-wide landscape take a label from 11px to 23px
   (SC-009). The toolbar appears with scripts.
@@ -19,7 +19,7 @@
 - [x] Arrow keys move to the next sibling, and do nothing while the search box has focus (FR-004).
 - [x] Reduced motion: the cursor animation is `none` (FR-033).
 - [x] No external requests on a view page (SC-007, `performance.getEntriesByType("resource")`).
-- [x] Live reload: editing a component's description in `*.loko.hcl` reloads the open page with
+- [x] Live reload: editing a component's description in `*.ayida.hcl` reloads the open page with
   the new lead and the new text in the highlighted card (FR-041).
 
 ## Checked by the project owner (2026-10-28)

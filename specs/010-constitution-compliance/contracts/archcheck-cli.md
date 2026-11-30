@@ -53,7 +53,7 @@ Examples:
 
 ```text
 cmd/new.go:147 [cli-handler-func-size] function `runNewProject` is 68 effective lines, limit is 50
-internal/mcp/tools/build_docs.go [outer-no-entities] import "github.com/madstone-io/loko/internal/core/entities" forbidden in mcp_tool files
+internal/mcp/tools/build_docs.go [outer-no-entities] import "github.com/madstone-io/ayida/internal/core/entities" forbidden in mcp_tool files
 internal/core/usecases/build_docs.go [usecase-file-size] file is 247 effective lines, limit is 200
 ```
 
@@ -100,7 +100,7 @@ A top-level array of `ViolationReport` objects matching the JSON schema in `cont
 
 - Single-threaded baseline; goroutine-per-file for AST parsing when the module has > 100 files.
 - Memory bounded: AST for at most `N_CPU` files held in memory at once.
-- Target end-to-end runtime on the loko repository: **< 10 s** (well within the spec's 30 s budget).
+- Target end-to-end runtime on the ayida repository: **< 10 s** (well within the spec's 30 s budget).
 
 ## Compatibility
 

@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/madstone-tech/loko/internal/core/entities/arch"
+	"github.com/madstone-tech/ayida/v2/internal/core/entities/arch"
 )
 
 // describeModel: system shop { container web (React), container api (Go) {
@@ -27,7 +27,7 @@ func describeModel() *arch.SourceModel {
 	u.Relations = []arch.RelationDecl{{LocalName: "browse", Target: ref("container.web", 10), Range: at(10)}}
 	return &arch.SourceModel{
 		Project: arch.ProjectDecl{Name: "demo", Description: "Demo", Declared: true, Range: at(1)},
-		Files:   []string{"a.loko.hcl"},
+		Files:   []string{"a.ayida.hcl"},
 		Elements: []arch.ElementDecl{shop, web, api,
 			child(arch.KindComponent, "h", "container.api", "", 7),
 			elem(arch.KindSystem, "pay", 8),
@@ -40,7 +40,7 @@ func authDeps(m *arch.SourceModel, diags ...arch.Diagnostic) AuthoringDeps {
 	return AuthoringDeps{
 		Root:   "root",
 		Source: &fakeOverlaySource{stubSource: stubSource{model: m, diags: diags}},
-		Editor: &fakeEditor{rev: testRevision("a.loko.hcl")},
+		Editor: &fakeEditor{rev: testRevision("a.ayida.hcl")},
 	}
 }
 
@@ -58,7 +58,7 @@ func describe(t *testing.T, req DescribeRequest) *DescribeResult {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if !got.OK || got.Revision != testRevision("a.loko.hcl").Token() {
+	if !got.OK || got.Revision != testRevision("a.ayida.hcl").Token() {
 		t.Fatalf("describe %+v: ok=%v revision=%q", req, got.OK, got.Revision)
 	}
 	return got

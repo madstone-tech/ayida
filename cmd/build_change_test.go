@@ -16,7 +16,7 @@ func TestBuildLocalChange(t *testing.T) {
 	runBuildIn(t, root, out)
 	before := hashTree(t, out)
 
-	f := filepath.Join(root, "main.loko.hcl")
+	f := filepath.Join(root, "main.ayida.hcl")
 	src := readString(t, f)
 	edited := strings.Replace(src, `description = "HTTP entry point"`, `description = "HTTP entry point, now with retries"`, 1)
 	if edited == src {
@@ -76,7 +76,7 @@ func TestBuildPrune(t *testing.T) {
 
 	// Delete gateway's two components, the last blocks in the file, so the
 	// container loses its container view.
-	f := filepath.Join(root, "main.loko.hcl")
+	f := filepath.Join(root, "main.ayida.hcl")
 	src := readString(t, f)
 	before, _, ok := strings.Cut(src, `component "authorizer"`)
 	if !ok {

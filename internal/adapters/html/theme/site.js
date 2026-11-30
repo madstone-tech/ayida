@@ -8,7 +8,7 @@
   function search(root) {
     var input = document.getElementById("search");
     var results = document.getElementById("search-results");
-    var index = window.LOKO_SEARCH || [];
+    var index = window.AYIDA_SEARCH || [];
     if (!input || !results) return;
     input.addEventListener("input", function () {
       var q = input.value.trim().toLowerCase();
@@ -97,9 +97,9 @@
       var system = media && media.matches ? "dark" : "light";
       try {
         if (next === system) {
-          localStorage.removeItem("loko-theme");
+          localStorage.removeItem("ayida-theme");
         } else {
-          localStorage.setItem("loko-theme", next);
+          localStorage.setItem("ayida-theme", next);
         }
       } catch (err) { /* storage blocked: the choice lasts for this page */ }
       if (next === system) {

@@ -5,7 +5,7 @@ import (
 
 	"github.com/hashicorp/hcl/v2"
 
-	"github.com/madstone-tech/loko/internal/core/entities/arch"
+	"github.com/madstone-tech/ayida/v2/internal/core/entities/arch"
 )
 
 // decodeProject handles the project block, which replaced the previous
@@ -51,7 +51,7 @@ func (p *parser) decodeProject(block *hcl.Block, model *arch.SourceModel) arch.D
 		s, d := p.evalString(attr)
 		diags, decl.Footer = append(diags, d...), s
 	}
-	if attr, ok := content.Attributes["loko_version"]; ok {
+	if attr, ok := content.Attributes["ayida_version"]; ok {
 		s, d := p.evalString(attr)
 		diags, decl.Version = append(diags, d...), s
 		decl.VersionRange = p.conv.rng(attr.Expr.Range().Ptr())

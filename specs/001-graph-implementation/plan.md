@@ -363,7 +363,7 @@ package server
 import (
     "sync"
     "time"
-    "github.com/madstone-tech/loko/internal/core/entities"
+    "github.com/madstone-tech/ayida/v2/internal/core/entities"
 )
 
 type GraphCache struct {
@@ -683,7 +683,7 @@ because they don't participate in dependency edges.
 
 Add comprehensive package documentation:
 ```go
-// Package entities provides core domain models for loko's C4 architecture.
+// Package entities provides core domain models for ayida's C4 architecture.
 //
 // Architecture Graph
 //

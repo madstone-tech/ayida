@@ -4,7 +4,7 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/madstone-tech/loko/internal/core/entities/arch"
+	"github.com/madstone-tech/ayida/v2/internal/core/entities/arch"
 )
 
 func deltaDiag(sev arch.Severity, code, addr, file, detail string, line int) arch.Diagnostic {
@@ -15,10 +15,10 @@ func deltaDiag(sev arch.Severity, code, addr, file, detail string, line int) arc
 func TestDiagnosticDelta(t *testing.T) {
 	t.Parallel()
 	warn := func(addr string, line int) arch.Diagnostic {
-		return deltaDiag(arch.SeverityWarning, "missing_description", addr, "main.loko.hcl", "", line)
+		return deltaDiag(arch.SeverityWarning, "missing_description", addr, "main.ayida.hcl", "", line)
 	}
 	info := func(detail string, line int) arch.Diagnostic {
-		return deltaDiag(arch.SeverityInfo, "unresolved_reference", "", "main.loko.hcl", detail, line)
+		return deltaDiag(arch.SeverityInfo, "unresolved_reference", "", "main.ayida.hcl", detail, line)
 	}
 	tests := map[string]struct {
 		before, after  arch.Diagnostics

@@ -6,7 +6,7 @@ import (
 
 	"github.com/hashicorp/hcl/v2"
 
-	"github.com/madstone-tech/loko/internal/core/entities/arch"
+	"github.com/madstone-tech/ayida/v2/internal/core/entities/arch"
 )
 
 // Block type names. These are the language's permanent surface: once a name
@@ -34,9 +34,9 @@ var deliberatelyExcluded = map[string]string{
 	"dynamic":  "dynamic block generation is deliberately excluded from v1.0. For a C4 dynamic view, use a view block with step blocks",
 	"variable": "input variables are deliberately excluded from v1.0; use locals",
 	"module":   "modules are deliberately excluded from v1.0",
-	"resource": "loko describes architecture, not resources; see binding blocks to claim them",
-	"output":   "outputs are deliberately excluded from v1.0; use loko export",
-	"provider": "provider configuration belongs to your infrastructure tool, not to loko",
+	"resource": "ayida describes architecture, not resources; see binding blocks to claim them",
+	"output":   "outputs are deliberately excluded from v1.0; use ayida export",
+	"provider": "provider configuration belongs to your infrastructure tool, not to ayida",
 }
 
 // fileSchema lists every block that may appear at the top level of a source

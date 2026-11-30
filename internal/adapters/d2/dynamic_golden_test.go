@@ -6,7 +6,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	vm "github.com/madstone-tech/loko/internal/core/entities/viewmodel"
+	vm "github.com/madstone-tech/ayida/v2/internal/core/entities/viewmodel"
 )
 
 // TestEmitDynamicGolden pins the D2 of the dynamic-views fixture's flows in

@@ -393,7 +393,7 @@ func BenchmarkTokenEfficiency(b *testing.B) {
 
 Provide **working examples** (not templates) that users can copy directly:
 
-**GitHub Actions** - Full workflow with loko installation:
+**GitHub Actions** - Full workflow with ayida installation:
 ```yaml
 name: Validate Architecture
 on: [pull_request]
@@ -402,14 +402,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Install loko
+      - name: Install ayida
         run: |
-          curl -L https://github.com/madstone-tech/loko/releases/latest/download/loko-linux-amd64 -o loko
-          chmod +x loko
+          curl -L https://github.com/madstone-tech/ayida/releases/latest/download/ayida-linux-amd64 -o ayida
+          chmod +x ayida
       - name: Validate
-        run: ./loko validate --strict --exit-code
+        run: ./ayida validate --strict --exit-code
       - name: Build docs
-        run: ./loko build --format html
+        run: ./ayida build --format html
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
@@ -421,10 +421,10 @@ jobs:
 ```yaml
 validate-architecture:
   stage: test
-  image: ghcr.io/madstone-tech/loko:latest
+  image: ghcr.io/madstone-tech/ayida:latest
   script:
-    - loko validate --strict --exit-code
-    - loko build
+    - ayida validate --strict --exit-code
+    - ayida build
   artifacts:
     paths:
       - dist/
@@ -435,8 +435,8 @@ validate-architecture:
 ```yaml
 version: '3.8'
 services:
-  loko:
-    image: ghcr.io/madstone-tech/loko:latest
+  ayida:
+    image: ghcr.io/madstone-tech/ayida:latest
     volumes:
       - .:/workspace
     working_dir: /workspace
@@ -446,7 +446,7 @@ services:
 ```
 
 **Testing Strategy**:
-- Copy example to `.github/workflows/` in loko repo
+- Copy example to `.github/workflows/` in ayida repo
 - Trigger with test PR containing validation errors
 - Verify workflow fails with exit code 1 and error message
 - **Must work on free tiers** (no paid features)

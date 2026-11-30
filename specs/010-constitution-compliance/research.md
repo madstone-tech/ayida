@@ -42,7 +42,7 @@ The `tools/archcheck` line counter is the canonical implementation; manual estim
 
 ## R3 — `depguard` configuration for layer rules
 
-**Decision**: Encode the dependency-direction table from the constitution as one `depguard` rule per layer. Each rule names a list of allowed import patterns and an explicit `deny` for the forbidden patterns. Patterns are package import paths under `github.com/madstone-io/loko/…` (or whatever module path `go.mod` declares). The configuration lives in `.golangci.yml` and is the runtime artefact; `specs/010-constitution-compliance/contracts/structural-rules.yaml` is the human-readable mirror that ships with the spec and is referenced by the constitution governance footer.
+**Decision**: Encode the dependency-direction table from the constitution as one `depguard` rule per layer. Each rule names a list of allowed import patterns and an explicit `deny` for the forbidden patterns. Patterns are package import paths under `github.com/madstone-io/ayida/…` (or whatever module path `go.mod` declares). The configuration lives in `.golangci.yml` and is the runtime artefact; `specs/010-constitution-compliance/contracts/structural-rules.yaml` is the human-readable mirror that ships with the spec and is referenced by the constitution governance footer.
 
 **Rationale**: `depguard` v2 supports per-file-glob rule scoping (so the rule for `internal/core/entities/` only applies to those files), pattern-based allow/deny lists, and rich diagnostic messages. It is already a `golangci-lint` plugin in the project's toolchain. The runtime YAML is duplicated by design so the spec stays self-contained.
 
@@ -115,14 +115,14 @@ The amendment is accompanied by `docs/adr/0010-tighten-outer-layer-entity-import
 
 **Decision**: The handler `cmd/new.go` is split into:
 - `cmd/new.go` (orchestration only; one Cobra `RunE` per subcommand, each ≤ 50 effective lines): parses flags, loads config, dispatches to a use case, renders output.
-- `internal/core/usecases/scaffold_project.go`: top-level project scaffold (creates project root, `loko.toml`, top-level layout).
+- `internal/core/usecases/scaffold_project.go`: top-level project scaffold (creates project root, `ayida.toml`, top-level layout).
 - `internal/core/usecases/scaffold_system.go`: add-system flow.
 - `internal/core/usecases/scaffold_container.go`: add-container flow (under a chosen system).
 - `internal/core/usecases/scaffold_component.go`: add-component flow (under a chosen container).
 
 Each use-case file is targeted ≤ 200 effective lines (FR-003). If a single scaffold flow exceeds the budget, it is split further by sub-step (e.g., `scaffold_project_files.go` for the file-writing sub-step) — splits are deliberate and cohesion-preserving, not mechanical.
 
-**Rationale**: The four-way split mirrors the four logical subcommands of `loko new` (`project | system | container | component`); each file is then independently testable with concrete mock `ProjectRepository` + `TemplateEngine` ports. This matches the constitution's "interface-first" principle and the spec's "narrative coherence" acceptance scenario (Story 4 AS3).
+**Rationale**: The four-way split mirrors the four logical subcommands of `ayida new` (`project | system | container | component`); each file is then independently testable with concrete mock `ProjectRepository` + `TemplateEngine` ports. This matches the constitution's "interface-first" principle and the spec's "narrative coherence" acceptance scenario (Story 4 AS3).
 
 **Alternatives considered**:
 - *Single big `scaffold.go` with internal sub-functions*: would itself exceed 200 lines; defeats the purpose.

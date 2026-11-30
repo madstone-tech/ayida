@@ -9,9 +9,9 @@ unchanged (`TestCommandSurface`).
 
 | CLI | MCP `query` | Rows, sorted | Text columns |
 |---|---|---|---|
-| `loko query views` | `kind: "views"` | one per resolved view (generated and declared), by name | `NAME KIND TITLE` |
-| `loko query elements [--kind <kind>]` | `kind: "elements"`, `element_kind` | one per element, by address | `ADDRESS KIND TITLE` |
-| `loko query relationships` | `kind: "relationships"` | one per relationship, by address | `ADDRESS SOURCE TARGET KIND DESCRIPTION` |
+| `ayida query views` | `kind: "views"` | one per resolved view (generated and declared), by name | `NAME KIND TITLE` |
+| `ayida query elements [--kind <kind>]` | `kind: "elements"`, `element_kind` | one per element, by address | `ADDRESS KIND TITLE` |
+| `ayida query relationships` | `kind: "relationships"` | one per relationship, by address | `ADDRESS SOURCE TARGET KIND DESCRIPTION` |
 
 - `KIND` of a view is its view kind: `landscape`, `system`, `container`,
   `deployment` or `declared`. A shadowed generated view is replaced by the
@@ -40,7 +40,7 @@ unchanged (`TestCommandSurface`).
 | Detail | `<container relationship> and <component relationship> both use <target>. The system view draws them as one edge and shows neither description. Remove the container relationship, or give it a different target.` When the kinds differ, the detail adds `The kinds differ: <kind> and <kind>.` |
 
 - The rule lives in its own use-case file. `CompileArchitecture` calls it right
-  after `ValidateWarnings`, so `loko validate`, `loko build` and every MCP tool
+  after `ValidateWarnings`, so `ayida validate`, `ayida build` and every MCP tool
   report it, and the existing ignore step covers it.
 - `docs/language.md` lists it in the Information table of the diagnostics
   reference.

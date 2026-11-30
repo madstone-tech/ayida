@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"slices"
 
-	"github.com/madstone-tech/loko/internal/core/entities/authoring"
+	"github.com/madstone-tech/ayida/v2/internal/core/entities/authoring"
 )
 
 // Apply validates, plans, compiles and commits a batch of edits, following the

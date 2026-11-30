@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/madstone-tech/loko/internal/core/usecases"
+	"github.com/madstone-tech/ayida/v2/internal/core/usecases"
 )
 
 // writeLargeProject generates systems×containers×components elements across
@@ -20,7 +20,7 @@ func writeLargeProject(t *testing.T, systems, containers, components int) string
 	// Elk is the default layout, and it builds this project in about 14.8 s
 	// against 3.2 to 3.7 s for dagre (ADR-0022). The 10 s and 2 s budgets
 	// apply to the dagre path, which large models are told to choose.
-	if err := os.WriteFile(filepath.Join(root, "project.loko.hcl"), []byte("project \"large\" {\n  layout = \"dagre\"\n}\n"), 0o644); err != nil {
+	if err := os.WriteFile(filepath.Join(root, "project.ayida.hcl"), []byte("project \"large\" {\n  layout = \"dagre\"\n}\n"), 0o644); err != nil {
 		t.Fatal(err)
 	}
 	for s := range systems {
@@ -42,7 +42,7 @@ func writeLargeProject(t *testing.T, systems, containers, components int) string
 				b.WriteString("}\n")
 			}
 		}
-		if err := os.WriteFile(filepath.Join(root, fmt.Sprintf("s%d.loko.hcl", s)), []byte(b.String()), 0o644); err != nil {
+		if err := os.WriteFile(filepath.Join(root, fmt.Sprintf("s%d.ayida.hcl", s)), []byte(b.String()), 0o644); err != nil {
 			t.Fatal(err)
 		}
 	}
@@ -60,7 +60,7 @@ func writeLongFlow(t *testing.T, root string, n int) {
 		fmt.Fprintf(&b, "  step \"s%d\" {\n    from = container.%s\n    to   = container.%s\n  }\n", i, from, to)
 	}
 	b.WriteString("}\n")
-	if err := os.WriteFile(filepath.Join(root, "flow.loko.hcl"), []byte(b.String()), 0o644); err != nil {
+	if err := os.WriteFile(filepath.Join(root, "flow.ayida.hcl"), []byte(b.String()), 0o644); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -101,7 +101,7 @@ func TestPerformanceBuild(t *testing.T) {
 		}
 	}
 
-	f := filepath.Join(root, "s3.loko.hcl")
+	f := filepath.Join(root, "s3.ayida.hcl")
 	src := readString(t, f)
 	if err := os.WriteFile(f, []byte(strings.Replace(src, `"Container 4 of system 3"`, `"Container 4 of system 3, edited"`, 1)), 0o644); err != nil {
 		t.Fatal(err)

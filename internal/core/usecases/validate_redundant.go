@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"slices"
 
-	"github.com/madstone-tech/loko/internal/core/entities/arch"
+	"github.com/madstone-tech/ayida/v2/internal/core/entities/arch"
 )
 
 // usesRel is one resolved relationship: its address, declaration and target.

@@ -4,7 +4,7 @@ import (
 	"cmp"
 	"context"
 
-	"github.com/madstone-tech/loko/internal/core/usecases"
+	"github.com/madstone-tech/ayida/v2/internal/core/usecases"
 )
 
 // DescribeTool answers "what is in this architecture?" at three levels of

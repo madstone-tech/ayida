@@ -18,7 +18,7 @@ Contracts for `create_components` (batch), the `create_container` diagram init f
   "properties": {
     "project_root": {
       "type": "string",
-      "description": "Root directory of the loko project (default: '.')"
+      "description": "Root directory of the ayida project (default: '.')"
     },
     "system_name": {
       "type": "string",

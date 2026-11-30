@@ -1,14 +1,14 @@
-# loko documentation
+# ayida documentation
 
-loko compiles a C4 software architecture from HCL. Start with the quick start, keep the language
-reference open while writing, and reach for the guides when you wire loko into CI or an assistant.
+ayida compiles a C4 software architecture from HCL. Start with the quick start, keep the language
+reference open while writing, and reach for the guides when you wire ayida into CI or an assistant.
 
-## Using loko
+## Using ayida
 
 | Document | What it covers |
 |---|---|
 | [Quick start](quickstart.md) | Install, write an architecture, validate, build, serve and query it |
-| [Language reference](language.md) | Every block, attribute and function in `*.loko.hcl`, with a complete example |
+| [Language reference](language.md) | Every block, attribute and function in `*.ayida.hcl`, with a complete example |
 | [CLI reference](cli-reference.md) | Every command, flag and exit code |
 | [Configuration](configuration.md) | Where settings live, given that there is no configuration file |
 | [MCP integration](mcp-integration.md) | The MCP server and its five tools, and client setup |
@@ -24,11 +24,11 @@ reference open while writing, and reach for the guides when you wire loko into C
 
 ## For assistants
 
-Background for an LLM working with a loko architecture, alongside [MCP integration](mcp-integration.md):
+Background for an LLM working with a ayida architecture, alongside [MCP integration](mcp-integration.md):
 
 | Document | What it covers |
 |---|---|
-| [C4 model](llm/c4-model.md) | The C4 levels and how each maps to loko's HCL |
+| [C4 model](llm/c4-model.md) | The C4 levels and how each maps to ayida's HCL |
 | [Patterns](llm/patterns.md) | Common architectures written in HCL |
 
 ## Project
@@ -45,5 +45,5 @@ Feature specifications, plans and research for each stage are in [`specs/`](../s
 
 ## Support
 
-- Questions and ideas: [GitHub Discussions](https://github.com/madstone-tech/loko/discussions)
-- Bugs: [GitHub Issues](https://github.com/madstone-tech/loko/issues)
+- Questions and ideas: [GitHub Discussions](https://github.com/madstone-tech/ayida/discussions)
+- Bugs: [GitHub Issues](https://github.com/madstone-tech/ayida/issues)

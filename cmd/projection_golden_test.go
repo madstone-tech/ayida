@@ -9,8 +9,8 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/madstone-tech/loko/internal/adapters/hclsource"
-	"github.com/madstone-tech/loko/internal/core/usecases"
+	"github.com/madstone-tech/ayida/v2/internal/adapters/hclsource"
+	"github.com/madstone-tech/ayida/v2/internal/core/usecases"
 )
 
 var update = flag.Bool("update", false, "rewrite golden files from current behaviour")

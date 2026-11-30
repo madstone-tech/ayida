@@ -4,7 +4,7 @@ import (
 	"cmp"
 	"slices"
 
-	"github.com/madstone-tech/loko/internal/core/entities/arch"
+	"github.com/madstone-tech/ayida/v2/internal/core/entities/arch"
 )
 
 // FlowHit is one step an element takes part in (feature 019): the dynamic

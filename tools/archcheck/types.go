@@ -1,5 +1,5 @@
 // Package main implements archcheck, a build-time AST audit tool that enforces
-// the loko project's Clean Architecture constitution (layer-import rules, file
+// the ayida project's Clean Architecture constitution (layer-import rules, file
 // size budgets, and function size budgets) against every Go source file in the
 // repository.
 package main

@@ -1,14 +1,14 @@
-# Contributing to loko
+# Contributing to ayida
 
-Thank you for your interest in loko. It is built in public, and contributions of every size are
+Thank you for your interest in ayida. It is built in public, and contributions of every size are
 welcome: bug reports, ideas, documentation fixes, example architectures and code.
 
 ## 🎯 Ways to contribute
 
-- 🐛 **Report bugs**: a small `*.loko.hcl` that reproduces the problem is the most useful report.
-- 💡 **Suggest features**: start in [Discussions](https://github.com/madstone-tech/loko/discussions).
+- 🐛 **Report bugs**: a small `*.ayida.hcl` that reproduces the problem is the most useful report.
+- 💡 **Suggest features**: start in [Discussions](https://github.com/madstone-tech/ayida/discussions).
 - 📖 **Improve documentation**: clarify, correct or extend `docs/`.
-- 🧪 **Model a real system**: try loko on an architecture you know and report what it could not
+- 🧪 **Model a real system**: try ayida on an architecture you know and report what it could not
   express or draw well. Most of the rendering features came from exactly that.
 - 🔧 **Submit code**: bug fixes, features, tests.
 
@@ -25,16 +25,16 @@ welcome: bug reports, ideas, documentation fixes, example architectures and code
 ### Setup
 
 ```bash
-git clone https://github.com/madstone-tech/loko
-cd loko
+git clone https://github.com/madstone-tech/ayida
+cd ayida
 go test ./...
-go build -o loko .
-./loko validate -p testdata/projects/serverless-reference
+go build -o ayida .
+./ayida validate -p testdata/projects/serverless-reference
 ```
 
 ## 🏗️ Architecture
 
-loko is a compiler with **Clean Architecture**, and its
+ayida is a compiler with **Clean Architecture**, and its
 [constitution](.specify/memory/constitution.md) is enforced mechanically by `tools/archcheck` and
 golangci-lint's `depguard` rules, not by review.
 
@@ -130,13 +130,13 @@ first and document it in `docs/language.md`.
 
 Include:
 
-- `loko --version`, your operating system, and how you installed loko
-- the smallest `*.loko.hcl` that reproduces the problem
-- the command you ran, what you expected, and what happened (`--verbose` output helps)
+- `ayida --version`, your operating system, and how you installed ayida
+- the smallest `*.ayida.hcl` that reproduces the problem
+- the command you ran, what you expected, and what happened, with the full output
 
 ## 📦 Dependencies
 
-loko keeps dependencies few. Before adding one, check whether the standard library can do it,
+ayida keeps dependencies few. Before adding one, check whether the standard library can do it,
 whether the module is maintained, and what it adds to the binary, and open an issue to discuss it.
 New third-party imports belong in `internal/adapters/**` only.
 
@@ -152,13 +152,13 @@ Significant decisions are recorded in [`docs/adr/`](docs/adr/). The most relevan
 ## 🚢 Releases
 
 Maintainers release by pushing a `vX.Y.Z` tag; GoReleaser publishes archives, the
-`ghcr.io/madstone-tech/loko` image and the Homebrew cask. `task release-snapshot` builds everything
+`ghcr.io/madstone-tech/ayida` image and the Homebrew cask. `task release-snapshot` builds everything
 locally without publishing.
 
 ## ❓ Questions
 
-- **General questions** → [GitHub Discussions](https://github.com/madstone-tech/loko/discussions)
-- **Bug reports** → [GitHub Issues](https://github.com/madstone-tech/loko/issues)
+- **General questions** → [GitHub Discussions](https://github.com/madstone-tech/ayida/discussions)
+- **Bug reports** → [GitHub Issues](https://github.com/madstone-tech/ayida/issues)
 - **Security issues** → email <security@madstone.tech>
 
 ## Code of Conduct
@@ -168,4 +168,4 @@ participating, you agree to uphold it.
 
 ---
 
-**Thank you for contributing to loko!** 🪇
+**Thank you for contributing to ayida!**

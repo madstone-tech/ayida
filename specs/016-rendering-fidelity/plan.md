@@ -41,7 +41,7 @@ The approach turns on three decisions from [research.md](./research.md):
 property test (extended), an aspect-ratio test on the rendered SVG `viewBox`, and the
 goroutine-leak gate.
 
-**Target Platform**: The single loko binary.
+**Target Platform**: The single ayida binary.
 
 **Project Type**: Compiler + CLI + MCP server (one Go module, clean architecture).
 

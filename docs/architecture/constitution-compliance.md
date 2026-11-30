@@ -1,6 +1,6 @@
 # Constitution Compliance — Contributor Reference
 
-One page on the structural rules loko enforces mechanically, and how to work with them.
+One page on the structural rules ayida enforces mechanically, and how to work with them.
 The canonical, machine-readable rule set lives at **`tools/archcheck/rules.yaml`**; the
 constitution prose at `.specify/memory/constitution.md` (v1.4.1) is authoritative and the
 two are kept in sync by `scripts/check-rules-sync.sh` (run in CI).

@@ -1,6 +1,6 @@
 # Site theming
 
-`loko build` and `loko serve` produce a static site with a built-in theme in Madstone branding.
+`ayida build` and `ayida serve` produce a static site with a built-in theme in Madstone branding.
 It has light and dark modes, which follow the reader's system setting, and a toggle to override
 it. To change the look, put override files in `<project root>/templates/`. The directory is
 optional; without it the built-in theme is used.
@@ -142,7 +142,7 @@ Replace the footer markup and nothing else:
 
 ```gohtml
 {{/* templates/layout.gohtml */}}
-{{define "footer"}}<footer class="footer"><p>Platform architecture. Edit the *.loko.hcl source, not this page.</p></footer>{{end}}
+{{define "footer"}}<footer class="footer"><p>Platform architecture. Edit the *.ayida.hcl source, not this page.</p></footer>{{end}}
 ```
 
 Templates receive view-model values only: the page's element, view or projection, its `Root`
@@ -151,7 +151,7 @@ its header `Label`, `Meta` and `Lead`. They cannot read files or the compiled mo
 
 ## Build output
 
-When `templates/` holds a theme file, `loko build` prints one line after the `built` line. The
+When `templates/` holds a theme file, `ayida build` prints one line after the `built` line. The
 line names each theme file, sorted by name. A template file also lists the blocks it defines:
 
 ```
@@ -210,4 +210,4 @@ These checks cover files and block names only. The build does not read your CSS,
 for a class that the templates no longer emit fails silently. Use the classes in
 [Stable classes, variables, and blocks](#stable-classes-variables-and-blocks).
 
-`loko serve` watches `templates/`, so theme edits show up in the browser on save.
+`ayida serve` watches `templates/`, so theme edits show up in the browser on save.

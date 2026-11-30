@@ -38,7 +38,7 @@ the removed file-tree model. Bringing them back raised several questions:
    every layer by archcheck and depguard. ELK was the first choice, but d2 v0.7.1 recompiles its
    layout engine on every call, and ELK made a 1,000-element build take 13.7 s against a 10 s
    budget. Dagre takes 2.8 s and draws the nesting just as correctly.
-5. **The output directory is owned through a manifest.** `.loko-manifest` lists what the last build
+5. **The output directory is owned through a manifest.** `.ayida-manifest` lists what the last build
    wrote. Only listed files are ever pruned, files whose bytes are unchanged are not rewritten, and
    staging proves the directory writable before anything is touched. A build with errors never
    reaches the store. Which files to write, skip or prune is decided by a pure function in core
@@ -46,7 +46,7 @@ the removed file-tree model. Bringing them back raised several questions:
 6. **Every file opens with a notice** naming the source files it came from. It carries no
    timestamp, version or host, so output is byte-identical across runs, machines and discovery
    orders. CI checks this on Linux and macOS.
-7. **Polling, not fsnotify.** `loko serve` stats the watched set every 200 ms: architecture source,
+7. **Polling, not fsnotify.** `ayida serve` stats the watched set every 200 ms: architecture source,
    the prose it references, and `templates/`. It signals once the set has been stable for one tick.
    This uses only the standard library and behaves the same on network mounts and container bind
    mounts, where inotify events are lost.
@@ -56,7 +56,7 @@ the removed file-tree model. Bringing them back raised several questions:
    every page shows the diagnostics instead of stale output. It is an adapter behind the
    `PreviewServer` port, used only by `serve`; it exposes no architecture data as an API.
    *Amended (housekeeping, 2026-10-09):* `--host` can widen the bind for containers. Loopback
-   stays the default, and loko warns whenever the address is not loopback.
+   stays the default, and ayida warns whenever the address is not loopback.
 9. **Themes override by file or by block.** `.css` and `.js` files in `templates/` replace the
    built-in file. `.gohtml` files are parsed after the built-ins, so each `{{define}}` replaces one
    block. Unknown file names are rejected by a pure rule in core (`viewmodel.ValidateTheme`). Parse
@@ -70,7 +70,7 @@ the removed file-tree model. Bringing them back raised several questions:
   change.
 - Generated output can be committed: rebuilding changes nothing, and a one-element edit changes
   only the files that depict it.
-- loko ships as a single static binary. The container image carries no other executable.
+- ayida ships as a single static binary. The container image carries no other executable.
 
 **Negative:**
 - d2 and goldmark add weight to the binary.

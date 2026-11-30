@@ -26,8 +26,8 @@ an empty directory (R10).
 **Primary Dependencies**: existing only: hcl/v2 and hclwrite (decoder, edits), toon-go (encoding),
 in-process d2 (build). No new module.
 
-**Storage**: files only. `*.loko.hcl` edits stay atomic through `SourceEditor.Commit`; build output
-stays owned through `.loko-manifest`.
+**Storage**: files only. `*.ayida.hcl` edits stay atomic through `SourceEditor.Commit`; build output
+stays owned through `.ayida-manifest`.
 
 **Testing**: `go test ./...` with `-race` and the goroutine-leak gate. Goldens for `schema` and
 summary output, fixtures for the two new codes, parity tests, MCP end-to-end tests.

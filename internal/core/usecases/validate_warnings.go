@@ -5,7 +5,7 @@ import (
 	"path"
 	"strings"
 
-	"github.com/madstone-tech/loko/internal/core/entities/arch"
+	"github.com/madstone-tech/ayida/v2/internal/core/entities/arch"
 )
 
 // ValidateWarnings reports the advisory findings of FR-029.
@@ -13,7 +13,7 @@ import (
 // None of these stop an artefact being produced. They exist to surface an
 // architecture that is technically valid but probably incomplete — and they
 // only escalate the exit code when strict mode is requested, so a project can
-// adopt loko without having to silence a wall of warnings on day one.
+// adopt ayida without having to silence a wall of warnings on day one.
 func ValidateWarnings(model *arch.SourceModel, res *Resolved) arch.Diagnostics {
 	var diags arch.Diagnostics
 	diags = append(diags, warnOrphans(model, res)...)

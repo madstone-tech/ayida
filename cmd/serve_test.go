@@ -52,7 +52,7 @@ func TestServe(t *testing.T) {
 		}
 	}
 
-	src := filepath.Join(root, "main.loko.hcl")
+	src := filepath.Join(root, "main.ayida.hcl")
 	original := readString(t, src)
 	write := func(s string) {
 		if err := os.WriteFile(src, []byte(s), 0o644); err != nil {
@@ -72,7 +72,7 @@ func TestServe(t *testing.T) {
 	t.Logf("edit reflected in %v", time.Since(start))
 
 	write(original + "\nsystem \"broken\" {\n  uses \"x\" { target = container.nope }\n}\n")
-	page := expectReloadShowing(t, reloads, base+"/index.html", "main.loko.hcl:", budget)
+	page := expectReloadShowing(t, reloads, base+"/index.html", "main.ayida.hcl:", budget)
 	if strings.Contains(page, "sidebar") {
 		t.Errorf("the error page must not show the stale site:\n%.400s", page)
 	}
@@ -100,7 +100,7 @@ func TestServe(t *testing.T) {
 
 func subscribe(t *testing.T, base string) <-chan struct{} {
 	t.Helper()
-	resp, err := http.Get(base + "/_loko/events")
+	resp, err := http.Get(base + "/_ayida/events")
 	if err != nil {
 		t.Fatal(err)
 	}

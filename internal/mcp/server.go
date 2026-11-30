@@ -1,5 +1,5 @@
 // Package mcp provides Model Context Protocol (MCP) server implementation.
-// MCP allows LLMs to interact with loko via a standardized protocol.
+// MCP allows LLMs to interact with ayida via a standardized protocol.
 package mcp
 
 import (
@@ -29,7 +29,7 @@ type Tool interface {
 	Call(ctx context.Context, args map[string]any) (any, error)
 }
 
-// Server implements the MCP server for loko.
+// Server implements the MCP server for ayida.
 // It communicates with clients via JSON-RPC 2.0 over stdio.
 type Server struct {
 	ProjectRoot string
@@ -145,7 +145,7 @@ func (s *Server) handleInitialize(id any, request map[string]any) map[string]any
 	result := map[string]any{
 		"protocolVersion": "2025-06-18",
 		"serverInfo": map[string]any{
-			"name":    "loko",
+			"name":    "ayida",
 			"version": cmp.Or(s.Version, "dev"),
 		},
 		"capabilities": map[string]any{

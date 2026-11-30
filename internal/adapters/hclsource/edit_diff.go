@@ -6,7 +6,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/madstone-tech/loko/internal/core/entities/authoring"
+	"github.com/madstone-tech/ayida/v2/internal/core/entities/authoring"
 )
 
 // diffContext is the number of unchanged lines shown around each change.

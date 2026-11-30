@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	vm "github.com/madstone-tech/loko/internal/core/entities/viewmodel"
+	vm "github.com/madstone-tech/ayida/v2/internal/core/entities/viewmodel"
 )
 
 func loadFixtureProjection(t *testing.T, name string) *vm.Projection {

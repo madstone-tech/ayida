@@ -8,8 +8,8 @@ import (
 	"strings"
 	"testing"
 
-	vm "github.com/madstone-tech/loko/internal/core/entities/viewmodel"
-	"github.com/madstone-tech/loko/internal/core/usecases"
+	vm "github.com/madstone-tech/ayida/v2/internal/core/entities/viewmodel"
+	"github.com/madstone-tech/ayida/v2/internal/core/usecases"
 )
 
 // TestMarkdownSteps: a dynamic view's markdown page lists its steps (feature

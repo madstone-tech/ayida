@@ -6,13 +6,13 @@
 
 **Status**: Draft
 
-**Input**: User description: "v1.5.1 bug fix batch from the third-party feedback report (loko-feedback.md): manifest location, missing help link, misleading dynamic error, trigger-kind note, and a documented CSS contract for themers"
+**Input**: User description: "v1.5.1 bug fix batch from the third-party feedback report (ayida-feedback.md): manifest location, missing help link, misleading dynamic error, trigger-kind note, and a documented CSS contract for themers"
 
 ## Clarifications
 
 ### Session 2026-11-09
 
-- Q: What should the hidden state directory next to the output directory be named, given that the name becomes permanent user-visible surface once 1.5.1 ships? → A: `.dist.loko` (generalizes as `.<base>.loko` for any output directory name, e.g. `.release.loko` for `--out release`).
+- Q: What should the hidden state directory next to the output directory be named, given that the name becomes permanent user-visible surface once 1.5.1 ships? → A: `.dist.ayida` (generalizes as `.<base>.ayida` for any output directory name, e.g. `.release.ayida` for `--out release`).
 - Q: Under what conditions should a 1.5.1 build delete the legacy 1.5.0 manifest from inside the output directory? → A: Only on success — the legacy file is removed only when every earlier step of the build (write, prune, state-manifest write) succeeded.
 
 ## User Scenarios & Testing *(mandatory)*
@@ -26,7 +26,7 @@ introduces no new language surface. Each user story is an independently verifiab
 A user builds a project and publishes the output directory to a static host, a
 container image, or a web server. The published directory must contain only the
 generated site. In 1.5.0 the build records its ownership manifest
-(`.loko-manifest`) inside the output directory, so every published copy carries
+(`.ayida-manifest`) inside the output directory, so every published copy carries
 tool state that is meaningless to consumers and reveals internal paths.
 
 **Why this priority**: The feedback report names this as a deployment defect
@@ -47,7 +47,7 @@ files that the previous build generated but the new build no longer generates.
    lose pruning on the first new build.
 3. **Given** a project built with 1.5.1, **When** a file that an earlier build
    generated disappears from the artifact set, **Then** the next build removes it.
-4. **Given** an output directory whose state manifest in `.dist.loko` is missing or
+4. **Given** an output directory whose state manifest in `.dist.ayida` is missing or
    unreadable, **When** the user runs a build, **Then** the build succeeds and
    removes nothing owned by an unknown prior build (safe-degradation behavior is
    unchanged from 1.5.0).
@@ -56,50 +56,50 @@ files that the previous build generated but the new build no longer generates.
 
 ### User Story 2 - A user can find the language reference from the CLI (Priority: P2)
 
-A new user runs `loko --help` to learn the tool. In 1.5.0 the help text never
+A new user runs `ayida --help` to learn the tool. In 1.5.0 the help text never
 mentions where the language, the CLI reference, or the theming guides live, so the
 user must find the documentation site or repository by search.
 
 **Why this priority**: The help text is the first surface every new user sees
 (issue 16). The fix is one line of text with no behavior change.
 
-**Independent Test**: Run `loko --help` and check that it names where the
+**Independent Test**: Run `ayida --help` and check that it names where the
 documentation lives (the `docs/` directory of the repository, with the language
 reference called out).
 
 **Acceptance Scenarios**:
 
-1. **Given** any loko installation, **When** the user runs `loko --help`, **Then**
+1. **Given** any ayida installation, **When** the user runs `ayida --help`, **Then**
    the output includes a pointer to the documentation, and names the language
    reference specifically.
 2. **Given** the same help output, **When** the user reads any command's help
-   (`loko build --help`, `loko serve --help`), **Then** no duplicated doc pointer is
+   (`ayida build --help`, `ayida serve --help`), **Then** no duplicated doc pointer is
    added there (the root help carries it once).
 
 ---
 
 ### User Story 3 - The unsupported-block error states what to use instead (Priority: P2)
 
-An author uses a `dynamic` block (a pattern from other HCL tools) in a `*.loko.hcl`
+An author uses a `dynamic` block (a pattern from other HCL tools) in a `*.ayida.hcl`
 file. In 1.5.0 the error says the block type is not supported and explains v1.0
-history, but does not say how to get the same result in loko's language. The author
+history, but does not say how to get the same result in ayida's language. The author
 stalls or searches.
 
 **Why this priority**: The message text is verbatim from the feedback report
 (issue 17). Error text quality directly affects authoring sessions driven by an
 assistant, which retry or stall on unhelpful errors.
 
-**Independent Test**: Put a `dynamic` block in a source file, run `loko validate`,
+**Independent Test**: Put a `dynamic` block in a source file, run `ayida validate`,
 and check that the error names the supported way to author a generated or repeated
 structure (a `view` block with `step` blocks).
 
 **Acceptance Scenarios**:
 
 1. **Given** a source file with a `dynamic` block, **When** the user runs
-   `loko validate`, **Then** the error keeps its existing reason text and adds one
+   `ayida validate`, **Then** the error keeps its existing reason text and adds one
    sentence that names the supported construct (`view` with `step` blocks).
 2. **Given** a source file with no unsupported blocks, **When** the user runs
-   `loko validate`, **Then** output is unchanged.
+   `ayida validate`, **Then** output is unchanged.
 
 ---
 
@@ -114,7 +114,7 @@ the source of the `uses` declaration becomes the receiver in the rendered diagra
 surface (issue 2, docs half). Wrong or incomplete meaning shown by the `schema` tool
 leads an assistant to model event flows backwards.
 
-**Independent Test**: Run `loko schema` (the MCP schema tool) and check that the
+**Independent Test**: Run `ayida schema` (the MCP schema tool) and check that the
 `kind` attribute note states the default direction and the trigger reversal.
 
 **Acceptance Scenarios**:
@@ -162,8 +162,8 @@ stable class names, CSS custom properties, and the stability promise.
   build leaves both files, and the next retry prunes from the newer state
   manifest.
 - What happens when two projects share a parent directory and both use the default
-  output name? Each project's state directory `.<base>.loko` lives next to its own
-  output directory, so two sibling projects each hold their own `.dist.loko`; they
+  output name? Each project's state directory `.<base>.ayida` lives next to its own
+  output directory, so two sibling projects each hold their own `.dist.ayida`; they
   never collide because the state directory is resolved relative to each output
   directory's own parent, not a global name.
 - What happens when the output directory is relocated or renamed (parent directory
@@ -186,8 +186,8 @@ stable class names, CSS custom properties, and the stability promise.
 ### Functional Requirements
 
 - **FR-001**: The build MUST keep the ownership manifest outside the output
-  directory, in a hidden state directory named `.<base>.loko` (for the default
-  output directory `dist`: `.dist.loko`; for `--out release`: `.release.loko`),
+  directory, in a hidden state directory named `.<base>.ayida` (for the default
+  output directory `dist`: `.dist.ayida`; for `--out release`: `.release.ayida`),
   placed next to the output directory. An MCP build MUST refuse an output
   directory that resolves to the project root, because its state directory would
   fall outside the project.
@@ -219,8 +219,8 @@ stable class names, CSS custom properties, and the stability promise.
 - **Ownership manifest**: A sorted list of paths the last build wrote, written next
   to the output directory since 1.5.1. Drives pruning. Previously stored inside the
   output directory.
-- **State directory**: The hidden directory `.<base>.loko` (for the default output
-  directory `dist`: `.dist.loko`), placed in the output directory's parent. Holds
+- **State directory**: The hidden directory `.<base>.ayida` (for the default output
+  directory `dist`: `.dist.ayida`), placed in the output directory's parent. Holds
   the manifest. Not published when the output directory itself is copied or
   deployed.
 
@@ -233,9 +233,9 @@ stable class names, CSS custom properties, and the stability promise.
 - **SC-002**: Rebuilding a project after removing one artifact source removes that
   artifact (pruning works through the new manifest location), verified on a checkout
   first built under 1.5.0.
-- **SC-003**: `loko --help` output contains a documentation pointer; a reader can
+- **SC-003**: `ayida --help` output contains a documentation pointer; a reader can
   find the language reference path from that output in one step.
-- **SC-004**: `loko validate` on a file with a `dynamic` block returns an error whose
+- **SC-004**: `ayida validate` on a file with a `dynamic` block returns an error whose
   text includes the supported-construct sentence.
 - **SC-005**: The `kind` attribute note in the schema output states both the default
   direction and the trigger reversal.
@@ -257,7 +257,7 @@ stable class names, CSS custom properties, and the stability promise.
 - The rendered edge direction for `trigger` relationships is confirmed correct for
   1.5.x and is not changed here; only the note text is fixed.
 - Terminology: this spec says "manifest" for the ownership manifest and "state
-  directory" for `.<base>.loko`; it avoids "state file" and "manifest file" as
+  directory" for `.<base>.ayida`; it avoids "state file" and "manifest file" as
   synonyms.
 - Release process: `release/1.5.1` branch and tag per the project's release
   convention; CHANGELOG gains a `### Fixed` section in the established style.

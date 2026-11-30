@@ -6,9 +6,9 @@ Accepted, ratified in constitution v1.1.0 (2026-05-08).
 
 ## Context
 
-The loko architectural constitution (`.specify/memory/constitution.md`) defines layer-import rules and handler-size limits, but until v1.0.0 these were enforced only by prose review and a per-file shell audit (`scripts/audit-constitution.sh`). Two structural gaps motivated change:
+The ayida architectural constitution (`.specify/memory/constitution.md`) defines layer-import rules and handler-size limits, but until v1.0.0 these were enforced only by prose review and a per-file shell audit (`scripts/audit-constitution.sh`). Two structural gaps motivated change:
 
-1. **Granularity**: handler size was capped per-file (CLI < 150 lines, MCP < 100), which lets one bloated function hide among small ones. The intent was always per-function — the production design document `docs/superpowers/specs/2026-05-08-loko-production-design.md` (Constitution Compliance section) makes this explicit and tightens the limits to CLI ≤ 50 / MCP ≤ 30 effective lines per function. The production design also adds whole-file budgets for the inner core (use-case files ≤ 200, entity files ≤ 300).
+1. **Granularity**: handler size was capped per-file (CLI < 150 lines, MCP < 100), which lets one bloated function hide among small ones. The intent was always per-function — the production design document `docs/superpowers/specs/2026-05-08-ayida-production-design.md` (Constitution Compliance section) makes this explicit and tightens the limits to CLI ≤ 50 / MCP ≤ 30 effective lines per function. The production design also adds whole-file budgets for the inner core (use-case files ≤ 200, entity files ≤ 300).
 2. **Layer-import enforcement**: the constitution's dependency-direction table was not mechanically checked. Violations were caught only when a reviewer noticed; in practice a `KNOWN_VIOLATIONS` allowlist in the shell script accumulated debt rather than reduced it.
 
 ## Decision

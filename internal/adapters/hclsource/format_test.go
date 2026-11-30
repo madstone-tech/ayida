@@ -6,7 +6,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/madstone-tech/loko/internal/core/entities/arch"
+	"github.com/madstone-tech/ayida/v2/internal/core/entities/arch"
 )
 
 const messy = `system    "billing"   {
@@ -23,7 +23,7 @@ system=system.billing
 func TestFormatCanonicalises(t *testing.T) {
 	t.Parallel()
 
-	root := writeTree(t, map[string]string{"a.loko.hcl": messy})
+	root := writeTree(t, map[string]string{"a.ayida.hcl": messy})
 	changed, diags, err := NewFormatter().Format(context.Background(), root)
 	if err != nil {
 		t.Fatalf("Format: %v", err)
@@ -31,11 +31,11 @@ func TestFormatCanonicalises(t *testing.T) {
 	if diags.HasErrors() {
 		t.Fatalf("unexpected diagnostics: %v", diags)
 	}
-	if len(changed) != 1 || changed[0] != "a.loko.hcl" {
-		t.Fatalf("changed = %v, want [a.loko.hcl]", changed)
+	if len(changed) != 1 || changed[0] != "a.ayida.hcl" {
+		t.Fatalf("changed = %v, want [a.ayida.hcl]", changed)
 	}
 
-	out := readFile(t, root, "a.loko.hcl")
+	out := readFile(t, root, "a.ayida.hcl")
 
 	// Comments survive, in place. This is the property the whole authoring
 	// stage depends on: an agent editing a hand-written file must not destroy
@@ -63,13 +63,13 @@ func TestFormatCanonicalises(t *testing.T) {
 func TestFormatIsIdempotent(t *testing.T) {
 	t.Parallel()
 
-	root := writeTree(t, map[string]string{"a.loko.hcl": messy})
+	root := writeTree(t, map[string]string{"a.ayida.hcl": messy})
 	f := NewFormatter()
 
 	if _, _, err := f.Format(context.Background(), root); err != nil {
 		t.Fatalf("first Format: %v", err)
 	}
-	afterFirst := readFile(t, root, "a.loko.hcl")
+	afterFirst := readFile(t, root, "a.ayida.hcl")
 
 	changed, _, err := f.Format(context.Background(), root)
 	if err != nil {
@@ -78,7 +78,7 @@ func TestFormatIsIdempotent(t *testing.T) {
 	if len(changed) != 0 {
 		t.Errorf("second run reported %v as changed; formatting is not idempotent", changed)
 	}
-	if readFile(t, root, "a.loko.hcl") != afterFirst {
+	if readFile(t, root, "a.ayida.hcl") != afterFirst {
 		t.Error("the second run rewrote the file")
 	}
 }
@@ -87,7 +87,7 @@ func TestFormatLeavesCanonicalFilesAlone(t *testing.T) {
 	t.Parallel()
 
 	canonical := "system \"billing\" {\n  description = \"Billing\"\n}\n"
-	root := writeTree(t, map[string]string{"a.loko.hcl": canonical})
+	root := writeTree(t, map[string]string{"a.ayida.hcl": canonical})
 
 	changed, _, err := NewFormatter().Format(context.Background(), root)
 	if err != nil {
@@ -96,7 +96,7 @@ func TestFormatLeavesCanonicalFilesAlone(t *testing.T) {
 	if len(changed) != 0 {
 		t.Errorf("a canonical file was reported as changed: %v", changed)
 	}
-	if got := readFile(t, root, "a.loko.hcl"); got != canonical {
+	if got := readFile(t, root, "a.ayida.hcl"); got != canonical {
 		t.Errorf("a canonical file was rewritten:\n%q", got)
 	}
 }
@@ -109,8 +109,8 @@ func TestFormatRefusesUnparseableFile(t *testing.T) {
 
 	broken := "system \"oops\" {\n"
 	root := writeTree(t, map[string]string{
-		"broken.loko.hcl": broken,
-		"fine.loko.hcl":   messy,
+		"broken.ayida.hcl": broken,
+		"fine.ayida.hcl":   messy,
 	})
 
 	changed, diags, err := NewFormatter().Format(context.Background(), root)
@@ -118,7 +118,7 @@ func TestFormatRefusesUnparseableFile(t *testing.T) {
 		t.Fatalf("Format: %v", err)
 	}
 
-	if got := readFile(t, root, "broken.loko.hcl"); got != broken {
+	if got := readFile(t, root, "broken.ayida.hcl"); got != broken {
 		t.Errorf("an unparseable file was rewritten:\n%q", got)
 	}
 	if !diags.HasErrors() {
@@ -133,8 +133,8 @@ func TestFormatRefusesUnparseableFile(t *testing.T) {
 		}
 	}
 	// A broken file must not stop its siblings being formatted.
-	if len(changed) != 1 || changed[0] != "fine.loko.hcl" {
-		t.Errorf("changed = %v, want [fine.loko.hcl]", changed)
+	if len(changed) != 1 || changed[0] != "fine.ayida.hcl" {
+		t.Errorf("changed = %v, want [fine.ayida.hcl]", changed)
 	}
 }
 
@@ -143,19 +143,19 @@ func TestCheckWritesNothing(t *testing.T) {
 	t.Parallel()
 
 	root := writeTree(t, map[string]string{
-		"a.loko.hcl": messy,
-		"b.loko.hcl": messy,
-		"c.loko.hcl": "system \"ok\" {\n  description = \"fine\"\n}\n",
+		"a.ayida.hcl": messy,
+		"b.ayida.hcl": messy,
+		"c.ayida.hcl": "system \"ok\" {\n  description = \"fine\"\n}\n",
 	})
 
 	changed, _, err := NewFormatter().Check(context.Background(), root)
 	if err != nil {
 		t.Fatalf("Check: %v", err)
 	}
-	if len(changed) != 2 || changed[0] != "a.loko.hcl" || changed[1] != "b.loko.hcl" {
-		t.Errorf("changed = %v, want [a.loko.hcl b.loko.hcl] in sorted order", changed)
+	if len(changed) != 2 || changed[0] != "a.ayida.hcl" || changed[1] != "b.ayida.hcl" {
+		t.Errorf("changed = %v, want [a.ayida.hcl b.ayida.hcl] in sorted order", changed)
 	}
-	for _, name := range []string{"a.loko.hcl", "b.loko.hcl"} {
+	for _, name := range []string{"a.ayida.hcl", "b.ayida.hcl"} {
 		if readFile(t, root, name) != messy {
 			t.Errorf("%s was modified by Check", name)
 		}
@@ -167,8 +167,8 @@ func TestCheckWritesNothing(t *testing.T) {
 func TestFormatPreservesFileMode(t *testing.T) {
 	t.Parallel()
 
-	root := writeTree(t, map[string]string{"a.loko.hcl": messy})
-	path := filepath.Join(root, "a.loko.hcl")
+	root := writeTree(t, map[string]string{"a.ayida.hcl": messy})
+	path := filepath.Join(root, "a.ayida.hcl")
 	if err := os.Chmod(path, 0o600); err != nil {
 		t.Fatal(err)
 	}

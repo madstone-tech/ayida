@@ -1,4 +1,4 @@
-# Data Model: loko v0.1.0
+# Data Model: ayida v0.1.0
 
 **Created**: 2025-12-17  
 **Status**: Ready for Implementation
@@ -18,7 +18,7 @@ Project (root)
 │   │   │   └── Diagrams (D2 rendering)
 │   │   └── Diagrams (D2 rendering)
 │   └── Metadata (YAML frontmatter)
-├── Configuration (loko.toml)
+├── Configuration (ayida.toml)
 ├── Templates (global + project)
 └── BuildArtifacts (dist/ directory)
 ```
@@ -34,7 +34,7 @@ Project (root)
 ```go
 type Project struct {
     // Identification
-    Name        string              // Project name (from loko.toml)
+    Name        string              // Project name (from ayida.toml)
     Description string              // Brief description
     Version     string              // Documentation version
     
@@ -43,7 +43,7 @@ type Project struct {
     Metadata    map[string]any      // Custom metadata
     
     // Configuration
-    Config      *ProjectConfig      // Parsed loko.toml
+    Config      *ProjectConfig      // Parsed ayida.toml
     Path        string              // Root filesystem path
     
     // Timestamps
@@ -307,7 +307,7 @@ type TemplateVariable struct {
 
 ```
 myproject/
-├── loko.toml                          # Project config
+├── ayida.toml                          # Project config
 ├── src/                               # Source directory
 │   ├── context.md                     # Optional context level
 │   ├── context.d2
@@ -326,7 +326,7 @@ myproject/
 │   └── AuthService/                   # Another system
 │       ├── system.md
 │       └── ...
-├── .loko/                             # Project templates (optional)
+├── .ayida/                             # Project templates (optional)
 │   └── templates/
 │       └── custom-system/
 │           └── system.md.tmpl
@@ -434,7 +434,7 @@ metadata:                     # Optional: Custom key-value
 
 ---
 
-## Configuration Format (loko.toml)
+## Configuration Format (ayida.toml)
 
 ```toml
 [project]
@@ -505,7 +505,7 @@ max_workers = 4
 
 ### Loading Order
 
-1. Load loko.toml → ProjectConfig
+1. Load ayida.toml → ProjectConfig
 2. Scan src/ directory → Systems list
 3. For each system: Load system.md → System metadata
 4. For each system: Scan subdirectories → Containers list

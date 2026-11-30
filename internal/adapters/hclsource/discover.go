@@ -8,13 +8,13 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/madstone-tech/loko/internal/core/entities/arch"
+	"github.com/madstone-tech/ayida/v2/internal/core/entities/arch"
 )
 
 // SourceSuffix identifies an architecture source file. A plain ".hcl" file is
 // not source: projects routinely hold unrelated HCL, and silently compiling it
 // would be worse than ignoring it (FR-002).
-const SourceSuffix = ".loko.hcl"
+const SourceSuffix = ".ayida.hcl"
 
 // skipDirs are never descended into. dist/ holds generated output, and reading
 // it back would let a rendered artefact re-enter the model as authored source
@@ -121,7 +121,7 @@ func Discover(root string) ([]SourceFile, arch.Diagnostics, error) {
 }
 
 // isSourceName reports whether a file name is architecture source. The name
-// must have a segment before the suffix, so a bare "loko.hcl" is not source.
+// must have a segment before the suffix, so a bare "ayida.hcl" is not source.
 func isSourceName(name string) bool {
 	return strings.HasSuffix(name, SourceSuffix) && len(name) > len(SourceSuffix)
 }

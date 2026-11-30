@@ -9,10 +9,10 @@
 
 ## Summary
 
-Replace loko's file-tree data model with a single authored artifact and a stateless compiler. HCL v2
-becomes layer 0: `*.loko.hcl` files are discovered recursively, parsed, resolved, and compiled into
-an immutable address-keyed IR that every later capability consumes. `loko validate`, `loko fmt`, and
-`loko export` ship on top of it; the v0 dual-source machinery — the file-tree repository, the TOML
+Replace ayida's file-tree data model with a single authored artifact and a stateless compiler. HCL v2
+becomes layer 0: `*.ayida.hcl` files are discovered recursively, parsed, resolved, and compiled into
+an immutable address-keyed IR that every later capability consumes. `ayida validate`, `ayida fmt`, and
+`ayida export` ship on top of it; the v0 dual-source machinery — the file-tree repository, the TOML
 configuration adapter, the template engine, the HTTP interface, the scaffolding use cases, and drift
 detection — is deleted in the same change.
 
@@ -108,7 +108,7 @@ specs/013-hcl-compiler-core/
 ├── data-model.md                  # Phase 1 — SourceModel, IR, addresses, rule table
 ├── quickstart.md                  # Phase 1 — runnable validation scenarios
 ├── contracts/
-│   ├── language.md                # The *.loko.hcl grammar (user-facing, permanent surface)
+│   ├── language.md                # The *.ayida.hcl grammar (user-facing, permanent surface)
 │   ├── cli.md                     # Commands, flags, exit codes, removed commands
 │   ├── ir.schema.json             # Export shape, schemaVersion 1
 │   └── diagnostics.schema.json    # Machine-readable diagnostics
@@ -144,7 +144,7 @@ internal/core/usecases/                 # ≤ 200 effective lines per file
 └── format_sources.go                   # fmt and fmt --check orchestration (FR-035, FR-035a)
 
 internal/adapters/hclsource/            # ONLY package importing hcl/cty
-├── discover.go                         # Recursive *.loko.hcl discovery, sorted
+├── discover.go                         # Recursive *.ayida.hcl discovery, sorted
 ├── parse.go                            # hclparse, file cache, syntax diagnostics
 ├── schema.go                           # Block/attribute schemas per kind
 ├── decode_logical.go                   # person/system/container/component/external + uses

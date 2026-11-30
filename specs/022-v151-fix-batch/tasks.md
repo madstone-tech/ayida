@@ -49,7 +49,7 @@ Single Go module at repository root. Fix surfaces (verified anchors in research.
 **Covers**: FR-001, FR-002, FR-003 (SC-001, SC-002)
 
 **Goal**: The ownership manifest moves out of the output directory into
-`.<base>.loko/manifest` beside it, with 1.5.0 fallback and success-only legacy
+`.<base>.ayida/manifest` beside it, with 1.5.0 fallback and success-only legacy
 retirement (contracts/output-state.md).
 
 **Independent Test**: quickstart.md scenarios 1–3: a fresh build leaves `dist/`
@@ -58,18 +58,18 @@ pruned from, then removed); a failed build leaves the legacy manifest untouched.
 
 ### Tests for User Story 1 (write FIRST, ensure they FAIL before implementation)
 
-- [X] T002 [P] [US1] Rewrite `TestManifestWrittenLast` in `internal/adapters/outputdir/store_test.go` to expect the manifest at `filepath.Join(filepath.Dir(out), ".dist.loko", "manifest")` with unchanged bytes; expect RED
-- [X] T003 [P] [US1] Add `TestLegacyManifestFallback` in `internal/adapters/outputdir/store_test.go`: pre-place `dist/.loko-manifest` listing an owned file, commit a build that no longer writes it, expect the file pruned and the legacy manifest retired; expect RED
-- [X] T004 [P] [US1] Add `TestLegacyManifestSurvivesFailedCommit` in `internal/adapters/outputdir/store_test.go`: force a failure after staged writes (unwritable target via a read-only directory injected before retirement), expect `dist/.loko-manifest` still present and `.dist.loko/manifest` absent or incomplete; expect RED
-- [X] T005 [P] [US1] Keep coverage of the corrupt-manifest case: update `TestCommitWithoutManifestPrunesNothing` (store_test.go:154) to write its garbage manifest at the legacy path with `.dist.loko` absent, and assert prune-nothing semantics; expect RED. Done as two subtests: corrupt legacy manifest, and a corrupt state manifest that wins over a valid legacy one
+- [X] T002 [P] [US1] Rewrite `TestManifestWrittenLast` in `internal/adapters/outputdir/store_test.go` to expect the manifest at `filepath.Join(filepath.Dir(out), ".dist.ayida", "manifest")` with unchanged bytes; expect RED
+- [X] T003 [P] [US1] Add `TestLegacyManifestFallback` in `internal/adapters/outputdir/store_test.go`: pre-place `dist/.ayida-manifest` listing an owned file, commit a build that no longer writes it, expect the file pruned and the legacy manifest retired; expect RED
+- [X] T004 [P] [US1] Add `TestLegacyManifestSurvivesFailedCommit` in `internal/adapters/outputdir/store_test.go`: force a failure after staged writes (unwritable target via a read-only directory injected before retirement), expect `dist/.ayida-manifest` still present and `.dist.ayida/manifest` absent or incomplete; expect RED
+- [X] T005 [P] [US1] Keep coverage of the corrupt-manifest case: update `TestCommitWithoutManifestPrunesNothing` (store_test.go:154) to write its garbage manifest at the legacy path with `.dist.ayida` absent, and assert prune-nothing semantics; expect RED. Done as two subtests: corrupt legacy manifest, and a corrupt state manifest that wins over a valid legacy one
 
 ### Implementation for User Story 1
 
-- [X] T006 [US1] Implement the state location in `internal/adapters/outputdir/store.go`: add `stateDir(outDir)` returning `filepath.Join(filepath.Dir(outDir), "."+filepath.Base(outDir)+".loko")` and `stateFile(outDir)`; rewrite `readManifest` to read the state file first, falling back to `join(outDir, vm.ManifestFile)`; move the manifest write from the staged path to `os.MkdirAll(stateDir, 0o755)` + `os.WriteFile(stateFile, …, 0o644)` after pruning (depends on T002–T005). Done as `stateManifest` + `writeManifest`, which writes a temporary file and renames it (atomic). Fallback runs only when the state manifest does not exist
+- [X] T006 [US1] Implement the state location in `internal/adapters/outputdir/store.go`: add `stateDir(outDir)` returning `filepath.Join(filepath.Dir(outDir), "."+filepath.Base(outDir)+".ayida")` and `stateFile(outDir)`; rewrite `readManifest` to read the state file first, falling back to `join(outDir, vm.ManifestFile)`; move the manifest write from the staged path to `os.MkdirAll(stateDir, 0o755)` + `os.WriteFile(stateFile, …, 0o644)` after pruning (depends on T002–T005). Done as `stateManifest` + `writeManifest`, which writes a temporary file and renames it (atomic). Fallback runs only when the state manifest does not exist
 - [X] T007 [US1] Implement success-only legacy retirement at the end of `Store.Commit` in `internal/adapters/outputdir/store.go`: after the state manifest is written, `os.Remove(filepath.Join(outDir, vm.ManifestFile))` ignoring `fs.ErrNotExist`, surfacing any other error; keep `vm.ManifestFile` as the refused-artifact-path guard (store.go:33) (depends on T006)
 - [X] T008 [P] [US1] Update the package doc in `internal/adapters/outputdir/doc.go` and the manifest const doc in `internal/core/entities/viewmodel/commit_plan.go` to the new location, the legacy-retirement semantics, and the constant's two residual roles after this release (read of a legacy 1.5.0 manifest, and the refused-artifact-path guard in `store.go`); review after T006/T007 (independent of T006/T007 file-wise)
-- [X] T009 [US1] Amend the normative contract `specs/014-viewmodel-renderers/contracts/output-layout.md`: drop `.loko-manifest` from the `dist/` tree, document the sibling state directory and the notice row's new location, and update the Ownership section (depends on T006)
-- [X] T010 [US1] Update `docs/quickstart.md` output tree (line ~136) to show `.dist.loko/manifest` beside `dist/` (depends on T006)
+- [X] T009 [US1] Amend the normative contract `specs/014-viewmodel-renderers/contracts/output-layout.md`: drop `.ayida-manifest` from the `dist/` tree, document the sibling state directory and the notice row's new location, and update the Ownership section (depends on T006)
+- [X] T010 [US1] Update `docs/quickstart.md` output tree (line ~136) to show `.dist.ayida/manifest` beside `dist/` (depends on T006)
 - [X] T023 [US1] Refuse an output directory that resolves to the project root in `Store.Confine` (`internal/adapters/outputdir/confine.go`), because its state directory would fall outside the project; add the `"."` and absolute-root cases to the refusal loop of `TestConfine` in `internal/adapters/outputdir/confine_test.go` first (RED), then implement (FR-001, contracts/output-state.md confinement rule)
 
 **Checkpoint**: quickstart scenarios 1–3 pass; `go test ./internal/adapters/outputdir/` green.
@@ -80,7 +80,7 @@ pruned from, then removed); a failed build leaves the legacy manifest untouched.
 
 **Covers**: FR-004 (SC-003)
 
-**Goal**: `loko --help` carries one docs pointer naming `docs/language.md` (contracts/cli-language-notes.md, CLI-1..3).
+**Goal**: `ayida --help` carries one docs pointer naming `docs/language.md` (contracts/cli-language-notes.md, CLI-1..3).
 
 **Independent Test**: quickstart scenario 4.
 
@@ -90,7 +90,7 @@ pruned from, then removed); a failed build leaves the legacy manifest untouched.
 
 ### Implementation for User Story 2
 
-- [X] T012 [US2] Add one sentence to `rootCmd.Long` in `cmd/root.go` (lines 28–40) pointing at the repository `docs/` directory and naming `docs/language.md` as the full `*.loko.hcl` language reference; do not touch subcommand Longs (depends on T011)
+- [X] T012 [US2] Add one sentence to `rootCmd.Long` in `cmd/root.go` (lines 28–40) pointing at the repository `docs/` directory and naming `docs/language.md` as the full `*.ayida.hcl` language reference; do not touch subcommand Longs (depends on T011)
 
 **Checkpoint**: scenario 4 passes; `go test ./cmd/` green (regenerate goldens if the Long text is captured: `go test ./cmd/ -update`).
 
@@ -157,7 +157,7 @@ pruned from, then removed); a failed build leaves the legacy manifest untouched.
 
 **Purpose**: Full-gate verification, changelog, and release prep.
 
-- [X] T019 Run every quickstart.md scenario end-to-end on a real build (`loko build` + `loko validate`), including a build of a local custom-theme project as a theming bench. Scenario 2 needs the simulated 1.5.0 checkout from quickstart §2 (move `.dist.loko/manifest` back to `dist/.loko-manifest`, delete `.dist.loko`); T003 already covers the same path at unit level, so the manual sequence on T019 is the end-to-end confirmation
+- [X] T019 Run every quickstart.md scenario end-to-end on a real build (`ayida build` + `ayida validate`), including a build of a local custom-theme project as a theming bench. Scenario 2 needs the simulated 1.5.0 checkout from quickstart §2 (move `.dist.ayida/manifest` back to `dist/.ayida-manifest`, delete `.dist.ayida`); T003 already covers the same path at unit level, so the manual sequence on T019 is the end-to-end confirmation
 - [X] T020 Run full gates: `task test && task lint`; coverage target > 80% on `internal/core/` (unchanged by the batch); regenerate goldens with `go test ./cmd/ ./internal/adapters/{d2,hclsource,html,markdown}/ -update` and review `git diff testdata/`
 - [X] T021 [P] Write the `## [1.5.1]` CHANGELOG entry at the top of `CHANGELOG.md`: one motivating sentence per the house style (CHANGELOG.md:8–67), a `### Fixed` section with bold one-line summaries for the five fixes, each citing its feedback issue number. **Verify before marking done**: every fix of the spec's five stories appears, and each bullet names its issue (15, 16, 17, 2, 14) — release tagging (T022) waits for this check (SC-006)
 - [ ] T022 Prepare release: merge to `main` after gates, cut `release/1.5.1`, tag `v1.5.1`, push tag first per the release convention; confirm the 1.6.0 batch (theming + MCP ergonomics) is NOT included

@@ -20,12 +20,12 @@ go.work.sum
 # Example builds: generated output, rebuildable from the sources.
 /examples/*/dist/
 # Build ownership state beside each output directory (feature 022).
-/.dist.loko/
-/examples/*/.dist.loko/
+/.dist.ayida/
+/examples/*/.dist.ayida/
 /build/
 
 # Binary outputs
-/loko
+/ayida
 /bin/
 
 # Test coverage
@@ -57,7 +57,7 @@ coverage.html
 vendor/
 
 # Project-specific outputs
-loko-bootstrap-final.md
+ayida-bootstrap-final.md
 ISSUES.md
 # Temporary project directories
 test-project/
@@ -95,7 +95,7 @@ Thumbs.db
 # Dev tool caches (d2, veve-cli, etc)
 .d2_cache/
 .cache/
-.loko/
+.ayida/
 
 # Generated documentation builds
 site/

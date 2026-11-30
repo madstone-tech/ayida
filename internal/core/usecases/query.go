@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"slices"
 
-	"github.com/madstone-tech/loko/internal/core/entities/arch"
+	"github.com/madstone-tech/ayida/v2/internal/core/entities/arch"
 )
 
 // QueryRequest asks one graph question (FR-003..FR-005).
@@ -85,7 +85,7 @@ func Query(ctx context.Context, deps AuthoringDeps, req QueryRequest) (*QueryRes
 }
 
 // QueryIR answers req on a compiled IR. It is pure, and shared by the MCP tool
-// and `loko query` through Query.
+// and `ayida query` through Query.
 func QueryIR(ir *arch.IR, req QueryRequest) *QueryResult {
 	if e := checkQuery(ir, req); e != nil {
 		return &QueryResult{Kind: req.Kind, Error: e}

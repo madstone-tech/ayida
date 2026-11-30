@@ -9,11 +9,11 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/madstone-tech/loko/internal/core/usecases"
+	"github.com/madstone-tech/ayida/v2/internal/core/usecases"
 )
 
 const cleanProject = `
-project "acme" { loko_version = "~> 1.0" }
+project "acme" { ayida_version = "~> 2.0" }
 
 system "payments" { docs = "./docs/p.md" }
 
@@ -46,10 +46,10 @@ func project(t *testing.T, files map[string]string) string {
 
 func cleanFiles() map[string]string {
 	return map[string]string{
-		"arch.loko.hcl": cleanProject,
-		"docs/p.md":     "prose",
-		"docs/api.md":   "prose",
-		"docs/db.md":    "prose",
+		"arch.ayida.hcl": cleanProject,
+		"docs/p.md":      "prose",
+		"docs/api.md":    "prose",
+		"docs/db.md":     "prose",
 	}
 }
 
@@ -82,7 +82,7 @@ func TestValidateBrokenReferenceExitsOne(t *testing.T) {
 	t.Parallel()
 
 	files := cleanFiles()
-	files["arch.loko.hcl"] = strings.Replace(cleanProject, "container.orders_db", "container.ordrs_db", 1)
+	files["arch.ayida.hcl"] = strings.Replace(cleanProject, "container.orders_db", "container.ordrs_db", 1)
 
 	code, _, stderr := runValidateIn(t, project(t, files), formatText, false)
 	if code != usecases.ExitErrors {
@@ -93,7 +93,7 @@ func TestValidateBrokenReferenceExitsOne(t *testing.T) {
 	if !strings.Contains(stderr, "Unresolvable reference") {
 		t.Errorf("missing the error:\n%s", stderr)
 	}
-	if !strings.Contains(stderr, "arch.loko.hcl:9") {
+	if !strings.Contains(stderr, "arch.ayida.hcl:9") {
 		t.Errorf("diagnostic does not point at the reference's line:\n%s", stderr)
 	}
 	if !strings.Contains(stderr, "container.orders_db?") {
@@ -124,7 +124,7 @@ func TestValidateExitCodesMatchAcrossFormats(t *testing.T) {
 		"clean": cleanFiles(),
 		"error": func() map[string]string {
 			f := cleanFiles()
-			f["arch.loko.hcl"] = strings.Replace(cleanProject, "container.orders_db", "container.nope", 1)
+			f["arch.ayida.hcl"] = strings.Replace(cleanProject, "container.orders_db", "container.nope", 1)
 			return f
 		}(),
 	}

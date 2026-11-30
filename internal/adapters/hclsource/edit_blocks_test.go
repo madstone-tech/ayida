@@ -12,7 +12,7 @@ import (
 	"github.com/hashicorp/hcl/v2/hclsyntax"
 	"github.com/hashicorp/hcl/v2/hclwrite"
 
-	"github.com/madstone-tech/loko/internal/core/entities/authoring"
+	"github.com/madstone-tech/ayida/v2/internal/core/entities/authoring"
 )
 
 func s(v string) authoring.AttrValue { return authoring.AttrValue{Kind: authoring.ValueString, Str: v} }
@@ -156,23 +156,23 @@ func TestPlanAdd(t *testing.T) {
 	t.Parallel()
 	cases := []planCase{
 		{name: "top-level element goes to the project file", edit: authoring.Edit{Op: authoring.OpAdd, Target: authoring.TargetElement,
-			Address: "system.ledger", Set: []authoring.Attr{set("description", s("Ledger")), set("tags", l("core", "money"))}}, file: "main.loko.hcl"},
+			Address: "system.ledger", Set: []authoring.Attr{set("description", s("Ledger")), set("tags", l("core", "money"))}}, file: "main.ayida.hcl"},
 		{name: "container goes beside its system", edit: authoring.Edit{Op: authoring.OpAdd, Target: authoring.TargetElement,
-			Address: "container.cache", Set: []authoring.Attr{set("system", r("system.shop")), set("technology", s("Redis"))}}, file: "main.loko.hcl"},
+			Address: "container.cache", Set: []authoring.Attr{set("system", r("system.shop")), set("technology", s("Redis"))}}, file: "main.ayida.hcl"},
 		{name: "relationship goes inside its source", edit: authoring.Edit{Op: authoring.OpAdd, Target: authoring.TargetRelationship,
 			Address: "container.api.uses.web", Set: []authoring.Attr{set("target", r("container.web"))}},
-			file: "main.loko.hcl", insert: []string{"container", "api"}},
+			file: "main.ayida.hcl", insert: []string{"container", "api"}},
 		{name: "environment goes to the project file", edit: authoring.Edit{Op: authoring.OpAdd, Target: authoring.TargetEnvironment,
-			Address: "deployment.dev", Set: []authoring.Attr{set("region", s("eu-west-1"))}}, file: "main.loko.hcl"},
+			Address: "deployment.dev", Set: []authoring.Attr{set("region", s("eu-west-1"))}}, file: "main.ayida.hcl"},
 		{name: "nested group", edit: authoring.Edit{Op: authoring.OpAdd, Target: authoring.TargetGroup,
-			Address: "deployment.prod.node.vpc.subnet-b"}, file: "deploy.loko.hcl", insert: []string{"deployment", "prod", "node", "vpc"}},
+			Address: "deployment.prod.node.vpc.subnet-b"}, file: "deploy.ayida.hcl", insert: []string{"deployment", "prod", "node", "vpc"}},
 		{name: "instance in a nested group", edit: authoring.Edit{Op: authoring.OpAdd, Target: authoring.TargetInstance,
 			Address: "deployment.prod.node.vpc.subnet-a.instance.web", Set: []authoring.Attr{set("of", r("container.web"))}},
-			file: "deploy.loko.hcl", insert: []string{"deployment", "prod", "node", "vpc", "node", "subnet-a"}},
+			file: "deploy.ayida.hcl", insert: []string{"deployment", "prod", "node", "vpc", "node", "subnet-a"}},
 		{name: "binding", edit: authoring.Edit{Op: authoring.OpAdd, Target: authoring.TargetBinding,
 			Address: "deployment.prod.instance.gateway", Binding: authoring.BindingRef{Kind: "cloudformation"},
 			Set: []authoring.Attr{set("address", s("Stack/Gateway"))}},
-			file: "deploy.loko.hcl", insert: []string{"deployment", "prod", "instance", "gateway"}},
+			file: "deploy.ayida.hcl", insert: []string{"deployment", "prod", "instance", "gateway"}},
 	}
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {
@@ -196,8 +196,8 @@ func TestPlanAddToNewFile(t *testing.T) {
 	t.Parallel()
 	root := handwrittenCopy(t)
 	p := planOne(t, root, mustEdit(t, authoring.Edit{Op: authoring.OpAdd, Target: authoring.TargetElement,
-		Address: "system.extra", File: "more/extra.loko.hcl"}))
-	if len(p.Files) != 1 || p.Files[0].Path != "more/extra.loko.hcl" || p.Files[0].Old != nil {
+		Address: "system.extra", File: "more/extra.ayida.hcl"}))
+	if len(p.Files) != 1 || p.Files[0].Path != "more/extra.ayida.hcl" || p.Files[0].Old != nil {
 		t.Fatalf("plan: %+v", p.Files)
 	}
 	assertCanonical(t, lines(p.Files[0].New))
@@ -215,26 +215,26 @@ func TestPlanUpdate(t *testing.T) {
 	}{
 		{"existing attribute updated, block realigned", authoring.Edit{Op: authoring.OpUpdate, Target: authoring.TargetElement,
 			Address: "system.shop", Set: []authoring.Attr{set("owner", s("payments"))}},
-			"main.loko.hcl", []string{"system", "shop"}, []string{`  owner       = "payments"` + "\n", `  description = "Storefront" # trailing comment`}},
+			"main.ayida.hcl", []string{"system", "shop"}, []string{`  owner       = "payments"` + "\n", `  description = "Storefront" # trailing comment`}},
 		{"new attribute in a block with nested blocks", authoring.Edit{Op: authoring.OpUpdate, Target: authoring.TargetElement,
 			Address: "container.api", Set: []authoring.Attr{set("tags", l("core"))}},
-			"main.loko.hcl", []string{"container", "api"}, []string{`  tags = ["core"]` + "\n", "// comment between attributes"}},
+			"main.ayida.hcl", []string{"container", "api"}, []string{`  tags = ["core"]` + "\n", "// comment between attributes"}},
 		{"reference written as a traversal", authoring.Edit{Op: authoring.OpUpdate, Target: authoring.TargetElement,
 			Address: "container.gateway", Set: []authoring.Attr{set("system", r("system.shop"))}},
-			"main.loko.hcl", []string{"container", "gateway"}, []string{"  system = system.shop\n"}},
+			"main.ayida.hcl", []string{"container", "gateway"}, []string{"  system = system.shop\n"}},
 		{"clear", authoring.Edit{Op: authoring.OpUpdate, Target: authoring.TargetElement,
 			Address: "container.web", Clear: []string{"tags"}},
-			"main.loko.hcl", []string{"container", "web"}, []string{"  technology = \"React\"\n\n  uses"}},
+			"main.ayida.hcl", []string{"container", "web"}, []string{"  technology = \"React\"\n\n  uses"}},
 		{"single-line relationship is expanded", authoring.Edit{Op: authoring.OpUpdate, Target: authoring.TargetRelationship,
 			Address: "person.customer.uses.browse", Set: []authoring.Attr{set("description", s("Shops"))}},
-			"main.loko.hcl", []string{"person", "customer"}, []string{"  uses \"browse\" {\n    target = container.web\n    description = \"Shops\"\n  }\n", "# nested comment"}},
+			"main.ayida.hcl", []string{"person", "customer"}, []string{"  uses \"browse\" {\n    target = container.web\n    description = \"Shops\"\n  }\n", "# nested comment"}},
 		{"environment", authoring.Edit{Op: authoring.OpUpdate, Target: authoring.TargetEnvironment,
 			Address: "deployment.prod", Set: []authoring.Attr{set("region", s("eu-west-1"))}},
-			"deploy.loko.hcl", []string{"deployment", "prod"}, []string{`  region = "eu-west-1"`, "# inner comment"}},
+			"deploy.ayida.hcl", []string{"deployment", "prod"}, []string{`  region = "eu-west-1"`, "# inner comment"}},
 		{"instance attributes map", authoring.Edit{Op: authoring.OpUpdate, Target: authoring.TargetInstance,
 			Address: "deployment.prod.instance.api", Set: []authoring.Attr{{Name: "attributes", Value: authoring.AttrValue{
 				Kind: authoring.ValueMap, Map: []authoring.MapEntry{{Key: "memory", Value: authoring.AttrValue{Kind: authoring.ValueNumber, Num: 1024}}}}}}},
-			"deploy.loko.hcl", []string{"deployment", "prod", "node", "vpc", "node", "subnet-a", "instance", "api"}, []string{"memory = 1024"}},
+			"deploy.ayida.hcl", []string{"deployment", "prod", "node", "vpc", "node", "subnet-a", "instance", "api"}, []string{"memory = 1024"}},
 	}
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {
@@ -265,22 +265,22 @@ func TestPlanRemove(t *testing.T) {
 		kept []string
 	}{
 		{"attached comment goes with the block", authoring.Edit{Op: authoring.OpRemove, Target: authoring.TargetElement, Address: "external.bank"},
-			"main.loko.hcl", []string{"external", "bank"}, []string{"attached comment for bank"}, nil},
+			"main.ayida.hcl", []string{"external", "bank"}, []string{"attached comment for bank"}, nil},
 		{"attached block comment goes with the block", authoring.Edit{Op: authoring.OpRemove, Target: authoring.TargetElement, Address: "container.web"},
-			"main.loko.hcl", []string{"container", "web"}, []string{"A block comment"}, []string{"Owned by commerce."}},
+			"main.ayida.hcl", []string{"container", "web"}, []string{"A block comment"}, []string{"Owned by commerce."}},
 		{"separated comment stays", authoring.Edit{Op: authoring.OpRemove, Target: authoring.TargetElement, Address: "system.payments"},
-			"main.loko.hcl", []string{"system", "payments"}, nil, []string{"belongs to no declaration"}},
+			"main.ayida.hcl", []string{"system", "payments"}, nil, []string{"belongs to no declaration"}},
 		{"relationship", authoring.Edit{Op: authoring.OpRemove, Target: authoring.TargetRelationship, Address: "container.api.uses.charge"},
-			"main.loko.hcl", []string{"container", "api", "uses", "charge"}, nil, nil},
+			"main.ayida.hcl", []string{"container", "api", "uses", "charge"}, nil, nil},
 		{"instance", authoring.Edit{Op: authoring.OpRemove, Target: authoring.TargetInstance, Address: "deployment.prod.instance.gateway"},
-			"deploy.loko.hcl", []string{"deployment", "prod", "instance", "gateway"}, nil, nil},
+			"deploy.ayida.hcl", []string{"deployment", "prod", "instance", "gateway"}, nil, nil},
 		{"binding", authoring.Edit{Op: authoring.OpRemove, Target: authoring.TargetBinding, Address: "deployment.prod.instance.api",
-			Binding: authoring.BindingRef{Kind: "terraform"}}, "deploy.loko.hcl",
+			Binding: authoring.BindingRef{Kind: "terraform"}}, "deploy.ayida.hcl",
 			[]string{"deployment", "prod", "node", "vpc", "node", "subnet-a", "instance", "api", "binding", "terraform"}, nil, nil},
 		{"group", authoring.Edit{Op: authoring.OpRemove, Target: authoring.TargetGroup, Address: "deployment.prod.node.vpc.subnet-a"},
-			"deploy.loko.hcl", []string{"deployment", "prod", "node", "vpc", "node", "subnet-a"}, []string{"# inner comment"}, nil},
+			"deploy.ayida.hcl", []string{"deployment", "prod", "node", "vpc", "node", "subnet-a"}, []string{"# inner comment"}, nil},
 		{"environment", authoring.Edit{Op: authoring.OpRemove, Target: authoring.TargetEnvironment, Address: "deployment.prod"},
-			"deploy.loko.hcl", []string{"deployment", "prod"}, []string{"Deployment, hand-written"}, nil},
+			"deploy.ayida.hcl", []string{"deployment", "prod"}, []string{"Deployment, hand-written"}, nil},
 	}
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {
@@ -323,7 +323,7 @@ func TestPlanRefusals(t *testing.T) {
 			Set: []authoring.Attr{set("target", r("container.web"))}}, authoring.ReasonAddressInUse},
 		{authoring.Edit{Op: authoring.OpAdd, Target: authoring.TargetGroup, Address: "deployment.qa.node.x"}, authoring.ReasonNotFound},
 		// Built without NewEdit: the editor must refuse on its own (R12).
-		{authoring.Edit{Op: authoring.OpAdd, Target: authoring.TargetElement, Address: "system.x", File: "../escape.loko.hcl"}, authoring.ReasonPathRefused},
+		{authoring.Edit{Op: authoring.OpAdd, Target: authoring.TargetElement, Address: "system.x", File: "../escape.ayida.hcl"}, authoring.ReasonPathRefused},
 		{authoring.Edit{Op: authoring.OpAdd, Target: authoring.TargetElement, Address: "system.x", File: "notes.md"}, authoring.ReasonPathRefused},
 	}
 	for i, tt := range tests {
@@ -333,7 +333,7 @@ func TestPlanRefusals(t *testing.T) {
 			t.Errorf("case %d (%s %s): err = %v, want %s", i, tt.edit.Op, tt.edit.Address, err, tt.reason)
 		}
 	}
-	if _, err := os.Stat(filepath.Join(filepath.Dir(root), "escape.loko.hcl")); err == nil {
+	if _, err := os.Stat(filepath.Join(filepath.Dir(root), "escape.ayida.hcl")); err == nil {
 		t.Error("planning wrote a file")
 	}
 }
@@ -354,11 +354,11 @@ func TestPlanBatchAppliesInOrder(t *testing.T) {
 		t.Fatal(err)
 	}
 	compiles(t, root, p)
-	f := changedFile(t, p, "main.loko.hcl")
+	f := changedFile(t, p, "main.ayida.hcl")
 	if !strings.Contains(string(f.New), "container \"cache\" {\n  system = system.shop\n\n  uses \"db\" {\n    target = container.api\n  }\n  technology = \"Redis\"\n}\n") {
 		t.Errorf("batch result:\n%s", f.New)
 	}
-	for _, path := range []string{"deploy.loko.hcl", "views.loko.hcl"} {
+	for _, path := range []string{"deploy.ayida.hcl", "views.ayida.hcl"} {
 		for _, pf := range p.Files {
 			if pf.Path == path {
 				t.Errorf("untouched file %s is in the plan", path)
@@ -387,12 +387,12 @@ func TestPlanRemoveLastNestedBlock(t *testing.T) {
 	t.Parallel()
 	root := handwrittenCopy(t)
 	p := planOne(t, root, mustEdit(t, authoring.Edit{Op: authoring.OpRemove, Target: authoring.TargetRelationship, Address: "container.api.uses.charge"}))
-	f := changedFile(t, p, "main.loko.hcl")
+	f := changedFile(t, p, "main.ayida.hcl")
 	if !strings.Contains(string(f.New), "  technology = \"Go\"\n}\n") {
 		t.Errorf("a blank line was left before the closing brace:\n%s", unifiedDiff(f.Path, f.Old, f.New))
 	}
 	p = planOne(t, root, mustEdit(t, authoring.Edit{Op: authoring.OpRemove, Target: authoring.TargetInstance, Address: "deployment.prod.instance.gateway"}))
-	if f = changedFile(t, p, "deploy.loko.hcl"); strings.Contains(string(f.New), "\n\n}") {
+	if f = changedFile(t, p, "deploy.ayida.hcl"); strings.Contains(string(f.New), "\n\n}") {
 		t.Errorf("a blank line was left before the closing brace:\n%s", unifiedDiff(f.Path, f.Old, f.New))
 	}
 }
@@ -429,7 +429,7 @@ func TestPlanViews(t *testing.T) {
 		root := handwrittenCopy(t)
 		p := planOne(t, root, mustEdit(t, authoring.Edit{Op: authoring.OpAdd, Target: authoring.TargetView, Address: "view.storefront",
 			Set: []authoring.Attr{set("include", rl("system.shop", "container.gateway")), set("tags", l("edge"))}}))
-		f := changedFile(t, p, "main.loko.hcl")
+		f := changedFile(t, p, "main.ayida.hcl")
 		inserted := assertOnlySpanChanged(t, f.Old, f.New, len(lines(f.Old)), len(lines(f.Old)), false)
 		assertCanonical(t, inserted)
 		if !strings.Contains(strings.Join(inserted, ""), "include = [system.shop, container.gateway]") {
@@ -452,7 +452,7 @@ func TestPlanViews(t *testing.T) {
 			t.Parallel()
 			root := handwrittenCopy(t)
 			p := planOne(t, root, mustEdit(t, tc.edit))
-			f := changedFile(t, p, "views.loko.hcl")
+			f := changedFile(t, p, "views.ayida.hcl")
 			a, b := declSpan(t, f.Old, "view", "payments-path")
 			span := strings.Join(assertOnlySpanChanged(t, f.Old, f.New, a, b, false), "")
 			if !strings.Contains(span, tc.want) {
@@ -465,7 +465,7 @@ func TestPlanViews(t *testing.T) {
 		t.Parallel()
 		root := handwrittenCopy(t)
 		p := planOne(t, root, mustEdit(t, authoring.Edit{Op: authoring.OpRemove, Target: authoring.TargetView, Address: "view.payments-path"}))
-		if f := changedFile(t, p, "views.loko.hcl"); strings.TrimSpace(string(f.New)) != "" {
+		if f := changedFile(t, p, "views.ayida.hcl"); strings.TrimSpace(string(f.New)) != "" {
 			t.Errorf("view not removed:\n%s", f.New)
 		}
 	})
@@ -479,7 +479,7 @@ func TestPlanUpdateRealignsTheBlock(t *testing.T) {
 	root := handwrittenCopy(t)
 	p := planOne(t, root, mustEdit(t, authoring.Edit{Op: authoring.OpUpdate, Target: authoring.TargetElement,
 		Address: "container.web", Set: []authoring.Attr{set("owner", s("web-team"))}}))
-	f := changedFile(t, p, "main.loko.hcl")
+	f := changedFile(t, p, "main.ayida.hcl")
 	a, b := declSpan(t, f.Old, "container", "web")
 	span := strings.Join(assertOnlySpanChanged(t, f.Old, f.New, a, b, false), "")
 	if got := string(hclwrite.Format([]byte(span))); got != span {

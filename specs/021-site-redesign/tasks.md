@@ -52,9 +52,9 @@ own.
 **Purpose**: record the baseline, vendor the fonts and brand assets, and open the ADR.
 
 - [X] T001 Record the baseline before you change code:
-  - Build `go build -o /tmp/loko-before .` from `HEAD`.
-  - For each project in `examples/` with `*.loko.hcl` files, run
-    `/tmp/loko-before build --format html,md --out /tmp/before/<name>`.
+  - Build `go build -o /tmp/ayida-before .` from `HEAD`.
+  - For each project in `examples/` with `*.ayida.hcl` files, run
+    `/tmp/ayida-before build --format html,md --out /tmp/before/<name>`.
   - Also run it on the 1,020-element benchmark generated as in `cmd/build_perf_test.go`
     (`writeLargeProject(20,10,4)`).
   - Save the wall time, total output bytes, and the byte counts of `assets/` and `*.html` to
@@ -85,20 +85,20 @@ own.
 - [X] T004 [P] Copy `../mdstn-branding/assets/madstone-glyph.svg` unmodified to
   `internal/adapters/html/theme/brand/madstone-eye.svg`. Add
   `internal/adapters/html/theme/brand/NOTICE.txt` naming the source file in `mdstn-branding` and
-  stating that the glyph is a Madstone brand mark, not covered by loko's code licence.
+  stating that the glyph is a Madstone brand mark, not covered by ayida's code licence.
 - [X] T005 [P] In `.goreleaser.yaml` under `archives[].files`, add an entry per font licence:
   `src: internal/adapters/html/theme/fonts/OFL-*.txt` with `dst: licenses/`. Model it on the
   Lucide entry 020 added. If `goreleaser` is installed, run `goreleaser check`.
 - [X] T006 [P] Create `docs/adr/0020-site-redesign.md` from `docs/adr/template.md`, with status
   Proposed. Its sections, completed in T062:
   - staged render and `RenderOptions.Upstream` (amends 014 FR-012, research R1)
-  - the `data-loko-address` attribute (R2)
+  - the `data-ayida-address` attribute (R2)
   - one inline SVG per page (R3)
   - the brand typography exception: Source Sans 3 prose vs the brand's monospace body (spec
     FR-030, R6)
   - the theme block compatibility policy (R10)
   - widened page dependencies, where a top-level rename rewrites every page (R9)
-  - WCAG overrides kept in loko and not pushed to the brand tokens (FR-032)
+  - WCAG overrides kept in ayida and not pushed to the brand tokens (FR-032)
 
 ---
 
@@ -119,7 +119,7 @@ the extended view-model types and the embedded assets.
   - The combined artefact order is the same across 20 runs.
 - [X] T008 [P] In `internal/adapters/d2/svgpass_test.go`, add `TestSVGPassAddressAttribute`
   (contracts/svg-address.md). Every element and instance group gets
-  `data-loko-address="<address>"` directly after its `class` attribute. The attribute is
+  `data-ayida-address="<address>"` directly after its `class` attribute. The attribute is
   XML-escaped. Boundary, outside and edge groups get none. Each address appears at most once.
 - [X] T009 [P] In `internal/core/entities/viewmodel/nav_test.go`, add `TestNavFor`
   (data-model §NavNode). Build a 3-level tree. Assert that:
@@ -157,7 +157,7 @@ the extended view-model types and the embedded assets.
   - **Budget:** keep the function at 60 effective lines or fewer; split out `upstreamFor` if
     needed.
   - Makes T007 pass.
-- [X] T013 [P] In `internal/adapters/d2/svgpass.go`, write ` data-loko-address="<escaped address>"`
+- [X] T013 [P] In `internal/adapters/d2/svgpass.go`, write ` data-ayida-address="<escaped address>"`
   after the `class` attribute of each planned element or instance group. Carry the address on the
   label plan's node (`emit_label.go`, `LabelPlan` node gains `Address string`, set from
   `vm.Node.Address` in `emit.go`). Run the d2 goldens with `-update`, and check that the only
@@ -264,8 +264,8 @@ everything in quickstart §2.
 - [X] T021 [P] [US1] In `internal/adapters/html/inline_test.go`, add `TestInlineSVG`:
   - The XML declaration and the generated-file comment are stripped.
   - `role="img"` and `aria-labelledby="<caption id>"` are added to the root `<svg>`.
-  - When a focus address is given, exactly one `g[data-loko-address="<address>"]` gains the class
-    `loko-focus`, appended to its existing classes.
+  - When a focus address is given, exactly one `g[data-ayida-address="<address>"]` gains the class
+    `ayida-focus`, appended to its existing classes.
   - An unknown address leaves the SVG unchanged apart from the root attributes.
   - The result is `template.HTML`.
 - [X] T022 [P] [US1] In `internal/adapters/html/element_page_test.go`, render the T019 fixture
@@ -277,7 +277,7 @@ everything in quickstart §2.
     order, with empty ones omitted.
   - Talks to has one row per neighbour, with a `↔` arrow for both directions and a `sibling`
     marker.
-  - Exactly one inline `<svg` appears on the page, and exactly one `loko-focus`.
+  - Exactly one inline `<svg` appears on the page, and exactly one `ayida-focus`.
   - With no prose, `main` contains the In context figure and the rail has no `in-context`.
   - With `ProseInherited`, `main` links to the parent page.
   - A container page has `section.children` rows and an `<img>` of its own view.
@@ -374,8 +374,8 @@ everything in quickstart §2.
   - the icon tile in the kind colour, using the 020 kind palette values copied as
     `--kind-<kind>` tokens
   - chips
-  - `.in-context svg g[data-loko-address]:not(.loko-focus)` and edge groups at `opacity:.3`
-  - `.loko-focus` outlined with a 3px Cipher Green stroke on its `rect`/`path`
+  - `.in-context svg g[data-ayida-address]:not(.ayida-focus)` and edge groups at `opacity:.3`
+  - `.ayida-focus` outlined with a 3px Cipher Green stroke on its `rect`/`path`
   - the diagram "paper" panel (`#FFFFFF` with a 1px border)
   - Run `render_test.go -update`, review the element goldens, and make T022 pass.
 
@@ -431,7 +431,7 @@ keys.
 - [X] T036 [US2] Rewrite the `nav` block in `internal/adapters/html/theme/layout.gohtml`:
   - **Brand header:** the Eye
     (`<img src="{{.Root}}assets/brand/madstone-eye.svg" alt="" width="28" height="28">`), then the
-    `LOKO` wordmark with a `span.cursor`.
+    `AYIDA` wordmark with a `span.cursor`.
   - **Project:** the project name link and description.
   - **Search:** the existing `#search` input and `#search-results`, both unchanged.
   - **Tree:** a recursive `tree-node` template over `.Tree`, inside `nav.tree` with
@@ -440,7 +440,7 @@ keys.
     - the 020 icon
     - the name link, with a `title` holding the full name when it may be truncated
   - **Views list:** names and view kind.
-  - **Footer note:** "Generated from `*.loko.hcl`. Edit the source, not these pages."
+  - **Footer note:** "Generated from `*.ayida.hcl`. Edit the source, not these pages."
 
   Add `breadcrumb`, `pager` and `theme-toggle` blocks to the same file. Call `breadcrumb` before
   `header`, and `pager` after the main content. `theme-toggle` is a `button#theme-toggle` with
@@ -590,9 +590,9 @@ remembered toggle, typography option B and bundled fonts.
     values appear only inside `@media (prefers-color-scheme: dark)` under
     `:root:not([data-theme="light"])`, and under `:root[data-theme="dark"]`.
   - `TestNoNetworkReferences`: no page or asset contains `http:`, `https:` or `url(//`. The one
-    exception is the footer's "Generated by loko" anchor `href` (SC-007, FR-031).
+    exception is the footer's "Generated by ayida" anchor `href` (SC-007, FR-031).
   - `TestHeadThemeScript`: the `head` block contains an inline script under 400 bytes that reads
-    `localStorage["loko-theme"]` inside `try`/`catch` and sets
+    `localStorage["ayida-theme"]` inside `try`/`catch` and sets
     `document.documentElement.dataset.theme`.
   - `TestFontStacksFallBack` (SC-011): every `--font-*` custom property in `style.css` ends in a
     generic system family (`system-ui`, `sans-serif`, `ui-monospace` or `monospace`). Characters
@@ -643,7 +643,7 @@ remembered toggle, typography option B and bundled fonts.
   - In `internal/adapters/html/theme/site.js`, wire `#theme-toggle`:
     - Reveal it.
     - Set `aria-pressed` to whether dark is active.
-    - On click, flip `data-theme` and store the choice in `localStorage["loko-theme"]` (in
+    - On click, flip `data-theme` and store the choice in `localStorage["ayida-theme"]` (in
       `try`/`catch`). Remove the key when the choice equals `matchMedia("(prefers-color-scheme: dark)")`.
 
   Makes T047 pass.
@@ -742,7 +742,7 @@ guarantee.
 - [X] T058 Update `specs/014-viewmodel-renderers/contracts/theme.md`: add the new blocks and the
   `rail.gohtml` file to the table, and link `specs/021-site-redesign/contracts/theme-blocks.md`
   for the changed meanings. Update `specs/020-diagram-look/contracts/svg-output.md`'s selectors
-  table with `g[data-loko-address]`, linking `contracts/svg-address.md`.
+  table with `g[data-ayida-address]`, linking `contracts/svg-address.md`.
 - [X] T059 [P] Add `TestByteIdenticalSite` to `internal/adapters/html/render_test.go`: render the
   same projection twice with the same `Upstream` and compare every artefact byte for byte
   (FR-040, SC-006).
@@ -756,9 +756,9 @@ guarantee.
   - Diff `assets/search-index.js` byte-for-byte against the baseline, ignoring the notice line.
   - **Live reload (FR-041):** run `go test ./internal/adapters/devserver/... ./cmd/...` (the serve
     tests rebuild through `BuildArtifacts` and now take the staged render). Then do it by hand:
-    1. Run `loko serve` on `examples/microservices`.
+    1. Run `ayida serve` on `examples/microservices`.
     2. Open a component page.
-    3. Edit that component's `description` in its `*.loko.hcl`.
+    3. Edit that component's `description` in its `*.ayida.hcl`.
     4. Confirm the page reloads with the new description, and with the In context diagram still
        highlighted.
 - [X] T062 Finish `docs/adr/0020-site-redesign.md`. Fill every section opened in T006 with its
@@ -767,14 +767,14 @@ guarantee.
 - [X] T063 Update `CHANGELOG.md` under `[Unreleased]`:
   - The HTML site redesign.
   - The staged render.
-  - The `data-loko-address` attribute in SVGs.
+  - The `data-ayida-address` attribute in SVGs.
   - Changed block meanings (`header`, `nav`, `element-tables`, `relation-table`,
     `element-children`, `diagram`, `index`), with a pointer to the theme contract.
   - A warning that 014-era whole-file `style.css`/`site.js` overrides meet new markup.
   - Bundled fonts and their licences.
   - The measured added asset weight from T003 and T060.
 - [X] T064 [P] Update the user docs for the site and themes (`docs/` pages that describe
-  `loko build --format html`, `loko serve` and `templates/` overrides). Cover the new blocks, the
+  `ayida build --format html`, `ayida serve` and `templates/` overrides). Cover the new blocks, the
   theme toggle, keyboard paging and the `custom.css` recommendation.
 - [X] T065 Run `make lint` and `make audit-constitution`. Fix any file or function that exceeds
   its budget by splitting it, not by exempting it. Then run `go test -race ./...` and the

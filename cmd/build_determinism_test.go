@@ -6,7 +6,7 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/madstone-tech/loko/internal/core/usecases"
+	"github.com/madstone-tech/ayida/v2/internal/core/usecases"
 )
 
 // buildableFixtures are the fixture projects that build successfully.

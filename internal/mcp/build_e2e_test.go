@@ -13,10 +13,10 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/madstone-tech/loko/internal/adapters/encoding"
-	"github.com/madstone-tech/loko/internal/adapters/hclsource"
-	"github.com/madstone-tech/loko/internal/core/usecases"
-	"github.com/madstone-tech/loko/internal/mcp/tools"
+	"github.com/madstone-tech/ayida/v2/internal/adapters/encoding"
+	"github.com/madstone-tech/ayida/v2/internal/adapters/hclsource"
+	"github.com/madstone-tech/ayida/v2/internal/core/usecases"
+	"github.com/madstone-tech/ayida/v2/internal/mcp/tools"
 )
 
 const twoSystems = "../../testdata/projects/two-systems"
@@ -131,9 +131,9 @@ func TestBuildArchitectureEndToEnd(t *testing.T) {
 		t.Fatalf("fixture IR looks empty: %d elements", len(list(want["elements"])))
 	}
 	root := t.TempDir()
-	src, _ := os.ReadFile(filepath.Join(twoSystems, "main.loko.hcl"))
+	src, _ := os.ReadFile(filepath.Join(twoSystems, "main.ayida.hcl"))
 	project := string(src)[:strings.Index(string(src), "\n}\n")+3]
-	if err := os.WriteFile(filepath.Join(root, "main.loko.hcl"), []byte(project), 0o644); err != nil {
+	if err := os.WriteFile(filepath.Join(root, "main.ayida.hcl"), []byte(project), 0o644); err != nil {
 		t.Fatal(err)
 	}
 

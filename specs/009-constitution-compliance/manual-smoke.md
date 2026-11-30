@@ -6,16 +6,16 @@
 
 ---
 
-## T033 — `loko new system` smoke test
+## T033 — `ayida new system` smoke test
 
 ### Setup
 
 ```
-go build -o /tmp/loko-bin .
-cd /tmp && mkdir loko-smoke-002 && cd loko-smoke-002
-/tmp/loko-bin init smoke-project && cd smoke-project
+go build -o /tmp/ayida-bin .
+cd /tmp && mkdir ayida-smoke-002 && cd ayida-smoke-002
+/tmp/ayida-bin init smoke-project && cd smoke-project
 cp -r /path/to/repo/templates .
-/tmp/loko-bin new system "Payment Service" --description "Handles payments"
+/tmp/ayida-bin new system "Payment Service" --description "Handles payments"
 ```
 
 ### Observed output (after refactor)
@@ -51,17 +51,17 @@ The integration test suite (`go test ./...`) passes fully (27 packages, 0 failur
 
 ---
 
-## T037 — `loko build` smoke test
+## T037 — `ayida build` smoke test
 
 ### Applicability
 
-`loko build` requires a valid loko project with at least one system. The `specs/009-constitution-compliance/` directory is a documentation directory, not a loko project (no `loko.toml`). Running `loko build` against it returns:
+`ayida build` requires a valid ayida project with at least one system. The `specs/009-constitution-compliance/` directory is a documentation directory, not a ayida project (no `ayida.toml`). Running `ayida build` against it returns:
 
 ```
 failed to load project: ...
 ```
 
-This is expected behavior — `loko build` is not applicable to the specs directory.
+This is expected behavior — `ayida build` is not applicable to the specs directory.
 
 ### Verified via: audit + unit tests
 

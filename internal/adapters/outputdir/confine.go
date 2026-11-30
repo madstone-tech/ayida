@@ -25,7 +25,7 @@ const defaultOut = "dist"
 //
 // Known limit: a symlink created inside the output directory after this
 // check (dist/diagrams -> elsewhere) is followed by Commit, as it is for
-// loko build. MCP clients cannot create symlinks; confining every write with
+// ayida build. MCP clients cannot create symlinks; confining every write with
 // os.Root is the follow-up that closes it for both front ends.
 func (s *Store) Confine(_ context.Context, root, outDir string) (string, error) {
 	absRoot, err := filepath.Abs(root)

@@ -4,8 +4,8 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/madstone-tech/loko/internal/core/entities/arch"
-	"github.com/madstone-tech/loko/internal/core/entities/viewmodel"
+	"github.com/madstone-tech/ayida/v2/internal/core/entities/arch"
+	"github.com/madstone-tech/ayida/v2/internal/core/entities/viewmodel"
 )
 
 func pagesIR() *arch.IR {
@@ -187,10 +187,10 @@ func TestElementSource(t *testing.T) {
 	ir := contextIR()
 	for i := range ir.Elements {
 		if ir.Elements[i].Address == "component.cache" {
-			ir.Elements[i].Range = arch.SourceRange{File: "svc/api.loko.hcl", StartLine: 42}
+			ir.Elements[i].Range = arch.SourceRange{File: "svc/api.ayida.hcl", StartLine: 42}
 		}
 	}
-	if got := pagesFor(t, ir, nil)["component.cache"].Source; got != (viewmodel.SourceRef{File: "svc/api.loko.hcl", Line: 42}) {
+	if got := pagesFor(t, ir, nil)["component.cache"].Source; got != (viewmodel.SourceRef{File: "svc/api.ayida.hcl", Line: 42}) {
 		t.Errorf("source = %+v", got)
 	}
 }

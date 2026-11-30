@@ -14,7 +14,7 @@ project "shop" {
 
 | Rule | Result |
 |---|---|
-| Each entry is a warning code loko emits | that warning is left out of every command's output and of `--strict` |
+| Each entry is a warning code ayida emits | that warning is left out of every command's output and of `--strict` |
 | An entry is an error code | `invalid_attribute_value` error: errors cannot be ignored |
 | An entry is unknown (for example retired in an upgrade) | `unknown_warning_code` warning, naming the entry |
 | Not a list of strings | `invalid_attribute_value` error |
@@ -49,4 +49,4 @@ in this feature.
 | Code | Severity | Meaning | Fix |
 |---|---|---|---|
 | `planned_instance_bound` | warning | a `planned` instance has a binding | remove `planned`; the instance exists now |
-| `unknown_warning_code` | warning | `ignore_warnings` names a code loko does not emit | remove or correct the entry |
+| `unknown_warning_code` | warning | `ignore_warnings` names a code ayida does not emit | remove or correct the entry |

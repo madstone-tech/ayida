@@ -5,8 +5,8 @@ import (
 	"strconv"
 	"testing"
 
-	"github.com/madstone-tech/loko/internal/core/entities/arch"
-	vm "github.com/madstone-tech/loko/internal/core/entities/viewmodel"
+	"github.com/madstone-tech/ayida/v2/internal/core/entities/arch"
+	vm "github.com/madstone-tech/ayida/v2/internal/core/entities/viewmodel"
 )
 
 // diagramBackground is d2 theme 0's background (N7), which every edge label

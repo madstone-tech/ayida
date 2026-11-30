@@ -6,7 +6,7 @@ Superseded by [ADR-0011](../0011-toon-mcp-default.md), which made TOON the defau
 
 ## Context
 
-loko's MCP interface sends architecture data to LLMs. Token consumption directly impacts cost and context window usage. We already implement progressive context loading (ADR 0002), but can optimize further.
+ayida's MCP interface sends architecture data to LLMs. Token consumption directly impacts cost and context window usage. We already implement progressive context loading (ADR 0002), but can optimize further.
 
 TOON (Token-Oriented Object Notation) is a compact format designed for LLM input that achieves 30-60% token reduction for uniform arrays — exactly the structure of architecture data.
 

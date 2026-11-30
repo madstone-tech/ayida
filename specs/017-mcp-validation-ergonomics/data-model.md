@@ -66,7 +66,7 @@ without errors, and checks that the decoder accepts exactly the table's attribut
 ### TargetKind *(changed)*
 
 New `TargetProject`, address `project`. Legal attributes: `description` (string), `layout`
-(string, `dagre`|`elk`), `loko_version` (string), `ignore_warnings` (list), and `name` on `add` only.
+(string, `dagre`|`elk`), `ayida_version` (string), `ignore_warnings` (list), and `name` on `add` only.
 
 ### legalAttrs *(changed)*
 
@@ -145,7 +145,7 @@ used by the MCP `build` tool:
 `ProjectBuildRequest` is `{Root, OutDir, Formats, Ignore, Strict, Inline, InlineFormat}`.
 `ProjectBuildResult` is `{OK, OutDir, Formats, Written, Paths, Diags, Inline *InlineView, Refusal}`,
 where `OK` is false when there are errors, or warnings under `Strict`. Under `Strict` the files are
-still written, exactly as `loko build --strict` does.
+still written, exactly as `ayida build --strict` does.
 
 ### FormatPlan *(new)*
 

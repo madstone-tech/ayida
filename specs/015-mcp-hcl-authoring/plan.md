@@ -11,7 +11,7 @@
 
 The conversational interface currently registers no tools. This feature gives it five, built on the
 compiled IR. Three of them read: `describe`, `query` and `validate`. Two of them write HCL and
-nothing else: `apply_edit` and `move`. It also mirrors the query engine as `loko query`.
+nothing else: `apply_edit` and `move`. It also mirrors the query engine as `ayida query`.
 
 The approach turns on four decisions from [research.md](./research.md):
 
@@ -29,7 +29,7 @@ The approach turns on four decisions from [research.md](./research.md):
    carries moves as an `omitempty` field, so no earlier export golden changes.
 4. **One query engine, two front ends** (R5, R11). `usecases.Query` implements dependents,
    dependencies, path, orphans and coupling with descendant inclusion. The MCP tool and
-   `loko query` both call it, and a test proves byte-identical output.
+   `ayida query` both call it, and a test proves byte-identical output.
 
 ## Technical Context
 
@@ -39,7 +39,7 @@ The approach turns on four decisions from [research.md](./research.md):
 existing `toon-go` encoder. **No new module.** The unified diff for previews is a small in-house
 Myers implementation (R9).
 
-**Storage**: Files only. Edits write `*.loko.hcl` files atomically (temp + rename, with rollback).
+**Storage**: Files only. Edits write `*.ayida.hcl` files atomically (temp + rename, with rollback).
 There is no state file: revisions are computed from file hashes on demand.
 
 **Testing**: `go test`, plus the following.
@@ -50,7 +50,7 @@ There is no state file: revisions are computed from file hashes on demand.
 - Goroutine-leak gate (`leakcheck.Main`) in the new packages that start goroutines.
 - Concrete mocks only (Principle VII).
 
-**Target Platform**: The single loko binary; MCP over stdio.
+**Target Platform**: The single ayida binary; MCP over stdio.
 
 **Project Type**: Compiler + CLI + MCP server (single Go module, clean architecture).
 
@@ -60,7 +60,7 @@ elements. A summary-level description of at most 300 TOON tokens (SC-007, SC-008
 **Constraints**:
 - Bytes outside the edited declarations unchanged (FR-013).
 - Compile before every save, and save all-or-nothing (FR-012, FR-012a).
-- Nothing but `*.loko.hcl` is ever written (FR-026).
+- Nothing but `*.ayida.hcl` is ever written (FR-026).
 - Deterministic results (FR-009).
 - Handler functions ≤ 30 lines (MCP) and ≤ 50 (CLI).
 - Use-case files ≤ 200 lines and functions ≤ 60; entity files ≤ 200; adapter files ≤ 400.
@@ -81,7 +81,7 @@ everything.
 |---|---|---|
 | **I. Clean Architecture** | ✅ | `authoring` entities are stdlib-only. Query, describe and the edit workflow live in use cases. `hclwrite`, file I/O and diffs live in `adapters/hclsource`. MCP and CLI only translate. Wiring is in `cmd/` (v1.4.0). |
 | **II. Interface-First** | ✅ | `OverlaySource` and `SourceEditor` live in `ports.go` ([contracts/ports.md](contracts/ports.md)). |
-| **III. Thin Handlers** | ✅ | Each MCP tool handler (≤ 30 lines) and `loko query` subcommand (≤ 50) calls one use case. Argument decoding is in shared `tools/helpers.go` (an exempt helper file). |
+| **III. Thin Handlers** | ✅ | Each MCP tool handler (≤ 30 lines) and `ayida query` subcommand (≤ 50) calls one use case. Argument decoding is in shared `tools/helpers.go` (an exempt helper file). |
 | **IV. Entity Validation** | ✅ | `authoring.NewEdit` validates op/target combinations, address shape and legal attributes. The `moved` rules are compiler validation, as for every other block. |
 | **V. Test-First** | ✅ | Each story's phase opens with failing tests. The property test and the byte-preservation tests come before the editor. |
 | **VI. Token Efficiency** | ✅ | TOON is the default for reads (ADR-0011). `describe` levels have token budgets that are asserted (SC-008). Diffs rather than whole files in edit results (R9). |
@@ -109,7 +109,7 @@ specs/015-mcp-hcl-authoring/
 ├── spec.md, plan.md, research.md, data-model.md, quickstart.md
 ├── contracts/
 │   ├── mcp-tools.md        # the five tools, arguments, results, refusals
-│   ├── cli-query.md        # loko query
+│   ├── cli-query.md        # ayida query
 │   ├── language-moved.md   # the moved block (normative language addition)
 │   └── ports.md            # OverlaySource, SourceEditor, use-case map
 ├── checklists/requirements.md
@@ -164,7 +164,7 @@ internal/mcp/
 cmd/
 ├── mcp.go                   # EDIT: register the five tools
 ├── wiring.go                # EDIT: newAuthoringDeps
-├── query.go, query_cobra.go # NEW: loko query
+├── query.go, query_cobra.go # NEW: ayida query
 └── query_test.go            # NEW: CLI == MCP equality; authoring performance test
 
 docs/language.md (moved), docs/cli-reference.md (query), docs/mcp-integration.md (rewrite)

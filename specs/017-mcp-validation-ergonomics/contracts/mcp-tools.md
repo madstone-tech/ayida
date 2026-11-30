@@ -21,7 +21,7 @@ accepts `ranges` (`"line"` default, or `"full"`).
 ```json
 {"severity": "warning", "code": "missing_docs",
  "detail": "system.shop declares no docs file. Prose is what a diagram cannot carry.",
- "address": "system.shop", "at": "architecture/context.loko.hcl:12"}
+ "address": "system.shop", "at": "architecture/context.ayida.hcl:12"}
 ```
 
 `ranges: "full"`: the 1.0.2 shape, with `summary`, `range` and `related`.
@@ -86,14 +86,14 @@ Output adds `ignored` (count) and, with `summary`, replaces `diagnostics` with:
 New target `project`, address `project`.
 
 ```json
-{"op": "add", "target": "project", "address": "project", "file": "architecture.loko.hcl",
+{"op": "add", "target": "project", "address": "project", "file": "architecture.ayida.hcl",
  "set": {"name": "shop", "description": "Online shop"}}
 ```
 
 | Op | Rule |
 |---|---|
 | `add` | `name` and `file` required; refused `project_exists` (naming the file) when one exists |
-| `update` | `description`, `layout`, `loko_version`, `ignore_warnings` |
+| `update` | `description`, `layout`, `ayida_version`, `ignore_warnings` |
 | `remove`, `rename` | refused: a project always has exactly one declaration |
 
 Adding an element when no `project` block exists → refused `no_project`; the refusal's `detail`
@@ -109,7 +109,7 @@ When no source exists: `ok: false`, the `no_source_found` diagnostic, and:
 "bootstrap": {
   "syntax": "project \"name\" {\n  description = \"...\"\n}\n",
   "request": {"base_revision": "<revision>", "edits": [{"op": "add", "target": "project",
-    "address": "project", "file": "architecture.loko.hcl",
+    "address": "project", "file": "architecture.ayida.hcl",
     "set": {"name": "<name>", "description": "<description>"}}]}
 }
 ```
@@ -118,11 +118,11 @@ When no source exists: `ok: false`, the `no_source_found` diagnostic, and:
 
 | Input | Type | Notes |
 |---|---|---|
-| `formats` | string[] | default: the `loko build` default set |
+| `formats` | string[] | default: the `ayida build` default set |
 | `out` | string | default `dist`; must resolve inside the project root |
 | `inline` | string | a view name to return inline |
 | `inline_format` | string | `d2` (default) or `svg` |
-| `strict` | bool | as `loko build --strict`: files are written, and remaining warnings make `ok` false |
+| `strict` | bool | as `ayida build --strict`: files are written, and remaining warnings make `ok` false |
 | `ignore` | string[] | as in `validate` |
 
 Output:

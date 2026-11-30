@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"sort"
 
-	"github.com/madstone-tech/loko/internal/core/entities/arch"
+	"github.com/madstone-tech/ayida/v2/internal/core/entities/arch"
 )
 
 // ValidateDeployment checks the deployment-plane rules: no two claims over the

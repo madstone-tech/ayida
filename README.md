@@ -1,16 +1,16 @@
-# 🪇 loko - Guardian of Architectural Wisdom
+# ayida - Guardian of Architectural Wisdom
 
 > _A compiler for software architecture._
 
-**loko** compiles a [C4 model](https://c4model.com/) architecture from HCL. You describe the
-architecture once, in `*.loko.hcl` files. Diagrams, markdown, a browsable site, graph queries, a
+**ayida** compiles a [C4 model](https://c4model.com/) architecture from HCL. You describe the
+architecture once, in `*.ayida.hcl` files. Diagrams, markdown, a browsable site, graph queries, a
 machine-readable export and an MCP server for AI assistants are all projections of the compiled
 result.
 
-[![Go Version](https://img.shields.io/github/go-mod/go-version/madstone-tech/loko)](https://go.dev)
-[![Release](https://img.shields.io/github/v/release/madstone-tech/loko)](https://github.com/madstone-tech/loko/releases)
+[![Go Version](https://img.shields.io/github/go-mod/go-version/madstone-tech/ayida)](https://go.dev)
+[![Release](https://img.shields.io/github/v/release/madstone-tech/ayida)](https://github.com/madstone-tech/ayida/releases)
 [![License](https://img.shields.io/badge/license-BUSL--1.1-blue)](LICENSE)
-[![CI](https://github.com/madstone-tech/loko/actions/workflows/ci.yml/badge.svg)](https://github.com/madstone-tech/loko/actions/workflows/ci.yml)
+[![CI](https://github.com/madstone-tech/ayida/actions/workflows/ci.yml/badge.svg)](https://github.com/madstone-tech/ayida/actions/workflows/ci.yml)
 
 ---
 
@@ -18,25 +18,25 @@ result.
 
 | Command | What you get |
 |---|---|
-| `loko validate` | Every problem in the architecture, with file, line and column |
-| `loko fmt` | Canonical formatting, like `terraform fmt` |
-| `loko build` | D2 and SVG diagrams, markdown and a static site. No `d2` binary needed |
-| `loko serve` | A live preview that rebuilds as you edit |
-| `loko query` | Dependents, dependencies, paths, orphans and coupling |
-| `loko export` | The compiled architecture as JSON or [TOON](https://toonformat.dev) |
-| `loko mcp` | An MCP server: assistants describe, query, validate and edit the HCL ([guide](docs/mcp-integration.md)) |
+| `ayida validate` | Every problem in the architecture, with file, line and column |
+| `ayida fmt` | Canonical formatting, like `terraform fmt` |
+| `ayida build` | D2 and SVG diagrams, markdown and a static site. No `d2` binary needed |
+| `ayida serve` | A live preview that rebuilds as you edit |
+| `ayida query` | Dependents, dependencies, paths, orphans and coupling |
+| `ayida export` | The compiled architecture as JSON or [TOON](https://toonformat.dev) |
+| `ayida mcp` | An MCP server: assistants describe, query, validate and edit the HCL ([guide](docs/mcp-integration.md)) |
 
 ---
 
 ## Why a compiler
 
 When an architecture lives in several places (diagram files, wiki pages, frontmatter), they drift
-apart, and nothing says which one is right. loko has one authored artefact, the HCL, and every
+apart, and nothing says which one is right. ayida has one authored artefact, the HCL, and every
 reference in it is checked at compile time. A broken relationship is an error with a position:
 
 ```
 Error: Unresolvable reference
-  on arch.loko.hcl:28:19:
+  on arch.ayida.hcl:28:19:
   28 |     target      = container.ordrs_db
                          ^^^^^^^^^^^^^^^^^^
   No element "container.ordrs_db" is declared. Did you mean
@@ -54,22 +54,22 @@ stale.
 ### Install
 
 ```bash
-brew install --cask madstone-tech/tap/loko          # macOS and Linux
-go install github.com/madstone-tech/loko@latest     # from source
-docker run --rm -v "$PWD:/workspace" ghcr.io/madstone-tech/loko:latest build
+brew install --cask madstone-tech/tap/ayida          # macOS and Linux
+go install github.com/madstone-tech/ayida/v2@latest     # from source
+docker run --rm -v "$PWD:/workspace" ghcr.io/madstone-tech/ayida:latest build
 ```
 
 Release archives for Linux, macOS and Windows are on the
-[releases page](https://github.com/madstone-tech/loko/releases).
+[releases page](https://github.com/madstone-tech/ayida/releases).
 
 ### Write an architecture
 
-Create `arch.loko.hcl`:
+Create `arch.ayida.hcl`:
 
 ```hcl
 project "acme-payments" {
-  description  = "Payment processing platform"
-  loko_version = "~> 1.0"
+  description   = "Payment processing platform"
+  ayida_version = "~> 2.0"
 }
 
 person "customer" {
@@ -121,11 +121,11 @@ container "settlements" {
 ### Check it, draw it, ask it
 
 ```bash
-loko validate                              # errors and warnings, with positions
-loko build                                 # diagrams, markdown and a site in ./dist
-loko serve                                 # preview at http://localhost:8080, live reload
-loko query dependents container.orders_db  # who breaks if the database is down?
-loko export --format json                  # the compiled model, for programs and CI
+ayida validate                              # errors and warnings, with positions
+ayida build                                 # diagrams, markdown and a site in ./dist
+ayida serve                                 # preview at http://localhost:8080, live reload
+ayida query dependents container.orders_db  # who breaks if the database is down?
+ayida export --format json                  # the compiled model, for programs and CI
 ```
 
 Exit codes are `0` clean, `1` errors, `2` warnings under `--strict`. There are exactly three, so a
@@ -166,13 +166,13 @@ file-system order, so a committed export is reviewable in a diff.
 
 ## 🤖 Assistants
 
-`loko mcp` serves five tools over stdio: `describe`, `query`, `validate`, `apply_edit` and `move`.
-An assistant can model an existing system from its code and infrastructure, or design a new one
-conversationally. Every edit compiles before it is written, and saves all-or-nothing, so a broken
-reference never reaches disk. Output defaults to [TOON](docs/guides/toon-format-guide.md), which
-roughly halves the size of tabular answers such as query results. See
-**[docs/mcp-integration.md](docs/mcp-integration.md)** for setup with Claude Code, Claude Desktop
-and other MCP clients.
+`ayida mcp` serves eight tools over stdio: `describe`, `query`, `validate`, `schema`, `apply_edit`,
+`move`, `build` and `fmt`. An assistant can model an existing system from its code and
+infrastructure, or design a new one with you. Every edit compiles before ayida writes it, and an
+edit saves completely or not at all, so a broken reference never reaches disk. Output defaults to
+[TOON](docs/guides/toon-format-guide.md), which makes tabular answers such as query results about
+half the size. See **[docs/mcp-integration.md](docs/mcp-integration.md)** for setup with Claude
+Code, Claude Desktop and other MCP clients.
 
 ---
 
@@ -202,7 +202,7 @@ Architecture decisions live in [`docs/adr/`](docs/adr/).
 | Document | What it covers |
 |---|---|
 | [docs/quickstart.md](docs/quickstart.md) | From an empty directory to a rendered site |
-| [docs/language.md](docs/language.md) | The complete `*.loko.hcl` language |
+| [docs/language.md](docs/language.md) | The complete `*.ayida.hcl` language |
 | [docs/cli-reference.md](docs/cli-reference.md) | Every command and flag |
 | [docs/mcp-integration.md](docs/mcp-integration.md) | The MCP server and its tools |
 | [docs/README.md](docs/README.md) | Everything else: guides, ADRs, roadmap |
@@ -215,7 +215,7 @@ Architecture decisions live in [`docs/adr/`](docs/adr/).
 |---|---|---|
 | Compiler core | `validate`, `fmt`, `export` | ✅ |
 | Renderers | `build`, `serve`: D2, SVG, markdown, site | ✅ |
-| Assistants | MCP tools, `loko query`, HCL authoring | ✅ |
+| Assistants | MCP tools, `ayida query`, HCL authoring | ✅ |
 | Rendering fidelity | titles, shapes, relationship kinds, layout direction and engine | ✅ |
 | Semantic diff | `diff`, `changelog`, blast radius | planned |
 | Observation adapters | `import` and `reconcile` against Terraform and CloudFormation | planned |
@@ -227,9 +227,9 @@ Details in [docs/roadmap.md](docs/roadmap.md).
 
 ## 🤝 Contributing
 
-loko is built in public. Bugs and ideas are welcome in
-[issues](https://github.com/madstone-tech/loko/issues) and
-[discussions](https://github.com/madstone-tech/loko/discussions); pull requests are described in
+ayida is built in public. Bugs and ideas are welcome in
+[issues](https://github.com/madstone-tech/ayida/issues) and
+[discussions](https://github.com/madstone-tech/ayida/discussions); pull requests are described in
 [CONTRIBUTING.md](CONTRIBUTING.md). Before opening one, run `task lint`, `task test` and
 `task audit-constitution`; the last is a required check on `main` and runs in well under a second.
 
@@ -243,23 +243,19 @@ loko is built in public. Bugs and ideas are welcome in
 
 ## 🙏 Acknowledgments
 
-**loko** builds on excellent open-source tools:
+**ayida** builds on these open-source tools:
 
 - [C4 Model](https://c4model.com) - Architecture visualization approach
 - [HCL](https://github.com/hashicorp/hcl) - The configuration language the source is written in
 - [D2](https://d2lang.com) - Diagram layout and rendering, embedded
 - [TOON](https://toonformat.dev) - Token-efficient notation
-- [Cobra](https://github.com/spf13/cobra) and [Lip Gloss](https://github.com/charmbracelet/lipgloss) - CLI and terminal styling
+- [Cobra](https://github.com/spf13/cobra) - CLI commands and flags
 - [Goldmark](https://github.com/yuin/goldmark) - Markdown for the site
 
 ---
 
-## 🪇 Why "loko"?
+## Why "ayida"?
 
-**Papa Loko** is the lwa (spirit) in Haitian Vodou who guards sacred knowledge, maintains tradition, and passes down wisdom to initiates. As the first houngan (priest), he is the keeper of the ritual knowledge that connects the physical and spiritual worlds.
-
-Like Papa Loko, this tool acts as the guardian of your architectural wisdom — organizing knowledge, maintaining documentation traditions, and making complex systems understandable.
-
-_"Papa Loko, you're the wind, pushing us, and we become butterflies."_ 🦋
+Ayida Wedo is the lwa of the rainbow in Haitian Vodou. With Damballa she joins the earth and the sky, and holds together what would otherwise stay apart. Like Ayida, this tool joins the parts of an architecture into one model that people and assistants can read.
 
 ---

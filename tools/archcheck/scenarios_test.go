@@ -188,7 +188,7 @@ func TestDepguardConfigMentionsCmdEntitiesRule(t *testing.T) {
 		"depguard:",
 		"cmd-no-direct-entities",
 		"cmd/**/*.go",
-		"github.com/madstone-tech/loko/internal/core/entities",
+		"github.com/madstone-tech/ayida/v2/internal/core/entities",
 	}
 	for _, marker := range checks {
 		if !strings.Contains(text, marker) {

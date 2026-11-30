@@ -38,7 +38,7 @@ is non-negotiable. A test task always comes before the implementation it covers:
 
 ## Phase 1: Setup
 
-- [X] T001 Confirm the fixture `testdata/projects/serverless-reference/main.loko.hcl` compiles with 0 errors (`go run . validate -p testdata/projects/serverless-reference`) and is canonical (`go run . fmt --check -p …`). Add it to the fixtures validated by the `Validate Examples` CI job if that job lists fixtures explicitly (`.github/workflows/`)
+- [X] T001 Confirm the fixture `testdata/projects/serverless-reference/main.ayida.hcl` compiles with 0 errors (`go run . validate -p testdata/projects/serverless-reference`) and is canonical (`go run . fmt --check -p …`). Add it to the fixtures validated by the `Validate Examples` CI job if that job lists fixtures explicitly (`.github/workflows/`)
 - [X] T002 [P] Write `docs/adr/0015-rendering-attributes.md`: why `title`, `shape`, relationship `kind`/`tags` and view `direction` are plain attributes (research R1); trigger semantics (clarification 2, R4); the default direction change (clarification 3, R5); and the markdown-label approach with its fallback (R2)
 
 ---
@@ -146,7 +146,7 @@ is non-negotiable. A test task always comes before the implementation it covers:
 - [X] T030 [US4] Implement the trigger swap, async aggregation and tag union in `internal/core/usecases/project_lift.go`, adding `EdgeStyle.Async` and `Edge.Tags` in `internal/core/entities/viewmodel/{style,model}.go`, to pass T027 and T028
 - [X] T031 [US4] Emit the async dash and the tag line in `internal/adapters/d2/emit.go` (`writeEdge`, `edgeLabel`), and add the legend to `internal/adapters/html/theme/view.gohtml`, to pass T029
 - [X] T032 [US4] Add relationship `kind` and `tags` operations to the property-test generator (the model tracks both; the IR oracle compares them) and to `internal/mcp/tools/apply_edit_test.go`
-- [X] T033 [US4] Remodel the fixture with the new attributes in `testdata/projects/serverless-reference/main.loko.hcl`, through the MCP tools (`apply_edit` batches): titles on every container, shapes on the table, queues, topic, functions and bucket, and triggers for the queue → Lambda and schedule → scheduler relationships, with the arrows restored to the data-flow direction. It still compiles and is canonical; re-run T011 and SC-004's query comparison (quickstart §4)
+- [X] T033 [US4] Remodel the fixture with the new attributes in `testdata/projects/serverless-reference/main.ayida.hcl`, through the MCP tools (`apply_edit` batches): titles on every container, shapes on the table, queues, topic, functions and bucket, and triggers for the queue → Lambda and schedule → scheduler relationships, with the arrows restored to the data-flow direction. It still compiles and is canonical; re-run T011 and SC-004's query comparison (quickstart §4)
 
 ---
 

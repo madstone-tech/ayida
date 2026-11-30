@@ -6,7 +6,7 @@ import (
 	"os"
 	"strings"
 
-	"github.com/madstone-tech/loko/internal/core/entities/arch"
+	"github.com/madstone-tech/ayida/v2/internal/core/entities/arch"
 )
 
 // Renderer writes diagnostics for a human reader, with the offending line and

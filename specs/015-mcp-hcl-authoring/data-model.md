@@ -66,7 +66,7 @@ becomes a refusal with `reason: invalid_edit` and the batch index.
 | binding | exactly one of `address`, `addresses`, `tags` |
 | view | `include`, `exclude` (lists of element references, written unquoted), `tags` (strings) |
 
-- `File`, when present, is a clean relative path ending `.loko.hcl`.
+- `File`, when present, is a clean relative path ending `.ayida.hcl`.
 - An update needs at least one `Set` or `Clear` (a no-op is detected after planning, FR-021).
 
 ### 2.2 `Batch`

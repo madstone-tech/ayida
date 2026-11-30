@@ -1,4 +1,4 @@
-# loko Guides
+# ayida Guides
 
 Task-oriented guides. The references they build on are the
 [language reference](../language.md), the [CLI reference](../cli-reference.md) and
@@ -10,7 +10,7 @@ Task-oriented guides. The references they build on are the
 | [Site theming](site-theming.md) | Overriding the site's stylesheet, scripts and templates from `templates/` |
 | [TOON Format](toon-format-guide.md) | The token-efficient output format used by MCP reads, `query` and `export` |
 
-Notes for assistants and agents working on a loko project are in [`docs/llm/`](../llm/):
+Notes for assistants and agents working on a ayida project are in [`docs/llm/`](../llm/):
 [C4 model](../llm/c4-model.md) and [architecture patterns](../llm/patterns.md), both in HCL.
 
 ## Writing a guide

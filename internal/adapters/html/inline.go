@@ -5,13 +5,13 @@ import (
 	"html"
 	"html/template"
 
-	vm "github.com/madstone-tech/loko/internal/core/entities/viewmodel"
+	vm "github.com/madstone-tech/ayida/v2/internal/core/entities/viewmodel"
 )
 
 // inlinePlaceholder stands for a page's diagram while the page renders, which
 // happens alongside the SVG backend rather than after it (research R1). It is
 // an HTML comment, so a theme that prints it unchanged still yields valid HTML.
-const inlinePlaceholder = template.HTML("<!--loko:inline-diagram-->")
+const inlinePlaceholder = template.HTML("<!--ayida:inline-diagram-->")
 
 // inlineRequest is the diagram a page embeds in place of the placeholder.
 type inlineRequest struct {
@@ -38,9 +38,9 @@ func fillInline(out []vm.Artifact, jobs []pageJob, upstream map[string][]byte) {
 // inlineSVG prepares a rendered diagram for embedding in a page (feature 021,
 // research R2, R3). It drops the XML declaration and the generated-file
 // comment, labels the outer <svg> by its figure caption (and, when given, the
-// element list that describes it), and adds the loko-focus class to the one
-// card whose data-loko-address is focus. Byte operations only, like the d2
-// SVG pass: the input is loko's own output, not arbitrary XML.
+// element list that describes it), and adds the ayida-focus class to the one
+// card whose data-ayida-address is focus. Byte operations only, like the d2
+// SVG pass: the input is ayida's own output, not arbitrary XML.
 func inlineSVG(svg []byte, captionID, describedBy, focus string) template.HTML {
 	i := bytes.Index(svg, []byte("<svg"))
 	if i < 0 {
@@ -51,17 +51,17 @@ func inlineSVG(svg []byte, captionID, describedBy, focus string) template.HTML {
 		attrs += ` aria-describedby="` + describedBy + `"`
 	}
 	var out bytes.Buffer
-	out.Grow(len(svg) - i + len(attrs) + len(" loko-focus"))
+	out.Grow(len(svg) - i + len(attrs) + len(" ayida-focus"))
 	out.WriteString("<svg" + attrs)
 	rest := svg[i+len("<svg"):]
 	if focus != "" {
-		marker := []byte(`" data-loko-address="` + html.EscapeString(focus) + `"`)
+		marker := []byte(`" data-ayida-address="` + html.EscapeString(focus) + `"`)
 		if j := bytes.Index(rest, marker); j >= 0 {
 			out.Write(rest[:j])
-			out.WriteString(" loko-focus")
+			out.WriteString(" ayida-focus")
 			rest = rest[j:]
 		}
 	}
 	out.Write(rest)
-	return template.HTML(out.String()) //nolint:gosec // loko's own rendered SVG, see doc comment
+	return template.HTML(out.String()) //nolint:gosec // ayida's own rendered SVG, see doc comment
 }

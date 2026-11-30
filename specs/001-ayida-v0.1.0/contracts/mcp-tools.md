@@ -1,4 +1,4 @@
-# MCP Tool Contracts: loko v0.1.0
+# MCP Tool Contracts: ayida v0.1.0
 
 **Created**: 2025-12-17  
 **Status**: Ready for Implementation
@@ -7,7 +7,7 @@
 
 ## Overview
 
-This document specifies the interface contracts for all 8 MCP tools exposed by loko. Each tool MUST:
+This document specifies the interface contracts for all 8 MCP tools exposed by ayida. Each tool MUST:
 - Accept JSON input with specified schema
 - Return JSON output with specified schema
 - Include clear error messages on failure
@@ -29,7 +29,7 @@ This document specifies the interface contracts for all 8 MCP tools exposed by l
   "properties": {
     "project_path": {
       "type": "string",
-      "description": "Path to loko project (optional, defaults to current)"
+      "description": "Path to ayida project (optional, defaults to current)"
     }
   },
   "required": []
@@ -82,7 +82,7 @@ This document specifies the interface contracts for all 8 MCP tools exposed by l
 
 **Error Handling**:
 - `project_path` invalid → "Project not found at path"
-- `loko.toml` missing → "Not a valid loko project"
+- `ayida.toml` missing → "Not a valid ayida project"
 - `src/` not readable → "Unable to read project structure"
 
 ---
@@ -101,7 +101,7 @@ This document specifies the interface contracts for all 8 MCP tools exposed by l
   "properties": {
     "project_path": {
       "type": "string",
-      "description": "Path to loko project (optional)"
+      "description": "Path to ayida project (optional)"
     },
     "scope": {
       "type": "string",
@@ -225,7 +225,7 @@ This document specifies the interface contracts for all 8 MCP tools exposed by l
   "properties": {
     "project_path": {
       "type": "string",
-      "description": "Path to loko project"
+      "description": "Path to ayida project"
     },
     "system_name": {
       "type": "string",
@@ -307,7 +307,7 @@ This document specifies the interface contracts for all 8 MCP tools exposed by l
   "properties": {
     "project_path": {
       "type": "string",
-      "description": "Path to loko project"
+      "description": "Path to ayida project"
     },
     "system_name": {
       "type": "string",
@@ -393,7 +393,7 @@ This document specifies the interface contracts for all 8 MCP tools exposed by l
   "properties": {
     "project_path": {
       "type": "string",
-      "description": "Path to loko project"
+      "description": "Path to ayida project"
     },
     "system_name": {
       "type": "string",
@@ -455,7 +455,7 @@ This document specifies the interface contracts for all 8 MCP tools exposed by l
   "properties": {
     "project_path": {
       "type": "string",
-      "description": "Path to loko project"
+      "description": "Path to ayida project"
     },
     "scope": {
       "type": "string",
@@ -528,7 +528,7 @@ This document specifies the interface contracts for all 8 MCP tools exposed by l
   "properties": {
     "project_path": {
       "type": "string",
-      "description": "Path to loko project"
+      "description": "Path to ayida project"
     },
     "format": {
       "type": "string",
@@ -603,7 +603,7 @@ This document specifies the interface contracts for all 8 MCP tools exposed by l
   "properties": {
     "project_path": {
       "type": "string",
-      "description": "Path to loko project"
+      "description": "Path to ayida project"
     },
     "strict": {
       "type": "boolean",

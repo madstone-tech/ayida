@@ -14,7 +14,7 @@ type OverlaySource interface {
 }
 
 // SourceEditor turns validated edits into new file contents. It never writes
-// until Commit, and Commit writes only *.loko.hcl files inside root.
+// until Commit, and Commit writes only *.ayida.hcl files inside root.
 type SourceEditor interface {
     // Plan applies edits in order to in-memory copies of the affected files
     // and returns their new contents. It reads the current disk state.

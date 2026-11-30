@@ -1,6 +1,6 @@
 # CLI Reference
 
-Complete reference for all `loko` commands and flags.
+Complete reference for all `ayida` commands and flags.
 
 The commands are `validate`, `fmt`, `query`, `export`, `build`, `serve`, `mcp`, `version` and
 `completion`. Live rebuilding is part of `serve`; there is no separate watch command.
@@ -12,20 +12,19 @@ given.
 
 | Flag | Description |
 |------|-------------|
-| `--project, -p` | Project root to discover `*.loko.hcl` files beneath (default `.`) |
-| `--verbose, -v` | Verbose output |
+| `--project, -p` | Project root to discover `*.ayida.hcl` files beneath (default `.`) |
 | `--help, -h` | Show help for any command |
-| `--version` | Show the loko version |
+| `--version` | Show the ayida version |
 
 ---
 
-## loko validate
+## ayida validate
 
 Compile the architecture and report every problem found in one run, each with file, line and
 column.
 
 ```bash
-loko validate [--strict] [--format text|json] [--summary] [--severity error|warning] [--ignore CODE]
+ayida validate [--strict] [--format text|json] [--summary] [--severity error|warning] [--ignore CODE]
 ```
 
 | Flag | Type | Default | Description |
@@ -41,11 +40,11 @@ information (`Info:`), which is advice and never changes an exit code. The summa
 `, N info` when there is any, for example `0 errors, 0 warnings, 7 info`.
 
 ```bash
-loko validate
-loko validate --strict
-loko validate --format json | jq .
-loko validate --summary
-loko validate --strict --ignore missing_docs
+ayida validate
+ayida validate --strict
+ayida validate --format json | jq .
+ayida validate --summary
+ayida validate --strict --ignore missing_docs
 ```
 
 ### In CI
@@ -62,9 +61,9 @@ jobs:
       - uses: actions/setup-go@v7
         with:
           go-version: '1.27'
-      - run: go install github.com/madstone-tech/loko@v1.0.1
-      - run: loko fmt --check
-      - run: loko validate --strict
+      - run: go install github.com/madstone-tech/ayida/v2@v2.0.0
+      - run: ayida fmt --check
+      - run: ayida validate --strict
 ```
 
 The [CI/CD guide](guides/ci-cd-integration.md) adds building and publishing the site, the
@@ -72,12 +71,12 @@ container image, and GitLab.
 
 ---
 
-## loko fmt
+## ayida fmt
 
-Rewrite every `*.loko.hcl` file in canonical form, preserving comments and declaration order.
+Rewrite every `*.ayida.hcl` file in canonical form, preserving comments and declaration order.
 
 ```bash
-loko fmt [--check]
+ayida fmt [--check]
 ```
 
 | Flag | Type | Default | Description |
@@ -86,12 +85,12 @@ loko fmt [--check]
 
 ---
 
-## loko build
+## ayida build
 
 Render diagrams, markdown and a browsable site from the architecture.
 
 ```bash
-loko build [--format d2,svg,md,html] [--out DIR] [--strict] [--ignore CODE]
+ayida build [--format d2,svg,md,html] [--out DIR] [--strict] [--ignore CODE]
 ```
 
 **Flags**:
@@ -99,9 +98,9 @@ loko build [--format d2,svg,md,html] [--out DIR] [--strict] [--ignore CODE]
 | Flag | Type | Default | Description |
 |------|------|---------|-------------|
 | `--format` | list | `d2,svg,md,html` | Formats to produce, comma-separated or repeated. `html` and `md` embed diagrams, so they add `svg`, and the summary says so |
-| `--out` | string | `<project>/dist` | Output directory. A relative path resolves against the working directory, as `loko export --out` does |
+| `--out` | string | `<project>/dist` | Output directory. A relative path resolves against the working directory, as `ayida export --out` does |
 | `--strict` | bool | `false` | Exit `2` when warnings are present |
-| `--ignore` | list | | Warning and information codes to leave out, as `loko validate --ignore`, so a strict build and a strict validate agree |
+| `--ignore` | list | | Warning and information codes to leave out, as `ayida validate --ignore`, so a strict build and a strict validate agree |
 
 A build that lays out diagrams (SVG, so also `html` and `md`) reports a `wide_view` information line
 for a view at least 3,000 px wide and 2.5 times wider than tall, unless a `direction` or `layout`
@@ -114,9 +113,10 @@ see [the language reference](language.md#view).
 **Guarantees**:
 - **Byte-identical output** across runs, machines and file-discovery orders, so the output can be
   committed and reviewed.
-- **A generated-file notice on every file**, naming the `*.loko.hcl` files it came from.
-- **Only files the tool wrote are ever removed.** They are listed in `dist/.loko-manifest`; anything
-  else in the directory is left alone, and unchanged files are not rewritten.
+- **A generated-file notice on every file**, naming the `*.ayida.hcl` files it came from.
+- **Only files the tool wrote are ever removed.** They are listed in `.dist.ayida/manifest`, beside
+  the output directory. Anything else in the directory is left alone, and unchanged files are not
+  rewritten.
 - **Nothing is written when compilation fails.** The previous output stays exactly as it was.
 - **No external program is run.** Diagrams render in-process.
 
@@ -131,46 +131,46 @@ invalid theme); `2` warnings with `--strict`.
 
 **Examples**:
 ```bash
-loko build
-loko build --format svg,html --out public
-loko build --strict
+ayida build
+ayida build --format svg,html --out public
+ayida build --strict
 ```
 
 ---
-## loko serve
+## ayida serve
 
 Preview the site locally, rebuilding and reloading the browser as the architecture changes.
 
 ```bash
-loko serve [--host 127.0.0.1] [--port 8080]
+ayida serve [--host 127.0.0.1] [--port 8080]
 ```
 
 **Flags**:
 
 | Flag | Type | Default | Description |
 |------|------|---------|-------------|
-| `--host` | string | `127.0.0.1` | Interface to listen on. Use `0.0.0.0` inside a container; loko warns whenever the address is not loopback |
+| `--host` | string | `127.0.0.1` | Interface to listen on. Use `0.0.0.0` inside a container; ayida warns whenever the address is not loopback |
 | `--port` | int | `8080` | Port to listen on |
 
 In Docker, publish the port on the host's loopback so the site stays private:
 
 ```bash
 docker run --rm -v "$PWD:/workspace" -p 127.0.0.1:8080:8080 \
-  ghcr.io/madstone-tech/loko:latest serve --host 0.0.0.0
+  ghcr.io/madstone-tech/ayida:latest serve --host 0.0.0.0
 ```
 
-It watches the `*.loko.hcl` files, the prose files they reference, and `templates/`. A burst of
+It watches the `*.ayida.hcl` files, the prose files they reference, and `templates/`. A burst of
 saves causes one rebuild. When a save does not compile, every page shows the diagnostics, with
 file, line and column, instead of stale output; saving a fix recovers without a restart. `serve`
 builds in memory and never writes the output directory.
 
 ---
-## loko mcp
+## ayida mcp
 
 Start the MCP (Model Context Protocol) server for AI assistant integration.
 
 ```bash
-loko mcp [flags]
+ayida mcp [flags]
 ```
 
 **Flags**:
@@ -178,35 +178,35 @@ loko mcp [flags]
 | Flag | Type | Default | Description |
 |------|------|---------|-------------|
 | `--env` | string | `""` | Set an environment variable (`KEY=VALUE`) for the server |
-| `--project, -p` | string | `.` | The global flag: the architecture the tools read and edit. MCP clients usually start loko from another directory, so set it |
+| `--project, -p` | string | `.` | The global flag: the architecture the tools read and edit. MCP clients usually start ayida from another directory, so set it |
 
 ```bash
-claude mcp add loko -- loko mcp --project /path/to/your/architecture
+claude mcp add ayida -- ayida mcp --project /path/to/your/architecture
 ```
 
 The server registers eight tools: `schema` describes the language; `describe`, `query` and
 `validate` read the compiled architecture; `apply_edit`, `move` and `fmt` edit the HCL source,
 compiling every change before anything is written; `build` renders into a directory inside the
-project. Writes touch `*.loko.hcl` files only, and `build` its output directory. See
+project. Writes touch `*.ayida.hcl` files only, and `build` its output directory. See
 [MCP Integration](./mcp-integration.md) for setup and every tool's arguments.
 
 ---
 
-## loko query
+## ayida query
 
 Ask the compiled architecture a question. These are the answers the MCP `query` tool gives:
 `--format json` prints exactly what the tool returns.
 
 ```bash
-loko query dependents   <address> [--transitive]
-loko query dependencies <address> [--transitive]
-loko query path         <from> <to>
-loko query orphans
-loko query coupling     [--limit 20]
-loko query flows        <address>
-loko query views
-loko query elements     [--kind <kind>]
-loko query relationships
+ayida query dependents   <address> [--transitive]
+ayida query dependencies <address> [--transitive]
+ayida query path         <from> <to>
+ayida query orphans
+ayida query coupling     [--limit 20]
+ayida query flows        <address>
+ayida query views
+ayida query elements     [--kind <kind>]
+ayida query relationships
 ```
 
 | Flag | Type | Default | Description |
@@ -232,12 +232,12 @@ include a component in another container that calls it, reported at that compone
 | `relationships` | Every relationship, by address. Columns `ADDRESS SOURCE TARGET KIND DESCRIPTION`. A relationship with no `kind` shows `sync` |
 
 ```bash
-loko query dependents container.orders_db
-loko query dependencies container.web --transitive
-loko query path person.customer external.bank
-loko query coupling --limit 10 --format json | jq .
-loko query elements --kind container
-loko query relationships --format json
+ayida query dependents container.orders_db
+ayida query dependencies container.web --transitive
+ayida query path person.customer external.bank
+ayida query coupling --limit 10 --format json | jq .
+ayida query elements --kind container
+ayida query relationships --format json
 ```
 
 `views`, `elements` and `relationships` take no address.
@@ -249,11 +249,11 @@ its consumer. For an asynchronous flow such as customer → API → queue → wo
 provider, ask in two parts, or ask for the queue's dependents to find its consumers:
 
 ```console
-$ loko query path person.customer external.payment_provider
+$ ayida query path person.customer external.payment_provider
 no path
-$ loko query path person.customer container.queue       # up to the queue
-$ loko query dependents container.queue                 # who consumes it
-$ loko query path container.worker external.payment_provider
+$ ayida query path person.customer container.queue       # up to the queue
+$ ayida query dependents container.queue                 # who consumes it
+$ ayida query path container.worker external.payment_provider
 ```
 
 An unknown address prints `unknown address "container.ap": did you mean container.api?` and exits
@@ -261,12 +261,12 @@ An unknown address prints `unknown address "container.ap": did you mean containe
 
 ---
 
-## loko export
+## ayida export
 
 Write the compiled architecture as a byte-stable, machine-readable artifact.
 
 ```bash
-loko export [flags]
+ayida export [flags]
 ```
 
 **Flags**:
@@ -278,34 +278,34 @@ loko export [flags]
 
 ---
 
-## loko completion
+## ayida completion
 
 Generate shell completion scripts.
 
 ```bash
-loko completion [bash|zsh|fish|powershell]
+ayida completion [bash|zsh|fish|powershell]
 ```
 
 **Examples**:
 ```bash
 # Bash
-loko completion bash > /etc/bash_completion.d/loko
+ayida completion bash > /etc/bash_completion.d/ayida
 
 # Zsh
-loko completion zsh > "${fpath[1]}/_loko"
+ayida completion zsh > "${fpath[1]}/_ayida"
 
 # Fish
-loko completion fish > ~/.config/fish/completions/loko.fish
+ayida completion fish > ~/.config/fish/completions/ayida.fish
 ```
 
 ---
 
-## loko version
+## ayida version
 
 Print the current version.
 
 ```bash
-loko version
+ayida version
 ```
 
 ---
@@ -315,7 +315,6 @@ loko version
 | Variable | Description |
 |----------|-------------|
 | `NO_COLOR` | Disable coloured diagnostics |
-| `LOKO_VERBOSE` | Same as `--verbose` |
 
 There is no configuration file. Project settings live in the `project` block of the HCL (see
 [the language reference](language.md#project)).

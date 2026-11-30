@@ -6,7 +6,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/madstone-tech/loko/internal/core/entities/arch"
+	"github.com/madstone-tech/ayida/v2/internal/core/entities/arch"
 )
 
 // unresolvedDetail names the closest declared address when there is a

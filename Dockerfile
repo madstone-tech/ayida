@@ -1,9 +1,9 @@
 # syntax=docker/dockerfile:1.7
 # =============================================================================
-# Stage 1: loko builder
-# Compiles loko with CGO_ENABLED=0 → fully static binary, no libc deps.
+# Stage 1: ayida builder
+# Compiles ayida with CGO_ENABLED=0 → fully static binary, no libc deps.
 # =============================================================================
-FROM golang:1.27-alpine AS loko-builder
+FROM golang:1.27-alpine AS ayida-builder
 
 # git   – required by go mod download for VCS-backed modules
 # ca-certificates – HTTPS for module proxy
@@ -29,7 +29,7 @@ RUN CGO_ENABLED=0 GOOS=linux go build \
         -X main.commit=${COMMIT} \
         -X main.date=${BUILD_DATE} \
         -X main.builtBy=docker" \
-      -o /out/loko .
+      -o /out/ayida .
 
 # =============================================================================
 # Stage 2: runtime
@@ -43,27 +43,27 @@ RUN CGO_ENABLED=0 GOOS=linux go build \
 FROM gcr.io/distroless/static-debian12:nonroot
 
 # OCI image annotations (replaces LABEL for spec compliance).
-LABEL org.opencontainers.image.title="loko" \
+LABEL org.opencontainers.image.title="ayida" \
       org.opencontainers.image.description="C4 architecture documentation tool" \
-      org.opencontainers.image.source="https://github.com/madstone-tech/loko" \
+      org.opencontainers.image.source="https://github.com/madstone-tech/ayida" \
       org.opencontainers.image.licenses="BUSL-1.1"
 
 # distroless/static already includes ca-certificates.
 # The :nonroot tag runs as uid=65532 (nonroot) by default — no USER instruction needed.
 
-# Statically linked loko binary.
-COPY --from=loko-builder /out/loko /usr/local/bin/loko
+# Statically linked ayida binary.
+COPY --from=ayida-builder /out/ayida /usr/local/bin/ayida
 
 # Nothing else is needed: diagrams render in-process (feature 014, FR-014),
 # so the image carries no d2 binary, no shell, and no other executable. A
-# successful `loko build` inside it is the proof for US6/AC2.
+# successful `ayida build` inside it is the proof for US6/AC2.
 
 # Project directories are mounted here at `docker run` time.
 WORKDIR /workspace
 
 # All args must be in exec (vector) form — distroless has no shell to exec string form.
-# loko is the entrypoint, so `docker run loko:dev build` runs `loko build`.
-ENTRYPOINT ["/usr/local/bin/loko"]
+# ayida is the entrypoint, so `docker run ayida:dev build` runs `ayida build`.
+ENTRYPOINT ["/usr/local/bin/ayida"]
 CMD ["--help"]
 
 # =============================================================================
@@ -71,26 +71,26 @@ CMD ["--help"]
 # =============================================================================
 #
 # Build (development):
-#   docker build -t loko:dev .
+#   docker build -t ayida:dev .
 #
 # Build (production — embed version/commit):
 #   docker build \
 #     --build-arg VERSION=0.1.0 \
 #     --build-arg COMMIT=$(git rev-parse --short HEAD) \
 #     --build-arg BUILD_DATE=$(date -u +%Y-%m-%dT%H:%M:%SZ) \
-#     -t loko:0.1.0 .
+#     -t ayida:0.1.0 .
 #
 # Validate architecture (exits non-zero on violations):
-#   docker run --rm -v $(pwd):/workspace loko:dev validate --strict
+#   docker run --rm -v $(pwd):/workspace ayida:dev validate --strict
 #
 # Build diagrams, markdown and the site into ./dist:
-#   docker run --rm -v $(pwd):/workspace loko:dev build
+#   docker run --rm -v $(pwd):/workspace ayida:dev build
 #
 # Build only the site (svg is added because the site embeds it):
-#   docker run --rm -v $(pwd):/workspace loko:dev build --format html
+#   docker run --rm -v $(pwd):/workspace ayida:dev build --format html
 #
 # Debug shell (requires the :debug tag in the FROM above):
-#   docker run --rm -it --entrypoint /busybox/sh loko:dev
+#   docker run --rm -it --entrypoint /busybox/sh ayida:dev
 #
 # Multi-arch build (requires buildx):
-#   docker buildx build --platform linux/amd64,linux/arm64 -t loko:dev .
+#   docker buildx build --platform linux/amd64,linux/arm64 -t ayida:dev .

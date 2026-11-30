@@ -24,16 +24,16 @@ Madstone branding.
      blocks until the backends it depends on have finished and returns their artefacts.
    - All backends still start together. The HTML backend renders its pages with a placeholder
      where a diagram goes, then asks for the SVGs and fills the placeholders. A first version
-     made HTML wait for SVG before starting, which doubled `loko serve`'s rebuild time on the
+     made HTML wait for SVG before starting, which doubled `ayida serve`'s rebuild time on the
      1,020-element benchmark and broke its 2 s budget on CI.
    - The HTML site needs the SVG bytes to highlight an element and to zoom. An `<img>` cannot be
      styled, and a script cannot reach a separate SVG from `file://`.
    - `Format.Requires` already made HTML depend on SVG. Backends still never import each other.
    - Rejected: a renderer port for the HTML backend, which risks rendering a view twice. Also
      rejected: placeholders filled in by the use case, which would put HTML knowledge in core.
-2. **`data-loko-address` on SVG cards** (research R2; contracts/svg-address.md).
+2. **`data-ayida-address` on SVG cards** (research R2; contracts/svg-address.md).
    - The SVG pass writes each card's model address after its class.
-   - The site marks the page's own card with `loko-focus` at build time, so highlighting needs no
+   - The site marks the page's own card with `ayida-focus` at build time, so highlighting needs no
      script.
    - Rejected: 020's `g.<base64 path>` selector, which would couple the site to d2's internal
      naming.
@@ -52,7 +52,7 @@ Madstone branding.
      the icons inside a generated `icons.css`.
    - 014 requires every generated file to open with a notice, and a binary WOFF2 cannot carry one.
    - The licences are published as one `LICENSES.txt` under the notice. The fonts are subset at
-     development time by `tools/fonts/subset.sh`, never by `loko build`.
+     development time by `tools/fonts/subset.sh`, never by `ayida build`.
 6. **Theme block compatibility** (research R10).
    - Every 014 block name still exists and is still called. New blocks are added.
    - Blocks whose content changed (`header`, `nav`, `element-tables`, `relation-table`,
@@ -69,10 +69,10 @@ Madstone branding.
    - On the small `two-systems` fixture, changing one description now rewrites 8 of 69 files. That
      is 88% unchanged against 014 SC-003's 90%, and the test now expects at least 85%.
    - Markdown pages keep `Sources` as before and do not change.
-8. **WCAG overrides stay in loko** (spec FR-032).
+8. **WCAG overrides stay in ayida** (spec FR-032).
    - In light mode, links use `#2D66AE`, and accent text uses `#128200`.
    - The faintest text tone is decoration only.
-   - These live in loko's stylesheet and are checked by `contrast_test.go`. The brand tokens are
+   - These live in ayida's stylesheet and are checked by `contrast_test.go`. The brand tokens are
      unchanged.
 
 The Lucide icon table moved from the d2 adapter to `viewmodel` (`IconFor`), so the diagram and the
@@ -90,7 +90,7 @@ site draw the same icon. The site embeds copies of the icon files, and a test ke
 **Negative:**
 - The site is larger. Assets grow about 145 KB per site, and HTML grows about 24–48 KB per element
   page. On the 1,020-element benchmark the output grows from 42 MB to 90 MB, and the build time
-  grows from 3.0 s to about 3.3 s. A one-description rebuild through `loko serve` goes from
+  grows from 3.0 s to about 3.3 s. A one-description rebuild through `ayida serve` goes from
   0.37 s to 0.46 s.
 - A one-element change rewrites more site pages than before.
 - The HTML backend depends on the SVG backend's output. It still starts at the same time, but

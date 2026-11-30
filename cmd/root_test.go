@@ -33,7 +33,7 @@ func TestCommandSurface(t *testing.T) {
 	}
 }
 
-// TestRootHelpNamesTheDocs: `loko --help` is the first thing a new user reads,
+// TestRootHelpNamesTheDocs: `ayida --help` is the first thing a new user reads,
 // so it names the language reference (feedback issue 16). The pointer lives in
 // the root help only, not in every command's help.
 func TestRootHelpNamesTheDocs(t *testing.T) {
@@ -56,7 +56,7 @@ func TestRemovedCommandsStayRemoved(t *testing.T) {
 
 	reasons := map[string]string{
 		"watch":  "folds into serve",
-		"init":   "returns with the renderer stage; it scaffolded a loko.toml tree",
+		"init":   "returns with the renderer stage; it scaffolded a ayida.toml tree",
 		"new":    "removed permanently — authoring is editing source, or the MCP write tools",
 		"api":    "removed permanently (FR-041)",
 		"import": "belongs to the observation-adapter stage",

@@ -29,12 +29,12 @@ Theme files written for 1.5 keep building.
 A team rebrands the generated site for each project it delivers: its own logo,
 interface font and footer text. In 1.5 the team must copy the whole `nav` block
 to change the logo, redefine the code font to change the interface font, and
-edit a template to change the footer. Each copy goes out of date when loko
+edit a template to change the footer. Each copy goes out of date when ayida
 changes its built-in templates. The build also does not say that it applied a
 theme.
 
 **Why this priority**: Theming is the largest group in the feedback report
-(items 7, 11, 12, 13). A supported theming surface makes loko usable for teams
+(items 7, 11, 12, 13). A supported theming surface makes ayida usable for teams
 that publish sites for others.
 
 **Independent Test**: Make a theme that sets only the logo block, the interface

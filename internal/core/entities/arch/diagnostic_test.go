@@ -21,11 +21,11 @@ func TestSortedForOutput(t *testing.T) {
 	t.Parallel()
 
 	in := Diagnostics{
-		{Severity: SeverityWarning, Code: CodeOrphanElement, Range: rng("b.loko.hcl", 1, 1, 0)},
-		{Severity: SeverityError, Code: CodeUnresolvedReference, Range: rng("a.loko.hcl", 9, 3, 200)},
-		{Severity: SeverityError, Code: CodeUnknownBlock, Range: rng("a.loko.hcl", 2, 1, 10)},
+		{Severity: SeverityWarning, Code: CodeOrphanElement, Range: rng("b.ayida.hcl", 1, 1, 0)},
+		{Severity: SeverityError, Code: CodeUnresolvedReference, Range: rng("a.ayida.hcl", 9, 3, 200)},
+		{Severity: SeverityError, Code: CodeUnknownBlock, Range: rng("a.ayida.hcl", 2, 1, 10)},
 		// Same file and offset: `code` breaks the tie so the order is total.
-		{Severity: SeverityWarning, Code: CodeMissingDocs, Range: rng("a.loko.hcl", 2, 1, 10)},
+		{Severity: SeverityWarning, Code: CodeMissingDocs, Range: rng("a.ayida.hcl", 2, 1, 10)},
 	}
 
 	got := in.SortedForOutput()
@@ -34,10 +34,10 @@ func TestSortedForOutput(t *testing.T) {
 		file string
 		code string
 	}{
-		{"a.loko.hcl", CodeMissingDocs},
-		{"a.loko.hcl", CodeUnknownBlock},
-		{"a.loko.hcl", CodeUnresolvedReference},
-		{"b.loko.hcl", CodeOrphanElement},
+		{"a.ayida.hcl", CodeMissingDocs},
+		{"a.ayida.hcl", CodeUnknownBlock},
+		{"a.ayida.hcl", CodeUnresolvedReference},
+		{"b.ayida.hcl", CodeOrphanElement},
 	}
 
 	if len(got) != len(want) {
@@ -58,8 +58,8 @@ func TestSortedForOutputDoesNotMutate(t *testing.T) {
 	t.Parallel()
 
 	in := Diagnostics{
-		{Severity: SeverityError, Code: CodeUnknownBlock, Range: rng("z.loko.hcl", 1, 1, 50)},
-		{Severity: SeverityError, Code: CodeUnknownBlock, Range: rng("a.loko.hcl", 1, 1, 0)},
+		{Severity: SeverityError, Code: CodeUnknownBlock, Range: rng("z.ayida.hcl", 1, 1, 50)},
+		{Severity: SeverityError, Code: CodeUnknownBlock, Range: rng("a.ayida.hcl", 1, 1, 0)},
 	}
 	first := in[0].Range.File
 

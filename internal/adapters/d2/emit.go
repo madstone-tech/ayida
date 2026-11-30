@@ -7,7 +7,7 @@ import (
 	"strconv"
 	"strings"
 
-	vm "github.com/madstone-tech/loko/internal/core/entities/viewmodel"
+	vm "github.com/madstone-tech/ayida/v2/internal/core/entities/viewmodel"
 )
 
 // Emit renders a view model as D2 source. It translates the styling the
@@ -268,7 +268,7 @@ func sortStrings(s []string) {
 // canvas, so an SVG embedded on its own says what it shows (feature 018, R7).
 // A root-level text object placed with near, which both dagre and ELK honour.
 func writeViewTitle(b *bytes.Buffer, title string) {
-	b.WriteString("\nloko-view-title: " + quote(wrapTitle(title)) + " {\n")
+	b.WriteString("\nayida-view-title: " + quote(wrapTitle(title)) + " {\n")
 	b.WriteString("  shape: text\n  near: top-center\n")
 	b.WriteString("  style: {\n    bold: true\n    font-size: 28\n  }\n}\n")
 }

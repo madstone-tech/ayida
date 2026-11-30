@@ -1,10 +1,10 @@
-# Specification Quality Checklist: loko v0.1.0
+# Specification Quality Checklist: ayida v0.1.0
 
-**Purpose**: Validate that loko specification (spec.md) is complete, clear, consistent, measurable, and comprehensively covers all user stories and requirements.
+**Purpose**: Validate that ayida specification (spec.md) is complete, clear, consistent, measurable, and comprehensively covers all user stories and requirements.
 
 **Created**: 2025-12-17
 
-**Feature**: [.specify/memory/spec.md](../ memory/spec.md) - loko v0.1.0 Specification
+**Feature**: [.specify/memory/spec.md](../ memory/spec.md) - ayida v0.1.0 Specification
 
 **Note**: This checklist tests the QUALITY of the written requirements, not the implementation. Each item validates whether the specification itself is well-written and complete.
 
@@ -16,7 +16,7 @@
 - [ ] CHK002 Are functional requirements (FR-*) mapped to their corresponding user stories? [Traceability, Spec §Functional Requirements]
 - [ ] CHK003 Are non-functional requirements (NFR-*) defined for performance, compatibility, and architecture? [Completeness, Spec §Non-Functional Requirements]
 - [ ] CHK004 Is error handling specified for API failures, missing dependencies, and invalid inputs? [Gap, Spec §US-4]
-- [ ] CHK005 Are initialization/setup requirements documented (loko.toml structure, directory creation)? [Gap, Spec §FR-001]
+- [ ] CHK005 Are initialization/setup requirements documented (ayida.toml structure, directory creation)? [Gap, Spec §FR-001]
 - [ ] CHK006 Are configuration defaults specified for all TOML settings? [Gap, Spec §FR-001]
 - [ ] CHK007 Is graceful degradation behavior defined when optional dependencies (veve-cli) are missing? [Completeness, Spec §NFR-006]
 - [ ] CHK008 Are multi-format export fallback behaviors specified (e.g., PDF generation fails but HTML succeeds)? [Gap, Spec §US-5]
@@ -53,7 +53,7 @@
 - [ ] CHK029 Do MCP tool descriptions align with CLI command functionality? [Consistency, Spec §FR-008, §FR-012]
 - [ ] CHK030 Are auth requirements consistent between API (FR-*) and CLI/MCP (no auth needed locally)? [Consistency, Spec §US-4, §FR-*]
 - [ ] CHK031 Do markdown export requirements align with HTML export requirements (same content, different format)? [Consistency, Spec §US-5]
-- [ ] CHK032 Are template scaffolding requirements consistent between global (~/.loko/) and project (.loko/) locations? [Consistency, Spec §FR-003, §FR-006]
+- [ ] CHK032 Are template scaffolding requirements consistent between global (~/.ayida/) and project (.ayida/) locations? [Consistency, Spec §FR-003, §FR-006]
 - [ ] CHK033 Do logging requirements (JSON format, structured fields) apply consistently to all layers (CLI, MCP, API)? [Consistency, Spec §FR-014]
 - [ ] CHK034 Are D2 rendering requirements (caching, parallel processing) consistent in both watch mode and build mode? [Consistency, Spec §FR-004, §FR-005]
 
@@ -77,12 +77,12 @@
 
 - [ ] CHK044 Are primary/happy path scenarios documented for all user stories? [Coverage, Spec §User Stories]
 - [ ] CHK045 Are alternate flows defined (e.g., user provides custom templates, uses API instead of CLI)? [Coverage, Spec §User Stories]
-- [ ] CHK046 Are exception scenarios documented (missing d2 binary, corrupted loko.toml, disk full)? [Gap]
+- [ ] CHK046 Are exception scenarios documented (missing d2 binary, corrupted ayida.toml, disk full)? [Gap]
 - [ ] CHK047 Are recovery flows specified (how to recover from failed builds, rollback diagram changes)? [Gap]
 - [ ] CHK048 Are concurrent user scenarios covered (two users editing same project, simultaneous API calls)? [Gap]
 - [ ] CHK049 Are long-running operation scenarios addressed (building 1000+ diagrams, what progress feedback is shown)? [Gap]
 - [ ] CHK050 Are offline operation scenarios defined (can users work without internet)? [Gap]
-- [ ] CHK051 Are upgrade/migration scenarios specified (what happens when loko version changes)? [Gap]
+- [ ] CHK051 Are upgrade/migration scenarios specified (what happens when ayida version changes)? [Gap]
 
 ---
 
@@ -150,7 +150,7 @@
 - [ ] CHK091 Is it specified whether diagram rendering failures should block HTML generation or be warnings? [Ambiguity, Spec §US-2]
 - [ ] CHK092 Does the spec clarify whether projects can have nested systems or only flat structure? [Ambiguity, Spec §Key Entities]
 - [ ] CHK093 Is it specified whether cached diagrams are invalidated on d2 version changes? [Ambiguity, Spec §FR-004]
-- [ ] CHK094 Is the relationship between loko.toml settings and CLI flags documented (which takes precedence)? [Ambiguity, Spec §FR-012]
+- [ ] CHK094 Is the relationship between ayida.toml settings and CLI flags documented (which takes precedence)? [Ambiguity, Spec §FR-012]
 - [ ] CHK095 Is it clear whether all 6 user stories must be in v0.1.0 or some can be deferred to v0.2.0? [Ambiguity, Spec §Phase Overview in Plan]
 
 ---
@@ -167,17 +167,17 @@
 
 ### Watch Mode (US-2) Requirements Validation
 
-- [ ] CHK101 Is file watching scope explicitly defined (which files trigger rebuilds: .md, .d2, loko.toml, others)? [Clarity, Spec §FR-005, §FR-016]
+- [ ] CHK101 Is file watching scope explicitly defined (which files trigger rebuilds: .md, .d2, ayida.toml, others)? [Clarity, Spec §FR-005, §FR-016]
 - [ ] CHK102 Is debouncing behavior specified (what if user saves 5 files rapidly)? [Gap, Spec §US-2]
 - [ ] CHK103 Is hot reload mechanism specified (WebSocket, Server-Sent Events, polling)? [Gap, Spec §NFR-002]
 - [ ] CHK104 Are partial rebuild requirements specified (rebuild only affected HTML pages, not entire site)? [Gap]
 
 ### Scaffolding (US-3) Requirements Validation
 
-- [ ] CHK105 Is the interactive prompt flow for `loko init` documented with all questions/defaults? [Gap, Spec §US-3]
+- [ ] CHK105 Is the interactive prompt flow for `ayida init` documented with all questions/defaults? [Gap, Spec §US-3]
 - [ ] CHK106 Are template variable substitution rules documented (e.g., {{ProjectName}}, {{Description}})? [Clarity, Spec §FR-006]
 - [ ] CHK107 Is error handling specified for invalid project names or paths? [Gap, Spec §US-3]
-- [ ] CHK108 Are template discovery rules clear (search order for ~/.loko/ vs .loko/)? [Clarity, Spec §FR-003]
+- [ ] CHK108 Are template discovery rules clear (search order for ~/.ayida/ vs .ayida/)? [Clarity, Spec §FR-003]
 
 ### Token Efficiency (US-6) Requirements Validation
 
@@ -237,4 +237,4 @@
 - Feature-specific: ~17 items
 - Implementation readiness: ~5 items
 
-This checklist validates whether loko v0.1.0 specification is well-written, complete, and ready for implementation.
+This checklist validates whether ayida v0.1.0 specification is well-written, complete, and ready for implementation.

@@ -3,7 +3,7 @@ package usecases
 import (
 	"fmt"
 
-	"github.com/madstone-tech/loko/internal/core/entities/arch"
+	"github.com/madstone-tech/ayida/v2/internal/core/entities/arch"
 )
 
 // DiagnosticCounts counts diagnostics by severity. A count of 0 is omitted

@@ -14,7 +14,7 @@
 
 ### 1.2 Key TOON v3.0 Features
 
-| Feature | Description | Relevance to loko |
+| Feature | Description | Relevance to ayida |
 |---------|-------------|-------------------|
 | Tabular arrays | Arrays of uniform objects rendered as header + rows | Systems, Containers, Components are uniform arrays |
 | Length markers | `[N]` suffix on array headers for parser hints | Enables efficient parsing of architecture data |
@@ -28,7 +28,7 @@
 |-----------|-------|
 | Repository | github.com/toon-format/toon-go |
 | License | MIT |
-| Go version | 1.23+ (loko uses 1.25) |
+| Go version | 1.23+ (ayida uses 1.25) |
 | External deps | Zero |
 | API surface | `toon.Marshal()`, `toon.Unmarshal()`, options via `toon.With*()` |
 | Test coverage | 349 test fixtures from official spec |

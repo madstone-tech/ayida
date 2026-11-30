@@ -3,8 +3,8 @@ package usecases
 import (
 	"testing"
 
-	"github.com/madstone-tech/loko/internal/core/entities/arch"
-	"github.com/madstone-tech/loko/internal/core/entities/viewmodel"
+	"github.com/madstone-tech/ayida/v2/internal/core/entities/arch"
+	"github.com/madstone-tech/ayida/v2/internal/core/entities/viewmodel"
 )
 
 func projectBuild(t *testing.T, f *buildFixture, req ProjectBuildRequest) *ProjectBuildResult {
@@ -52,7 +52,7 @@ func TestBuildInProjectUnknownView(t *testing.T) {
 	}
 }
 
-// TestBuildInProjectStrict: as loko build --strict, files are written and the
+// TestBuildInProjectStrict: as ayida build --strict, files are written and the
 // remaining warnings make the result not OK.
 func TestBuildInProjectStrict(t *testing.T) {
 	t.Parallel()

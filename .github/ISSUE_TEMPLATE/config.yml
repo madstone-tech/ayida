@@ -1,8 +1,8 @@
 blank_issues_enabled: false
 contact_links:
   - name: 💬 Discussions
-    url: https://github.com/madstone-tech/loko/discussions
+    url: https://github.com/madstone-tech/ayida/discussions
     about: Ask questions and discuss ideas
   - name: 📖 Documentation
-    url: https://github.com/madstone-tech/loko#readme
+    url: https://github.com/madstone-tech/ayida#readme
     about: Read the documentation

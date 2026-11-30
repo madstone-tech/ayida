@@ -3,15 +3,15 @@
 **Branch**: `022-v151-fix-batch` | **Date**: 2026-11-09
 
 All NEEDS CLARIFICATION items from the plan workflow are resolved. Every decision
-below cites the runtime or source evidence gathered this session on loko 1.5.0
+below cites the runtime or source evidence gathered this session on ayida 1.5.0
 (`af84abc`).
 
 ## R1: Manifest location and state-directory name
 
-**Decision**: Write the manifest to `<parent(outDir))/.<base>.loko/manifest`
-(default: `.dist.loko/manifest`). Keep the file name `manifest`; the directory
+**Decision**: Write the manifest to `<parent(outDir))/.<base>.ayida/manifest`
+(default: `.dist.ayida/manifest`). Keep the file name `manifest`; the directory
 carries the identity. Read order: state manifest first, then the legacy in-output
-`.loko-manifest`. Remove the legacy file only after artifacts are written, pruning
+`.ayida-manifest`. Remove the legacy file only after artifacts are written, pruning
 has run, and the new manifest is in place (`store.go` tail of `Commit`).
 
 **Rationale**:
@@ -19,17 +19,17 @@ has run, and the new manifest is in place (`store.go` tail of `Commit`).
   state location must derive from it. Deriving from the parent directory keeps the
   state beside its output: renaming or moving the project tree carries both together.
 - Verified consumer-facing defect: a build of
-  `examples/simple-project` writes `dist/.loko-manifest`
+  `examples/simple-project` writes `dist/.ayida-manifest`
   (manifest constant at internal/core/entities/viewmodel/commit_plan.go:11).
-- Sibling projects each hold their own `.dist.loko`; no global keying needed
+- Sibling projects each hold their own `.dist.ayida`; no global keying needed
   (spec edge case, clarified session 2026-11-09).
 - The legacy fallback is mandatory (spec FR-002): an existing checkout built under
   1.5.0 must keep pruning on the first 1.5.1 build.
 
 **Alternatives considered**:
-- *`.loko-manifests` directory next to `outDir`*: one directory for several outputs,
+- *`.ayida-manifests` directory next to `outDir`*: one directory for several outputs,
   but separates the manifest from its output dir and collides with a project dir
-  named `loko`.
+  named `ayida`.
 - *XDG cache keyed by escaped output path*: spreads state across the user's cache
   tree; overkill for a patch and breaks "state travels with the project".
 - *Keep manifest inside `dist/` but rename*: does not fix the deployment defect.
@@ -42,10 +42,10 @@ has run, and the new manifest is in place (`store.go` tail of `Commit`).
 `docs/language.md` as the language reference and the repository `docs/` directory.
 No per-subcommand duplication (spec acceptance 2.2).
 
-**Rationale**: `loko --help` output was verified to contain no documentation
+**Rationale**: `ayida --help` output was verified to contain no documentation
 pointer. `rootCmd.Long` is the root help body; `Short` stays as-is. The pointer
 words itself like the README table (README.md:205), which already calls
-`docs/language.md` "The complete `*.loko.hcl` language".
+`docs/language.md` "The complete `*.ayida.hcl` language".
 
 **Alternatives considered**:
 - *Add the pointer to every subcommand's `Long`*: duplicates one line eight times;
@@ -119,13 +119,13 @@ real theme needs — none documented.
 
 **Decision**: Amend
 `specs/014-viewmodel-renderers/contracts/output-layout.md` (normative): the tree
-drops `.loko-manifest` from `dist/` and gains the state directory; the ownership
-section and the notice table row for `.loko-manifest` are updated to the new
+drops `.ayida-manifest` from `dist/` and gains the state directory; the ownership
+section and the notice table row for `.ayida-manifest` are updated to the new
 location.
 
 **Rationale**: The contract is the normative source for output layout; leaving it
 stale would contradict the code. `docs/quickstart.md:136` and
-`docs/adr/0013-viewmodel-renderers.md:41` mention `.loko-manifest` in prose about
+`docs/adr/0013-viewmodel-renderers.md:41` mention `.ayida-manifest` in prose about
 ownership; quickstart's tree is updated too. ADR-0013 is a historical record of a
 past decision; it stays untouched (ADRs are immutable once accepted).
 

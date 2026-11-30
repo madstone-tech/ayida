@@ -33,7 +33,7 @@ The original opt-in design in ADR 0003 was conservative because TOON was experim
 ### What does NOT change
 
 This amendment does NOT change the default for:
-- CLI output (`loko build --format` defaults remain unchanged)
+- CLI output (`ayida build --format` defaults remain unchanged)
 - File output (architecture documents written to disk)
 - Mutation tool responses (still JSON)
 - Validation tool responses (still JSON)

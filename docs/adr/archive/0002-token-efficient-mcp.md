@@ -6,7 +6,7 @@ Superseded by [ADR-0014](../0014-hcl-authoring.md). Its `query_architecture` det
 
 ## Context
 
-When an LLM agent designs architecture with loko via MCP, it needs context about the existing project. For large projects (30+ systems), sending everything consumes:
+When an LLM agent designs architecture with ayida via MCP, it needs context about the existing project. For large projects (30+ systems), sending everything consumes:
 - Excessive tokens (cost)
 - Context window space (limiting conversation)
 - Processing time (latency)

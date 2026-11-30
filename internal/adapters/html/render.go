@@ -10,8 +10,8 @@ import (
 	"strings"
 	"sync"
 
-	vm "github.com/madstone-tech/loko/internal/core/entities/viewmodel"
-	"github.com/madstone-tech/loko/internal/core/usecases"
+	vm "github.com/madstone-tech/ayida/v2/internal/core/entities/viewmodel"
+	"github.com/madstone-tech/ayida/v2/internal/core/usecases"
 )
 
 // Backend is the "html" backend: a browsable site with an index, a page per
@@ -205,7 +205,7 @@ func (th *theme) assetArtifacts(in *vm.Projection) ([]vm.Artifact, error) {
 		return nil, err
 	}
 	out = append(out, vm.Artifact{Path: "assets/search-index.js", Format: vm.FormatHTML,
-		Bytes: []byte(notice + "window.LOKO_SEARCH = " + string(data) + ";\n")})
+		Bytes: []byte(notice + "window.AYIDA_SEARCH = " + string(data) + ";\n")})
 	return out, nil
 }
 

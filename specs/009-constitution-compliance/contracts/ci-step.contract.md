@@ -53,7 +53,7 @@ Examples:
 ```text
 cmd/new.go:42 function-size: runScaffold 67 > 50 [rule: cli-handler-func-size]
 internal/core/entities/graph.go file-size: graph.go 678 > 300 [rule: entity-file-size]
-internal/core/usecases/build_docs.go:8 layer: github.com/madstone-tech/loko/cmd 'cmd' may not be imported here [rule: core/usecases]
+internal/core/usecases/build_docs.go:8 layer: github.com/madstone-tech/ayida/v2/cmd 'cmd' may not be imported here [rule: core/usecases]
 ```
 
 A trailing summary line is always emitted, regardless of exit code:

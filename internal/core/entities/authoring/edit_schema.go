@@ -61,7 +61,7 @@ var legalAttrs = map[TargetKind]map[string]ValueKind{
 	TargetStep: {"description": ValueString, "from": ValueRef, "reply": ValueBool, "to": ValueRef,
 		"via": ValueRef},
 	TargetProject: {"description": ValueString, "footer": ValueString, "ignore_warnings": ValueList, "layout": ValueString,
-		"loko_version": ValueString, "name": ValueString, "outside": ValueString},
+		"ayida_version": ValueString, "name": ValueString, "outside": ValueString},
 }
 
 // elementParent is the parent reference attribute each element kind takes.

@@ -66,7 +66,7 @@ Each Edit:
   "clear": ["owner"],
   "cascade": false,
   "to": "component.api",
-  "file": "payments.loko.hcl"
+  "file": "payments.ayida.hcl"
 }
 ```
 
@@ -110,4 +110,4 @@ update setting the parent attribute.
 | `address_in_use` | add or rename onto an existing address | the existing declaration |
 | `not_found` | the target does not exist | up to 3 suggestions |
 | `invalid_edit` | fails `NewEdit` validation | the field and the problem; `edit` is the batch index |
-| `path_refused` | `file` is outside the root or not `*.loko.hcl` | the path |
+| `path_refused` | `file` is outside the root or not `*.ayida.hcl` | the path |

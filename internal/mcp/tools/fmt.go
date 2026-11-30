@@ -3,10 +3,10 @@ package tools
 import (
 	"context"
 
-	"github.com/madstone-tech/loko/internal/core/usecases"
+	"github.com/madstone-tech/ayida/v2/internal/core/usecases"
 )
 
-// FmtTool formats the project's source as `loko fmt` does, previewed or
+// FmtTool formats the project's source as `ayida fmt` does, previewed or
 // written with the same revision check as apply_edit (feature 017, FR-019).
 type FmtTool struct {
 	svc *usecases.AuthoringService
@@ -23,7 +23,7 @@ func (t *FmtTool) Name() string { return "fmt" }
 
 // Description implements mcp.Tool.
 func (t *FmtTool) Description() string {
-	return "Format every *.loko.hcl file canonically, as loko fmt does. preview: true returns the diffs and writes nothing. A write is refused if a file changed since base_revision."
+	return "Format every *.ayida.hcl file canonically, as ayida fmt does. preview: true returns the diffs and writes nothing. A write is refused if a file changed since base_revision."
 }
 
 // InputSchema implements mcp.Tool.

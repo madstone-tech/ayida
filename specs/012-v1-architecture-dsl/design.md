@@ -1,4 +1,4 @@
-# loko v1 — HCL Architecture DSL
+# ayida v1 — HCL Architecture DSL
 
 **Date:** 2026-09-21
 **Status:** Approved design, pending implementation plan
@@ -9,7 +9,7 @@
 ## 1. Problem
 
 v0.2 has two sources of truth. Relationships are authored in markdown frontmatter *and* in D2 arrow
-syntax, then union-merged at build time. `loko validate --check-drift` exists to report when the two
+syntax, then union-merged at build time. `ayida validate --check-drift` exists to report when the two
 disagree.
 
 Drift detection is not a feature. It is the symptom of a model with no authoritative layer. Because
@@ -43,7 +43,7 @@ compiler that emits documentation.
 
 ## 3. Non-goals
 
-- Resource-level configuration scanning. Checkov and tfsec own that; loko integrates, not competes.
+- Resource-level configuration scanning. Checkov and tfsec own that; ayida integrates, not competes.
 - Multi-user server, persisted database, or web editor. HCL plus git is the system of record.
 - Automatic migration from v0.2. See §12.
 - `for_each`, `dynamic`, `variable` blocks, or modules in the language. Deliberately deferred.
@@ -54,12 +54,12 @@ compiler that emits documentation.
 
 **Stateless compiler; git is the history.**
 
-`loko` parses HCL, resolves references, and produces an immutable IR. No lock file, no database,
+`ayida` parses HCL, resolves references, and produces an immutable IR. No lock file, no database,
 no state file. Identity is the HCL address. Diff compiles two revisions and compares.
 
 Two alternatives were considered and rejected:
 
-- **Committed IR snapshot (`loko.lock.json`).** Buys automatic rename detection and git-free diff.
+- **Committed IR snapshot (`ayida.lock.json`).** Buys automatic rename detection and git-free diff.
   Costs a second artifact that goes stale, merge conflicts on every branch, and a regeneration
   ritual. `moved` blocks deliver the same benefit without the state file.
 - **Persisted graph database with HCL as one editing surface.** Rejected outright: the moment HCL
@@ -77,12 +77,12 @@ MCP-native editing of the source of truth acceptable rather than merely possible
 
 ### 5.1 File layout
 
-Any `*.loko.hcl` under the project root, merged recursively. A single `project` block replaces
-`loko.toml`; configuration moves into the same language as the model.
+Any `*.ayida.hcl` under the project root, merged recursively. A single `project` block replaces
+`ayida.toml`; configuration moves into the same language as the model.
 
 ```
 my-arch/
-├── arch.loko.hcl          # or many *.loko.hcl, merged
+├── arch.ayida.hcl          # or many *.ayida.hcl, merged
 ├── docs/payments.md       # prose, referenced by docs = "..."
 ├── templates/             # optional theme overrides
 └── dist/                  # generated, gitignored by default
@@ -113,7 +113,7 @@ A typo is a compile error with a source range.
 ```hcl
 project "acme-payments" {
   description   = "Payment processing platform"
-  loko_version  = "~> 1.0"
+  ayida_version  = "~> 1.0"
 }
 
 system "payments" {
@@ -212,7 +212,7 @@ front end, many back ends.
 ### 6.2 The IR
 
 An immutable, fully-resolved value: elements keyed by address, edges with resolved endpoints, the
-deployment tree, and derived views. Serializes to JSON and TOON — this is `loko export`, the CI
+deployment tree, and derived views. Serializes to JSON and TOON — this is `ayida export`, the CI
 artifact, and the MCP read payload.
 
 ### 6.3 Identity
@@ -237,7 +237,7 @@ Builds on the v0.2 graph-qualified-ID work (ADR-0004, `migration-001-graph-quali
 
 **Errors:** unresolvable reference; component whose parent is not a container; container whose parent
 is not a system; two bindings claiming the same physical address; containment cycle; unknown block or
-attribute; `loko_version` constraint unsatisfied.
+attribute; `ayida_version` constraint unsatisfied.
 
 **Warnings:** element with no edges; system with no containers; element with no prose; deployment
 instance with no binding.
@@ -257,7 +257,7 @@ Compile two IRs, apply the `moved` map, compare by address. Change classes: `add
 each changed node yields blast radius.
 
 ```
-$ loko diff main..HEAD
+$ ayida diff main..HEAD
   ~ container.api              technology "Lambda (Node)" → "Lambda (Go)"
   → container.api.uses.orders  retargeted container.orders_db → container.orders_aurora
   + container.dlq_worker
@@ -265,7 +265,7 @@ $ loko diff main..HEAD
 ```
 
 Old revisions load via **go-git in-process** (no `git` binary dependency), or from a prior export
-with `--from-export`. `loko changelog` renders the same diff as markdown.
+with `--from-export`. `ayida changelog` renders the same diff as markdown.
 
 ### 6.7 Determinism is a hard requirement
 
@@ -284,7 +284,7 @@ An **adapter** produces an `Observation`: a flat set of observed resources, each
 (ARN where one exists, else `provider:type:logical-id`), a type, an attribute map, and optional
 inferred edges. Adapters know nothing about C4; the core knows nothing about Terraform.
 
-### 7.1 `loko import` — observation → proposed HCL
+### 7.1 `ayida import` — observation → proposed HCL
 
 The hard part is grouping, not parsing: several hundred resources into a dozen containers.
 Deterministic heuristics run first — Terraform module path, CloudFormation nested stack,
@@ -293,7 +293,7 @@ An LLM refines it over MCP; a human accepts it.
 
 Output is written to `--out` as a new file. Import never merges over existing HCL.
 
-### 7.2 `loko reconcile --deployment prod` — observation vs bindings
+### 7.2 `ayida reconcile --deployment prod` — observation vs bindings
 
 | Finding | Meaning |
 |---|---|
@@ -345,7 +345,7 @@ type Renderer interface {
 ### 8.2 D2 is the default, and embedded
 
 `oss.terrastruct.com/d2` is already a direct dependency, but `adapters/d2/renderer.go` still shells
-out via `exec.LookPath("d2")`. v1 renders in-process, making `loko` a single static binary with no
+out via `exec.LookPath("d2")`. v1 renders in-process, making `ayida` a single static binary with no
 external diagram dependency. ELK layout by default; themes configurable via a `render "d2" { }`
 block.
 
@@ -362,7 +362,7 @@ from the IR instead of from files.
 
 ### 8.5 SVG for review workflows
 
-`loko render --out docs/diagrams/` emits SVGs that can be committed and referenced from markdown.
+`ayida render --out docs/diagrams/` emits SVGs that can be committed and referenced from markdown.
 GitHub renders them inline, so a PR that rewires the architecture shows a visibly changed diagram.
 Architecture change review becomes ordinary code review.
 
@@ -423,9 +423,9 @@ tool that can author a rendered artifact recreates the two-sources-of-truth defe
 
 ## 10. Architecture policy
 
-### 10.1 What loko owns
+### 10.1 What ayida owns
 
-Resource scanners evaluate resources mostly in isolation. loko has a typed graph with boundaries,
+Resource scanners evaluate resources mostly in isolation. ayida has a typed graph with boundaries,
 tags, ownership, and layers, so it answers questions they cannot express:
 
 - Can anything outside the PCI boundary reach a PCI datastore without passing through the gateway?
@@ -474,20 +474,20 @@ plan.
 
 ### 10.3 OPA escape hatch — zero code
 
-`loko export --format json | conftest test -` works on day one because export already exists.
+`ayida export --format json | conftest test -` works on day one because export already exists.
 Document it; do not build it.
 
-### 10.4 What loko refuses to own
+### 10.4 What ayida refuses to own
 
 Resource-level configuration checks. Do not reimplement Checkov. Instead **ingest** it (v1.1):
 Checkov and tfsec emit SARIF, and bindings already map `aws_lambda_function.api` → `container.api`,
 so a resource finding surfaces on the architecture element that owns it.
 
-loko **emits** SARIF in v1.0 so violations land in GitHub code scanning.
+ayida **emits** SARIF in v1.0 so violations land in GitHub code scanning.
 
 ### 10.5 No new command
 
-`loko validate` runs policies alongside compile diagnostics — same severity model, same exit codes.
+`ayida validate` runs policies alongside compile diagnostics — same severity model, same exit codes.
 The MCP `validate` tool therefore returns policy violations, so an LLM can be asked to fix them and
 iterate until validate is clean.
 
@@ -499,24 +499,24 @@ One engine, two front ends. Every command is a thin shell over the same use-case
 tools call. No logic lives in `cmd/` or `internal/mcp/`.
 
 ```
-loko init [name]                      scaffold a project
-loko fmt                              canonical formatting via hclwrite
-loko validate [--strict]              compile, run policies, print diagnostics
-loko build [--format d2,svg,md,html]  emit artifacts
-loko serve                            watch + live reload
-loko diff <revA>..<revB>              semantic diff
-loko changelog <revA>..<revB>         same diff, as markdown
-loko import --from <adapter> --out    observation → proposed HCL
-loko reconcile --deployment prod      observation vs bindings + coverage
-loko query <expr>                     CLI mirror of the MCP query tool
-loko export --format json|toon        IR artifact
-loko mcp                              MCP server
+ayida init [name]                      scaffold a project
+ayida fmt                              canonical formatting via hclwrite
+ayida validate [--strict]              compile, run policies, print diagnostics
+ayida build [--format d2,svg,md,html]  emit artifacts
+ayida serve                            watch + live reload
+ayida diff <revA>..<revB>              semantic diff
+ayida changelog <revA>..<revB>         same diff, as markdown
+ayida import --from <adapter> --out    observation → proposed HCL
+ayida reconcile --deployment prod      observation vs bindings + coverage
+ayida query <expr>                     CLI mirror of the MCP query tool
+ayida export --format json|toon        IR artifact
+ayida mcp                              MCP server
 ```
 
 **Exit codes:** `0` clean, `1` errors, `2` warnings under `--strict`, `3` reconcile below
 `--min-coverage`. CI gates need to distinguish these.
 
-**Version constraint in source:** `project { loko_version = "~> 1.0" }`, like Terraform's
+**Version constraint in source:** `project { ayida_version = "~> 1.0" }`, like Terraform's
 `required_version`. A tool that ships a language needs the language to state which compilers can
 read it.
 
@@ -551,7 +551,7 @@ tests is what turns a transplant into a compromise.
 **Order of work:** compiler core first (parser → IR → validate), then renderers, then diff, then
 adapters, then policy, then MCP rewire, then CLI.
 
-### 12.1 No `loko migrate` command
+### 12.1 No `ayida migrate` command
 
 v0.2's install base does not justify writing a D2 arrow parser, a frontmatter reader, TOML handling,
 and v0's union-merge conflict semantics — and the D2 parsing half duplicates the v1.2 diagram-import
@@ -566,7 +566,7 @@ mechanical `migrate` becomes nearly free — build it then, if anyone asks.
 
 ## 13. Testing
 
-- **Compiler: golden files.** `testdata/` pairs of `.loko.hcl` input with expected IR JSON and
+- **Compiler: golden files.** `testdata/` pairs of `.ayida.hcl` input with expected IR JSON and
   expected diagnostics including line ranges. Adding a language feature means adding a fixture pair.
   This is the bulk of the suite.
 - **Renderers: golden files.** Only possible because output is byte-stable. Determinism is what makes
@@ -601,9 +601,9 @@ if demanded.
 ### 14.1 Decision records — deferred, and cheaper than previously estimated
 
 `research/adr-feature-design.md` (Feb 2026) designs ADRs for v0.3.0 as markdown files with YAML
-frontmatter and MADR 4.0 templates, configured through `loko.toml`, estimated at 16–21 days.
+frontmatter and MADR 4.0 templates, configured through `ayida.toml`, estimated at 16–21 days.
 
-Those mechanics are obsolete — frontmatter and `loko.toml` are both removed in v1 — but the intent
+Those mechanics are obsolete — frontmatter and `ayida.toml` are both removed in v1 — but the intent
 maps onto the v1 model at a fraction of the cost:
 
 - A `decision` block with **typed references** to the elements it governs, and a typed `supersedes`

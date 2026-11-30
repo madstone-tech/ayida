@@ -6,7 +6,7 @@ import (
 	"path"
 	"strings"
 
-	vm "github.com/madstone-tech/loko/internal/core/entities/viewmodel"
+	vm "github.com/madstone-tech/ayida/v2/internal/core/entities/viewmodel"
 )
 
 // iconsCSS is the generated assets/icons.css (feature 021): one rule per

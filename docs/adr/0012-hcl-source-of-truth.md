@@ -9,7 +9,7 @@
 ## Context
 
 v0.2 had two sources of truth. Relationships were authored in markdown frontmatter *and* in D2
-arrow syntax, then union-merged at build time. `loko validate --check-drift` existed to report when
+arrow syntax, then union-merged at build time. `ayida validate --check-drift` existed to report when
 the two disagreed.
 
 Drift detection is not a feature. It is the symptom of a model with no authoritative layer. Because
@@ -125,6 +125,6 @@ the renderer stage, and the MCP tools for the authoring stage.
 | A purpose-built grammar with a hand-written parser | Source ranges, error recovery, and a formatter are each substantial work HCL already does. `hclwrite`'s token-preserving edits are what make machine authoring of the source of truth non-destructive, which the authoring stage depends on. |
 | YAML with a comment-preserving library | Comment preservation is partial and fragile; anchors and block scalars add surface the model does not need. |
 | CUE | Better typed, but a heavy dependency, a steep learning curve for the audience, and no surgical-edit story. |
-| A committed IR snapshot (`loko.lock.json`) | Buys rename detection and git-free diff, costs a second artefact that goes stale, merge conflicts on every branch, and a regeneration ritual. `moved` blocks deliver the same benefit without the state file. |
+| A committed IR snapshot (`ayida.lock.json`) | Buys rename detection and git-free diff, costs a second artefact that goes stale, merge conflicts on every branch, and a regeneration ritual. `moved` blocks deliver the same benefit without the state file. |
 | A persisted graph database with HCL as one editing surface | The moment HCL is *a* surface rather than *the* surface there are two sources of truth again — precisely the defect being removed. |
-| `hashicorp/go-version` for the `loko_version` check | The check is one of FR-028's errors and so belongs in the validation layer, and core takes no dependencies. A port, adapter, mock and wiring for arithmetic on three integers fails Principle VII; the evaluator is ~120 lines of stdlib. |
+| `hashicorp/go-version` for the `ayida_version` check | The check is one of FR-028's errors and so belongs in the validation layer, and core takes no dependencies. A port, adapter, mock and wiring for arithmetic on three integers fails Principle VII; the evaluator is ~120 lines of stdlib. |

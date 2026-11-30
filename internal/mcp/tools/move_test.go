@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/madstone-tech/loko/internal/adapters/encoding"
+	"github.com/madstone-tech/ayida/v2/internal/adapters/encoding"
 )
 
 func TestMoveTool(t *testing.T) {
@@ -23,7 +23,7 @@ func TestMoveTool(t *testing.T) {
 	if got["ok"] != true {
 		t.Fatalf("move: %v", got["refusal"])
 	}
-	main, _ := os.ReadFile(filepath.Join(root, "main.loko.hcl"))
+	main, _ := os.ReadFile(filepath.Join(root, "main.ayida.hcl"))
 	if !strings.Contains(string(main), "moved {\n  from = container.api\n  to   = container.orders_api\n}\n") {
 		t.Error("no moved block recorded")
 	}

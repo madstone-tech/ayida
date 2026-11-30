@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/madstone-tech/loko/internal/core/entities/arch"
+	"github.com/madstone-tech/ayida/v2/internal/core/entities/arch"
 )
 
 // SymbolTable records every declared address and what kind of thing it names.

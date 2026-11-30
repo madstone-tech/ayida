@@ -143,22 +143,22 @@ jobs:
         with:
           go-version: '1.27'
 
-      - name: Build loko
-        run: go build -o loko .
+      - name: Build ayida
+        run: go build -o ayida .
 
       - name: Validate and format-check examples
         run: |
-          # Every examples/* project with *.loko.hcl must be clean under --strict
+          # Every examples/* project with *.ayida.hcl must be clean under --strict
           # (0 errors, 0 warnings) and already in canonical form.
           found=0
           for dir in examples/*/; do
-            if [ -z "$(find "$dir" -name '*.loko.hcl' -print -quit)" ]; then
+            if [ -z "$(find "$dir" -name '*.ayida.hcl' -print -quit)" ]; then
               continue
             fi
             found=$((found + 1))
             echo "::group::${dir}"
-            ./loko validate --strict --project "$dir"
-            ./loko fmt --check --project "$dir"
+            ./ayida validate --strict --project "$dir"
+            ./ayida fmt --check --project "$dir"
             echo "::endgroup::"
           done
           if [ "$found" -eq 0 ]; then

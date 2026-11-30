@@ -21,8 +21,8 @@ import (
 	"oss.terrastruct.com/d2/lib/log"
 	"oss.terrastruct.com/d2/lib/textmeasure"
 
-	vm "github.com/madstone-tech/loko/internal/core/entities/viewmodel"
-	"github.com/madstone-tech/loko/internal/core/usecases"
+	vm "github.com/madstone-tech/ayida/v2/internal/core/entities/viewmodel"
+	"github.com/madstone-tech/ayida/v2/internal/core/usecases"
 )
 
 // SVGBackend is the "svg" backend. It emits D2 source, then compiles, lays
@@ -31,7 +31,7 @@ import (
 // and the label line styles from the emitter's label plan (feature 020).
 //
 // Rendered SVGs are cached by the SHA-256 of their D2 source and label plan
-// for the life of the backend. A one-shot build gains nothing; under `loko
+// for the life of the backend. A one-shot build gains nothing; under `ayida
 // serve` an edit re-lays-out only the views whose source changed (research
 // R2). The plan is part of the key because line roles cannot be read back
 // from the source text (feature 020, R10). The cache is never written to disk.
@@ -210,7 +210,7 @@ func withRegularFace(svg []byte, fontHash, dataURL string) []byte {
 }
 
 // layoutEngine resolves the engine a view's D2 source names (its d2-config
-// layout-engine). Loko always writes the engine, and ELK is the default
+// layout-engine). Ayida always writes the engine, and ELK is the default
 // (ADR-0022). Dagre stays the fallback for a source without one, as in the d2
 // CLI. d2 v0.7.1 builds a fresh JS runtime and recompiles the layout engine on
 // every call, once per nesting level, and ELK's engine is the heavier of the

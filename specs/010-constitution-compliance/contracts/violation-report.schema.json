@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://madstone.io/loko/specs/010-constitution-compliance/contracts/violation-report.schema.json",
+  "$id": "https://madstone.io/ayida/specs/010-constitution-compliance/contracts/violation-report.schema.json",
   "title": "ArchcheckReport",
   "description": "Machine-readable output of `tools/archcheck --format=json`. Top-level object groups violations (the failure set) and suppressed entries (informational).",
   "type": "object",

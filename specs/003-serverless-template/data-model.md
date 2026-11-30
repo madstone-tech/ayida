@@ -55,8 +55,8 @@ templates/
 
 Selection Flow:
   CLI flag (-template) → NewCommand.templateName → search path construction → ason engine
-  loko.toml (template) → BuildCommand → search path construction → ason engine
-  LOKO_TEMPLATE_DIR env var → search path override (highest priority)
+  ayida.toml (template) → BuildCommand → search path construction → ason engine
+  AYIDA_TEMPLATE_DIR env var → search path override (highest priority)
 ```
 
 ## Validation Rules
@@ -64,7 +64,7 @@ Selection Flow:
 - Template name must be a valid directory name under `templates/`
 - Template directory must contain all 6 required files
 - Template files must produce valid YAML frontmatter in `.md` files
-- Template D2 files must produce valid D2 syntax (verified by `loko build`)
+- Template D2 files must produce valid D2 syntax (verified by `ayida build`)
 - Template variables must match the variables provided by the rendering code
 
 ## State Transitions

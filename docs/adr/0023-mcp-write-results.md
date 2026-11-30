@@ -10,7 +10,7 @@
 ## Context
 
 A third-party feedback report (item 3) describes an assistant that edits a model through
-`loko mcp` (1.5). Two things made each write cost more context than the change needed:
+`ayida mcp` (1.5). Two things made each write cost more context than the change needed:
 
 - Every `apply_edit` and `move` result listed every diagnostic in the model. An edit that set one
   description repeated the whole warning list. A larger model cost more on every call.

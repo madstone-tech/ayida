@@ -42,8 +42,8 @@ before the implementation it covers. Run it and **confirm it fails** before impl
 ## Phase 1: Setup
 
 - [X] T001 Delete `internal/_parked/mcp_tools/` and `internal/_parked/mcp_graph_cache.go` + `mcp_graph_cache_test.go`. They wrote the deleted v0 file-tree model, and this feature supersedes them (plan § Structure Decision). Update `internal/_parked/README.md` to say the MCP tools were replaced in feature 015 rather than restored
-- [X] T002 [P] Create hand-written fixtures in `internal/adapters/hclsource/testdata/handwritten/`. `main.loko.hcl` covers the logical plane, with leading and trailing comments on blocks, `#` and `//` and `/* */` comments inside blocks, deliberately misaligned `=`, blank-line runs, and declaration order that is neither alphabetical nor by kind. `deploy.loko.hcl` covers environments with nested `node` groups, instances, bindings and comments. `views.loko.hcl` holds a `view` block. The fixture must compile with zero errors (verify with `go run . validate -p …`), and must **not** be canonically formatted (`loko fmt --check` exits 1), so byte-preservation tests are meaningful
-- [X] T003 [P] Create `internal/core/entities/authoring/doc.go`: "Edits, batches, revisions and plans for authoring HCL through loko. Standard library only; imports no other internal package."
+- [X] T002 [P] Create hand-written fixtures in `internal/adapters/hclsource/testdata/handwritten/`. `main.ayida.hcl` covers the logical plane, with leading and trailing comments on blocks, `#` and `//` and `/* */` comments inside blocks, deliberately misaligned `=`, blank-line runs, and declaration order that is neither alphabetical nor by kind. `deploy.ayida.hcl` covers environments with nested `node` groups, instances, bindings and comments. `views.ayida.hcl` holds a `view` block. The fixture must compile with zero errors (verify with `go run . validate -p …`), and must **not** be canonically formatted (`ayida fmt --check` exits 1), so byte-preservation tests are meaningful
+- [X] T003 [P] Create `internal/core/entities/authoring/doc.go`: "Edits, batches, revisions and plans for authoring HCL through ayida. Standard library only; imports no other internal package."
 
 ---
 
@@ -56,7 +56,7 @@ before the implementation it covers. Run it and **confirm it fails** before impl
   - Rejected: `rename` on a non-element; `Cascade` on a non-remove; `To` on a non-rename; `File` on a non-add.
   - An address of the wrong form for its target (each segment must pass the `ValidName` rule: "a letter or underscore, followed by letters, digits, underscores, or hyphens"; re-implement it locally, because `authoring` cannot import `arch`).
   - An illegal attribute for the kind, per the legal-attributes table: element `description, owner, technology, tags, docs` plus `system` (container) or `container` (component); relationship `target` (required on add), `description`, `technology`; environment `provider, account, region`; group none; instance `of` (required on add), `attributes`; binding exactly one of `address`, `addresses`, `tags`.
-  - `File` not ending `.loko.hcl`, absolute, or containing `..`.
+  - `File` not ending `.ayida.hcl`, absolute, or containing `..`.
   - A binding without `Binding.Kind` in `terraform | cloudformation`.
   - An update with neither `Set` nor `Clear`.
   - Each error names the field.
@@ -114,7 +114,7 @@ before the implementation it covers. Run it and **confirm it fails** before impl
 
 - [X] T017 [US1] Implement `internal/core/usecases/query.go` (`QueryRequest`, `QueryResult`, `ElementHit`, `PathStep`, `CouplingRow`, `Query`) and `internal/core/usecases/query_graph.go` (the descendant-closed adjacency, BFS closure and shortest path) to pass T013
 - [X] T018 [US1] Implement `internal/core/usecases/describe.go` (`DescribeRequest`, `DescribeResult`, the views per level) to pass T014, and `internal/core/usecases/validate_project.go` (`ValidateResult`, `Validate`) to pass T015. `Revision` comes from `SourceEditor.Revision`
-- [X] T019 [US1] Implement `SourceEditor.Revision` in `internal/adapters/hclsource/edit_commit.go`: SHA-256 of every discovered `*.loko.hcl` file, project-relative and sorted. Add `edit_commit_test.go` for it
+- [X] T019 [US1] Implement `SourceEditor.Revision` in `internal/adapters/hclsource/edit_commit.go`: SHA-256 of every discovered `*.ayida.hcl` file, project-relative and sorted. Add `edit_commit_test.go` for it
 - [X] T020 [US1] Implement `internal/mcp/tools/describe.go`, `query.go` and `validate.go`, each ≤ 30-line handlers calling one use case and `encodeResult`, to pass T016. Register them in `cmd/mcp.go` through a new `newAuthoringDeps(root)` in `cmd/wiring.go` (source: `hclsource.New()`; editor: `hclsource.NewEditor()`; encoder: `encoding.NewEncoder()`), replacing the "registers NO tools" comment. Each tool type takes its dependencies in its constructor (`NewDescribeTool(svc, enc)`, …). `cmd/wiring.go` constructs `encoding.NewEncoder()` once and passes it to every tool; `internal/mcp/**` constructs no adapter
 
 **Checkpoint**: an assistant can read and query any compiled architecture.
@@ -143,7 +143,7 @@ before the implementation it covers. Run it and **confirm it fails** before impl
     - a container goes into its system's file;
     - a top-level element goes into the project block's file;
     - an explicit `file` that does not exist is created;
-    - a `file` outside the root, or not ending `*.loko.hcl`, gives an `EditError{Reason: path_refused}`.
+    - a `file` outside the root, or not ending `*.ayida.hcl`, gives an `EditError{Reason: path_refused}`.
   - Targets:
     - removing or updating a missing target gives `not_found`;
     - adding an existing address gives `address_in_use`.
@@ -151,7 +151,7 @@ before the implementation it covers. Run it and **confirm it fails** before impl
 - [X] T023 [P] [US2] Extend `internal/adapters/hclsource/edit_commit_test.go` for `Commit`:
   - It writes every planned file atomically, with permissions preserved.
   - It refuses with `stale_revision` if any planned file's disk hash differs from the base, leaving disk unchanged.
-  - It refuses any path not ending `.loko.hcl` or escaping the root, even if a plan contains it (R12).
+  - It refuses any path not ending `.ayida.hcl` or escaping the root, even if a plan contains it (R12).
   - When the second of two renames fails (simulated with a read-only target directory), the first file is restored to its original bytes.
 - [X] T024 [P] [US2] Write `internal/core/usecases/apply_edits_test.go` with fakes, covering the state flow in data-model §5:
   - an invalid input gives `invalid_edit` with the batch index;
@@ -209,7 +209,7 @@ before the implementation it covers. Run it and **confirm it fails** before impl
 - [X] T035 [US3] Write `TestToolsWriteOnlyHCL` in `internal/mcp/tools/safety_test.go` (`TestToolsWriteOnlyHCL`, SC-005, FR-026, FR-026a):
   - Drive all five tools, including every edit kind, cascade, rename, and an edit setting `docs` to a path that does not exist, against a temp project.
   - Snapshot the tree before and after.
-  - Assert every created or modified path ends `.loko.hcl`, and that the `docs` target file was not created.
+  - Assert every created or modified path ends `.ayida.hcl`, and that the `docs` target file was not created.
 - [X] T036 [US3] Write `TestStaleRevisionIsPerFile` in `internal/mcp/tools/safety_test.go` (US3/AC4). Read a revision, modify a file on disk, then `apply_edit` an edit to that file with the old revision: the result is `stale_revision`, and the disk keeps the external change. An edit to a different, unchanged file with the same old revision succeeds
 
 **Checkpoint**: the write path is proven safe for hand-written source.
@@ -253,13 +253,13 @@ before the implementation it covers. Run it and **confirm it fails** before impl
 
 ## Phase 7: User Story 5 - Ask the same questions from the terminal (P2)
 
-**Goal**: `loko query`, calling the same `usecases.Query`.
+**Goal**: `ayida query`, calling the same `usecases.Query`.
 
 **Independent Test**: quickstart §7.
 
 - [X] T045 [US5] Write `cmd/query_test.go`. For each kind on `testdata/projects/two-systems`, `runQueryWith(..., format:"json")` output is **byte-identical** to the MCP `query` tool's JSON for the same inputs (SC-006). An unknown address prints the suggestion and exits `1`. A broken project prints diagnostics and exits `1`. The text format renders a table
 - [X] T046 [US5] Implement `cmd/query.go` (`runQueryWith`) and `cmd/query_cobra.go` (subcommands `dependents`, `dependencies`, `path`, `orphans` and `coupling`; flags `--transitive`, `--limit` and `--format`; `GroupID: "building"`) per contracts/cli-query.md, to pass T045. Add `query` to the pinned set in `cmd/root_test.go`
-- [X] T047 [US5] Add a `loko query` section to `docs/cli-reference.md`, and the command to the quickstart command table
+- [X] T047 [US5] Add a `ayida query` section to `docs/cli-reference.md`, and the command to the quickstart command table
 
 ---
 
@@ -279,7 +279,7 @@ before the implementation it covers. Run it and **confirm it fails** before impl
   - descendant-inclusive query semantics;
   - the MCP surface of five tools, and why the v0 tools were not restored.
 - [X] T050 [P] Rewrite `docs/mcp-integration.md` for the five tools: setup, every tool with an example request and response, refusal reasons, the base-revision workflow, batch, preview, cascade and rename. Remove every v0 tool reference
-- [X] T051 [P] Update `CHANGELOG.md` (Unreleased: MCP tools return; the `moved` block; `loko query`) and `README.md` (the "Returns in the next release" table: MCP read and write tools now work)
+- [X] T051 [P] Update `CHANGELOG.md` (Unreleased: MCP tools return; the `moved` block; `ayida query`) and `README.md` (the "Returns in the next release" table: MCP read and write tools now work)
 - [X] T052 Run `go test -cover ./internal/core/...` and keep the aggregate coverage above 80% (Constitution V). Then run the full gate: `task lint && task test && task audit-constitution`, and `go test -race ./...`. Then run every scenario in [quickstart.md](./quickstart.md). Confirm that `rg -n 'encoding\.NewEncoder|hclsource\.New' internal/mcp --glob '!*_test.go'` returns nothing (no adapter construction under `internal/**`). Record any deviation as a new task rather than silently fixing it
 
 ---

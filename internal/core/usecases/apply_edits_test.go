@@ -6,12 +6,12 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/madstone-tech/loko/internal/core/entities/arch"
-	"github.com/madstone-tech/loko/internal/core/entities/authoring"
+	"github.com/madstone-tech/ayida/v2/internal/core/entities/arch"
+	"github.com/madstone-tech/ayida/v2/internal/core/entities/authoring"
 )
 
 func changedPlan() authoring.Plan {
-	return authoring.Plan{Files: []authoring.FileContent{{Path: "a.loko.hcl", Old: []byte("x\n"), New: []byte("y\n")}}}
+	return authoring.Plan{Files: []authoring.FileContent{{Path: "a.ayida.hcl", Old: []byte("x\n"), New: []byte("y\n")}}}
 }
 
 type applyFixture struct {
@@ -24,7 +24,7 @@ type applyFixture struct {
 // newApplyFixture: a project that compiles, an editor returning a change, and
 // a base revision the service has already handed out.
 func newApplyFixture(m *arch.SourceModel) *applyFixture {
-	ed := &fakeEditor{rev: testRevision("a.loko.hcl"), plan: changedPlan()}
+	ed := &fakeEditor{rev: testRevision("a.ayida.hcl"), plan: changedPlan()}
 	src := &fakeOverlaySource{stubSource: stubSource{model: m}}
 	f := &applyFixture{editor: ed, source: src,
 		svc: NewAuthoringService(AuthoringDeps{Root: "root", Source: src, Editor: ed})}
@@ -103,7 +103,7 @@ func TestApplyPreviewWritesNothing(t *testing.T) {
 func TestApplyNoOp(t *testing.T) {
 	t.Parallel()
 	f := newApplyFixture(describeModel())
-	f.editor.plan = authoring.Plan{Files: []authoring.FileContent{{Path: "a.loko.hcl", Old: []byte("x"), New: []byte("x")}}}
+	f.editor.plan = authoring.Plan{Files: []authoring.FileContent{{Path: "a.ayida.hcl", Old: []byte("x"), New: []byte("x")}}}
 	res := f.apply(t, false, addSystem("a"))
 	if !res.OK || !res.NoOp || len(res.Files) != 0 || f.editor.commits.Load() != 0 {
 		t.Errorf("no-op (FR-021): %+v", res)
@@ -140,7 +140,7 @@ func TestApplyMapsEditorErrors(t *testing.T) {
 	refused(t, f.apply(t, false, addSystem("a"), addSystem("b"), addSystem("c")), authoring.ReasonNotFound, 2)
 
 	g := newApplyFixture(describeModel())
-	g.editor.commitErr = &authoring.EditError{Reason: authoring.ReasonStaleRevision, Detail: "a.loko.hcl changed"}
+	g.editor.commitErr = &authoring.EditError{Reason: authoring.ReasonStaleRevision, Detail: "a.ayida.hcl changed"}
 	refused(t, g.apply(t, false, addSystem("a")), authoring.ReasonStaleRevision, 0)
 
 	h := newApplyFixture(describeModel())
@@ -169,7 +169,7 @@ func TestApplySerialises(t *testing.T) {
 // token that matches the files as they are now is still current.
 func TestApplyAfterRestart(t *testing.T) {
 	t.Parallel()
-	ed := &fakeEditor{rev: testRevision("a.loko.hcl"), plan: changedPlan()}
+	ed := &fakeEditor{rev: testRevision("a.ayida.hcl"), plan: changedPlan()}
 	svc := NewAuthoringService(AuthoringDeps{Root: "root", Editor: ed,
 		Source: &fakeOverlaySource{stubSource: stubSource{model: describeModel()}}})
 	res, err := svc.Apply(t.Context(), ApplyRequest{Edits: []EditInput{addSystem("a")}, BaseRevision: ed.rev.Token()})

@@ -11,8 +11,8 @@ import (
 	"testing"
 	"testing/synctest"
 
-	vm "github.com/madstone-tech/loko/internal/core/entities/viewmodel"
-	"github.com/madstone-tech/loko/internal/core/usecases"
+	vm "github.com/madstone-tech/ayida/v2/internal/core/entities/viewmodel"
+	"github.com/madstone-tech/ayida/v2/internal/core/usecases"
 )
 
 var _ usecases.PreviewServer = (*Server)(nil)
@@ -55,7 +55,7 @@ func testServesFromMemory(t *testing.T) {
 	if code != 200 || !strings.HasPrefix(ctype, "text/html") {
 		t.Fatalf("GET / = %d %s", code, ctype)
 	}
-	if !strings.Contains(body, "/_loko/events") || !strings.Contains(body, "</script>\n</body>") {
+	if !strings.Contains(body, "/_ayida/events") || !strings.Contains(body, "</script>\n</body>") {
 		t.Errorf("reload script not injected before </body>:\n%s", body)
 	}
 	if string(as[0].Bytes) != page {
@@ -78,9 +78,9 @@ func testErrorState(t *testing.T) {
 	s.Publish(artifacts())
 	ts := httptest.NewTestServer(t, s.Handler())
 
-	s.Fail("main.loko.hcl:3:5: Unresolvable reference <container.nope>")
+	s.Fail("main.ayida.hcl:3:5: Unresolvable reference <container.nope>")
 	_, _, body := get(t, ts, "/")
-	if !strings.Contains(body, "main.loko.hcl:3:5") || strings.Contains(body, "<p>hi</p>") {
+	if !strings.Contains(body, "main.ayida.hcl:3:5") || strings.Contains(body, "<p>hi</p>") {
 		t.Errorf("error state must show diagnostics, never the stale page (FR-030):\n%s", body)
 	}
 	if !strings.Contains(body, "&lt;container.nope&gt;") {
@@ -105,7 +105,7 @@ func TestEventsBroadcastReload(t *testing.T) {
 func testEvents(t *testing.T) {
 	s := New()
 	ts := httptest.NewTestServer(t, s.Handler())
-	resp, err := ts.Client().Get(ts.URL + "/_loko/events")
+	resp, err := ts.Client().Get(ts.URL + "/_ayida/events")
 	if err != nil {
 		t.Fatal(err)
 	}

@@ -5,7 +5,7 @@ import "fmt"
 // SchemaVersion is the shape of the exported IR (FR-036a).
 //
 // It is incremented only when the export's shape changes incompatibly, and it
-// is deliberately independent of the loko release version: tying it to the
+// is deliberately independent of the ayida release version: tying it to the
 // release would change the exported bytes on every release and break the
 // byte-identical guarantee of SC-003.
 const SchemaVersion = 1
@@ -187,6 +187,6 @@ func CheckSchemaVersion(found int) error {
 		return nil
 	}
 	return fmt.Errorf(
-		"unsupported export schema version %d: this build of loko reads version %d only",
+		"unsupported export schema version %d: this build of ayida reads version %d only",
 		found, SchemaVersion)
 }

@@ -4,7 +4,7 @@ import (
 	"testing"
 )
 
-const testModulePath = "github.com/madstone-tech/loko"
+const testModulePath = "github.com/madstone-tech/ayida/v2"
 
 // rulesFromYAML returns the layer rules exactly as defined in structural-rules.yaml.
 func testLayerRules() []LayerRule {

@@ -159,7 +159,7 @@ internal/mcp/tools/         ← MCP tool handlers (<100 lines each)
 - [X] T046 [P] Audit new MCP handler line counts: confirm `create_relationship.go`, `list_relationships.go`, `delete_relationship.go`, `create_components.go` each stay ≤100 lines of handler logic (exclude schema definitions)
 - [X] T047 [P] Verify `internal/core/` has zero new external imports: `go list -deps ./internal/core/...` — no new non-stdlib packages
 - [X] T048 [P] Verify `FR-015` compliance: inspect response maps in all create tool handlers (`create_system`, `create_container`, `create_component`, `create_relationship`) confirm `id` key is always present
-- [ ] T049 Execute quickstart.md 10-step validation sequence end-to-end against a real loko project to confirm all user stories pass their independent tests
+- [ ] T049 Execute quickstart.md 10-step validation sequence end-to-end against a real ayida project to confirm all user stories pass their independent tests
 
 ---
 

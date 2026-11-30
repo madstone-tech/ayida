@@ -6,7 +6,7 @@ import (
 	"slices"
 	"sync"
 
-	"github.com/madstone-tech/loko/internal/core/entities/viewmodel"
+	"github.com/madstone-tech/ayida/v2/internal/core/entities/viewmodel"
 )
 
 // renderAll runs every backend concurrently (feature 021, research R1). A

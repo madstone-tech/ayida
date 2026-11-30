@@ -1,6 +1,6 @@
-# loko issues (from a first-model session with the MCP server)
+# ayida issues (from a first-model session with the MCP server)
 
-Environment for all issues: `loko 1.0.1 (commit 5805e8a, built 2026-10-09)`, macOS, MCP server started with `loko mcp` over stdio, used by an AI coding agent (Claude Code).
+Environment for all issues: `ayida 1.0.1 (commit 5805e8a, built 2026-10-09)`, macOS, MCP server started with `ayida mcp` over stdio, used by an AI coding agent (Claude Code).
 
 Ordered by priority.
 
@@ -75,21 +75,21 @@ The MCP `validate` output adds to this: each warning repeats a full `range` obje
 **Type:** bug · **Area:** MCP / apply_edit
 
 ### Repro
-Project root `.` contains `architecture/workspace.loko.hcl` with a `project` block. `architecture/context.loko.hcl` does not exist.
+Project root `.` contains `architecture/workspace.ayida.hcl` with a `project` block. `architecture/context.ayida.hcl` does not exist.
 
 ```json
 { "op": "add", "target": "element", "address": "person.planner",
-  "file": "architecture/context.loko.hcl",
+  "file": "architecture/context.ayida.hcl",
   "set": { "title": "Planner" } }
 ```
 
 ### Actual
 ```
-refusal: path_refused — architecture/context.loko.hcl resolves outside the project
+refusal: path_refused — architecture/context.ayida.hcl resolves outside the project
 ```
 
 ### Expected
-- The declaration is written to a new file `architecture/context.loko.hcl`. The path is inside the project root; the file just does not exist yet.
+- The declaration is written to a new file `architecture/context.ayida.hcl`. The path is inside the project root; the file just does not exist yet.
 - If creating files is not allowed on purpose, the message should say that ("file does not exist; apply_edit only edits existing files"). It should not say the path is outside the project.
 
 ### Impact
@@ -103,7 +103,7 @@ A client cannot split a model across files through MCP. It must write the files 
 
 ### Repro
 ```
-architecture/containers.loko.hcl   ->  system "s" { docs = "docs/s.md" }
+architecture/containers.ayida.hcl   ->  system "s" { docs = "docs/s.md" }
 architecture/docs/s.md             (exists)
 ```
 
@@ -118,7 +118,7 @@ One of these:
 - (preferred) resolve relative to the file that declares the element, like HCL `path.module` or Markdown links; or
 - keep root-relative resolution, but print the resolved path in the warning (`looked for <root>/docs/s.md`) and document the rule.
 
-Root-relative paths also break when someone moves a `.loko.hcl` file together with its docs folder.
+Root-relative paths also break when someone moves a `.ayida.hcl` file together with its docs folder.
 
 ---
 
@@ -185,7 +185,7 @@ Add `title` and `description`. Render them as the diagram heading and a caption,
 **Type:** enhancement · **Area:** MCP
 
 ### Problem
-Through MCP, a client can edit and validate the model but cannot render it. To check a diagram it must use the shell (`loko build`, `loko fmt`, `loko serve`). Clients without shell access cannot do this at all.
+Through MCP, a client can edit and validate the model but cannot render it. To check a diagram it must use the shell (`ayida build`, `ayida fmt`, `ayida serve`). Clients without shell access cannot do this at all.
 
 ### Proposal
 - `build`: inputs `formats`, `out`, optional `view`; returns the written paths (and optionally the SVG or D2 for one view inline).
@@ -198,10 +198,10 @@ Through MCP, a client can edit and validate the model but cannot render it. To c
 **Type:** enhancement · **Area:** MCP
 
 ### Repro
-Run MCP `describe` in a directory with no `*.loko.hcl` files.
+Run MCP `describe` in a directory with no `*.ayida.hcl` files.
 
 ### Actual
-`ok: false`, `no_source_found`: "create one, for example arch.loko.hcl, with a project block." `apply_edit` cannot create that file (see #3).
+`ok: false`, `no_source_found`: "create one, for example arch.ayida.hcl, with a project block." `apply_edit` cannot create that file (see #3).
 
 ### Proposal
 Either:

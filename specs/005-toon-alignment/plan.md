@@ -180,7 +180,7 @@ Step 9: Verify all handlers under line limits, all tests pass
 - API matches Go stdlib pattern: `toon.Marshal()` / `toon.Unmarshal()`
 - Struct tags: `toon:"fieldname"` (same pattern as `json:"fieldname"`)
 - Full tabular array support with `toon.WithLengthMarkers(true)`
-- Go 1.23+ compatible (loko uses 1.25)
+- Go 1.23+ compatible (ayida uses 1.25)
 - Actively maintained (102 stars, last commit Dec 2025)
 
 **Alternatives rejected**:

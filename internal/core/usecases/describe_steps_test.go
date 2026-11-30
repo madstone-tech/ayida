@@ -3,7 +3,7 @@ package usecases
 import (
 	"testing"
 
-	"github.com/madstone-tech/loko/internal/core/entities/arch"
+	"github.com/madstone-tech/ayida/v2/internal/core/entities/arch"
 )
 
 // TestDescribeSteps: describe lists a dynamic view's style and steps, and

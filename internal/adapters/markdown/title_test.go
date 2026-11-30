@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/madstone-tech/loko/internal/core/usecases"
+	"github.com/madstone-tech/ayida/v2/internal/core/usecases"
 )
 
 func TestMarkdownShowsTitlesAndTags(t *testing.T) {

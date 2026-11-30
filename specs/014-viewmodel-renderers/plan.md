@@ -9,7 +9,7 @@
 
 ## Summary
 
-This feature brings back `loko build` and `loko serve`, now as pure projections of the compiled IR.
+This feature brings back `ayida build` and `ayida serve`, now as pure projections of the compiled IR.
 The pipeline has a new middle stage:
 
 ```
@@ -55,7 +55,7 @@ toon-go, hcl/v2, go-cty, and yaml.v3. The standard library covers `html/template
 `net/http` (SSE), and polling. **Not** added: fsnotify, any websocket library, or a mermaid
 renderer.
 
-**Storage**: The file system only, meaning the output directory plus its `.loko-manifest`. There is
+**Storage**: The file system only, meaning the output directory plus its `.ayida-manifest`. There is
 no cache on disk. The SVG render cache is in-memory and lives only as long as the process (R2).
 
 **Testing**: `go test` with golden fixtures. There are projection goldens (JSON) under
@@ -134,7 +134,7 @@ specs/014-viewmodel-renderers/
 ├── data-model.md        # Phase 1: viewmodel entities, diagnostics, paths
 ├── quickstart.md        # Phase 1: validation scenarios
 ├── contracts/
-│   ├── cli.md           # loko build / loko serve
+│   ├── cli.md           # ayida build / ayida serve
 │   ├── ports.md         # new ports and use-case map
 │   ├── output-layout.md # dist/ layout, manifest, notice, determinism
 │   └── theme.md         # templates/ override contract

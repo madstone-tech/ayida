@@ -39,9 +39,9 @@ All 17 remaining interfaces in `ports.go` are unchanged. The Cobra migration onl
 ```go
 // PathResolver resolves XDG-compliant paths for application data.
 type PathResolver interface {
-    ConfigDir() string   // $XDG_CONFIG_HOME/loko/ or ~/.config/loko/
-    DataDir() string     // $XDG_DATA_HOME/loko/ or ~/.local/share/loko/
-    CacheDir() string    // $XDG_CACHE_HOME/loko/ or ~/.cache/loko/
+    ConfigDir() string   // $XDG_CONFIG_HOME/ayida/ or ~/.config/ayida/
+    DataDir() string     // $XDG_DATA_HOME/ayida/ or ~/.local/share/ayida/
+    CacheDir() string    // $XDG_CACHE_HOME/ayida/ or ~/.cache/ayida/
     ConfigFile() string  // ConfigDir()/config.toml
     ThemesDir() string   // DataDir()/themes/
 }
@@ -64,9 +64,9 @@ type ThemeLoader interface {
 ### `internal/adapters/config/paths.go` (new)
 
 Implements `PathResolver` with XDG resolution logic:
-- Checks `LOKO_CONFIG_HOME` → `XDG_CONFIG_HOME/loko/` → `~/.config/loko/`
-- Checks `XDG_DATA_HOME/loko/` → `~/.local/share/loko/`
-- Checks `XDG_CACHE_HOME/loko/` → `~/.cache/loko/`
+- Checks `AYIDA_CONFIG_HOME` → `XDG_CONFIG_HOME/ayida/` → `~/.config/ayida/`
+- Checks `XDG_DATA_HOME/ayida/` → `~/.local/share/ayida/`
+- Checks `XDG_CACHE_HOME/ayida/` → `~/.cache/ayida/`
 - Provides `EnsureDir()` for lazy directory creation
 
 ### `internal/adapters/config/loader.go` (modified)

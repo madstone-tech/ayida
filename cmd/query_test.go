@@ -7,9 +7,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/madstone-tech/loko/internal/adapters/encoding"
-	"github.com/madstone-tech/loko/internal/core/usecases"
-	"github.com/madstone-tech/loko/internal/mcp/tools"
+	"github.com/madstone-tech/ayida/v2/internal/adapters/encoding"
+	"github.com/madstone-tech/ayida/v2/internal/core/usecases"
+	"github.com/madstone-tech/ayida/v2/internal/mcp/tools"
 )
 
 const twoSystemsRoot = "../testdata/projects/two-systems"
@@ -24,7 +24,7 @@ func queryFor(t *testing.T, root, format string, req usecases.QueryRequest) (int
 	return code, out.String(), errOut.String()
 }
 
-// TestQueryMatchesMCP is SC-006: for every query kind, `loko query --format
+// TestQueryMatchesMCP is SC-006: for every query kind, `ayida query --format
 // json` prints exactly what the MCP query tool returns, plus a final newline.
 func TestQueryMatchesMCP(t *testing.T) {
 	t.Parallel()
@@ -82,7 +82,7 @@ func TestQueryUnknownAddress(t *testing.T) {
 func TestQueryBrokenProject(t *testing.T) {
 	t.Parallel()
 	root := t.TempDir()
-	if err := os.WriteFile(filepath.Join(root, "a.loko.hcl"), []byte("container \"c\" {\n  system = system.gone\n}\n"), 0o644); err != nil {
+	if err := os.WriteFile(filepath.Join(root, "a.ayida.hcl"), []byte("container \"c\" {\n  system = system.gone\n}\n"), 0o644); err != nil {
 		t.Fatal(err)
 	}
 	code, out, errOut := queryFor(t, root, "text", usecases.QueryRequest{Kind: "orphans"})

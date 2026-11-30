@@ -16,10 +16,10 @@ feature (rectangle cards, new colours, kind line text) and are reviewed in the d
 ## 2. Before and after on the example
 
 ```sh
-git stash -u && go build -o /tmp/loko-before . && git stash pop
-go build -o /tmp/loko-after .
-(cd examples/microservices && /tmp/loko-before build --format svg --out /tmp/before \
-  && /tmp/loko-after build --format svg --out /tmp/after)
+git stash -u && go build -o /tmp/ayida-before . && git stash pop
+go build -o /tmp/ayida-after .
+(cd examples/microservices && /tmp/ayida-before build --format svg --out /tmp/before \
+  && /tmp/ayida-after build --format svg --out /tmp/after)
 ```
 
 Open `/tmp/after/diagrams/system-order_service.svg` and `container-gateway.svg` in a browser.
@@ -45,7 +45,7 @@ done
 Expected: no view's width or height grows more than 10% (icons do not change d2's sizing, so they
 should match unless label text changed length).
 
-## 4. Outside loko (User Story 2)
+## 4. Outside ayida (User Story 2)
 
 ```sh
 rsvg-convert -w 1600 /tmp/after/diagrams/container-gateway.svg -o /tmp/gw.png
@@ -56,7 +56,7 @@ network disabled: nothing is requested. Text on the cards is selectable.
 
 ## 5. Sequence and deployment views
 
-Build `testdata/projects/dynamic-views` with `/tmp/loko-after` and open the SVG of view
+Build `testdata/projects/dynamic-views` with `/tmp/ayida-after` and open the SVG of view
 `checkout_sequence`. Open `/tmp/after/microservices/diagrams/deployment-prod.svg`.
 
 Expected: sequence participants show the corner icon clear of the name and the lifeline (FR-018);
@@ -65,7 +65,7 @@ deployment environments and nodes are grey dashed boundaries, instances are card
 ## 6. D2 CLI (FR-016)
 
 ```sh
-(cd examples/microservices && /tmp/loko-after build --format d2 --out /tmp/d2out)
+(cd examples/microservices && /tmp/ayida-after build --format d2 --out /tmp/d2out)
 d2 --version   # v0.9.0 was checked during planning; record the version used
 d2 /tmp/d2out/diagrams/container-gateway.d2 /tmp/cli.svg
 ```

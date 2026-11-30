@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/madstone-tech/loko/internal/core/entities/arch"
+	"github.com/madstone-tech/ayida/v2/internal/core/entities/arch"
 )
 
 // TestRendererShowsSnippet is the difference between a diagnostic a reader can
@@ -15,7 +15,7 @@ func TestRendererShowsSnippet(t *testing.T) {
 	t.Parallel()
 
 	root := writeTree(t, map[string]string{
-		"arch.loko.hcl": "project \"p\" {}\n\nsystem \"a\" {\n  colour = \"red\"\n}\n",
+		"arch.ayida.hcl": "project \"p\" {}\n\nsystem \"a\" {\n  colour = \"red\"\n}\n",
 	})
 
 	_, diags, err := New().Load(context.Background(), root)
@@ -40,7 +40,7 @@ func TestRendererShowsSnippet(t *testing.T) {
 	}
 	for _, want := range []string{
 		"Error: Unsupported attribute",
-		"on arch.loko.hcl:4:3",
+		"on arch.ayida.hcl:4:3",
 		`colour = "red"`,
 		"^",
 		"1 error, 0 warnings",
@@ -54,7 +54,7 @@ func TestRendererShowsSnippet(t *testing.T) {
 func TestRendererNoColourByDefault(t *testing.T) {
 	t.Parallel()
 
-	root := writeTree(t, map[string]string{"arch.loko.hcl": `system "a" { colour = "x" }`})
+	root := writeTree(t, map[string]string{"arch.ayida.hcl": `system "a" { colour = "x" }`})
 	_, diags, _ := New().Load(context.Background(), root)
 
 	r, _ := NewRendererForRoot(root, false)
@@ -71,7 +71,7 @@ func TestRendererCleanProject(t *testing.T) {
 	t.Parallel()
 
 	root := writeTree(t, map[string]string{
-		"arch.loko.hcl": "project \"p\" {}\nsystem \"a\" { description = \"ok\" }\n",
+		"arch.ayida.hcl": "project \"p\" {}\nsystem \"a\" { description = \"ok\" }\n",
 	})
 	_, diags, _ := New().Load(context.Background(), root)
 

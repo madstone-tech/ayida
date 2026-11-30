@@ -1,4 +1,4 @@
-# Contract: the `*.loko.hcl` language
+# Contract: the `*.ayida.hcl` language
 
 **Feature**: `013-hcl-compiler-core` | **Schema**: HCL v2 native syntax | **Status**: normative for v1.0
 
@@ -6,7 +6,7 @@ This is the user-facing grammar. It is a contract in the strongest sense in this
 construct below becomes permanent surface the moment it ships, because users' files are the source of
 truth and cannot be migrated by the tool (Assumptions, spec).
 
-Discovery: every file matching `*.loko.hcl` beneath the project root, recursively, merged into one
+Discovery: every file matching `*.ayida.hcl` beneath the project root, recursively, merged into one
 architecture (FR-001). Anything else under the root is ignored (FR-002). JSON syntax is not accepted.
 
 ---
@@ -37,16 +37,16 @@ from v1.0, so the error teaches rather than merely refuses.
 ```hcl
 project "acme-payments" {
   description  = "Payment processing platform"
-  loko_version = "~> 1.0"
+  ayida_version = "~> 1.0"
 }
 ```
 
 | Attribute | Type | Required |
 |---|---|---|
 | `description` | string | no |
-| `loko_version` | string constraint | no |
+| `ayida_version` | string constraint | no |
 
-`loko_version` accepts `=`, `!=`, `>`, `>=`, `<`, `<=`, `~>`, and comma-separated conjunctions
+`ayida_version` accepts `=`, `!=`, `>`, `>=`, `<`, `<=`, `~>`, and comma-separated conjunctions
 (`">= 1.0, < 2.0"`). Unsatisfied → `version_unsatisfied` error (FR-028).
 
 ---
@@ -220,6 +220,6 @@ Locals may reference other locals but not elements; a local is a value, and refe
 
 1. Every block, attribute, and function above is permanent for v1.x. Removal requires a major version.
 2. Additions are minor-version changes; a file using a newer construct fails on an older tool with
-   `unknown_block` or `unknown_attribute`, which is why `loko_version` exists.
+   `unknown_block` or `unknown_attribute`, which is why `ayida_version` exists.
 3. Address forms are frozen (see [data-model.md](../data-model.md) §1). The diff stage depends on
    their stability, so changing one silently would make every historical comparison wrong.

@@ -6,9 +6,9 @@ import (
 	"io"
 	"os"
 
-	"github.com/madstone-tech/loko/internal/adapters/encoding"
-	"github.com/madstone-tech/loko/internal/adapters/hclsource"
-	"github.com/madstone-tech/loko/internal/core/usecases"
+	"github.com/madstone-tech/ayida/v2/internal/adapters/encoding"
+	"github.com/madstone-tech/ayida/v2/internal/adapters/hclsource"
+	"github.com/madstone-tech/ayida/v2/internal/core/usecases"
 )
 
 // ValidateOptions carries the parsed flags.
@@ -74,7 +74,7 @@ func writeTextDiagnostics(opts ValidateOptions, diags usecases.Diagnostics) erro
 		return err
 	}
 	// Diagnostics go to stderr so stdout stays clean for artefacts, which is
-	// what lets `loko export --format json | conftest test -` work unfiltered.
+	// what lets `ayida export --format json | conftest test -` work unfiltered.
 	_, _, err = renderer.Write(opts.Stderr, diags)
 	return err
 }
@@ -101,12 +101,12 @@ func useColour(w io.Writer) bool {
 	return info.Mode()&os.ModeCharDevice != 0
 }
 
-// buildVersion returns the running loko version for the loko_version check.
+// buildVersion returns the running ayida version for the ayida_version check.
 //
 // Release builds set appVersion via ldflags; a development build reports "dev",
 // which no constraint can satisfy. Treating it as 1.0.0 would silently pass a
 // constraint the shipped binary might fail, so a dev build is given a version
-// that satisfies any v1 constraint and is honest about what it is.
+// that satisfies any v2 constraint and is honest about what it is.
 func buildVersion() string {
 	if appVersion == "" || appVersion == "dev" {
 		return devBuildVersion
@@ -114,6 +114,6 @@ func buildVersion() string {
 	return appVersion
 }
 
-// devBuildVersion is what a local build reports. It tracks the v1 series so
+// devBuildVersion is what a local build reports. It tracks the v2 series so
 // developers are not blocked by their own projects' constraints.
-const devBuildVersion = "1.0.0"
+const devBuildVersion = "2.0.0"

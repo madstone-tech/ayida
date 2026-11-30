@@ -1,4 +1,4 @@
-# loko Specification
+# ayida Specification
 
 > Generated: 2024-12-17
 > Updated: 2026-02-06
@@ -7,32 +7,32 @@
 
 ## Overview
 
-**loko** is a C4 model architecture documentation tool that enables Cloud Solution Architects to design systems conversationally with LLM agents via MCP, while also providing powerful CLI and API interfaces for direct interaction.
+**ayida** is a C4 model architecture documentation tool that enables Cloud Solution Architects to design systems conversationally with LLM agents via MCP, while also providing powerful CLI and API interfaces for direct interaction.
 
 ## User Stories
 
 ### US-1: LLM-Driven Architecture Design (P1)
 
-As a Cloud Solution Architect, I want to use an LLM chatbot (Claude, GPT, Gemini) connected to loko via MCP to have a conversational workflow where the LLM guides me through designing architecture, and the end result is well-documented C4 model architecture with diagrams and markdown documentation.
+As a Cloud Solution Architect, I want to use an LLM chatbot (Claude, GPT, Gemini) connected to ayida via MCP to have a conversational workflow where the LLM guides me through designing architecture, and the end result is well-documented C4 model architecture with diagrams and markdown documentation.
 
 **Acceptance Scenarios:**
 
-1. Given a new project, when I chat with the LLM and say "I'm building a payment processing system", then the LLM calls loko MCP tools to initialize the project structure
-2. Given the LLM asks "what containers do you need?", when I respond "API and Database", then the LLM scaffolds these containers using loko MCP tools
-3. Given the conversation progresses, when the LLM generates D2 diagram code, then loko renders it to SVG and embeds it in documentation
-4. Given the architecture is defined, when I ask "show me the docs", then loko builds HTML documentation I can view in a browser
-5. Given I ask "what's the current architecture?", when the LLM queries loko, then it returns a token-efficient summary without consuming excessive context
+1. Given a new project, when I chat with the LLM and say "I'm building a payment processing system", then the LLM calls ayida MCP tools to initialize the project structure
+2. Given the LLM asks "what containers do you need?", when I respond "API and Database", then the LLM scaffolds these containers using ayida MCP tools
+3. Given the conversation progresses, when the LLM generates D2 diagram code, then ayida renders it to SVG and embeds it in documentation
+4. Given the architecture is defined, when I ask "show me the docs", then ayida builds HTML documentation I can view in a browser
+5. Given I ask "what's the current architecture?", when the LLM queries ayida, then it returns a token-efficient summary without consuming excessive context
 
 ### US-2: Direct File Editing Workflow (P1)
 
-As a developer, I want to edit .md and .d2 files directly in my text editor (VSCode, Vim), and have loko automatically rebuild documentation in real-time, so I can work in my preferred environment without depending on LLMs.
+As a developer, I want to edit .md and .d2 files directly in my text editor (VSCode, Vim), and have ayida automatically rebuild documentation in real-time, so I can work in my preferred environment without depending on LLMs.
 
 **Acceptance Scenarios:**
 
-1. Given loko is running in watch mode, when I edit a .d2 file, then it automatically re-renders the diagram within 500ms
-2. Given I save a markdown file, when loko rebuilds, then the HTML output updates and my browser auto-refreshes
-3. Given I create a new system folder manually, when I run loko validate, then it reports any missing required files
-4. Given I want to preview, when I run loko serve, then I get a local web server showing rendered documentation
+1. Given ayida is running in watch mode, when I edit a .d2 file, then it automatically re-renders the diagram within 500ms
+2. Given I save a markdown file, when ayida rebuilds, then the HTML output updates and my browser auto-refreshes
+3. Given I create a new system folder manually, when I run ayida validate, then it reports any missing required files
+4. Given I want to preview, when I run ayida serve, then I get a local web server showing rendered documentation
 
 ### US-3: Project Scaffolding (P1)
 
@@ -40,18 +40,18 @@ As a developer, I want to quickly scaffold C4 documentation structure using temp
 
 **Acceptance Scenarios:**
 
-1. Given I run loko init, when I provide project details interactively, then loko creates project structure with loko.toml configuration
-2. Given an initialized project, when I run loko new system PaymentService, then it scaffolds system.md and system.d2 from templates
-3. Given a system exists, when I run loko new container PaymentService API, then it creates container docs under the system
-4. Given I want custom templates, when I place templates in .loko/templates/, then loko uses them instead of global templates
+1. Given I run ayida init, when I provide project details interactively, then ayida creates project structure with ayida.toml configuration
+2. Given an initialized project, when I run ayida new system PaymentService, then it scaffolds system.md and system.d2 from templates
+3. Given a system exists, when I run ayida new container PaymentService API, then it creates container docs under the system
+4. Given I want custom templates, when I place templates in .ayida/templates/, then ayida uses them instead of global templates
 
 ### US-4: API Integration (P2)
 
-As a DevOps engineer, I want to trigger loko builds via HTTP API in CI/CD pipelines, so I can automate documentation generation and validation as part of deployment workflows.
+As a DevOps engineer, I want to trigger ayida builds via HTTP API in CI/CD pipelines, so I can automate documentation generation and validation as part of deployment workflows.
 
 **Acceptance Scenarios:**
 
-1. Given loko API server is running, when I POST to /api/v1/build, then it builds documentation and returns status
+1. Given ayida API server is running, when I POST to /api/v1/build, then it builds documentation and returns status
 2. Given I want to query structure, when I GET /api/v1/systems, then I receive JSON listing all systems
 3. Given API auth is enabled, when I call without API key, then I get 401 Unauthorized
 4. Given a build completes, when I GET /api/v1/validate, then I receive validation report with any issues
@@ -62,10 +62,10 @@ As an architect, I want to export documentation to multiple formats (HTML, Markd
 
 **Acceptance Scenarios:**
 
-1. Given documentation exists, when I run loko build --format html, then I get a static website I can deploy
-2. Given I need a single file, when I run loko build --format markdown, then I get one README.md with all content
-3. Given I want PDFs, when I run loko build --format pdf (and veve-cli is installed), then I get PDF documents
-4. Given I want all formats, when I run loko build, then it generates HTML, markdown, and PDF based on loko.toml config
+1. Given documentation exists, when I run ayida build --format html, then I get a static website I can deploy
+2. Given I need a single file, when I run ayida build --format markdown, then I get one README.md with all content
+3. Given I want PDFs, when I run ayida build --format pdf (and veve-cli is installed), then I get PDF documents
+4. Given I want all formats, when I run ayida build, then it generates HTML, markdown, and PDF based on ayida.toml config
 
 ### US-6: Token-Efficient Architecture Queries (P1)
 
@@ -84,9 +84,9 @@ As an LLM agent, I want to query architecture with configurable detail levels, s
 
 | ID | Requirement | Priority |
 |----|-------------|----------|
-| FR-001 | System MUST support TOML configuration (loko.toml) with validation | P1 |
+| FR-001 | System MUST support TOML configuration (ayida.toml) with validation | P1 |
 | FR-002 | System MUST parse YAML frontmatter in markdown files for metadata | P1 |
-| FR-003 | System MUST support both global (~/.loko/templates/) and project (.loko/templates/) templates | P1 |
+| FR-003 | System MUST support both global (~/.ayida/templates/) and project (.ayida/templates/) templates | P1 |
 
 ### Diagram Rendering
 
@@ -197,7 +197,7 @@ As an LLM agent, I want to query architecture with configurable detail levels, s
 
 | Entity | Description | Files |
 |--------|-------------|-------|
-| Project | Root configuration and metadata | loko.toml |
+| Project | Root configuration and metadata | ayida.toml |
 | System | C4 system level | system.md, system.d2 |
 | Container | C4 container level | container.md, container.d2 |
 | Component | C4 component level | component.md, component.d2 |
@@ -243,7 +243,7 @@ As an LLM agent, I want to query architecture with configurable detail levels, s
 
 | ID | Criterion | Target |
 |----|-----------|--------|
-| SC-001 | Time from `loko init` to viewing docs | < 2 minutes |
+| SC-001 | Time from `ayida init` to viewing docs | < 2 minutes |
 | SC-002 | LLM designs 3-system architecture via MCP | Without human intervention |
 | SC-003 | Watch mode feedback loop | < 500ms |
 | SC-004 | HTML documentation | Navigable, searchable, mobile-friendly |

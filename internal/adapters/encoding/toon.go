@@ -1,4 +1,4 @@
-// Package encoding provides serialization adapters for loko.
+// Package encoding provides serialization adapters for ayida.
 // It implements OutputEncoder for JSON and TOON (Token-Optimized Object Notation) formats.
 package encoding
 
@@ -8,8 +8,8 @@ import (
 
 	toon "github.com/toon-format/toon-go"
 
-	"github.com/madstone-tech/loko/internal/core/entities/arch"
-	"github.com/madstone-tech/loko/internal/core/usecases"
+	"github.com/madstone-tech/ayida/v2/internal/core/entities/arch"
+	"github.com/madstone-tech/ayida/v2/internal/core/usecases"
 )
 
 // Ensure Encoder implements usecases.OutputEncoder interface.

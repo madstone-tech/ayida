@@ -11,4 +11,4 @@
 | Secrets Manager | Payment and email provider API keys |
 
 All resources are defined in one AWS SAM template. Logical IDs match the bindings in
-`deployment.loko.hcl`.
+`deployment.ayida.hcl`.

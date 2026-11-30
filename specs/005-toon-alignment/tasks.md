@@ -96,7 +96,7 @@
   - `internal/mcp/tools/validate_diagram.go` → diagram validation handler
 - [x] T022 [US7] Extract graph query logic from `internal/mcp/tools/graph_tools.go` (348 lines) into `internal/core/usecases/build_architecture_graph.go` (enhance existing) — slim handler to < 30 lines (SKIPPED: graph_tools.go already clean at 348 lines with proper delegation)
 - [x] T023 [US7] Delete original `internal/mcp/tools/tools.go` after all tools are split into individual files
-- [x] T024 [US7] Verify CLI and MCP parity: both `loko new system X` (CLI) and `create_system` (MCP) call `ScaffoldEntityUseCase` and produce identical results — verified via `go test ./...` all pass
+- [x] T024 [US7] Verify CLI and MCP parity: both `ayida new system X` (CLI) and `create_system` (MCP) call `ScaffoldEntityUseCase` and produce identical results — verified via `go test ./...` all pass
 
 **Checkpoint**: All MCP tool handlers < 30 lines, tools split into individual files, CLI/MCP share use cases, `go test ./...` passes unchanged
 

@@ -47,7 +47,7 @@ is non-negotiable. A test task always comes before the implementation it covers:
 **Purpose**: a fixture that exercises every new attribute, used by US1, US2 and the regression
 checks.
 
-- [X] T001 Create `testdata/projects/deployment-details/` (README, `main.loko.hcl`) modelled on the report's cloud layout (research R3, R4; spec SC-001): `deployment "prod"` with `node "aws"` → `node "eu_west_1"` → `node "vpc"` holding instances of a Lambda container, a DynamoDB table and an S3 bucket; `deployment "dev"` with one instance of the same container. Use **no** 018 attributes yet: the fixture is filled in by T014 and T024, so its pre-feature build is the byte-identity baseline. Every element has `docs` written from the root file, with the docs files present (so the baseline has no `docs_not_found`).
+- [X] T001 Create `testdata/projects/deployment-details/` (README, `main.ayida.hcl`) modelled on the report's cloud layout (research R3, R4; spec SC-001): `deployment "prod"` with `node "aws"` → `node "eu_west_1"` → `node "vpc"` holding instances of a Lambda container, a DynamoDB table and an S3 bucket; `deployment "dev"` with one instance of the same container. Use **no** 018 attributes yet: the fixture is filled in by T014 and T024, so its pre-feature build is the byte-identity baseline. Every element has `docs` written from the root file, with the docs files present (so the baseline has no `docs_not_found`).
 
 ---
 
@@ -95,7 +95,7 @@ pre-feature build (quickstart §1).
 
 ### Implementation for User Story 1
 
-- [X] T014 [US1] Add to `node` in `internal/core/entities/arch/schemas.go`: `title` (string), `technology` (string), `description` (string), `tags` (list(string)); add `technology` (string, Note "overrides the element's technology in this deployment") to `instance`. Then add the four attributes to `node "vpc"` and `node "aws"` and `technology = "local process"` to the `dev` instance in `testdata/projects/deployment-details/main.loko.hcl`.
+- [X] T014 [US1] Add to `node` in `internal/core/entities/arch/schemas.go`: `title` (string), `technology` (string), `description` (string), `tags` (list(string)); add `technology` (string, Note "overrides the element's technology in this deployment") to `instance`. Then add the four attributes to `node "vpc"` and `node "aws"` and `technology = "local process"` to the `dev` instance in `testdata/projects/deployment-details/main.ayida.hcl`.
 - [X] T015 [US1] Add `Title`, `Technology`, `Description`, `Tags`, `AttrRanges` to `GroupDecl` and `Technology` to `InstanceDecl` in `internal/core/entities/arch/source_model_deployment.go`; add `title`, `technology`, `description`, `tags` to IR `Group` and `technology` to IR `Instance` in `internal/core/entities/arch/ir_deployment.go`, all `json:",omitempty" toon:",omitempty"`.
 - [X] T016 [P] [US1] Add `title`, `technology`, `description` (`ValueString`) and `tags` (`ValueList`) to `TargetGroup`, and `technology` to `TargetInstance`, in `legalAttrs` in `internal/core/entities/authoring/edit_schema.go`; extend the empty-title rule in `checkEnum` (`internal/core/entities/authoring/render_attrs.go`) to `TargetGroup`.
 - [X] T017 [US1] Decode the node and instance attributes in `internal/adapters/hclsource/decode_deployment.go` with the element rules: refuse an empty `title` with the element's message, apply the element tag check to `tags`; record attribute ranges.
@@ -120,15 +120,15 @@ navigation and standalone SVG show the title; untitled views' D2 and SVG are byt
 
 ### Tests for User Story 2
 
-- [X] T023 [P] [US2] Write failing tests: `authoring` refuses `set.title = ""` on `TargetView` (`internal/core/entities/authoring/render_attrs_test.go`); `resolve_views` gives a declared view `Title = title` and `TitleDeclared = true` when set, and `Title = name`, `TitleDeclared = false` otherwise (`internal/core/usecases/resolve_views_test.go`); `Emit` adds a `loko-view-title` text object with `near: top-center` only when `TitleDeclared`, and never emits the description (`internal/adapters/d2/emit_test.go`); a decoder golden case for a view with both attributes and one with `title = ""` in `internal/adapters/hclsource/testdata/golden/language_polish/`.
+- [X] T023 [P] [US2] Write failing tests: `authoring` refuses `set.title = ""` on `TargetView` (`internal/core/entities/authoring/render_attrs_test.go`); `resolve_views` gives a declared view `Title = title` and `TitleDeclared = true` when set, and `Title = name`, `TitleDeclared = false` otherwise (`internal/core/usecases/resolve_views_test.go`); `Emit` adds a `ayida-view-title` text object with `near: top-center` only when `TitleDeclared`, and never emits the description (`internal/adapters/d2/emit_test.go`); a decoder golden case for a view with both attributes and one with `title = ""` in `internal/adapters/hclsource/testdata/golden/language_polish/`.
 
 ### Implementation for User Story 2
 
-- [X] T024 [US2] Add `title` and `description` (string) to `view` in `internal/core/entities/arch/schemas.go`; add `Title`, `Description` to `ViewDecl` (`internal/core/entities/arch/source_model.go`) and IR `View` (`internal/core/entities/arch/ir_element.go`, `omitempty`); add a titled, described view to `testdata/projects/deployment-details/main.loko.hcl`.
+- [X] T024 [US2] Add `title` and `description` (string) to `view` in `internal/core/entities/arch/schemas.go`; add `Title`, `Description` to `ViewDecl` (`internal/core/entities/arch/source_model.go`) and IR `View` (`internal/core/entities/arch/ir_element.go`, `omitempty`); add a titled, described view to `testdata/projects/deployment-details/main.ayida.hcl`.
 - [X] T025 [P] [US2] Add `title`, `description` to `TargetView` in `internal/core/entities/authoring/edit_schema.go` and the empty-title rule for `TargetView` in `internal/core/entities/authoring/render_attrs.go`.
 - [X] T026 [US2] Decode `title` (refused when empty) and `description` in the view decoder, `internal/adapters/hclsource/decode_project.go`; copy them to the IR in `internal/core/usecases/build_ir.go`.
 - [X] T027 [US2] Set `Title = cmp.Or(d.Title, d.Name)`, `TitleDeclared = d.Title != ""` and `Description` for declared views in `internal/core/usecases/resolve_views.go`; add `Description string` (`json:"description,omitempty"`) and `TitleDeclared bool` (`json:"-"`) to `View` in `internal/core/entities/viewmodel/view.go`.
-- [X] T028 [US2] Emit the canvas title in `internal/adapters/d2/emit.go` (research R7): a root-level `loko-view-title` object, `shape: text`, `near: top-center`, bold, larger font, label `wrapTitle(title)`, only when `TitleDeclared`; add D2 goldens for a titled view and confirm with an SVG test that both dagre and ELK render it above the diagram.
+- [X] T028 [US2] Emit the canvas title in `internal/adapters/d2/emit.go` (research R7): a root-level `ayida-view-title` object, `shape: text`, `near: top-center`, bold, larger font, label `wrapTitle(title)`, only when `TitleDeclared`; add D2 goldens for a titled view and confirm with an SVG test that both dagre and ELK render it above the diagram.
 - [X] T029 [US2] Show `View.Description` under the page heading in `internal/adapters/html/theme/view.gohtml` (heading, `<title>`, navigation and `alt` already read `View.Title`); update the HTML golden for `deployment-details`; confirm every existing D2, SVG and HTML golden is unchanged; add an MCP end-to-end case in `cmd/mcp_tools_test.go` where `apply_edit` sets and removes `title` and `description` on a view, with preview, and refuses `title = ""` (FR-017); re-run the canonical-format check on the fixture.
 
 **Checkpoint**: US1 and US2 work independently; quickstart §2 passes.
@@ -155,7 +155,7 @@ moving a file with its docs folder keeps the link.
 - [X] T034 [US3] Add `DocsVia` (string type with constants `DocsFile`, `DocsRoot`, `DocsBoth`, `DocsMissing`), and `DocsPath`, `DocsVia`, `DocsCandidates [2]string` on `ElementDecl`, in `internal/core/entities/arch/source_model.go`; change the `docs` Note in `commonElementAttrs` (`internal/core/entities/arch/schemas.go`) to "relative to the declaring file; the project root is a fallback".
 - [X] T035 [US3] Implement the resolver in `internal/adapters/hclsource/docs_resolve.go` (research R9 table), stat-ing at most two candidates, both confined to the root; call it for every element with `docs` from `Load` and `LoadOverlay` in `internal/adapters/hclsource/decode.go`, resolving overlay files against disk for the prose.
 - [X] T036 [US3] Rewrite `warnDocs` in `internal/core/usecases/validate_warnings.go` to emit from `DocsVia` (texts as research R11), delete `docsExist` and the `os` and `path/filepath` imports; set IR `Element.Docs` to `DocsPath` in `internal/core/usecases/build_ir.go`; read prose by `DocsPath` in `internal/core/usecases/build_site.go`.
-- [X] T037 [US3] Rewrite the docs paths of `testdata/projects/first-run-remodelled/architecture/*.loko.hcl` in file-relative form (`docs/tracking.md`), leave `testdata/projects/first-run` as is, and regenerate `cmd/testdata/validate_summary_first_run.txt` after confirming the only diff is the seven `docs_root_relative` lines.
+- [X] T037 [US3] Rewrite the docs paths of `testdata/projects/first-run-remodelled/architecture/*.ayida.hcl` in file-relative form (`docs/tracking.md`), leave `testdata/projects/first-run` as is, and regenerate `cmd/testdata/validate_summary_first_run.txt` after confirming the only diff is the seven `docs_root_relative` lines.
 - [X] T038 [US3] Remove `docs_root_relative` and `docs_ambiguous` from `pendingCodes` in `TestValidationRuleCoverage`; run the full suite; confirm every example's export is byte-identical to `main` and that no example gains a `docs_not_found` warning (SC-003).
 
 **Checkpoint**: US3 works; `internal/core/usecases` imports no `os`; quickstart §3 passes.
@@ -196,7 +196,7 @@ with `layout = "elk"` on the project, none; exit codes unchanged (quickstart §4
 - [X] T049 [P] Add a `[Unreleased]` entry to `CHANGELOG.md` (Added: node, instance and view attributes, `info` severity, three codes, `--severity warning`; Changed: docs resolution and the `docs_root_relative` line).
 - [X] T050 Update `docs/roadmap.md` (018 done, 019 next) and `specs/012-v1-architecture-dsl/roadmap.md` if it lists 018 as planned.
 - [X] T051 Run `make test`, `make lint`, `make audit-constitution` and `go test -cover ./internal/core/...` (> 80%); confirm the determinism job and every export, D2 and HTML golden of a fixture without the new attributes is unchanged (SC-006); confirm exit codes of `validate` and `build`, with and without `--strict`, match `main` on every example and fixture (SC-005).
-- [X] T052 Walk `specs/018-language-polish/quickstart.md` end to end against `./loko`; record any deviation in an "Implementation notes" section at the end of this file.
+- [X] T052 Walk `specs/018-language-polish/quickstart.md` end to end against `./ayida`; record any deviation in an "Implementation notes" section at the end of this file.
 
 ---
 
@@ -262,7 +262,7 @@ Each story is a reviewable commit on the feature branch; the release is cut once
 
 ## Implementation notes
 
-Recorded while implementing (T052 walked quickstart.md against `./loko`; every scenario passes).
+Recorded while implementing (T052 walked quickstart.md against `./ayida`; every scenario passes).
 
 - **Quickstart §1** names `testdata/projects/serverless-reference`, which has no `node` blocks. §1
   was walked on `testdata/projects/deployment-details`, which has the report's account → region →

@@ -10,9 +10,9 @@
 
 ## Overview
 
-loko's conversational interface starts but offers nothing. The tools it used to have wrote files into
+ayida's conversational interface starts but offers nothing. The tools it used to have wrote files into
 the old file-tree model, and they were removed along with that model. Today an assistant connected
-to loko can neither answer a question about an architecture nor change one.
+to ayida can neither answer a question about an architecture nor change one.
 
 This feature gives the assistant both again, on the new foundation. It can **read**: summarise a
 project at a chosen level of detail, answer graph questions (what depends on this, what does this
@@ -46,7 +46,7 @@ person and an assistant asking the same question always get the same answer.
 - Q: Should the assistant be allowed to write an element's prose file, or only set and clear the
   reference to it? → A: Never write it. Tools may set or clear the `docs` reference only; prose
   files are never created or changed by the conversational interface.
-- Q: When the assistant removes an element that other declarations still point to, should loko
+- Q: When the assistant removes an element that other declarations still point to, should ayida
   refuse, or remove the dependents too when explicitly asked? → A: Refuse by default; an explicit
   cascade option also removes every dependent and lists each one in the result and in the preview.
 - Q: When the assistant renames an element, may it also change the element's kind, or only its
@@ -58,7 +58,7 @@ person and an assistant asking the same question always get the same answer.
 ### User Story 1 - Ask the architecture a question (Priority: P1)
 
 An engineer working with an assistant asks "what breaks if the orders database goes down?" The
-assistant asks loko for everything that depends on that element, directly or indirectly, and answers
+assistant asks ayida for everything that depends on that element, directly or indirectly, and answers
 from the compiled architecture, not from guessing at files.
 
 **Why this priority**: Reading comes first because it is useful on its own: it answers real questions

@@ -77,7 +77,7 @@ no way to set it.
 ## R7. The title on the canvas
 
 **Decision**: when a view has a declared title, `d2.Emit` adds a root-level text object
-`loko-view-title` with `near: top-center`, `shape: text` and a larger bold font, holding the title
+`ayida-view-title` with `near: top-center`, `shape: text` and a larger bold font, holding the title
 (wrapped by the existing `wrapTitle`). D2 lays out `near` constants outside the graph for both
 dagre and ELK, so the diagram itself does not move; only the canvas grows by the heading's height.
 Views without a declared title emit nothing new (FR-007). The description is not emitted.
@@ -198,7 +198,7 @@ MCP `build` tool returns them with its other diagnostics.
 
 - `docs_root_relative`: `container.api references "architecture/docs/api.md", found from the project
   root. Paths resolve from the declaring file first; write "docs/api.md" instead.`
-- `docs_ambiguous`: `… "docs/api.md" exists next to architecture/api.loko.hcl
+- `docs_ambiguous`: `… "docs/api.md" exists next to architecture/api.ayida.hcl
   (architecture/docs/api.md) and at the project root (docs/api.md); the first is used.`
 - `docs_not_found`: `… "docs/api.md" was looked for at architecture/docs/api.md (from the declaring
   file) and docs/api.md (from the project root).`

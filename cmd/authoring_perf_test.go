@@ -5,9 +5,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/madstone-tech/loko/internal/adapters/encoding"
-	"github.com/madstone-tech/loko/internal/core/usecases"
-	"github.com/madstone-tech/loko/internal/mcp/tools"
+	"github.com/madstone-tech/ayida/v2/internal/adapters/encoding"
+	"github.com/madstone-tech/ayida/v2/internal/core/usecases"
+	"github.com/madstone-tech/ayida/v2/internal/mcp/tools"
 )
 
 // TestAuthoringPerformance is SC-007 and SC-008 on 1,020 elements. Tokens are

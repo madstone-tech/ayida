@@ -12,7 +12,7 @@
 
 This feature combines two related goals:
 
-1. **TOON Format Alignment** — Replace loko's custom semicolon-delimited format with the official TOON v3.0 specification for interoperability and token efficiency.
+1. **TOON Format Alignment** — Replace ayida's custom semicolon-delimited format with the official TOON v3.0 specification for interoperability and token efficiency.
 2. **Thin Handler Refactoring** — Pay down existing technical debt where CLI commands and MCP tool handlers violate the constitution's thin handler principle (CLI < 50 lines, MCP < 30 lines).
 
 These are bundled because both require extracting business logic into use cases and both enforce the same clean architecture principle: handlers delegate, they don't implement.
@@ -27,7 +27,7 @@ These are bundled because both require extracting business logic into use cases 
 
 ### Problem 1: Non-Standard TOON Format
 
-loko's TOON encoder outputs a custom semicolon-delimited format:
+ayida's TOON encoder outputs a custom semicolon-delimited format:
 
 ```
 {n:OrderService;d:Handles orders;c:[{n:API;t:Go}]}
@@ -66,7 +66,7 @@ A constitution audit found **10 files** violating Principle III (Thin Handlers):
 
 ### Desired State
 
-- loko outputs official TOON v3.0 format with tabular arrays and indentation-based hierarchy
+- ayida outputs official TOON v3.0 format with tabular arrays and indentation-based hierarchy
 - All CLI commands are thin wrappers (< 50 lines) delegating to use cases
 - All MCP tool handlers are thin wrappers (< 30 lines) delegating to use cases
 - Business logic lives exclusively in `internal/core/usecases/`
@@ -78,7 +78,7 @@ A constitution audit found **10 files** violating Principle III (Thin Handlers):
 
 ### User Story 1 - Spec-Compliant TOON Output (Priority: P1)
 
-As an LLM consuming loko's architecture data, I want TOON output that matches the official specification so I can reliably parse the format I've been trained on.
+As an LLM consuming ayida's architecture data, I want TOON output that matches the official specification so I can reliably parse the format I've been trained on.
 
 **Why this priority**: LLMs are increasingly trained on TOON examples from the official spec. Non-standard formats reduce comprehension accuracy.
 
@@ -86,9 +86,9 @@ As an LLM consuming loko's architecture data, I want TOON output that matches th
 
 **Acceptance Scenarios**:
 
-1. **Given** user requests TOON format, **When** loko outputs architecture, **Then** output validates against official TOON v3.0 grammar
+1. **Given** user requests TOON format, **When** ayida outputs architecture, **Then** output validates against official TOON v3.0 grammar
 2. **Given** architecture has multiple systems, **When** output as TOON, **Then** systems render as tabular array (fields declared once, rows streamed)
-3. **Given** TOON output from loko, **When** parsed by any official TOON parser, **Then** parses successfully with correct data
+3. **Given** TOON output from ayida, **When** parsed by any official TOON parser, **Then** parses successfully with correct data
 
 ---
 
@@ -110,7 +110,7 @@ As a user working within context limits, I want TOON output that achieves meanin
 
 ### User Story 3 - Backward Compatibility (Priority: P2)
 
-As an existing loko user, I want the format transition to not break my existing workflows while I migrate to the new format.
+As an existing ayida user, I want the format transition to not break my existing workflows while I migrate to the new format.
 
 **Why this priority**: Existing users may have tooling built around the current JSON output format.
 
@@ -135,7 +135,7 @@ As a developer, I want to both encode and decode TOON so I can use it for data e
 **Acceptance Scenarios**:
 
 1. **Given** architecture data, **When** encoded to TOON then decoded, **Then** decoded data matches the original
-2. **Given** a valid TOON input file, **When** loko reads it, **Then** it parses correctly into architecture data
+2. **Given** a valid TOON input file, **When** ayida reads it, **Then** it parses correctly into architecture data
 3. **Given** malformed TOON input, **When** decoded, **Then** a clear error message indicates the problem location
 
 ---
@@ -245,7 +245,7 @@ As a maintainer, I want all MCP tool handlers to be thin wrappers (< 30 lines) t
 
 ### Measurable Outcomes
 
-- **SC-001**: All TOON output from loko validates against the official TOON v3.0 grammar (100% compliance)
+- **SC-001**: All TOON output from ayida validates against the official TOON v3.0 grammar (100% compliance)
 - **SC-002**: TOON output uses at least 30% fewer tokens than equivalent JSON output on a benchmark dataset of 5 systems / 15 containers
 - **SC-003**: TOON output can be parsed by any official TOON reference implementation without errors
 - **SC-004**: Existing JSON output (`--format json`) produces identical results before and after the change
@@ -276,7 +276,7 @@ As a maintainer, I want all MCP tool handlers to be thin wrappers (< 30 lines) t
 - TOON schema validation
 - TOON streaming encoder
 - Custom TOON extensions beyond v3.0
-- TOON-based configuration files (e.g., loko.toon)
+- TOON-based configuration files (e.g., ayida.toon)
 - Support for TOON versions beyond v3.0
 - Refactoring files that are borderline (< 100 lines) and contain only Cobra wiring
 - HTTP API handler refactoring (already compliant)
@@ -288,7 +288,7 @@ As a maintainer, I want all MCP tool handlers to be thin wrappers (< 30 lines) t
 ### Dependencies
 
 - [TOON Specification v3.0](https://github.com/toon-format/spec) — Format grammar and rules
-- Existing `OutputEncoder` interface in loko's core ports — The contract that adapters must satisfy
+- Existing `OutputEncoder` interface in ayida's core ports — The contract that adapters must satisfy
 - Existing test suite — Must pass before and after refactoring
 
 ### Assumptions

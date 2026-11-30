@@ -115,13 +115,13 @@ Phase 2 is therefore unusually large. That is the accurate shape of the work, no
 ### Parser adapter — tests first
 
 - [X] T018 [P] Create golden-fixture harness with a `-update` flag in `internal/adapters/hclsource/golden_test.go`, reading `testdata/<case>/{input/,expected_ir.json,expected_diagnostics.json}`
-- [X] T019 [P] Write discovery tests in `internal/adapters/hclsource/discover_test.go` covering: nested directories merged (FR-001), non-`*.loko.hcl` files ignored (FR-002), and no-source-found producing `no_source_found` (FR-005)
+- [X] T019 [P] Write discovery tests in `internal/adapters/hclsource/discover_test.go` covering: nested directories merged (FR-001), non-`*.ayida.hcl` files ignored (FR-002), and no-source-found producing `no_source_found` (FR-005)
 - [X] T020 [P] Add a `syntax_error` fixture in `internal/adapters/hclsource/testdata/syntax_error/` with an unclosed block, asserting the diagnostic uses code `syntax_error` — **not** `unknown_block` — and that a second, valid file in the same project still parses and still reports its own diagnostics (FR-028a, FR-031)
 - [X] T021 [P] Add two edge-case fixtures in `internal/adapters/hclsource/testdata/`: `empty_architecture/` (a `project` block and nothing else — compiles, exports an empty element set, is **not** an error) and `unreadable_file/` (a file with no read permission — reported as a diagnostic against that file while the others still parse)
 
 ### Parser adapter — implementation
 
-- [X] T022 Implement recursive `*.loko.hcl` discovery returning a sorted file list in `internal/adapters/hclsource/discover.go`
+- [X] T022 Implement recursive `*.ayida.hcl` discovery returning a sorted file list in `internal/adapters/hclsource/discover.go`
 - [X] T023 Implement parsing via `hclparse.Parser`, retaining the file cache for the run so diagnostics can render source snippets, in `internal/adapters/hclsource/parse.go`; a file that fails to parse yields `syntax_error` and parsing continues with the remaining files
 - [X] T024 [P] Implement `hcl.Range` → `entities.SourceRange` conversion, normalising paths to project-relative with forward slashes, in `internal/adapters/hclsource/ranges.go`
 - [X] T025 Define block and attribute schemas for every construct in `contracts/language.md` in `internal/adapters/hclsource/schema.go`, using `PartialContent` so unexpected blocks and attributes become diagnostics rather than fatal errors (FR-031)
@@ -137,9 +137,9 @@ Phase 2 is therefore unusually large. That is the accurate shape of the work, no
 ## Phase 3: User Story 1 — Author an architecture in one place and have it checked (Priority: P1) 🎯 MVP
 
 **Goal**: An architect writes logical elements and relationships across several files and gets a
-precise, complete diagnostic report from `loko validate`.
+precise, complete diagnostic report from `ayida validate`.
 
-**Independent Test**: Write the two-system project from quickstart Scenario 1, run `loko validate`,
+**Independent Test**: Write the two-system project from quickstart Scenario 1, run `ayida validate`,
 get exit 0. Break a reference, get exit 1 with the file, line, and column of the traversal.
 
 ### Tests for User Story 1
@@ -162,11 +162,11 @@ get exit 0. Break a reference, get exit 1 with the file, line, and column of the
 - [X] T042 [US1] Implement warnings in `internal/core/usecases/validate_warnings.go`; `docs_not_found` stats the referenced path relative to the project root
 - [X] T043 [US1] Implement `CompileArchitecture` in `internal/core/usecases/compile_architecture.go`, orchestrating source → resolve → validate → IR and accumulating diagnostics across all stages without early return (FR-031); keep under the 200 effective-line use-case budget by delegating each step
 - [X] T044 [US1] Implement JSON diagnostic serialisation conforming to `contracts/diagnostics.schema.json` in `internal/adapters/encoding/diagnostics.go`, including the `summary` counts
-- [X] T045 [US1] Implement the `loko validate` handler in `cmd/validate.go` with `--strict`, `--format text|json`, and `--path`; handler must be ≤ 50 effective lines and contain no logic beyond flag parsing, calling the use case, and formatting (FR-039)
+- [X] T045 [US1] Implement the `ayida validate` handler in `cmd/validate.go` with `--strict`, `--format text|json`, and `--path`; handler must be ≤ 50 effective lines and contain no logic beyond flag parsing, calling the use case, and formatting (FR-039)
 - [X] T046 [US1] Wire flags and registration in `cmd/validate_cobra.go` and `cmd/root.go`, asserting exit codes are identical for both `--format` values (FR-034a)
 - [X] T047 [US1] Add an end-to-end test in `cmd/validate_test.go` covering quickstart Scenario 1: clean project exits 0, `--strict` with warnings exits 2, broken reference exits 1
 
-**Checkpoint**: `loko validate` works end to end on the logical plane.
+**Checkpoint**: `ayida validate` works end to end on the logical plane.
 
 ---
 
@@ -198,7 +198,7 @@ compile, instance addresses carry no node segment, and a duplicate instance name
 
 ## Phase 5: User Story 3 — Consume the compiled architecture as a stable artifact (Priority: P1) 🎯 MVP
 
-**Goal**: `loko export` produces a deterministic, versioned, fully-resolved artefact.
+**Goal**: `ayida export` produces a deterministic, versioned, fully-resolved artefact.
 
 **Independent Test**: Export twice and `cmp` the outputs; perturb file discovery order and `cmp`
 again; confirm `schemaVersion` is present and no run-varying value leaked.
@@ -221,7 +221,7 @@ again; confirm `schemaVersion` is present and no run-varying value leaked.
 - [X] T066 [US3] Implement deterministic JSON encoding of the IR in `internal/adapters/encoding/json.go`, serialising in slice order and performing no sorting of its own
 - [X] T067 [US3] Extend the TOON encoder for the IR in `internal/adapters/encoding/toon.go`, carrying information equivalent to the JSON form (FR-036)
 - [X] T068 [US3] Implement `ExportIR` in `internal/core/usecases/export_ir.go`: compile, suppress the artefact entirely on error, and return diagnostics
-- [X] T069 [US3] Implement the `loko export` handler in `cmd/export.go` with `--format json|toon`, `--out`, and `--path`; artefact to stdout, diagnostics to stderr so `loko export --format json | conftest test -` works unfiltered
+- [X] T069 [US3] Implement the `ayida export` handler in `cmd/export.go` with `--format json|toon`, `--out`, and `--path`; artefact to stdout, diagnostics to stderr so `ayida export --format json | conftest test -` works unfiltered
 - [X] T070 [US3] Wire flags and registration in `cmd/export_cobra.go` and `cmd/root.go`
 
 **Checkpoint**: MVP complete — `validate` and `export` both work on the full language.
@@ -230,7 +230,7 @@ again; confirm `schemaVersion` is present and no run-varying value leaked.
 
 ## Phase 6: User Story 4 — Keep source files canonically formatted (Priority: P2)
 
-**Goal**: `loko fmt` canonicalises source without disturbing comments or ordering, and gates CI.
+**Goal**: `ayida fmt` canonicalises source without disturbing comments or ordering, and gates CI.
 
 **Independent Test**: Format a messy file, confirm canonical output with comments intact; run again
 and confirm no change; run `--check` on a messy file and confirm exit 1 with nothing written.
@@ -246,7 +246,7 @@ and confirm no change; run `--check` on a messy file and confirm exit 1 with not
 
 - [X] T075 [US4] Implement canonical formatting via `hclwrite.Format` over the parsed token stream in `internal/adapters/hclsource/format.go`, preserving comments and declaration order and refusing to touch files that do not parse
 - [X] T076 [US4] Implement `FormatSources` in `internal/core/usecases/format_sources.go` supporting both write mode and check mode, returning the list of non-canonical paths
-- [X] T077 [US4] Implement the `loko fmt` handler in `cmd/fmt.go` with `--check` and `--path`; `--check` reuses exit code 1 and must not introduce a fourth code (FR-038)
+- [X] T077 [US4] Implement the `ayida fmt` handler in `cmd/fmt.go` with `--check` and `--path`; `--check` reuses exit code 1 and must not introduce a fourth code (FR-038)
 - [X] T078 [US4] Wire flags and registration in `cmd/fmt_cobra.go` and `cmd/root.go`
 
 **Checkpoint**: formatting works and is CI-gateable.
@@ -255,7 +255,7 @@ and confirm no change; run `--check` on a messy file and confirm exit 1 with not
 
 ## Phase 7: User Story 5 — Declare the architecture's compatible tool versions (Priority: P3)
 
-**Goal**: `loko_version` is honoured, so an older build says so plainly.
+**Goal**: `ayida_version` is honoured, so an older build says so plainly.
 
 **Independent Test**: Set a constraint the running tool cannot satisfy and confirm a clear error with
 exit 1 and no artefact.
@@ -263,7 +263,7 @@ exit 1 and no artefact.
 ### Tests for User Story 5
 
 - [X] T079 [P] [US5] Write table tests for the constraint evaluator in `internal/core/entities/arch/version_constraint_test.go` covering `=`, `!=`, `>`, `>=`, `<`, `<=`, `~>`, comma-separated conjunctions, pre-release ordering, and a malformed constraint producing a clear parse error
-- [X] T080 [P] [US5] Write a test asserting an absent `loko_version` produces no diagnostic, and an unsatisfiable one produces `version_unsatisfied` naming both the constraint and the running version, in `internal/core/usecases/validate_structure_test.go`
+- [X] T080 [P] [US5] Write a test asserting an absent `ayida_version` produces no diagnostic, and an unsatisfiable one produces `version_unsatisfied` naming both the constraint and the running version, in `internal/core/usecases/validate_structure_test.go`
 
 ### Implementation for User Story 5
 
@@ -281,7 +281,7 @@ exit 1 and no artefact.
 **⚠️ MUST RUN LAST.** This removes 44 non-test files' worth of dependencies. The build will be red
 between T084 and T091; do not interleave it with other phases. See [research.md](./research.md) R9.
 
-**Independent Test**: `task test`, `task lint`, and `task audit-constitution` all pass; `loko --help`
+**Independent Test**: `task test`, `task lint`, and `task audit-constitution` all pass; `ayida --help`
 offers no drift option and no removed command; `go build ./...` is green.
 
 ### Implementation for User Story 6
@@ -296,7 +296,7 @@ offers no drift option and no removed command; `go build ./...` is green.
 - [X] T090 [US6] Verify `internal/adapters/d2/parser.go` and `d2_import_test.go` are still present and still compile; they are parked for the diagram-import stage (FR-045), as is `internal/adapters/html/` left on disk unwired
 - [X] T091 [US6] Run `go mod tidy` in the repository root to drop the orphaned modules (ason, and TOML handling if nothing else imports it), then confirm `go build ./...` is green
 - [X] T092 [US6] Run `task test`, `task lint`, and `task audit-constitution`; confirm the layer rule from T003–T005 passes and coverage on `internal/core/` is above 80%
-- [X] T093 [US6] Add an end-to-end test in `cmd/root_test.go` asserting `loko --help` lists exactly `validate`, `fmt`, `export`, `version`, `completion`, `mcp` and offers no drift option
+- [X] T093 [US6] Add an end-to-end test in `cmd/root_test.go` asserting `ayida --help` lists exactly `validate`, `fmt`, `export`, `version`, `completion`, `mcp` and offers no drift option
 
 **Checkpoint**: one model, green build, no reachable drift detection.
 
@@ -387,9 +387,9 @@ Adding US3 is what makes the golden-file strategy work at all.
 ### Incremental delivery
 
 1. Phases 1–2 → foundation, nothing user-visible yet
-2. + Phase 3 + Phase 5 → **MVP**: `loko validate` and `loko export` on the logical plane
+2. + Phase 3 + Phase 5 → **MVP**: `ayida validate` and `ayida export` on the logical plane
 3. + Phase 4 → deployment plane; the language is now complete
-4. + Phase 6 → `loko fmt`, CI-gateable
+4. + Phase 6 → `ayida fmt`, CI-gateable
 5. + Phase 7 → version constraints
 6. + Phase 8 → one model, drift machinery gone
 7. + Phase 9 → ADR, constitution amendment, docs, performance verification

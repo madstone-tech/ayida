@@ -17,21 +17,21 @@ As a cloud architect documenting a serverless application, I want to scaffold C4
 
 **Acceptance Scenarios**:
 
-1. **Given** loko is installed with the serverless template, **When** user scaffolds a new system using the serverless template, **Then** system.md contains serverless sections (Event Sources, Functions, External Integrations) instead of generic sections (REST API, Database, Cache)
+1. **Given** ayida is installed with the serverless template, **When** user scaffolds a new system using the serverless template, **Then** system.md contains serverless sections (Event Sources, Functions, External Integrations) instead of generic sections (REST API, Database, Cache)
 2. **Given** a serverless system exists, **When** user scaffolds a container using the serverless template, **Then** container.md includes trigger type, functions list, and IAM permissions instead of ports, gRPC services, and container type
 3. **Given** a serverless container exists, **When** user scaffolds a component using the serverless template, **Then** component.md describes an individual Lambda function with handler, trigger, runtime, memory, and timeout metadata
-4. **Given** a project scaffolded with the serverless template, **When** user runs `loko build`, **Then** documentation builds successfully with no errors
-5. **Given** a project scaffolded with the serverless template, **When** user runs `loko validate`, **Then** validation passes with no errors
+4. **Given** a project scaffolded with the serverless template, **When** user runs `ayida build`, **Then** documentation builds successfully with no errors
+5. **Given** a project scaffolded with the serverless template, **When** user runs `ayida validate`, **Then** validation passes with no errors
 
 ---
 
 ### User Story 2 - Template Selection (Priority: P1)
 
-As a loko user, I want to choose between the standard-3layer and serverless templates when scaffolding entities so that I can use the appropriate template for my architecture style.
+As a ayida user, I want to choose between the standard-3layer and serverless templates when scaffolding entities so that I can use the appropriate template for my architecture style.
 
 **Why this priority**: Currently the CLI hardcodes template paths to `standard-3layer` with no selection mechanism. Without a way to select the serverless template, it cannot be used. This is a prerequisite for the template being useful.
 
-**Independent Test**: User can specify which template to use when running `loko new` commands, and the correct template files are applied.
+**Independent Test**: User can specify which template to use when running `ayida new` commands, and the correct template files are applied.
 
 **Acceptance Scenarios**:
 
@@ -45,7 +45,7 @@ As a loko user, I want to choose between the standard-3layer and serverless temp
 
 As a serverless architect, I want D2 diagram templates that use event-driven patterns (async flows, cloud service icons, message queues) so my architecture diagrams accurately represent serverless communication patterns.
 
-**Why this priority**: Diagrams are a core value proposition of loko. Serverless architectures use fundamentally different communication patterns (async, event-driven) than traditional architectures (synchronous request/response). Diagrams must reflect this or they misrepresent the architecture.
+**Why this priority**: Diagrams are a core value proposition of ayida. Serverless architectures use fundamentally different communication patterns (async, event-driven) than traditional architectures (synchronous request/response). Diagrams must reflect this or they misrepresent the architecture.
 
 **Independent Test**: Generated D2 diagrams for serverless entities render correctly and show event-driven patterns with appropriate styling.
 
@@ -59,16 +59,16 @@ As a serverless architect, I want D2 diagram templates that use event-driven pat
 
 ### User Story 4 - Serverless Example Project (Priority: P2)
 
-As a new loko user evaluating the tool for serverless documentation, I want a complete example project demonstrating serverless patterns so I can understand how to structure my own documentation.
+As a new ayida user evaluating the tool for serverless documentation, I want a complete example project demonstrating serverless patterns so I can understand how to structure my own documentation.
 
 **Why this priority**: The README already references `examples/serverless/` but it doesn't exist. An example project helps users understand the template output and serves as validation that the template works end-to-end.
 
-**Independent Test**: The example project in `examples/serverless/` can be built with `loko build` and validated with `loko validate` successfully.
+**Independent Test**: The example project in `examples/serverless/` can be built with `ayida build` and validated with `ayida validate` successfully.
 
 **Acceptance Scenarios**:
 
-1. **Given** the serverless example project exists, **When** user runs `loko validate` in its directory, **Then** validation passes
-2. **Given** the serverless example project exists, **When** user runs `loko build`, **Then** documentation builds successfully
+1. **Given** the serverless example project exists, **When** user runs `ayida validate` in its directory, **Then** validation passes
+2. **Given** the serverless example project exists, **When** user runs `ayida build`, **Then** documentation builds successfully
 3. **Given** the example project, **When** user reviews it, **Then** it demonstrates a realistic serverless architecture (e.g., order processing with API Gateway, Lambda functions, SQS queues, DynamoDB)
 
 ---
@@ -77,7 +77,7 @@ As a new loko user evaluating the tool for serverless documentation, I want a co
 
 - What if user mixes serverless and standard-3layer templates in the same project? Templates should work alongside each other since they produce the same file types (system.md, container.md, component.md, .d2 files)
 - What if the serverless template directory is missing from the installation? Clear error message should be shown, listing available templates
-- What if user has a custom template directory via `LOKO_TEMPLATE_DIR`? Custom paths should take precedence over built-in templates
+- What if user has a custom template directory via `AYIDA_TEMPLATE_DIR`? Custom paths should take precedence over built-in templates
 
 ## Requirements *(mandatory)*
 
@@ -93,8 +93,8 @@ As a new loko user evaluating the tool for serverless documentation, I want a co
 - **FR-008**: Serverless D2 diagrams MUST use cloud-native iconography where appropriate
 - **FR-009**: Users MUST be able to select which template to use when scaffolding entities
 - **FR-010**: The default template MUST remain `standard-3layer` for backward compatibility
-- **FR-011**: All scaffolded projects using the serverless template MUST pass `loko validate`
-- **FR-012**: All scaffolded projects using the serverless template MUST build successfully with `loko build`
+- **FR-011**: All scaffolded projects using the serverless template MUST pass `ayida validate`
+- **FR-012**: All scaffolded projects using the serverless template MUST build successfully with `ayida build`
 - **FR-013**: A serverless example project MUST exist at `examples/serverless/`
 
 ### Key Entities
@@ -110,8 +110,8 @@ As a new loko user evaluating the tool for serverless documentation, I want a co
 ### Measurable Outcomes
 
 - **SC-001**: All 6 serverless template files are present and contain serverless-specific content (zero generic web server terminology like "REST API port", "gRPC service", "container type")
-- **SC-002**: A project scaffolded entirely with the serverless template passes `loko validate` with 0 errors
-- **SC-003**: A project scaffolded with the serverless template produces valid documentation via `loko build` with 0 errors
+- **SC-002**: A project scaffolded entirely with the serverless template passes `ayida validate` with 0 errors
+- **SC-003**: A project scaffolded with the serverless template produces valid documentation via `ayida build` with 0 errors
 - **SC-004**: D2 diagrams from the serverless template render to valid SVG output
 - **SC-005**: Users can select the serverless template when scaffolding without editing configuration files
 - **SC-006**: Existing projects using the standard-3layer template continue to work with no changes (backward compatibility)
@@ -122,7 +122,7 @@ As a new loko user evaluating the tool for serverless documentation, I want a co
 ### In Scope
 
 - 6 serverless template files in `templates/serverless/`
-- Template selection mechanism for `loko new` commands
+- Template selection mechanism for `ayida new` commands
 - Serverless example project in `examples/serverless/`
 - AWS Lambda/API Gateway/event-driven patterns
 - Updating README to accurately reflect available templates
@@ -134,7 +134,7 @@ As a new loko user evaluating the tool for serverless documentation, I want a co
 - Auto-detection of architecture style from existing code
 - Cost estimation annotations in templates
 - Step Functions / state machine orchestration patterns (may be added later)
-- Template selection for `loko init` (project-level template config)
+- Template selection for `ayida init` (project-level template config)
 
 ## Dependencies & Assumptions
 

@@ -7,7 +7,7 @@
 
 ## Summary
 
-The `ArchitectureGraph` is the core data structure that converts loko's hierarchical C4 model (System → Container → Component) into a directed graph for dependency analysis, cycle detection, pathfinding, and coupling metrics. The implementation is a custom adjacency-list graph in Go.
+The `ArchitectureGraph` is the core data structure that converts ayida's hierarchical C4 model (System → Container → Component) into a directed graph for dependency analysis, cycle detection, pathfinding, and coupling metrics. The implementation is a custom adjacency-list graph in Go.
 
 Overall the design is sound and well-suited to the C4 domain. The issues below are ordered by severity — the first one is a correctness bug, the rest are structural improvements to address before the codebase grows.
 
@@ -62,7 +62,7 @@ func (ag *ArchitectureGraph) GetIncomingEdges(nodeID string) []*GraphEdge {
 }
 ```
 
-For current C4 model sizes (< 200 nodes) this is negligible, but it becomes a problem if loko ever handles larger models or if the validation/analysis is called in a hot loop (e.g., watch mode rebuilds).
+For current C4 model sizes (< 200 nodes) this is negligible, but it becomes a problem if ayida ever handles larger models or if the validation/analysis is called in a hot loop (e.g., watch mode rebuilds).
 
 **Fix:** Add a reverse adjacency map to `ArchitectureGraph` and maintain it in `AddEdge`:
 

@@ -66,7 +66,7 @@ SuppressionEntry:
     notes:
       type: string
       description: Optional additional context (e.g., a tracking issue URL).
-      example: "Tracking issue: https://github.com/madstone-io/loko/issues/789"
+      example: "Tracking issue: https://github.com/madstone-io/ayida/issues/789"
 
 # ---------------------------------------------------------------------------
 # Example file (illustrative — DO NOT copy into the real suppression file

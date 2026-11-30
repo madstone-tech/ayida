@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/madstone-tech/loko/internal/core/usecases"
+	"github.com/madstone-tech/ayida/v2/internal/core/usecases"
 )
 
 // TestSVGSelfContained is User Story 2: a rendered SVG fetches nothing, runs
@@ -20,7 +20,7 @@ func TestSVGSelfContained(t *testing.T) {
 		t.Fatal(err)
 	}
 	hrefs := regexp.MustCompile(`href="([^"]*)"`)
-	uses := regexp.MustCompile(`<use [^>]*href="#(loko-icon-[a-z-]+)"`)
+	uses := regexp.MustCompile(`<use [^>]*href="#(ayida-icon-[a-z-]+)"`)
 	urls := regexp.MustCompile(`url\(([^)]*)\)`)
 	for _, a := range as {
 		s := string(a.Bytes)

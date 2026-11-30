@@ -7,8 +7,8 @@ import (
 
 	"oss.terrastruct.com/d2/lib/textmeasure"
 
-	"github.com/madstone-tech/loko/internal/core/entities/arch"
-	vm "github.com/madstone-tech/loko/internal/core/entities/viewmodel"
+	"github.com/madstone-tech/ayida/v2/internal/core/entities/arch"
+	vm "github.com/madstone-tech/ayida/v2/internal/core/entities/viewmodel"
 )
 
 // TestShapesAreCards: a declared shape is drawn as a rounded card with the

@@ -8,8 +8,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/madstone-tech/loko/internal/adapters/hclsource"
-	"github.com/madstone-tech/loko/internal/core/usecases"
+	"github.com/madstone-tech/ayida/v2/internal/adapters/hclsource"
+	"github.com/madstone-tech/ayida/v2/internal/core/usecases"
 )
 
 // Interval is the production poll interval. With one settling tick, a save is

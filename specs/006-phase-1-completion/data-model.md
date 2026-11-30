@@ -10,7 +10,7 @@
 
 This release does **NOT introduce new entities** - it polishes and extends existing ones. Data model changes are minimal:
 
-1. **Configuration schema** - Extend `loko.toml` with API settings
+1. **Configuration schema** - Extend `ayida.toml` with API settings
 2. **CLI flags** - Add `--strict`, `--exit-code` to validation
 3. **MCP tool schemas** - Add `search_elements`, `find_relationships`
 
@@ -18,7 +18,7 @@ This release does **NOT introduce new entities** - it polishes and extends exist
 
 ## Configuration Schema Changes
 
-### Current: loko.toml
+### Current: ayida.toml
 
 ```toml
 [project]
@@ -50,7 +50,7 @@ api_port = 8081
 hot_reload = true
 ```
 
-### Extended: loko.toml (v0.2.0)
+### Extended: ayida.toml (v0.2.0)
 
 ```toml
 [project]
@@ -104,16 +104,16 @@ enable_swagger = true                 # Serve Swagger UI at /api/docs
 
 ## CLI Flag Changes
 
-### Command: `loko validate`
+### Command: `ayida validate`
 
 **Current**:
 ```bash
-loko validate [flags]
+ayida validate [flags]
 ```
 
 **Extended (v0.2.0)**:
 ```bash
-loko validate [flags]
+ayida validate [flags]
 
 Flags:
   --strict        Treat warnings as errors (exit non-zero)
@@ -124,23 +124,23 @@ Flags:
 **Behavior**:
 - `--strict`: Warnings become errors, fail validation
 - `--exit-code`: Ensures non-zero exit for CI detection
-- Can be combined: `loko validate --strict --exit-code`
+- Can be combined: `ayida validate --strict --exit-code`
 
 **Exit Codes**:
 - `0`: Validation passed (no errors, or warnings if not strict)
 - `1`: Validation failed (errors found, or warnings in strict mode)
 - `2`: Validation error (timeout, file not found, etc.)
 
-### Command: `loko build`
+### Command: `ayida build`
 
 **Current**:
 ```bash
-loko build [--format html|markdown|pdf]
+ayida build [--format html|markdown|pdf]
 ```
 
 **Extended (v0.2.0)**:
 ```bash
-loko build [--format html|markdown|pdf] [flags]
+ayida build [--format html|markdown|pdf] [flags]
 
 Flags:
   --format        Output format (html,markdown,pdf) (default: html,markdown)
@@ -520,7 +520,7 @@ func TestTOONCompliance(t *testing.T) {
 {
   "openapi": "3.0.0",
   "info": {
-    "title": "loko Architecture API",
+    "title": "ayida Architecture API",
     "version": "0.2.0",
     "description": "HTTP API for C4 architecture documentation"
   },
@@ -567,7 +567,7 @@ func TestTOONCompliance(t *testing.T) {
 
 | Change Type | Description | Breaking? |
 |-------------|-------------|-----------|
-| **Config Extension** | Add optional `[api]` section to loko.toml | No |
+| **Config Extension** | Add optional `[api]` section to ayida.toml | No |
 | **CLI Flags** | Add `--strict`, `--exit-code` to validate command | No |
 | **MCP Tools** | Add `search_elements`, `find_relationships` tools | No |
 | **API Endpoints** | Add `/api/v1/openapi.json`, `/api/docs` | No |

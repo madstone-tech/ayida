@@ -10,8 +10,8 @@ import (
 	"github.com/hashicorp/hcl/v2"
 	"github.com/zclconf/go-cty/cty"
 
-	"github.com/madstone-tech/loko/internal/core/entities/arch"
-	"github.com/madstone-tech/loko/internal/core/entities/authoring"
+	"github.com/madstone-tech/ayida/v2/internal/core/entities/arch"
+	"github.com/madstone-tech/ayida/v2/internal/core/entities/authoring"
 )
 
 // Source implements the usecases.ArchitectureSource port.
@@ -80,7 +80,7 @@ func (s *Source) LoadOverlay(_ context.Context, root string, overlay []authoring
 func (p *parser) decodeFile(f parsedFile, model *arch.SourceModel) arch.Diagnostics {
 	content, remain, hclDiags := f.file.Body.PartialContent(fileSchema())
 	diags := p.conv.diags(hclDiags, arch.CodeUnknownBlock)
-	diags = append(diags, p.reportExtraneous(remain, "a loko source file", nil)...)
+	diags = append(diags, p.reportExtraneous(remain, "a ayida source file", nil)...)
 
 	for _, block := range content.Blocks {
 		switch block.Type {
@@ -101,7 +101,7 @@ func (p *parser) decodeFile(f parsedFile, model *arch.SourceModel) arch.Diagnost
 				diags = append(diags, p.decodeElement(block, model)...)
 				continue
 			}
-			diags = append(diags, p.unknownBlockDiag(block.Type, block.DefRange, "a loko source file"))
+			diags = append(diags, p.unknownBlockDiag(block.Type, block.DefRange, "a ayida source file"))
 		}
 	}
 	return diags

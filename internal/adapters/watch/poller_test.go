@@ -8,7 +8,7 @@ import (
 	"testing/synctest"
 	"time"
 
-	"github.com/madstone-tech/loko/internal/core/usecases"
+	"github.com/madstone-tech/ayida/v2/internal/core/usecases"
 )
 
 var _ usecases.ChangeWatcher = (*Poller)(nil)
@@ -29,7 +29,7 @@ type harness struct {
 func start(t *testing.T, extra []string, exclude ...string) *harness {
 	t.Helper()
 	h := &harness{t: t, root: t.TempDir(), stamp: 1}
-	h.write("main.loko.hcl", `project "x" {}`)
+	h.write("main.ayida.hcl", `project "x" {}`)
 	abs := make([]string, len(exclude))
 	for i, e := range exclude {
 		abs[i] = filepath.Join(h.root, e)
@@ -84,7 +84,7 @@ func TestPollSettlesThenSignalsOnce(t *testing.T) {
 		if n := h.signals(2); n != 0 {
 			t.Fatalf("no change: got %d signals", n)
 		}
-		h.write("main.loko.hcl", `project "x" { description = "changed" }`)
+		h.write("main.ayida.hcl", `project "x" { description = "changed" }`)
 		if n := h.signals(3); n != 1 {
 			t.Errorf("one change: got %d signals, want 1 after it settles", n)
 		}
@@ -95,7 +95,7 @@ func TestPollDebouncesBursts(t *testing.T) {
 	synctest.Test(t, func(t *testing.T) {
 		h := start(t, nil)
 		h.advance()
-		for i, f := range []string{"a.loko.hcl", "b.loko.hcl", "c.loko.hcl"} {
+		for i, f := range []string{"a.ayida.hcl", "b.ayida.hcl", "c.ayida.hcl"} {
 			h.write(f, "system \"s"+string(rune('a'+i))+"\" {}")
 			h.advance() // a change on every tick: nothing has settled yet
 		}
@@ -108,9 +108,9 @@ func TestPollDebouncesBursts(t *testing.T) {
 func TestPollDetectsDeletion(t *testing.T) {
 	synctest.Test(t, func(t *testing.T) {
 		h := start(t, nil)
-		h.write("extra.loko.hcl", "")
+		h.write("extra.ayida.hcl", "")
 		h.signals(2)
-		if err := os.Remove(filepath.Join(h.root, "extra.loko.hcl")); err != nil {
+		if err := os.Remove(filepath.Join(h.root, "extra.ayida.hcl")); err != nil {
 			t.Fatal(err)
 		}
 		if n := h.signals(3); n != 1 {
@@ -124,7 +124,7 @@ func TestPollIgnoresNonSourceAndOutput(t *testing.T) {
 		h := start(t, nil, "public")
 		h.write("README.md", "hello")
 		h.write("dist/index.html", "<p>generated</p>")
-		h.write("public/x.loko.hcl", "") // inside the excluded output directory
+		h.write("public/x.ayida.hcl", "") // inside the excluded output directory
 		h.write("notes/todo.txt", "x")
 		if n := h.signals(3); n != 0 {
 			t.Errorf("non-source changes caused %d signals, want 0 (FR-032)", n)
@@ -156,7 +156,7 @@ func TestPollWatchesProseAndTheme(t *testing.T) {
 func TestPollSignalWithinBudget(t *testing.T) {
 	synctest.Test(t, func(t *testing.T) {
 		h := start(t, nil)
-		h.write("main.loko.hcl", `project "x" { description = "v2" }`)
+		h.write("main.ayida.hcl", `project "x" { description = "v2" }`)
 		saved := time.Now()
 		<-h.out
 		if got := time.Since(saved); got != 2*tick {

@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/madstone-tech/loko/internal/core/entities/arch"
+	"github.com/madstone-tech/ayida/v2/internal/core/entities/arch"
 )
 
 // SC-006: 1,000 elements across 200 files compiles in under 2 seconds, and
@@ -102,7 +102,7 @@ func syntheticModel(elements int) *arch.SourceModel {
 
 	decls := make([]arch.ElementDecl, 0, elements)
 	rng := func(i int) arch.SourceRange {
-		return arch.SourceRange{File: fmt.Sprintf("part_%d.loko.hcl", i%200), StartLine: i, StartColumn: 1}
+		return arch.SourceRange{File: fmt.Sprintf("part_%d.ayida.hcl", i%200), StartLine: i, StartColumn: 1}
 	}
 
 	for i := range systems {

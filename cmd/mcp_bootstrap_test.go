@@ -6,7 +6,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/madstone-tech/loko/internal/mcp"
+	"github.com/madstone-tech/ayida/v2/internal/mcp"
 )
 
 type mcpClient struct {
@@ -57,7 +57,7 @@ func TestMCPFromEmptyDirectory(t *testing.T) {
 	if prev["ok"] != true || len(prev["files"].([]any)) != 1 {
 		t.Fatalf("preview: %v", prev)
 	}
-	if _, err := os.Stat(filepath.Join(root, "architecture.loko.hcl")); err == nil {
+	if _, err := os.Stat(filepath.Join(root, "architecture.ayida.hcl")); err == nil {
 		t.Fatal("the preview wrote the file")
 	}
 	delete(req, "preview")
@@ -111,7 +111,7 @@ func TestMCPConcurrentProjectCreation(t *testing.T) {
 	a, b := newMCPClient(t, root), newMCPClient(t, root)
 	rev := a.call("describe", map[string]any{})["revision"]
 	b.call("describe", map[string]any{})
-	edit := map[string]any{"op": "add", "target": "project", "address": "project", "file": "architecture.loko.hcl",
+	edit := map[string]any{"op": "add", "target": "project", "address": "project", "file": "architecture.ayida.hcl",
 		"set": map[string]any{"name": "shop"}}
 	if r := a.call("apply_edit", map[string]any{"base_revision": rev, "edits": []any{edit}}); r["ok"] != true {
 		t.Fatalf("first: %v", r)

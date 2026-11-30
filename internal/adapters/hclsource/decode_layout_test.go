@@ -10,7 +10,7 @@ func TestDecodeLayout(t *testing.T) {
 	t.Parallel()
 	dir := t.TempDir()
 	src := "project \"p\" {\n  layout = \"elk\"\n}\n\nsystem \"s\" {}\n\nview \"v\" {\n  include = [system.s]\n  layout  = \"dagre\"\n}\n"
-	if err := os.WriteFile(filepath.Join(dir, "main.loko.hcl"), []byte(src), 0o600); err != nil {
+	if err := os.WriteFile(filepath.Join(dir, "main.ayida.hcl"), []byte(src), 0o600); err != nil {
 		t.Fatal(err)
 	}
 	m, diags, err := New().Load(t.Context(), dir)

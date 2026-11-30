@@ -5,7 +5,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/madstone-tech/loko/internal/core/entities/arch"
+	"github.com/madstone-tech/ayida/v2/internal/core/entities/arch"
 )
 
 // ValidateStructure checks the containment rules: a container belongs to a
@@ -163,7 +163,7 @@ func cycleDiagnostic(entry arch.Address, path []arch.Address,
 	}
 }
 
-// ValidateProjectVersion checks the project's loko_version constraint against
+// ValidateProjectVersion checks the project's ayida_version constraint against
 // the running build (FR-028).
 func ValidateProjectVersion(model *arch.SourceModel, buildVersion string) arch.Diagnostics {
 	constraint := model.Project.Version
@@ -188,9 +188,9 @@ func ValidateProjectVersion(model *arch.SourceModel, buildVersion string) arch.D
 	return arch.Diagnostics{{
 		Severity: arch.SeverityError,
 		Code:     arch.CodeVersionUnsatisfied,
-		Summary:  "Unsupported loko version",
+		Summary:  "Unsupported ayida version",
 		Detail: fmt.Sprintf(
-			"This project requires loko %s, but this build is %s.",
+			"This project requires ayida %s, but this build is %s.",
 			constraint, buildVersion),
 		Range: model.Project.VersionRange,
 	}}

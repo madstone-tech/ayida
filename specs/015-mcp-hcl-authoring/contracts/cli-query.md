@@ -1,13 +1,13 @@
-# Contract: `loko query`
+# Contract: `ayida query`
 
 **Feature**: `015-mcp-hcl-authoring` | **Status**: normative
 
 ```
-loko query dependents   <address> [--transitive] [--format text|json|toon]
-loko query dependencies <address> [--transitive] [--format text|json|toon]
-loko query path         <from> <to>              [--format text|json|toon]
-loko query orphans                               [--format text|json|toon]
-loko query coupling     [--limit 20]             [--format text|json|toon]
+ayida query dependents   <address> [--transitive] [--format text|json|toon]
+ayida query dependencies <address> [--transitive] [--format text|json|toon]
+ayida query path         <from> <to>              [--format text|json|toon]
+ayida query orphans                               [--format text|json|toon]
+ayida query coupling     [--limit 20]             [--format text|json|toon]
 ```
 
 - `--project/-p` selects the project root, as for every command.

@@ -38,7 +38,7 @@ type SourceRange struct {
 // second time against the root is the bug this guard exists to prevent: with
 // an absolute root the second Rel silently fails and the path survives, but
 // with a relative root it succeeds and yields nonsense like
-// "../../arch.loko.hcl".
+// "../../arch.ayida.hcl".
 func NormalizeFile(root, path string) string {
 	if !filepath.IsAbs(path) {
 		return filepath.ToSlash(filepath.Clean(path))

@@ -73,7 +73,7 @@ view of these elements with a direction is the remedy today.
 
 **Positive:**
 - A new author gets the more readable engine without a setting.
-- The `.d2` files name their engine, so they render the same outside loko.
+- The `.d2` files name their engine, so they render the same outside ayida.
 
 **Negative:**
 - Every project without `layout` changes its drawings in 1.6.0.
@@ -114,7 +114,7 @@ Contract R-3:
    A component lifts to its container, to match instance granularity. The node id is
    `outside__<node id of the element>`. The label is the element's title, else its name. The
    role and style are the 1.5 outside ones. The node has no address, so the SVG carries no
-   `data-loko-address` for it and the page sources do not change. Edges merge per inside node,
+   `data-ayida-address` for it and the page sources do not change. Edges merge per inside node,
    outside element and direction.
 3. **Collapsed**: all such edges end at the single 1.5 `outside` node.
 4. System, container and declared views keep the single 1.5 outside node in 1.6.0.

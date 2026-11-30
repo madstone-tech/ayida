@@ -27,7 +27,7 @@ var IgnorableCodes = []string{
 	CodeStepUnmatched,
 }
 
-// CheckIgnore refuses a code that is not ignorable: an error code, or one loko
+// CheckIgnore refuses a code that is not ignorable: an error code, or one ayida
 // does not emit. The message lists the ignorable codes, so a typo is corrected
 // rather than silently ignoring nothing.
 func CheckIgnore(codes []string) error {
@@ -35,7 +35,7 @@ func CheckIgnore(codes []string) error {
 		if slices.Contains(IgnorableCodes, c) {
 			continue
 		}
-		why := "is not a code loko emits"
+		why := "is not a code ayida emits"
 		if slices.Contains(AllCodes, c) {
 			why = "is an error, and errors cannot be ignored"
 		}

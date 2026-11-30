@@ -2,7 +2,7 @@
 
 **Input**: Design documents from `/specs/006-phase-1-completion/`  
 **Prerequisites**: plan.md, spec.md, research.md, data-model.md, contracts/  
-**Target**: loko v0.2.0  
+**Target**: ayida v0.2.0  
 **Timeline**: 11-18 days (2-3 weeks)
 
 ---
@@ -94,10 +94,10 @@
 
 - [X] T029 [P] [US2] Add `--strict` flag to `cmd/validate.go` (treats warnings as errors)
 - [X] T030 [P] [US2] Add `--exit-code` flag to `cmd/validate.go` (returns non-zero on errors)
-- [X] T031 [P] [US2] Create GitHub Actions workflow example in `examples/ci/github-actions.yml` (uses loko validate --strict --exit-code)
+- [X] T031 [P] [US2] Create GitHub Actions workflow example in `examples/ci/github-actions.yml` (uses ayida validate --strict --exit-code)
 - [X] T032 [P] [US2] Create GitLab CI pipeline example in `examples/ci/.gitlab-ci.yml` (uploads artifacts on success)
 - [X] T033 [P] [US2] Create Docker Compose dev environment in `examples/ci/docker-compose.yml` (watch mode, volume mounts)
-- [X] T034 [P] [US2] Create Dockerfile for loko with veve-cli pre-installed in `examples/ci/Dockerfile`
+- [X] T034 [P] [US2] Create Dockerfile for ayida with veve-cli pre-installed in `examples/ci/Dockerfile`
 - [ ] T035 [US2] Test GitHub Actions workflow in real repository (create test PR, verify failure on invalid architecture)
 - [ ] T036 [US2] Test GitLab CI pipeline in real repository (verify artifact upload)
 - [X] T037 [US2] Create CI/CD integration guide in `docs/guides/ci-cd-integration.md` (setup instructions for each platform)
@@ -136,9 +136,9 @@
 
 ## Phase 6: User Story 4 - OpenAPI Serving (Priority: P2)
 
-**Goal**: Developers can discover and test loko HTTP API using Swagger UI at `/api/docs`
+**Goal**: Developers can discover and test ayida HTTP API using Swagger UI at `/api/docs`
 
-**Independent Test**: Start `loko api` → navigate to `/api/docs` → use Swagger UI to test GET `/api/v1/systems` → receive valid JSON response
+**Independent Test**: Start `ayida api` → navigate to `/api/docs` → use Swagger UI to test GET `/api/v1/systems` → receive valid JSON response
 
 ### Tests for User Story 4 ⚠️
 
@@ -217,7 +217,7 @@
 
 **Goal**: Users without veve-cli can build HTML/Markdown immediately without errors
 
-**Independent Test**: Fresh install without veve-cli → `loko build` → HTML/Markdown succeed → clear message about optional PDF with install link
+**Independent Test**: Fresh install without veve-cli → `ayida build` → HTML/Markdown succeed → clear message about optional PDF with install link
 
 ### Tests for User Story 6 ⚠️
 
@@ -230,7 +230,7 @@
 - [ ] T087 [US6] Add `--skip-pdf` flag to `cmd/build.go` (suppress PDF warnings)
 - [ ] T088 [US6] Implement graceful degradation: if veve-cli absent, skip PDF, show warning with installation link
 - [ ] T089 [US6] Implement error handling: if `--format pdf` and veve-cli absent, show helpful error with installation instructions
-- [ ] T090 [US6] Style error/warning messages using lipgloss (follow loko UI consistency)
+- [ ] T090 [US6] Style error/warning messages using lipgloss (follow ayida UI consistency)
 - [ ] T091 [US6] Add veve-cli installation to Docker image in `examples/ci/Dockerfile`
 - [ ] T092 [US6] Update `README.md` to document optional veve-cli dependency for PDF export
 - [ ] T093 [US6] Test both scenarios: (1) veve-cli present, (2) veve-cli absent
@@ -243,7 +243,7 @@
 
 **Goal**: New users can complete MCP setup with Claude Desktop without trial and error
 
-**Independent Test**: New user follows MCP guide → configures Claude Desktop → chats "create a payment system" → loko scaffolds architecture → user views in browser
+**Independent Test**: New user follows MCP guide → configures Claude Desktop → chats "create a payment system" → ayida scaffolds architecture → user views in browser
 
 ### Implementation for User Story 7
 
