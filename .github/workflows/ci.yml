@@ -27,20 +27,40 @@ jobs:
       - name: Go mod verify
         run: go mod verify
 
+      # Every test, without the race detector, with coverage. -short skips the
+      # wall-clock performance tests, which run alone in the Determinism job,
+      # and three slow property and performance tests, which the Race job runs.
       - name: Run tests
-        # elk, the default layout since 1.6.0, runs in d2's JavaScript interpreter,
-        # which -race slows down a lot. Most cmd end-to-end tests build with
-        # layout = "dagre" (dagreFixture). The tests of the default rendering keep
-        # elk, so the timeout leaves room above Go's 10-minute default (ADR-0022).
-        # cmd alone takes about 21 minutes under -race and timed out at 25m on
-        # main (d33935a) and on PR #1, so the limit is 40m.
-        run: go test -v -race -timeout 40m -coverprofile=coverage.txt -covermode=atomic ./...
+        run: go test -short -timeout 20m -coverprofile=coverage.txt ./...
 
       - name: Upload coverage
         uses: codecov/codecov-action@v7
         with:
           files: ./coverage.txt
           fail_ci_if_error: false
+
+  # The race detector, in parallel with Test. It leaves out the tests that
+  # render large fixtures through elk, which runs in d2's JavaScript
+  # interpreter and is about ten times slower under -race (ADR-0022). They
+  # check output, not concurrency, and the Test and Determinism jobs run them.
+  # With them, cmd took about 20 minutes and timed out at 25m on main
+  # (d33935a) and on PR #1.
+  race:
+    name: Race
+    runs-on: ubuntu-latest
+    env:
+      RENDER_TESTS: '^(TestBuildDeterministic|TestBuildNotice|TestRenderDeterministicDiscoveryOrder|TestContainerViewAspectRatio|TestUnchangedProjectsRenderIdentically|TestSVGPassAddressAttribute|TestShapesAreCards)$'
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Go
+        uses: actions/setup-go@v7
+        with:
+          go-version: '1.27'
+
+      - name: Run tests with the race detector
+        run: go test -race -timeout 20m -skip "$RENDER_TESTS" ./...
 
   # SC-002 (feature 014): rendered output is byte-identical across runs,
   # discovery orders and operating systems. The goldens are recorded on macOS
