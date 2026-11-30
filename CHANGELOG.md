@@ -7,9 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-The project is now **ayida**. The next release is 2.0.0, because the rename changes names that
-projects, scripts and themes refer to. The release also adds the semantic diff (feature 024). Apart
-from these changes, the language, the diagnostics and the rendered output stay the same.
+## [2.0.0] - 2026-11-30
+
+The first ayida release: loko is now **ayida**. The major version changes because every name that
+contained `loko` now contains `ayida`, and projects, scripts, themes and assistant configurations
+refer to these names. The release also adds the semantic diff (feature 024). Apart from these
+changes, the language, the diagnostics and the rendered output stay the same. To upgrade a loko
+1.6 project, follow [Upgrading from loko 1.6 to ayida 2.0](docs/guides/upgrading-to-2.0.md).
+
+The entries for 1.6.0 and earlier describe loko releases and keep the loko names. Their tags are in
+the [loko repository](https://github.com/madstone-tech/loko).
 
 ### Added
 
@@ -34,31 +41,45 @@ from these changes, the language, the diagnostics and the rendered output stay t
   Go module is `github.com/madstone-tech/ayida/v2`, so install with
   `go install github.com/madstone-tech/ayida/v2@latest`. The Homebrew cask is
   `madstone-tech/tap/ayida`, and the container image is `ghcr.io/madstone-tech/ayida`.
-- **Source files are `*.ayida.hcl`.** Files that end in `.loko.hcl` are no longer found.
-- **The project attribute is `ayida_version`**, and the export field is `ayidaVersion`.
+- **Source files are `*.ayida.hcl`.** Files that end in `.loko.hcl` are no longer found, and a
+  project with only such files gives the `no_source_found` error.
+- **The project attribute is `ayida_version`**, and the export field is `ayidaVersion`. A
+  `loko_version` attribute is an unsupported attribute, and the export `schemaVersion` does not
+  change.
 - **The build state directory is `.dist.ayida/`** (for `--out release`, `.release.ayida/`).
 - **Site names that started with `loko-` now start with `ayida-`**: the CSS classes
   `ayida-address`, `ayida-blink`, `ayida-focus`, `ayida-flow`, `ayida-icon-*` and
-  `ayida-view-title`, the `ayida-theme` storage key, and the `window.AYIDA_SEARCH` index. A theme
-  that styles the old class names must change them.
+  `ayida-view-title`, the `ayida-theme` storage key, the `data-ayida-address` attribute on SVG
+  cards, the `window.AYIDA_SEARCH` index and the `/_ayida/events` live-reload endpoint of `serve`.
+  A theme or a script that uses the old names must change them.
 - **`ayida query dependents --transitive` is faster on large models**, and so is
   `dependencies --transitive`. The results do not change.
 
 ### Removed
 
-- **`--verbose` and `-v`.** The flag had no effect, and the CLI never read the `AYIDA_VERBOSE`
+- **`--verbose` and `-v`.** The flag had no effect, and the CLI never read the `LOKO_VERBOSE`
   variable that its help text named. A command that passes `-v` now fails with "unknown flag".
 - **The fallback to a manifest inside the output directory.** ayida reads only
-  `.dist.ayida/manifest`. A `dist/.ayida-manifest` from a 1.5.0 build is no longer read or removed.
+  `.dist.ayida/manifest`. A `dist/.loko-manifest` from a 1.5.0 build is no longer read or removed.
 
-### Migration from loko 1.6
+### Security
 
-1. Rename each `*.loko.hcl` file to `*.ayida.hcl`.
-2. In the `project` block, change `loko_version` to `ayida_version`.
-3. Set the constraint to `"~> 2.0"`.
-4. In a theme, change each `loko-` class name to `ayida-`.
-5. Remove the `.dist.loko/` directory and the output directory. ayida does not remove files that
-   it did not write.
+- **The site search builds its links only from a relative root.** It accepts `data-root` only as
+  `""` or a run of `../`, so no other text from the page reaches a link (CodeQL
+  `js/xss-through-dom`).
+
+### Upgrading from loko 1.6
+
+[Upgrading from loko 1.6 to ayida 2.0](docs/guides/upgrading-to-2.0.md) gives each step with the
+commands and the errors that a missed step causes. In short:
+
+1. Install ayida, and rename each `*.loko.hcl` file to `*.ayida.hcl`.
+2. In the `project` block, change `loko_version` to `ayida_version`, set the constraint to
+   `"~> 2.0"`, and run `ayida fmt`.
+3. Remove `.dist.loko/` and the output directory, then build again. ayida does not remove files
+   that it did not write.
+4. In a theme, change each `loko-` name to `ayida-`, and `LOKO_SEARCH` to `AYIDA_SEARCH`.
+5. Change `loko` to `ayida` in MCP client configurations, CI pipelines and shell completions.
 
 ## [1.6.0] - 2026-11-10
 
@@ -82,12 +103,12 @@ results, readable default diagrams, and new ways to list and check a model.
 - **`fonts.css` override** (feedback item 9). A theme `fonts.css` replaces the built-in font
   faces, so a rebranded site downloads none of the built-in fonts. This reverses the 1.5 rule that
   `fonts.css` cannot be overridden. `icons.css` stays generated.
-- **Theme line in the build report** (feedback item 13). `ayida build` prints the theme files, the
+- **Theme line in the build report** (feedback item 13). `loko build` prints the theme files, the
   blocks each template file overrides, and the number of assets, for example
   `theme: templates/ (custom.css; fonts.css; layout.gohtml: brand; assets/: 4 files)`. The MCP
   `build` result carries the same content in `theme`.
-- **Listing queries** (feedback item 18). `ayida query views`, `ayida query elements [--kind <kind>]`
-  and `ayida query relationships`, and the kinds `views`, `elements` (with `element_kind`) and
+- **Listing queries** (feedback item 18). `loko query views`, `loko query elements [--kind <kind>]`
+  and `loko query relationships`, and the kinds `views`, `elements` (with `element_kind`) and
   `relationships` in the MCP `query` tool.
 - **`redundant_relationship`** (feedback item 4). An information diagnostic when a container and one
   of its own components use exactly the same target. The system view merged the two into one edge
@@ -125,13 +146,13 @@ tells a reader what to do. Rendered diagrams, pages and markdown are byte-identi
 ### Fixed
 
 - **The output directory no longer carries tool state** (feedback issue 15). The ownership manifest
-  moved from `dist/.ayida-manifest` to `.dist.ayida/manifest` beside the output directory (for
-  `--out release`, `.release.ayida/manifest`), so a published copy of `dist/` holds generated files
+  moved from `dist/.loko-manifest` to `.dist.loko/manifest` beside the output directory (for
+  `--out release`, `.release.loko/manifest`), so a published copy of `dist/` holds generated files
   only. The first 1.5.1 build of a 1.5.0 checkout prunes from the old manifest, then removes it. A
   build that fails keeps the old manifest for the retry. An MCP `build` now refuses the project root
   as its output directory, because the state directory would land outside the project
   ([contract](specs/022-v151-fix-batch/contracts/output-state.md)).
-- **`ayida --help` names the documentation** (feedback issue 16). The root help points to the `docs/`
+- **`loko --help` names the documentation** (feedback issue 16). The root help points to the `docs/`
   directory and to `docs/language.md`, the language reference.
 - **A `dynamic` block names what to use instead** (feedback issue 17). The `unknown_block` error now
   ends: "For a C4 dynamic view, use a view block with step blocks."
@@ -167,14 +188,14 @@ From a real change-heavy modelling session report (a mid-size architecture, 8 el
 ## [1.4.0] - 2026-10-28
 
 From the second session of driving the server as an AI agent
-([feedback report](https://github.com/madstone-tech/ayida/discussions)): everything still open was
+([feedback report](https://github.com/madstone-tech/loko/discussions)): everything still open was
 about what the server tells the client about itself, plus one noise complaint.
 
 ### Changed
 
 - **`missing_docs` is information, not a warning.** A greenfield model no
   longer shows a wall of prose warnings: the code is information by default,
-  so `ayida validate` reports `0 errors, 0 warnings, N info` while prose is
+  so `loko validate` reports `0 errors, 0 warnings, N info` while prose is
   still unwritten. `--strict` escalates it back to a warning, so a strict run
   still demands the full contract and exits 2 when prose is missing.
   `ignore_warnings` and `--ignore` keep treating `missing_docs` as before.
@@ -183,7 +204,7 @@ about what the server tells the client about itself, plus one noise complaint.
 
 - **`validate` reports reserved and empty view names.** `view_shadowed` and
   `view_empty` moved from the build's view resolution into compilation, so
-  `ayida validate` — and the MCP `validate` tool — name a colliding declared
+  `loko validate` — and the MCP `validate` tool — name a colliding declared
   view with its file and line, where an agent previously learned of it only
   from a build.
 - **Reserved view names in the schema.** The `view` block of the MCP `schema`
@@ -192,7 +213,7 @@ about what the server tells the client about itself, plus one noise complaint.
   an agent picks a safe name before writing.
 - **Server self-reporting.** Every MCP `describe` and `schema` response now
   carries `server_version` (dev builds report `dev`); `describe` also carries
-  `root` (the resolved absolute project root) and `files` (the `*.ayida.hcl`
+  `root` (the resolved absolute project root) and `files` (the `*.loko.hcl`
   sources the compile read), so an agent can detect a stale server or a
   `--project` pointed somewhere else before an edit lands.
 - **Fixed:** the `schema` footer's `docs` path rule again matches the
@@ -222,7 +243,7 @@ HTML site in Madstone branding ([ADR-0020](docs/adr/0020-site-redesign.md)).
 - **New codes**: `step_mismatch` (error), `step_unmatched` (warning, still drawn) and
   `dynamic_view_selection` (error: a view with steps also selects, or `style` without steps).
 - **MCP and CLI**: a `step` edit target in `apply_edit`, with `before` to insert a step before
-  another; steps in `describe`; `query` kind `flows` and `ayida query flows <address>`.
+  another; steps in `describe`; `query` kind `flows` and `loko query flows <address>`.
 - **Diagram icons**: every element card carries a [Lucide](https://lucide.dev) icon for its
   `shape` or kind. The icons are embedded in each SVG (ISC licence, shipped as `LICENSE-lucide` in
   release archives).
@@ -246,7 +267,7 @@ HTML site in Madstone branding ([ADR-0020](docs/adr/0020-site-redesign.md)).
 - **Bundled fonts**: Orbitron, Source Sans 3, JetBrains Mono and Audiowide (OFL), cut down to Latin
   and shipped inside the site. Nothing loads from the network. The licences are in
   `assets/LICENSES.txt` and under `licenses/` in release archives.
-- **`data-ayida-address` in SVGs**: every element and instance card carries its model address, for
+- **`data-loko-address` in SVGs**: every element and instance card carries its model address, for
   CSS and scripts that need to find one element.
 
 ### Changed
@@ -274,7 +295,7 @@ HTML site in Madstone branding ([ADR-0020](docs/adr/0020-site-redesign.md)).
 - **Site size**: the bundled fonts, icons, glyph and licences add about 145 KB of assets per site.
   Element pages inline their parent's diagram, about 24–48 KB each. On the 1,020-element benchmark
   the site grows from 42 MB to 90 MB and builds in about 3.3 s, up from 3.0 s. A one-description
-  rebuild in `ayida serve` takes 0.46 s, up from 0.37 s.
+  rebuild in `loko serve` takes 0.46 s, up from 0.37 s.
 - **Site page notices**: an element page's generated-file notice also names the files of its
   parent, siblings, neighbours and In context view, because the page shows them. Changing an
   element can now rewrite its siblings' pages. Markdown pages are unchanged.
@@ -317,7 +338,7 @@ what they show, docs links that survive moving files, and a hint when a view ren
 
 ## [1.1.0] - 2026-10-26
 
-From a first modelling session through `ayida mcp`
+From a first modelling session through `loko mcp`
 ([report](specs/017-mcp-validation-ergonomics/first-run-report.md)): a new client learns the language
 from the server, sees only the warnings that matter, and can render and start a project without a
 shell.
@@ -327,18 +348,18 @@ shell.
 - **`schema` MCP tool**: every block, where it nests, its attributes with types, required flags and
   allowed values, the `apply_edit` address forms and the `docs` path rule, from the same language
   table the compiler uses. The server's handshake instructions point clients at it.
-- **`build` and `fmt` MCP tools.** `build` writes what `ayida build` writes, into a directory inside
+- **`build` and `fmt` MCP tools.** `build` writes what `loko build` writes, into a directory inside
   the project, and can return one view's D2 or SVG inline. `fmt` previews or applies canonical
   formatting with `apply_edit`'s revision check.
 - **Starting from an empty directory through MCP**: `apply_edit` has a `project` target, and
   `describe` in an empty directory returns the request that creates the project.
 - **`instance.planned`**: an instance whose infrastructure is not built yet raises no
   `unbound_instance`; `planned_instance_bound` flags the marker once a binding exists.
-- **Ignoring warnings**: `ignore_warnings` on the `project` block, and `--ignore` on `ayida validate`
-  and `ayida build` (and `ignore` on the MCP `validate` and `build` tools). Ignored warnings do not
+- **Ignoring warnings**: `ignore_warnings` on the `project` block, and `--ignore` on `loko validate`
+  and `loko build` (and `ignore` on the MCP `validate` and `build` tools). Ignored warnings do not
   count for `--strict`. Errors cannot be ignored; an unknown code in the source is the
   `unknown_warning_code` warning.
-- **`ayida validate --summary`** (one line per code) and **`--severity error`**, also on MCP
+- **`loko validate --summary`** (one line per code) and **`--severity error`**, also on MCP
   `validate`.
 
 ### Changed
@@ -353,7 +374,7 @@ shell.
 ### Fixed
 
 - `apply_edit` refused every file in a subdirectory with `path_refused: … resolves outside the
-  project` when the project root was `.`, the default for `ayida mcp`. Files at the root itself were
+  project` when the project root was `.`, the default for `loko mcp`. Files at the root itself were
   accepted, and so were subdirectories when `--project` named another directory.
 - `missing_docs` no longer fires for an `external`: it is someone else's system and has no prose of
   its own. A `docs` path an external does declare is still checked.
@@ -374,31 +395,31 @@ From a first-run test in which an assistant used only the published documentatio
 - A **diagnostics reference** in the language doc: every error and warning code, what it means and
   how to fix it, and how `--strict` treats warnings. `missing_docs`, the first warning most new
   models hit, was not documented anywhere.
-- `ayida query` explains that paths follow dependencies, so an asynchronous flow through a queue is
+- `loko query` explains that paths follow dependencies, so an asynchronous flow through a queue is
   traced in two parts, and that `no path` exits `0`.
-- The CLI reference has a GitHub Actions example and lists `--project` for `ayida mcp`.
+- The CLI reference has a GitHub Actions example and lists `--project` for `loko mcp`.
 - Container image examples say `:latest`; the CI guide pins `:v1.0` and explains why. CI examples
   use the current action versions.
 
 ## [1.0.0] - 2026-10-09
 
-The first v1 release: ayida becomes a compiler for software architecture. The HCL source is the
+The first v1 release: loko becomes a compiler for software architecture. The HCL source is the
 only authored artefact, and diagrams, markdown, the site, queries, exports and the MCP server are
 projections of it. Nothing carries over from the 0.x format; see the note at the end.
 
 ### Added
 
-- **The ayida language** (feature 013): `*.ayida.hcl` files with one `project` block; `person`,
+- **The loko language** (feature 013): `*.loko.hcl` files with one `project` block; `person`,
   `system`, `container`, `component` and `external` elements; `uses` relationships nested in their
   source; a deployment plane (`deployment`, `node`, `instance`, Terraform and CloudFormation
   `binding`s); declared `view`s; `locals` and functions; and a `reconcile` block. References are
   typed and resolved at compile time across files. See [docs/language.md](docs/language.md).
-- **`ayida validate`** reports every problem in one run with file, line and column, and usually a
+- **`loko validate`** reports every problem in one run with file, line and column, and usually a
   suggestion. `--strict` fails on warnings, and `--format json` emits the diagnostics for CI. Exit
   codes are `0`, `1` and `2`, and nothing else.
-- **`ayida fmt`** rewrites source in canonical form; `--check` lists non-canonical files and exits
+- **`loko fmt`** rewrites source in canonical form; `--check` lists non-canonical files and exits
   `1` without writing.
-- **`ayida export --format json|toon`** writes the compiled architecture with a schema version.
+- **`loko export --format json|toon`** writes the compiled architecture with a schema version.
   Output is byte-identical across runs, machines and file orderings.
 - **Rendering attributes** (feature 016), all optional, affecting diagrams and pages only:
   - `title` on any element: a display name shown in place of the address name, which stays
@@ -414,12 +435,12 @@ projections of it. Nothing carries over from the 0.x format; see the note at the
     `layout` overrides the project's; the D2 source names the engine, so the d2 CLI matches.
   - New diagnostics: `invalid_attribute_value`, `shape_not_allowed`, `empty_title`. See ADR-0015.
   - Each diagram on the site links to its full-size SVG.
-- **`ayida serve --host`** picks the interface to listen on, so the preview works from a container
+- **`loko serve --host`** picks the interface to listen on, so the preview works from a container
   (`--host 0.0.0.0` with the port published on the host's loopback). The default stays
-  `127.0.0.1`, and ayida warns whenever the address is not loopback.
+  `127.0.0.1`, and loko warns whenever the address is not loopback.
 - **Tool edits realign the edited block**: after `apply_edit` changes a block, its `=` signs
-  line up as `ayida fmt` would. Comments are kept and other blocks are untouched.
-- **MCP tools return** (feature 015), rebuilt on the compiled HCL. `ayida mcp` registers five:
+  line up as `loko fmt` would. Comments are kept and other blocks are untouched.
+- **MCP tools return** (feature 015), rebuilt on the compiled HCL. `loko mcp` registers five:
   - `describe` (summary, structure or full, optionally scoped to one element), `query` and
     `validate` read the architecture. TOON is the default output.
   - `apply_edit` adds, updates and removes elements, relationships, environments, node groups,
@@ -428,14 +449,14 @@ projections of it. Nothing carries over from the 0.x format; see the note at the
   - `move` renames an element, changing its name, its kind or both.
   - Every change compiles before anything is written and saves all-or-nothing. A write based on a
     stale revision is refused. Comments, ordering and spacing outside the edited declaration
-    survive byte for byte, and the tools write nothing but `*.ayida.hcl` files.
+    survive byte for byte, and the tools write nothing but `*.loko.hcl` files.
   - See [docs/mcp-integration.md](docs/mcp-integration.md) and ADR-0014.
 - **The `moved` block** records a rename so an element's history survives it. New diagnostics:
   `moved_from_declared`, `moved_to_unresolved`, `moved_duplicate_from`. The IR gains `moves`,
   omitted when empty, so existing exports are unchanged.
-- **`ayida query`** (`dependents`, `dependencies`, `path`, `orphans`, `coupling`) gives the same
+- **`loko query`** (`dependents`, `dependencies`, `path`, `orphans`, `coupling`) gives the same
   answers as the MCP `query` tool; `--format json` output is identical.
-- **`ayida build` returns** (feature 014), rendering entirely from the compiled HCL:
+- **`loko build` returns** (feature 014), rendering entirely from the compiled HCL:
   - D2 and SVG diagrams for a landscape, every system with containers, every container with
     components, and every environment, with no configuration.
   - Declared `view` blocks, rendered alongside the automatic views. A view that selects nothing
@@ -443,10 +464,10 @@ projections of it. Nothing carries over from the 0.x format; see the note at the
   - Markdown documents and a browsable site with a page per element: prose, uses and used-by
     tables, children, and the relevant diagram.
   - Byte-identical output across runs, machines and discovery orders. Every file carries a
-    generated-file notice naming its sources. Owned files are tracked in `dist/.ayida-manifest`, so
+    generated-file notice naming its sources. Owned files are tracked in `dist/.loko-manifest`, so
     only they are pruned.
   - Theme overrides from `<project>/templates/`. A malformed override fails with `theme_invalid`.
-- **`ayida serve` returns**: an in-memory preview on `127.0.0.1` that rebuilds as you save and
+- **`loko serve` returns**: an in-memory preview on `127.0.0.1` that rebuilds as you save and
   reloads the browser. When the source does not compile, pages show the diagnostics instead of
   stale output.
 
@@ -459,49 +480,50 @@ projections of it. Nothing carries over from the 0.x format; see the note at the
 - Output file names and site URLs keep underscores: `orders_db` is now
   `element/container/orders_db.html`, not `orders_5fdb.html`. Other unsafe bytes are escaped as
   `~` plus two hex digits. A rebuild prunes the old files automatically.
-- **Go 1.27.** Building ayida now requires Go 1.27 (`go 1.27.0`, toolchain go1.27.2); CI, releases
+- **Go 1.27.** Building loko now requires Go 1.27 (`go 1.27.0`, toolchain go1.27.2); CI, releases
   and the container image build with 1.27. Tests that exercise concurrency run on
   `testing/synctest`'s fake clock, and every package that starts goroutines fails on a leaked one
   (Go 1.27 `goroutineleak` profile).
 - **No `d2` binary is needed.** Diagrams render in-process with the d2 library (v0.7.1, dagre
   layout by default, ELK on request). No layer may start a process (`os/exec` is banned by archcheck).
-- **Breaking (container image):** the image's entrypoint is now `/usr/local/bin/ayida`. Run
-  `docker run <image> build`, not `docker run <image> ayida build`. The image no longer contains a
+- **Breaking (container image):** the image's entrypoint is now `/usr/local/bin/loko`. Run
+  `docker run <image> build`, not `docker run <image> loko build`. The image no longer contains a
   `d2` binary or scaffold templates.
 - **Dependencies**: `golang.org/x/net` v0.60.0 fixes five HTTP/2 advisories (GO-2026-6603,
-  6610, 6611, 6612 and 6617). ayida never called the affected code, but release scans now report
+  6610, 6611, 6612 and 6617). loko never called the affected code, but release scans now report
   no vulnerabilities at all.
 - **Releases**: the container image is one multi-platform manifest (`linux/amd64`, `linux/arm64`)
   with an SBOM, and prereleases no longer move `latest`. Homebrew installs a cask,
-  `brew install --cask madstone-tech/tap/ayida`, with bash, zsh and fish completions.
-- **Documentation** describes v1 only. The v0 guides, examples and references (`ayida.toml`,
+  `brew install --cask madstone-tech/tap/loko`, with bash, zsh and fish completions.
+- **Documentation** describes v1 only. The v0 guides, examples and references (`loko.toml`,
   frontmatter, hand-written D2, the HTTP API) are removed, and the examples are HCL projects.
 - Constitution v1.4.0: wiring may live in `main.go` or `cmd/`.
 
 ### Removed
 
-- The 0.x project format (`ayida.toml`, markdown frontmatter relationships, hand-written `.d2`
-  files) and the commands built on it: `ayida init`, `ayida new`, `ayida api` and
-  `ayida validate --check-drift`. Drift cannot occur with one source of truth.
-- `ayida watch`: it is part of `ayida serve`.
+- The 0.x project format (`loko.toml`, markdown frontmatter relationships, hand-written `.d2`
+  files) and the commands built on it: `loko init`, `loko new`, `loko api` and
+  `loko validate --check-drift`. Drift cannot occur with one source of truth.
+- `loko watch`: it is part of `loko serve`.
 
 ## 0.x — proof of concept (v0.1.0 to v0.3.1)
 
-The 0.x releases were a proof of concept built on `ayida.toml`, markdown frontmatter and
-hand-written D2, with scaffolding (`ayida init`, `ayida new`), an HTTP API (`ayida api`) and drift
+The 0.x releases were a proof of concept built on `loko.toml`, markdown frontmatter and
+hand-written D2, with scaffolding (`loko init`, `loko new`), an HTTP API (`loko api`) and drift
 detection between the two relationship sources. v1 replaces that model with a compiled HCL source
 of truth and shares no file format with it; [ADR-0012](docs/adr/0012-hcl-source-of-truth.md)
 explains why. The 0.x tags stay installable, and their notes are in the
-[GitHub releases](https://github.com/madstone-tech/ayida/releases) and this file's git history.
+[GitHub releases](https://github.com/madstone-tech/loko/releases) and this file's git history.
 
-[Unreleased]: https://github.com/madstone-tech/ayida/compare/v1.6.0...HEAD
-[1.6.0]: https://github.com/madstone-tech/ayida/compare/v1.5.1...v1.6.0
-[1.5.1]: https://github.com/madstone-tech/ayida/compare/v1.5.0...v1.5.1
-[1.5.0]: https://github.com/madstone-tech/ayida/compare/v1.4.0...v1.5.0
-[1.4.0]: https://github.com/madstone-tech/ayida/compare/v1.3.0...v1.4.0
-[1.3.0]: https://github.com/madstone-tech/ayida/compare/v1.2.0...v1.3.0
-[1.2.0]: https://github.com/madstone-tech/ayida/compare/v1.1.0...v1.2.0
-[1.1.0]: https://github.com/madstone-tech/ayida/compare/v1.0.2...v1.1.0
-[1.0.2]: https://github.com/madstone-tech/ayida/compare/v1.0.1...v1.0.2
-[1.0.1]: https://github.com/madstone-tech/ayida/compare/v1.0.0...v1.0.1
-[1.0.0]: https://github.com/madstone-tech/ayida/compare/v0.3.1...v1.0.0
+[Unreleased]: https://github.com/madstone-tech/ayida/compare/v2.0.0...HEAD
+[2.0.0]: https://github.com/madstone-tech/ayida/releases/tag/v2.0.0
+[1.6.0]: https://github.com/madstone-tech/loko/compare/v1.5.1...v1.6.0
+[1.5.1]: https://github.com/madstone-tech/loko/compare/v1.5.0...v1.5.1
+[1.5.0]: https://github.com/madstone-tech/loko/compare/v1.4.0...v1.5.0
+[1.4.0]: https://github.com/madstone-tech/loko/compare/v1.3.0...v1.4.0
+[1.3.0]: https://github.com/madstone-tech/loko/compare/v1.2.0...v1.3.0
+[1.2.0]: https://github.com/madstone-tech/loko/compare/v1.1.0...v1.2.0
+[1.1.0]: https://github.com/madstone-tech/loko/compare/v1.0.2...v1.1.0
+[1.0.2]: https://github.com/madstone-tech/loko/compare/v1.0.1...v1.0.2
+[1.0.1]: https://github.com/madstone-tech/loko/compare/v1.0.0...v1.0.1
+[1.0.0]: https://github.com/madstone-tech/loko/compare/v0.3.1...v1.0.0

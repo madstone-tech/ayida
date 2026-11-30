@@ -21,6 +21,7 @@ reference open while writing, and reach for the guides when you wire ayida into 
 | [CI/CD integration](guides/ci-cd-integration.md) | Validating and building in GitHub Actions and GitLab, and the container image |
 | [Site theming](guides/site-theming.md) | Overriding the site's layout, styles and scripts from `<project>/templates/` |
 | [TOON format](guides/toon-format-guide.md) | The compact encoding used by MCP reads, `query` and `export` |
+| [Upgrading to 2.0](guides/upgrading-to-2.0.md) | Moving a loko 1.6 project, theme, CI pipeline and MCP client to ayida 2.0 |
 
 ## For assistants
 
