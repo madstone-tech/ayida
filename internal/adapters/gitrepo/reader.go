@@ -38,33 +38,9 @@ func (e *historyError) Unwrap() error { return e.kind }
 // included, and the project path is root relative to the worktree after
 // symbolic links are resolved on both.
 func (r *Reader) Snapshot(_ context.Context, root, rev string) (usecases.Snapshot, error) {
-	dir, err := realPath(root)
+	repo, top, rel, err := openRepo(root)
 	if err != nil {
-		return usecases.Snapshot{}, fmt.Errorf("reading project root %s: %w", root, err)
-	}
-	noRepo := &historyError{kind: usecases.ErrNoRepository,
-		msg: root + " is not inside a git repository; use --from-export to compare against an export"}
-	repo, err := git.PlainOpenWithOptions(dir, &git.PlainOpenOptions{DetectDotGit: true, EnableDotGitCommonDir: true})
-	if errors.Is(err, git.ErrRepositoryNotExists) {
-		return usecases.Snapshot{}, noRepo
-	}
-	if err != nil {
-		return usecases.Snapshot{}, fmt.Errorf("opening the repository of %s: %w", root, err)
-	}
-	wt, err := repo.Worktree()
-	if errors.Is(err, git.ErrIsBareRepository) {
-		return usecases.Snapshot{}, noRepo
-	}
-	if err != nil {
-		return usecases.Snapshot{}, fmt.Errorf("opening the worktree of %s: %w", root, err)
-	}
-	top, err := realPath(wt.Filesystem.Root())
-	if err != nil {
-		return usecases.Snapshot{}, fmt.Errorf("reading the repository root: %w", err)
-	}
-	rel, err := filepath.Rel(top, dir)
-	if err != nil || !filepath.IsLocal(rel) {
-		return usecases.Snapshot{}, noRepo
+		return usecases.Snapshot{}, err
 	}
 	missing := &historyError{kind: usecases.ErrMissingObject,
 		msg: fmt.Sprintf("revision %q is not complete in %s (shallow clone?)", rev, top)}
@@ -83,6 +59,40 @@ func (r *Reader) Snapshot(_ context.Context, root, rev string) (usecases.Snapsho
 		return usecases.Snapshot{}, missing
 	}
 	return usecases.Snapshot{Commit: hash.String(), Path: rel, FS: newTreeFS(repo.Storer, sub, missing)}, nil
+}
+
+// openRepo opens the repository that holds root. It returns the repository,
+// its worktree root and the path of root relative to that worktree root.
+func openRepo(root string) (repo *git.Repository, top, rel string, err error) {
+	dir, err := realPath(root)
+	if err != nil {
+		return nil, "", "", fmt.Errorf("reading project root %s: %w", root, err)
+	}
+	noRepo := &historyError{kind: usecases.ErrNoRepository,
+		msg: root + " is not inside a git repository; use --from-export to compare against an export"}
+	repo, err = git.PlainOpenWithOptions(dir, &git.PlainOpenOptions{DetectDotGit: true, EnableDotGitCommonDir: true})
+	if errors.Is(err, git.ErrRepositoryNotExists) {
+		return nil, "", "", noRepo
+	}
+	if err != nil {
+		return nil, "", "", fmt.Errorf("opening the repository of %s: %w", root, err)
+	}
+	wt, err := repo.Worktree()
+	if errors.Is(err, git.ErrIsBareRepository) {
+		return nil, "", "", noRepo
+	}
+	if err != nil {
+		return nil, "", "", fmt.Errorf("opening the worktree of %s: %w", root, err)
+	}
+	top, err = realPath(wt.Filesystem.Root())
+	if err != nil {
+		return nil, "", "", fmt.Errorf("reading the repository root: %w", err)
+	}
+	rel, err = filepath.Rel(top, dir)
+	if err != nil || !filepath.IsLocal(rel) {
+		return nil, "", "", noRepo
+	}
+	return repo, top, rel, nil
 }
 
 // commitTree resolves rev to a commit and returns its root tree.
