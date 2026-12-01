@@ -7,6 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.1.1] - 2026-12-01
+
+A patch release for the Homebrew cask. The language, the diagnostics and the diagrams do not
+change. The repository is now public: report a vulnerability in private as
+[SECURITY.md](SECURITY.md) describes.
+
+### Fixed
+
+- **Homebrew no longer warns about the ayida cask.** The 2.0.0 and 2.1.0 casks used a Ruby
+  `postflight` block, so every `brew` command that loaded the cask printed "Calling `postflight` is
+  deprecated!". The cask now uses `postflight_steps`, which removes the macOS quarantine attribute
+  in the same way. Run `brew upgrade --cask ayida` to get it.
+
+### Changed
+
+- **The Madstone Eye notice records the permission to distribute the glyph.** The text reaches
+  `assets/LICENSES.txt` in every built site and `licenses/NOTICE-madstone-eye.txt` in the release
+  archives. A committed site therefore changes in this one file after a rebuild.
+
 ## [2.1.0] - 2026-12-01
 
 Shell completion now completes values, not only names. The language, the diagnostics and the
@@ -543,7 +562,8 @@ of truth and shares no file format with it; [ADR-0012](docs/adr/0012-hcl-source-
 explains why. The 0.x tags stay installable, and their notes are in the
 [GitHub releases](https://github.com/madstone-tech/loko/releases) and this file's git history.
 
-[Unreleased]: https://github.com/madstone-tech/ayida/compare/v2.1.0...HEAD
+[Unreleased]: https://github.com/madstone-tech/ayida/compare/v2.1.1...HEAD
+[2.1.1]: https://github.com/madstone-tech/ayida/compare/v2.1.0...v2.1.1
 [2.1.0]: https://github.com/madstone-tech/ayida/compare/v2.0.0...v2.1.0
 [2.0.0]: https://github.com/madstone-tech/ayida/releases/tag/v2.0.0
 [1.6.0]: https://github.com/madstone-tech/loko/compare/v1.5.1...v1.6.0
