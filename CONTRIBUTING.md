@@ -155,6 +155,10 @@ Maintainers release by pushing a `vX.Y.Z` tag; GoReleaser publishes archives, th
 `ghcr.io/madstone-tech/ayida` image and the Homebrew cask. `task release-snapshot` builds everything
 locally without publishing.
 
+The release notes are the `## [X.Y.Z]` section of `CHANGELOG.md`, so merge that section before you
+push the tag. Without it, the release job stops before it publishes anything. To preview the
+notes, run `tools/release-notes.sh vX.Y.Z`.
+
 ## ❓ Questions
 
 - **Questions and bug reports** → [GitHub Issues](https://github.com/madstone-tech/ayida/issues)

@@ -76,39 +76,10 @@ checksum:
 snapshot:
   version_template: "{{ incpatch .Version }}-next"
 
-changelog:
-  sort: asc
-  use: github
-  # The exclude patterns name the type and its colon, so a breaking change
-  # ("chore!:", "docs!:") is not filtered out and reaches Breaking Changes.
-  filters:
-    exclude:
-      - '^docs(\(.+\))?:'
-      - '^test(\(.+\))?:'
-      - '^ci(\(.+\))?:'
-      - '^chore(\(.+\))?:'
-      - '^style(\(.+\))?:'
-      - '^build(\(.+\))?:'
-      - "^Merge"
-      - "^Import loko"
-  groups:
-    - title: Breaking Changes
-      regexp: '^.*?\w+(\(.+\))?!:.+$'
-      order: 0
-    - title: New Features
-      regexp: '^.*?feat(\(.+\))??!?:.+$'
-      order: 1
-    - title: Bug Fixes
-      regexp: '^.*?fix(\(.+\))??!?:.+$'
-      order: 2
-    - title: Performance
-      regexp: '^.*?perf(\(.+\))??!?:.+$'
-      order: 3
-    - title: Refactoring
-      regexp: '^.*?refactor(\(.+\))??!?:.+$'
-      order: 4
-    - title: Other
-      order: 999
+# Release notes: release.yml passes the CHANGELOG.md section of the tag
+# (tools/release-notes.sh) with --release-notes, so GoReleaser generates no
+# commit list and the release says what CHANGELOG.md says. Do not set
+# changelog.disable: it skips the whole changelog pipe, the notes file included.
 
 release:
   github:
