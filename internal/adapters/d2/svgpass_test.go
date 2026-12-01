@@ -10,8 +10,8 @@ import (
 	"strings"
 	"testing"
 
-	"oss.terrastruct.com/d2/lib/svg"
-	"oss.terrastruct.com/d2/lib/textmeasure"
+	"github.com/d2lang/d2/lib/svg"
+	"github.com/d2lang/d2/lib/textmeasure"
 
 	vm "github.com/madstone-tech/ayida/v2/internal/core/entities/viewmodel"
 )
@@ -202,7 +202,7 @@ func TestSVGPassRegularFace(t *testing.T) {
 		t.Fatal("fixture has regular text already; it no longer tests the added face")
 	}
 	r := renderPlanned(t, m)
-	if !strings.Contains(r.doc, "@font-face {\n\tfont-family: "+r.hash+"-font-regular;\n\tsrc: url(\"data:") {
+	if !strings.Contains(r.doc, "@font-face{font-family:"+r.hash+"-font-regular;src:url(data:font/woff2;base64,") {
 		t.Error("the regular face is not embedded")
 	}
 	checkCards(t, r)

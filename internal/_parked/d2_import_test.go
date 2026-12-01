@@ -3,8 +3,8 @@ package d2_test
 import (
 	"testing"
 
-	"oss.terrastruct.com/d2/d2graph"
-	"oss.terrastruct.com/d2/d2lib"
+	"github.com/d2lang/d2/d2graph"
+	"github.com/d2lang/d2/d2lib"
 )
 
 // TestD2LibraryImport verifies D2 library integration (T003)

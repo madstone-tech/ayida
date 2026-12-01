@@ -16,7 +16,7 @@ welcome: bug reports, ideas, documentation fixes, example architectures and code
 
 ### Prerequisites
 
-- **Go 1.27+** ([install](https://go.dev/doc/install)). Nothing else is needed to build or test:
+- **Go 1.27.4+** ([install](https://go.dev/doc/install)). Nothing else is needed to build or test:
   diagrams render in-process, so there is no `d2` to install.
 - **git**
 - Optional: [Task](https://taskfile.dev) (every target also exists in the `Makefile`),

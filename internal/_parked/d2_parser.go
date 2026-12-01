@@ -6,10 +6,10 @@ import (
 	"strings"
 
 	"github.com/madstone-tech/ayida/v2/internal/core/entities"
-	"oss.terrastruct.com/d2/d2graph"
-	"oss.terrastruct.com/d2/d2layouts/d2dagrelayout"
-	"oss.terrastruct.com/d2/d2lib"
-	"oss.terrastruct.com/d2/lib/textmeasure"
+	"github.com/d2lang/d2/d2graph"
+	"github.com/d2lang/d2/d2layouts/d2dagrelayout"
+	"github.com/d2lang/d2/d2lib"
+	"github.com/d2lang/d2/lib/textmeasure"
 )
 
 // D2Parser implements the D2Parser port interface using the official D2 library.
@@ -25,7 +25,7 @@ func NewD2Parser() *D2Parser {
 
 // ParseRelationships extracts relationship arrows from D2 source code.
 //
-// Implementation uses oss.terrastruct.com/d2 library to:
+// Implementation uses github.com/d2lang/d2 library to:
 // 1. Compile D2 source into an AST
 // 2. Walk the graph to find edges (connections)
 // 3. Extract source, target, and label for each edge

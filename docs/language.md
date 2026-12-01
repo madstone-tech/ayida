@@ -66,9 +66,9 @@ error code there is an `invalid_attribute_value` error, and an unknown code is a
 
 `layout` picks the layout engine for every diagram, generated or declared. A view can override it.
 `elk` is the default. It routes edges at right angles and packs dense views tightly, so labels
-stay readable. `dagre` lays out about 4 times faster. On a model of 1,020 elements, a full build
-took 14.8 s with elk and 3.2 to 3.7 s with dagre. Set `layout = "dagre"` on a very large model for
-faster builds (ADR-0022).
+stay readable. `dagre` draws a different shape, which can suit a view better. The two engines take
+about the same time: on a model of 1,000 elements, a full build took 2.9 s with elk and 2.8 to
+2.9 s with dagre (ADR-0022).
 
 `outside` sets how deployment views draw a link to an element that has no instance in the
 environment. `expanded`, the default, draws one outside node per element, labelled with its title
