@@ -9,7 +9,7 @@ project "order-processing" {
 person "customer" {
   title       = "Customer"
   description = "Places and tracks orders"
-  docs        = "./docs/actors.md"
+  docs        = "./docs/customer.md"
 
   uses "orders" {
     target      = container.api_gateway
@@ -21,7 +21,7 @@ person "customer" {
 person "admin" {
   title       = "Admin"
   description = "Lists and cancels orders"
-  docs        = "./docs/actors.md"
+  docs        = "./docs/admin.md"
 
   uses "manage" {
     target      = container.api_gateway
@@ -45,7 +45,7 @@ container "api_gateway" {
   title       = "API Gateway"
   description = "REST API for order operations; Cognito authorizer on every route"
   technology  = "API Gateway REST API"
-  docs        = "./docs/aws-resources.md"
+  docs        = "./docs/api-gateway.md"
   tags        = ["aws"]
 
   uses "authorize" {
@@ -60,7 +60,7 @@ container "user_pool" {
   title       = "User pool"
   description = "Customer and admin sign-in"
   technology  = "Cognito User Pool"
-  docs        = "./docs/aws-resources.md"
+  docs        = "./docs/user-pool.md"
   tags        = ["aws"]
 }
 
@@ -70,7 +70,7 @@ container "order_queue" {
   description = "One message per new order"
   technology  = "Amazon SQS"
   shape       = "queue"
-  docs        = "./docs/aws-resources.md"
+  docs        = "./docs/order-queue.md"
   tags        = ["aws", "async"]
 
   uses "dead_letter" {
@@ -87,7 +87,7 @@ container "order_dlq" {
   description = "Messages that failed processing"
   technology  = "Amazon SQS"
   shape       = "queue"
-  docs        = "./docs/aws-resources.md"
+  docs        = "./docs/order-dlq.md"
   tags        = ["aws", "async"]
 }
 
@@ -96,7 +96,7 @@ container "schedule" {
   title       = "Schedules"
   description = "Daily report and expired-order cleanup"
   technology  = "EventBridge rules"
-  docs        = "./docs/aws-resources.md"
+  docs        = "./docs/schedule.md"
   tags        = ["aws"]
 }
 
@@ -106,7 +106,7 @@ container "orders_table" {
   description = "Orders and their status"
   technology  = "DynamoDB"
   shape       = "database"
-  docs        = "./docs/aws-resources.md"
+  docs        = "./docs/orders-table.md"
   tags        = ["aws"]
 }
 
@@ -115,7 +115,7 @@ container "secrets" {
   title       = "Secrets"
   description = "Provider API keys"
   technology  = "AWS Secrets Manager"
-  docs        = "./docs/aws-resources.md"
+  docs        = "./docs/secrets.md"
   tags        = ["aws"]
 }
 
@@ -124,19 +124,19 @@ container "secrets" {
 external "payment_provider" {
   title       = "Payment provider"
   description = "Card payment processing"
-  docs        = "./docs/external-services.md"
+  docs        = "./docs/payment-provider.md"
 }
 
 external "email_provider" {
   title       = "Email provider"
   description = "Transactional email delivery"
-  docs        = "./docs/external-services.md"
+  docs        = "./docs/email-provider.md"
 }
 
 external "inventory_service" {
   title       = "Inventory service"
   description = "Stock levels and reservations"
-  docs        = "./docs/external-services.md"
+  docs        = "./docs/inventory-service.md"
 }
 
 view "order-intake" {

@@ -1,61 +1,23 @@
-# API Handlers
+# API handlers
 
-Lambda functions handling synchronous API Gateway requests for order management: creation,
-retrieval, listing and cancellation.
+The API handlers are the four Lambda functions behind the routes of the API Gateway. Each request waits for its function, so these functions do only fast work. They read or write the Orders table. Create order also sends a message to the Order processing queue.
 
-## Trigger
+| Function | Route |
+|----------|-------|
+| Create order | `POST /orders` |
+| Get order | `GET /orders/{id}` |
+| List orders | `GET /orders` |
+| Cancel order | `DELETE /orders/{id}` |
 
-- **Primary trigger**: API Gateway (REST API)
-- **Invocation**: synchronous
-- **Concurrency**: on demand, with reserved concurrency for critical operations
-
-## Functions
-
-| Function | Route | Description |
-|----------|-------|-------------|
-| create-order | `POST /orders` | Creates a new order |
-| get-order | `GET /orders/{id}` | Retrieves an order by ID |
-| list-orders | `GET /orders` | Lists orders with pagination |
-| cancel-order | `DELETE /orders/{id}` | Cancels an existing order |
-
-## IAM permissions
-
-```yaml
-- Effect: Allow
-  Action:
-    - dynamodb:GetItem
-    - dynamodb:PutItem
-    - dynamodb:Query
-    - dynamodb:UpdateItem
-  Resource:
-    - !Sub "arn:aws:dynamodb:${AWS::Region}:${AWS::AccountId}:table/orders"
-    - !Sub "arn:aws:dynamodb:${AWS::Region}:${AWS::AccountId}:table/orders/index/*"
-
-- Effect: Allow
-  Action:
-    - sqs:SendMessage
-  Resource: !Sub "arn:aws:sqs:${AWS::Region}:${AWS::AccountId}:order-processing-queue"
-```
-
-## Environment variables
+Each function runs Go on `provided.al2` (arm64) with 256 MB of memory and a timeout of 30 seconds. Lambda scales the functions on demand.
 
 | Variable | Description | Source |
 |----------|-------------|--------|
 | `ORDERS_TABLE` | DynamoDB table name | CloudFormation |
-| `PROCESSING_QUEUE_URL` | SQS queue URL for order processing | CloudFormation |
-| `LOG_LEVEL` | Logging verbosity (DEBUG, INFO, WARN) | Static |
-| `STAGE` | Deployment stage (dev, staging, prod) | CloudFormation |
+| `PROCESSING_QUEUE_URL` | URL of the Order processing queue | CloudFormation |
+| `LOG_LEVEL` | `DEBUG`, `INFO` or `WARN` | Static |
+| `STAGE` | `dev`, `staging` or `prod` | CloudFormation |
 
-## Runtime
+Together, the functions need `dynamodb:GetItem`, `PutItem`, `Query` and `UpdateItem` on the `orders` table and its indexes. They also need `sqs:SendMessage` on `order-processing-queue`. Each function role grants only the actions of that function.
 
-- **Runtime**: Go (`provided.al2`)
-- **Memory**: 256 MB
-- **Timeout**: 30 seconds
-- **Architecture**: arm64
-
-## Error handling
-
-- API Gateway error responses with proper HTTP status codes
-- DynamoDB conditional write failures return 409 Conflict
-- Input validation errors return 400 Bad Request
-- Structured error logging with correlation IDs
+All handlers use the same error rules. Input that is not valid returns 400 Bad Request. A failed DynamoDB conditional write returns 409 Conflict. Each log entry has a correlation ID.

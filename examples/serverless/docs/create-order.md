@@ -1,97 +1,27 @@
-# Create Order
+# Create order
 
-Lambda function that creates new orders.
+Create order is the only path for a new order into the system. It handles `POST /orders`. It makes sure that the Orders table and the Order processing queue both get the order.
 
-## Handler
+The function does these steps:
 
-```go
-func Handler(ctx context.Context, request events.APIGatewayProxyRequest) (events.APIGatewayProxyResponse, error) {
-    // Parse request body
-    // Validate order data
-    // Generate order ID
-    // Store in DynamoDB
-    // Publish to processing queue
-    // Return order details
-}
-```
+1. Parse and validate the request body.
+2. Make a new order ID (UUID) and set `expires_at` to 24 hours after `created_at`.
+3. Write the order with `PutItem` and status `pending`.
+4. Send one message to the Order processing queue.
+5. Return 201 Created with `id`, `status`, `customer_id`, `items`, `total` and `created_at`.
 
-- **Entry point**: `bootstrap` (Go `provided.al2` runtime)
-- **Function name**: `order-processing-create-order`
+| Request field | Type | Required |
+|---------------|------|----------|
+| `customer_id` | string | Yes |
+| `items` | array of `product_id` (string) and `quantity` (integer) | Yes |
+| `shipping_address` | object | No |
 
-## Trigger
+Errors:
 
-| Property | Value |
-|----------|-------|
-| Type | API Gateway |
-| Method | POST |
-| Path | /orders |
-| Authorization | Cognito User Pool |
-| Invocation | Synchronous |
+- 400 Bad Request: the body is not valid or a required field is missing.
+- 409 Conflict: an order with the same idempotency key already exists.
+- 500 Internal Server Error: DynamoDB or SQS failed.
 
-## Runtime configuration
+If `SendMessage` fails after `PutItem`, the order stays `pending` without a message. Clean up expired orders cancels it after it expires.
 
-| Property | Value |
-|----------|-------|
-| Runtime | provided.al2 (Go) |
-| Architecture | arm64 |
-| Memory | 256 MB |
-| Timeout | 30 seconds |
-
-## Environment variables
-
-| Variable | Description | Required |
-|----------|-------------|----------|
-| `ORDERS_TABLE` | DynamoDB orders table name | Yes |
-| `PROCESSING_QUEUE_URL` | SQS queue for order processing | Yes |
-| `LOG_LEVEL` | Logging level | No |
-
-## Input
-
-```json
-{
-  "type": "object",
-  "properties": {
-    "customer_id": { "type": "string" },
-    "items": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "properties": {
-          "product_id": { "type": "string" },
-          "quantity": { "type": "integer" }
-        }
-      }
-    },
-    "shipping_address": { "type": "object" }
-  },
-  "required": ["customer_id", "items"]
-}
-```
-
-## Output
-
-```json
-{
-  "statusCode": 201,
-  "body": {
-    "id": "order-uuid",
-    "status": "pending",
-    "customer_id": "customer-uuid",
-    "items": [],
-    "total": 99.99,
-    "created_at": "2026-02-05T12:00:00Z"
-  }
-}
-```
-
-## Error handling
-
-- **400 Bad Request**: invalid request body or missing required fields
-- **409 Conflict**: an order with the same idempotency key already exists
-- **500 Internal Server Error**: DynamoDB or SQS failures
-
-## Observability
-
-- **Logs**: CloudWatch Logs `/aws/lambda/order-processing-create-order`
-- **Traces**: AWS X-Ray enabled
-- **Metrics**: Invocations, Duration, Errors, OrdersCreated (custom)
+The function name is `order-processing-create-order`, with entry point `bootstrap`. It needs `ORDERS_TABLE` and `PROCESSING_QUEUE_URL`. It logs to `/aws/lambda/order-processing-create-order`, sends X-Ray traces and publishes the custom metric `OrdersCreated`.

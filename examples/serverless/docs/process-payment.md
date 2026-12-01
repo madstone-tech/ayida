@@ -1,72 +1,16 @@
-# Process Payment
+# Process payment
 
-Lambda function that charges new orders through the payment provider.
+Process payment charges each new order. The Order processing queue triggers it with batches of up to 10 messages. It is the only function that moves money, so it has the strictest limits.
 
-## Handler
+For each message, the function does these steps:
 
-```go
-func Handler(ctx context.Context, event events.SQSEvent) (events.SQSEventResponse, error) {
-    var batchItemFailures []events.SQSBatchItemFailure
+1. Read the order from the Orders table. Skip the order if its status is not `pending`.
+2. Get the API key from Secrets Manager. The function reads it once at cold start.
+3. Create a payment intent at the Payment provider, with `order_id` as the idempotency key.
+4. Set `status` to `paid` or `payment_failed` with `UpdateItem`.
 
-    for _, record := range event.Records {
-        // Parse order from message
-        // Retrieve the provider API key from Secrets Manager
-        // Create a payment intent
-        // Update order status in DynamoDB
-        // Handle failures
-    }
+The function needs the message fields `order_id`, `amount` and `payment_method_id`. It also uses `customer_id` and `currency`.
 
-    return events.SQSEventResponse{BatchItemFailures: batchItemFailures}, nil
-}
-```
+A declined card is a final result. The function sets `payment_failed` and does not retry. A timeout or a 5xx error from the provider is temporary. The function adds the message to the batch item failures, and SQS delivers it again. After 3 failed receives, the message goes to the Dead-letter queue. The idempotency key makes sure that a retry does not charge two times.
 
-- **Entry point**: `bootstrap` (Go `provided.al2` runtime)
-- **Function name**: `order-processing-process-payment`
-
-## Trigger
-
-| Property | Value |
-|----------|-------|
-| Type | SQS |
-| Queue | order-processing-queue |
-| Batch size | 10 |
-| Invocation | Asynchronous |
-| Partial batch response | Enabled |
-
-## Runtime configuration
-
-| Property | Value |
-|----------|-------|
-| Runtime | provided.al2 (Go) |
-| Architecture | arm64 |
-| Memory | 512 MB |
-| Timeout | 60 seconds |
-| Reserved concurrency | 10 |
-
-## Input (SQS message body)
-
-```json
-{
-  "type": "object",
-  "properties": {
-    "order_id": { "type": "string" },
-    "customer_id": { "type": "string" },
-    "amount": { "type": "number" },
-    "currency": { "type": "string" },
-    "payment_method_id": { "type": "string" }
-  },
-  "required": ["order_id", "amount", "payment_method_id"]
-}
-```
-
-## Error handling
-
-- **Retries**: 3 automatic retries via the SQS visibility timeout
-- **DLQ**: failed messages go to the dead-letter queue after the last retry
-- **Idempotency**: `order_id` is the idempotency key sent to the payment provider
-
-## Observability
-
-- **Logs**: CloudWatch Logs `/aws/lambda/order-processing-process-payment`
-- **Traces**: AWS X-Ray with payment provider subsegments
-- **Metrics**: PaymentsProcessed, PaymentsFailed, PaymentAmount (custom)
+The reserved concurrency of 10 limits the parallel calls to the Payment provider. The function name is `order-processing-process-payment`, with entry point `bootstrap`. It logs to `/aws/lambda/order-processing-process-payment`. X-Ray records a subsegment for each provider call. The custom metrics are `PaymentsProcessed`, `PaymentsFailed` and `PaymentAmount`.

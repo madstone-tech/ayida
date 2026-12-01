@@ -11,5 +11,5 @@ container "event_bus" {
   description = "Domain events between services"
   technology  = "Apache Kafka"
   shape       = "topic"
-  docs        = "./docs/platform.md"
+  docs        = "./docs/event-bus.md"
 }

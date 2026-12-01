@@ -1,37 +1,29 @@
 # Order Service
 
-The Order Service manages the complete order lifecycle, from creation to fulfillment.
+The Order Service manages the complete order lifecycle, from creation to fulfillment. The orders team owns it.
 
 ## Responsibilities
 
-- Order creation and validation
-- Order status management
-- Payment processing coordination
-- Inventory reservation
+- Create and validate orders.
+- Manage the order status.
+- Coordinate payment processing.
+- Reserve inventory for each order.
 
-## gRPC methods
+## Structure
 
-- `CreateOrder(CreateOrderRequest)` - Create a new order
-- `GetOrder(GetOrderRequest)` - Get an order by ID
-- `UpdateOrderStatus(UpdateStatusRequest)` - Update order status
-- `CancelOrder(CancelRequest)` - Cancel a pending order
-- `ListUserOrders(ListRequest)` - Get a user's orders
+The service has two containers. The Order API holds the business logic and exposes it over gRPC. The Order DB stores the orders and the status history in PostgreSQL.
 
-## Events
+## Order lifecycle
 
-### Published
+| Status | Event |
+|---|---|
+| Pending | `order.created` |
+| Paid | `order.paid` |
+| Shipped | `order.shipped` |
+| Delivered | `order.delivered` |
 
-- `order.created` - New order placed
-- `order.paid` - Payment confirmed
-- `order.shipped` - Order shipped
-- `order.delivered` - Order delivered
+A customer can cancel an order only while it is pending.
 
-### Consumed
+## Relations
 
-- `user.deleted` - Anonymize the user's orders
-
-## Technology
-
-- Go with gRPC
-- PostgreSQL for order data
-- Kafka for event streaming
+The apps reach the service through the Gateway on `/api/orders/*`. The service asks the User Service for the ordering user. It tells the Notification Service about each status change through events, and it calls the Notifier directly for immediate messages. When the User Service deletes a user, the Order Service anonymizes the orders of that user.

@@ -1,29 +1,25 @@
 # Notification Service
 
-The Notification Service handles all outbound communication to users across multiple channels.
+The Notification Service sends all outbound messages to users. It exists so that the other services do not connect to email, SMS or push providers themselves. The engagement team owns it.
 
 ## Channels
 
-- **Email** - Transactional and marketing email
-- **SMS** - Text messages
-- **Push** - Mobile push notifications
+| Channel | External provider | Use |
+|---|---|---|
+| Email | Email provider | Transactional and marketing email |
+| SMS | SMS provider | Text messages |
+| Push | Push provider | Mobile push notifications |
 
-## Events consumed
+## Structure
 
-- `order.created` - Send order confirmation
-- `order.shipped` - Send shipping notification
-- `order.delivered` - Send delivery confirmation
-- `user.created` - Send welcome email
+The service has two containers. The Notifier sends the messages and manages the preferences of each user. The Notification DB stores the message templates and the preferences in MongoDB.
 
-## gRPC methods
+## Inputs
 
-- `SendNotification(NotificationRequest)` - Send an immediate notification
-- `GetPreferences(PreferencesRequest)` - Get a user's notification preferences
-- `UpdatePreferences(UpdatePreferencesRequest)` - Update preferences
+The service gets work in three ways:
 
-## Technology
+- Domain events from the Event bus, for example a new order or a new user.
+- Direct gRPC calls from the Order API for immediate notifications.
+- Preference requests from the apps, which the Gateway routes to `/api/notifications/*`.
 
-- Node.js with gRPC
-- MongoDB for templates and preferences
-- Kafka consumer for events
-- Provider SDKs for email, SMS and push
+A message never blocks the operation that caused it. When a provider fails, the order or the registration is already complete.

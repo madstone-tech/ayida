@@ -11,7 +11,7 @@ container "order_api" {
   title       = "Order API"
   description = "Order creation, status, cancellation and history"
   technology  = "Go, gRPC"
-  docs        = "./docs/order-service.md"
+  docs        = "./docs/order-api.md"
 
   uses "store" {
     target      = container.order_db
@@ -52,5 +52,5 @@ container "order_db" {
   description = "Orders and order status history"
   technology  = "PostgreSQL"
   shape       = "database"
-  docs        = "./docs/order-service.md"
+  docs        = "./docs/order-db.md"
 }

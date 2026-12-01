@@ -41,7 +41,7 @@ component "get_order" {
   title       = "Get order"
   description = "GET /orders/{id}"
   technology  = "Go"
-  docs        = "./docs/api-handlers.md"
+  docs        = "./docs/get-order.md"
 
   uses "invoke" {
     target      = container.api_gateway
@@ -60,7 +60,7 @@ component "list_orders" {
   title       = "List orders"
   description = "GET /orders with pagination"
   technology  = "Go"
-  docs        = "./docs/api-handlers.md"
+  docs        = "./docs/list-orders.md"
 
   uses "invoke" {
     target      = container.api_gateway
@@ -79,7 +79,7 @@ component "cancel_order" {
   title       = "Cancel order"
   description = "DELETE /orders/{id}"
   technology  = "Go"
-  docs        = "./docs/api-handlers.md"
+  docs        = "./docs/cancel-order.md"
 
   uses "invoke" {
     target      = container.api_gateway
@@ -141,7 +141,7 @@ component "update_inventory" {
   title       = "Update inventory"
   description = "Reserves stock for the order"
   technology  = "Go"
-  docs        = "./docs/event-processors.md"
+  docs        = "./docs/update-inventory.md"
 
   uses "consume" {
     target      = container.order_queue
@@ -167,7 +167,7 @@ component "send_notification" {
   title       = "Send notification"
   description = "Emails the customer about their order"
   technology  = "Go"
-  docs        = "./docs/event-processors.md"
+  docs        = "./docs/send-notification.md"
 
   uses "consume" {
     target      = container.order_queue
@@ -206,7 +206,7 @@ component "daily_report" {
   title       = "Generate daily report"
   description = "Summarizes the previous day's orders"
   technology  = "Go"
-  docs        = "./docs/scheduled-tasks.md"
+  docs        = "./docs/daily-report.md"
 
   uses "schedule" {
     target      = container.schedule
@@ -226,7 +226,7 @@ component "cleanup_expired" {
   title       = "Clean up expired orders"
   description = "Cancels orders left unpaid past their expiry"
   technology  = "Go"
-  docs        = "./docs/scheduled-tasks.md"
+  docs        = "./docs/cleanup-expired.md"
 
   uses "schedule" {
     target      = container.schedule
@@ -237,6 +237,6 @@ component "cleanup_expired" {
 
   uses "expire" {
     target      = container.orders_table
-    description = "Marks expired orders cancelled"
+    description = "Marks expired orders canceled"
   }
 }

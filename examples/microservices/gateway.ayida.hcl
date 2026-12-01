@@ -11,7 +11,7 @@ container "gateway" {
   title       = "Gateway"
   description = "Routes, authenticates and rate-limits requests"
   technology  = "Kong Gateway, Lua plugins"
-  docs        = "./docs/api-gateway.md"
+  docs        = "./docs/gateway.md"
 }
 
 container "rate_limit_store" {
@@ -20,14 +20,14 @@ container "rate_limit_store" {
   description = "Per-client rate-limit counters"
   technology  = "Redis"
   shape       = "database"
-  docs        = "./docs/api-gateway.md"
+  docs        = "./docs/rate-limit-store.md"
 }
 
 component "auth" {
   container   = container.gateway
   title       = "Auth middleware"
   description = "Validates JWT tokens"
-  docs        = "./docs/api-gateway.md"
+  docs        = "./docs/auth.md"
 
   uses "router" {
     target      = component.router
@@ -39,7 +39,7 @@ component "router" {
   container   = container.gateway
   title       = "Router"
   description = "Routes on path and headers"
-  docs        = "./docs/api-gateway.md"
+  docs        = "./docs/router.md"
 
   uses "limiter" {
     target      = component.limiter
@@ -51,7 +51,7 @@ component "limiter" {
   container   = container.gateway
   title       = "Rate limiter"
   description = "Per-client limits and circuit breaking"
-  docs        = "./docs/api-gateway.md"
+  docs        = "./docs/limiter.md"
 
   uses "counters" {
     target      = container.rate_limit_store

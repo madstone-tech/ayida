@@ -1,51 +1,31 @@
 # Order Processing API
 
-Serverless order processing system handling order creation, payment processing and fulfillment.
+The Order Processing API accepts orders from customers, charges them, reserves stock and sends confirmation emails. The orders team owns the system. It uses only managed AWS services, so the team operates no servers.
 
-## Overview
+## How it works
 
-The system processes e-commerce orders through Lambda functions triggered by API Gateway requests,
-SQS messages and EventBridge schedules. The architecture gives high availability, automatic
-scaling and pay-per-use pricing.
+Three types of event start the Lambda functions:
 
-## Event sources
+| Event source | Functions |
+|--------------|-----------|
+| API Gateway request | Create order, Get order, List orders, Cancel order |
+| Message on the Order processing queue | Process payment, Update inventory, Send notification |
+| EventBridge rule in the Schedules | Generate daily report, Clean up expired orders |
 
-- **API Gateway**: REST API for order operations (`POST /orders`, `GET /orders/{id}`)
-- **SQS**: order processing queue for asynchronous payment and fulfillment
-- **EventBridge**: scheduled tasks for order cleanup and reporting
-- **DynamoDB Streams**: real-time order status change notifications
+Create order writes the order to the Orders table and sends one message to the queue. The event processors then do the slow work asynchronously, so the API replies quickly. Each function records its result on the order in the Orders table.
 
-## Lambda functions
+The system calls three external services over HTTPS: the Payment provider, the Inventory service and the Email provider.
 
-Functions are grouped by purpose:
+## Technology
 
-- **API handlers**: Create Order, Get Order, List Orders, Cancel Order
-- **Event processors**: Process Payment, Update Inventory, Send Notification
-- **Scheduled tasks**: Generate Daily Report, Clean Up Expired Orders
-
-## External integrations
-
-- **Payment provider**: payment processing
-- **Email provider**: email notifications
-- **Inventory service**: stock management
-- **Shipping provider**: fulfillment tracking
-
-## Technology stack
-
-- **Language**: Go
-- **Runtime**: AWS Lambda (`provided.al2`, arm64)
-- **Database**: DynamoDB
-- **Infrastructure**: AWS SAM
+All functions use Go on the `provided.al2` runtime (arm64). DynamoDB stores the data. One AWS SAM template defines all resources.
 
 ## Security
 
-- IAM roles with least-privilege permissions per function
-- API Gateway with Cognito User Pool authorization
-- Encryption at rest (DynamoDB) and in transit (TLS)
+- Each function has its own IAM role with least-privilege permissions.
+- A Cognito authorizer on the API Gateway checks every request.
+- DynamoDB encrypts data at rest. All traffic uses TLS.
 
 ## Observability
 
-- CloudWatch Logs with structured JSON logging
-- X-Ray distributed tracing across all functions
-- CloudWatch Metrics with custom business KPIs
-- CloudWatch Alarms for error rates and latency
+All functions write structured JSON logs to CloudWatch Logs. X-Ray traces every function. CloudWatch alarms monitor error rates, latency and the depth of the Dead-letter queue. Custom metrics give business values, for example orders created and payments processed.
