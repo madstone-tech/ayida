@@ -151,7 +151,7 @@ layer_rules:
     deny:
       - "github.com/hashicorp/hcl/**"
       - "github.com/zclconf/go-cty/**"
-      - "oss.terrastruct.com/d2/**"
+      - "github.com/d2lang/d2/**"
       - "github.com/yuin/goldmark/**"
       - "github.com/go-git/go-git/v5/**"
     message: |

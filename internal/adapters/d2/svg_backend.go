@@ -12,14 +12,14 @@ import (
 	"strconv"
 	"sync"
 
-	"oss.terrastruct.com/d2/d2graph"
-	"oss.terrastruct.com/d2/d2layouts/d2dagrelayout"
-	"oss.terrastruct.com/d2/d2layouts/d2elklayout"
-	"oss.terrastruct.com/d2/d2lib"
-	"oss.terrastruct.com/d2/d2renderers/d2fonts"
-	"oss.terrastruct.com/d2/d2renderers/d2svg"
-	"oss.terrastruct.com/d2/lib/log"
-	"oss.terrastruct.com/d2/lib/textmeasure"
+	"github.com/d2lang/d2/d2graph"
+	"github.com/d2lang/d2/d2layouts/d2dagrelayout"
+	"github.com/d2lang/d2/d2layouts/d2elklayout"
+	"github.com/d2lang/d2/d2lib"
+	"github.com/d2lang/d2/d2renderers/d2fonts"
+	"github.com/d2lang/d2/d2renderers/d2svg"
+	"github.com/d2lang/d2/lib/log"
+	"github.com/d2lang/d2/lib/textmeasure"
 
 	vm "github.com/madstone-tech/ayida/v2/internal/core/entities/viewmodel"
 	"github.com/madstone-tech/ayida/v2/internal/core/usecases"
@@ -186,7 +186,7 @@ func compile(ctx context.Context, ruler *textmeasure.Ruler, src []byte, regularF
 		if diagram.FontFamily != nil {
 			family = *diagram.FontFamily
 		}
-		svg = withRegularFace(svg, fontHash, family.Font(0, d2fonts.FONT_STYLE_REGULAR).GetEncodedSubset(diagram.GetCorpus()))
+		svg = withRegularFace(svg, fontHash, family.Font(0, d2fonts.FONT_STYLE_REGULAR).GetSVGEncodedSubset(diagram.GetCorpus()))
 	}
 	return svg, fontHash, nil
 }
@@ -195,27 +195,32 @@ func compile(ctx context.Context, ruler *textmeasure.Ruler, src []byte, regularF
 // its font family names.
 var diagramHash = regexp.MustCompile(`<svg class="(d2-[0-9]+) `)
 
-// withRegularFace adds d2's regular @font-face, in d2's own format, to the
-// SVG's style sheet when d2 did not embed it.
+// withRegularFace adds d2's regular @font-face to the SVG's style sheet when
+// d2 did not embed it. It writes the rule in d2's own compact form
+// (d2renderers/internal/svgstyle.FontFace, d2 v0.10): a base64 data URL
+// needs no quotes.
 func withRegularFace(svg []byte, fontHash, dataURL string) []byte {
-	if bytes.Contains(svg, []byte("font-family: "+fontHash+"-font-regular;")) {
+	if bytes.Contains(svg, []byte("font-family:"+fontHash+"-font-regular;")) {
 		return svg
 	}
-	end := bytes.Index(svg, []byte("]]></style>"))
+	end := bytes.Index(svg, []byte("</style>"))
 	if end < 0 {
 		return svg
 	}
-	face := "\n@font-face {\n\tfont-family: " + fontHash + "-font-regular;\n\tsrc: url(\"" + dataURL + "\");\n}"
+	// d2 wraps the style sheet in CDATA only when the CSS needs it; the face
+	// goes inside the section.
+	if bytes.HasSuffix(svg[:end], []byte("]]>")) {
+		end -= len("]]>")
+	}
+	face := "@font-face{font-family:" + fontHash + "-font-regular;src:url(" + dataURL + ")}"
 	return slices.Concat(svg[:end], []byte(face), svg[end:])
 }
 
 // layoutEngine resolves the engine a view's D2 source names (its d2-config
 // layout-engine). Ayida always writes the engine, and ELK is the default
 // (ADR-0022). Dagre stays the fallback for a source without one, as in the d2
-// CLI. d2 v0.7.1 builds a fresh JS runtime and recompiles the layout engine on
-// every call, once per nesting level, and ELK's engine is the heavier of the
-// two: about 4 times the dagre build time on 1,020 elements, so very large
-// models can set layout = "dagre".
+// CLI. Since d2 v0.10 both engines are Go packages (elk-go and dagro); before,
+// ELK ran in an embedded JavaScript interpreter.
 func layoutEngine(engine string) (d2graph.LayoutGraph, error) {
 	switch engine {
 	case "dagre":

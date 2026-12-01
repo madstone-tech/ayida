@@ -235,7 +235,7 @@ func TestCheckLayerExternalImports(t *testing.T) {
 	confined := []string{
 		"github.com/hashicorp/hcl/**",
 		"github.com/zclconf/go-cty/**",
-		"oss.terrastruct.com/d2/**",
+		"github.com/d2lang/d2/**",
 	}
 
 	rules := []LayerRule{
@@ -274,7 +274,7 @@ func TestCheckLayerExternalImports(t *testing.T) {
 		{"entities importing hclsyntax FAIL", "internal/core/entities/ir.go", "github.com/hashicorp/hcl/v2/hclsyntax", 1},
 		{"entities importing cty FAIL", "internal/core/entities/ir.go", "github.com/zclconf/go-cty/cty", 1},
 		{"usecases importing hclwrite FAIL", "internal/core/usecases/build_ir.go", "github.com/hashicorp/hcl/v2/hclwrite", 1},
-		{"usecases importing d2 FAIL", "internal/core/usecases/build_ir.go", "oss.terrastruct.com/d2/d2graph", 1},
+		{"usecases importing d2 FAIL", "internal/core/usecases/build_ir.go", "github.com/d2lang/d2/d2graph", 1},
 		{"adapters importing hcl PASS", "internal/adapters/hclsource/parse.go", "github.com/hashicorp/hcl/v2", 0},
 		{"adapters importing cty PASS", "internal/adapters/hclsource/functions.go", "github.com/zclconf/go-cty/cty/function/stdlib", 0},
 		{"entities importing an unrelated third party PASS", "internal/core/entities/ir.go", "github.com/stretchr/testify/require", 0},

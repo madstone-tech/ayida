@@ -22,7 +22,7 @@ layers:
       # its parsing and rendering dependencies.
       - "github.com/hashicorp/hcl/**"
       - "github.com/zclconf/go-cty/**"
-      - "oss.terrastruct.com/d2/**"
+      - "github.com/d2lang/d2/**"
       # R15 (feature 014-viewmodel-renderers): goldmark is confined to adapters
       # like d2, and no layer may start a process (FR-014).
       - "github.com/yuin/goldmark/**"
@@ -45,7 +45,7 @@ layers:
       # its parsing and rendering dependencies.
       - "github.com/hashicorp/hcl/**"
       - "github.com/zclconf/go-cty/**"
-      - "oss.terrastruct.com/d2/**"
+      - "github.com/d2lang/d2/**"
       # R15 (feature 014-viewmodel-renderers): goldmark is confined to adapters
       # like d2, and no layer may start a process (FR-014).
       - "github.com/yuin/goldmark/**"
@@ -92,7 +92,7 @@ layers:
       # its parsing and rendering dependencies.
       - "github.com/hashicorp/hcl/**"
       - "github.com/zclconf/go-cty/**"
-      - "oss.terrastruct.com/d2/**"
+      - "github.com/d2lang/d2/**"
       # R15 (feature 014-viewmodel-renderers): goldmark is confined to adapters
       # like d2, and no layer may start a process (FR-014).
       - "github.com/yuin/goldmark/**"
@@ -119,7 +119,7 @@ layers:
       # its parsing and rendering dependencies.
       - "github.com/hashicorp/hcl/**"
       - "github.com/zclconf/go-cty/**"
-      - "oss.terrastruct.com/d2/**"
+      - "github.com/d2lang/d2/**"
       # R15 (feature 014-viewmodel-renderers): goldmark is confined to adapters
       # like d2, and no layer may start a process (FR-014).
       - "github.com/yuin/goldmark/**"
@@ -147,7 +147,7 @@ layers:
       # its parsing and rendering dependencies.
       - "github.com/hashicorp/hcl/**"
       - "github.com/zclconf/go-cty/**"
-      - "oss.terrastruct.com/d2/**"
+      - "github.com/d2lang/d2/**"
       # R15 (feature 014-viewmodel-renderers): goldmark is confined to adapters
       # like d2, and no layer may start a process (FR-014).
       - "github.com/yuin/goldmark/**"

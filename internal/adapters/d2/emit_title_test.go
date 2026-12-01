@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"oss.terrastruct.com/d2/lib/textmeasure"
+	"github.com/d2lang/d2/lib/textmeasure"
 
 	vm "github.com/madstone-tech/ayida/v2/internal/core/entities/viewmodel"
 )

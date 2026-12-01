@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **Diagrams render with d2 0.10.** d2 moved to the module `github.com/d2lang/d2`, and versions
+  after 0.7.2 exist only there. Its elk and dagre engines are now Go code, so builds are much
+  faster: on a model of 1,000 elements, a full build takes 2.9 s instead of 63 s with elk, and
+  2.8 s instead of 8 s with dagre. SVG files are about 30 % smaller, because d2 embeds its fonts as
+  WOFF2. The engines place some nodes differently: in the examples, 8 of 32 diagrams change size,
+  by 7 % of their area at most. A committed diagram or site can therefore change after a rebuild.
+- **The module requires Go 1.27.4,** as d2 0.10 does. `go install` with an older Go 1.27 still
+  works: by default (`GOTOOLCHAIN=auto`), Go downloads 1.27.4 by itself.
+
 ## [2.1.1] - 2026-12-01
 
 A patch release for the Homebrew cask. The language, the diagnostics and the diagrams do not

@@ -71,7 +71,7 @@ linters:
                 cty is confined to internal/adapters/hclsource; core must not
                 see cty.Value. Scalars cross the boundary as entities.Value
                 (FR-044).
-            - pkg: "oss.terrastruct.com/d2"
+            - pkg: "github.com/d2lang/d2"
               desc: >-
                 d2 is confined to internal/adapters/d2; core renders nothing
                 and must not depend on a diagram library (FR-044).

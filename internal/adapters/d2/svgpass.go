@@ -6,7 +6,7 @@ import (
 	"slices"
 	"strconv"
 
-	"oss.terrastruct.com/d2/lib/svg"
+	"github.com/d2lang/d2/lib/svg"
 )
 
 // groupPlan is what the pass does to one d2 group: an icon for a card, and
