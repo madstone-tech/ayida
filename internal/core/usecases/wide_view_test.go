@@ -64,3 +64,56 @@ func TestWideViewHints(t *testing.T) {
 		})
 	}
 }
+
+// TestWideViewHintsGeneratedDirection is feature 025, contracts H-1 to H-3:
+// a generated view whose direction the author set gets no hint, and the
+// landscape and deployment hints name direction = "down".
+func TestWideViewHintsGeneratedDirection(t *testing.T) {
+	t.Parallel()
+	landscape := viewmodel.View{ID: "landscape", Kind: viewmodel.KindLandscapeView}
+	deployment := viewmodel.View{ID: "deployment-prod", Kind: viewmodel.KindDeploymentView, Subject: "deployment.prod", Title: "prod"}
+	system := viewmodel.View{ID: "system-tracking", Kind: viewmodel.KindSystemView, Subject: "system.tracking"}
+	declared := viewmodel.View{ID: "flow", Kind: viewmodel.KindDeclaredView, Subject: "view.flow"}
+	prod := func(direction string) []arch.EnvironmentDecl {
+		return []arch.EnvironmentDecl{{Name: "prod", Direction: direction, Range: at(7)}}
+	}
+	project := func(direction string) arch.ProjectDecl { return arch.ProjectDecl{Direction: direction} }
+	tests := []struct {
+		name   string
+		view   viewmodel.View
+		model  arch.SourceModel
+		detail string // "" means no hint
+	}{
+		{"landscape, project direction down", landscape, arch.SourceModel{Project: project("down")}, ""},
+		{"landscape, project direction right", landscape, arch.SourceModel{Project: project("right")}, ""},
+		{"system view, project direction", system, arch.SourceModel{Project: project("down")}, ""},
+		{"deployment, project direction", deployment, arch.SourceModel{Project: project("down"), Environments: prod("")}, ""},
+		{"deployment, deployment direction", deployment, arch.SourceModel{Environments: prod("right")}, ""},
+		{"landscape advice", landscape, arch.SourceModel{},
+			`View landscape renders 5129 × 584 px (ratio 8.8), too wide to read at page width. Set direction = "down" on the project to lay out the generated views from top to bottom.`},
+		{"deployment advice", deployment, arch.SourceModel{Environments: prod("")},
+			`View deployment-prod renders 5129 × 584 px (ratio 8.8), too wide to read at page width. Set direction = "down" on deployment "prod", or on the project for every generated view.`},
+		{"system advice unchanged", system, arch.SourceModel{},
+			`View system-tracking renders 5129 × 584 px (ratio 8.8), too wide to read at page width. The project uses the default layout, elk. Set layout = "dagre" on the project to try the other engine, or declare a view of these elements and give it a direction.`},
+		{"declared view ignores the project direction", declared, arch.SourceModel{Project: project("down"), Views: []arch.ViewDecl{{Name: "flow", Range: at(3)}}},
+			`view.flow renders 5129 × 584 px (ratio 8.8), too wide to read at page width. Try direction = "right" or layout = "dagre" on the view.`},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+			d := WideViewHints([]viewmodel.View{tt.view}, []viewmodel.Artifact{svgOf(tt.view.ID, 5129, 584)}, &tt.model)
+			if tt.detail == "" {
+				if len(d) != 0 {
+					t.Fatalf("hints %v, want none", d)
+				}
+				return
+			}
+			if len(d) != 1 || d[0].Detail != tt.detail {
+				t.Fatalf("hints %+v\nwant detail %q", d, tt.detail)
+			}
+			if tt.view.Kind == viewmodel.KindDeploymentView && (d[0].Address != "deployment.prod" || d[0].Range.StartLine != 7) {
+				t.Errorf("deployment hint at %q %+v, want deployment.prod at the deployment block (line 7)", d[0].Address, d[0].Range)
+			}
+		})
+	}
+}

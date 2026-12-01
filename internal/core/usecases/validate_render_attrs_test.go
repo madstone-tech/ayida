@@ -62,6 +62,10 @@ func TestValidateRenderAttributesRejects(t *testing.T) {
 		{"unknown deployment outside", func(m *arch.SourceModel) {
 			m.Environments[0].Outside, m.Environments[0].OutsideRange = "sideways", at(18)
 		}, arch.CodeInvalidAttributeValue, 18, "expanded, collapsed"},
+		{"unknown project direction", func(m *arch.SourceModel) { m.Project.Direction, m.Project.DirectionRange = "up", at(19) }, arch.CodeInvalidAttributeValue, 19, `"up" is not a valid direction. Allowed values: down, right.`},
+		{"unknown deployment direction", func(m *arch.SourceModel) {
+			m.Environments[0].Direction, m.Environments[0].DirectionRange = "up", at(20)
+		}, arch.CodeInvalidAttributeValue, 20, `"up" is not a valid direction. Allowed values: down, right.`},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
@@ -76,6 +80,36 @@ func TestValidateRenderAttributesRejects(t *testing.T) {
 				t.Errorf("diagnostic %+v: want line %d and detail containing %q", d[0], tt.line, tt.detail)
 			}
 		})
+	}
+}
+
+// TestValidateRenderAttributesDirectionScope: a project direction error has
+// no address, a deployment one names its environment, and a valid value
+// passes, also on an environment without instances (feature 025, L-5).
+func TestValidateRenderAttributesDirectionScope(t *testing.T) {
+	t.Parallel()
+	m := renderModel()
+	m.Project.Direction, m.Project.DirectionRange = "up", at(19)
+	m.Environments[0].Direction, m.Environments[0].DirectionRange = "up", at(20)
+	d := ValidateRenderAttributes(m)
+	if len(d) != 2 {
+		t.Fatalf("diagnostics = %v, want 2", codes(d))
+	}
+	for i, want := range []arch.Address{"", "deployment.prod"} {
+		if d[i].Summary != "Invalid direction" || d[i].Address != want {
+			t.Errorf("diagnostic %d = %q at %q, want \"Invalid direction\" at %q", i, d[i].Summary, d[i].Address, want)
+		}
+	}
+	for _, v := range []string{"down", "right"} {
+		m := renderModel()
+		m.Project.Direction, m.Project.DirectionRange = v, at(19)
+		m.Environments[0].Direction, m.Environments[0].DirectionRange = v, at(20)
+		if len(m.Environments[0].Instances) != 0 {
+			t.Fatal("fixture environment has instances, want none")
+		}
+		if d := ValidateRenderAttributes(m); len(d) != 0 {
+			t.Errorf("direction %q: %v, want no diagnostic", v, codes(d))
+		}
 	}
 }
 

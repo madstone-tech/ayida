@@ -54,6 +54,9 @@ type Project struct {
 	Layout string `json:"layout,omitempty" toon:"layout,omitempty"`
 	// Outside is the authored outside endpoint mode of deployment views.
 	Outside string `json:"outside,omitempty" toon:"outside,omitempty"`
+	// Direction is the authored direction of the generated views; "" means
+	// each view's default.
+	Direction string `json:"direction,omitempty" toon:"direction,omitempty"`
 }
 
 // Move is a compiled `moved` block.

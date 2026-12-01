@@ -31,6 +31,7 @@ func BuildIR(model *arch.SourceModel, res *Resolved) *arch.IR {
 			AyidaVersion: model.Project.Version,
 			Layout:       model.Project.Layout,
 			Outside:      model.Project.Outside,
+			Direction:    model.Project.Direction,
 		},
 		elements,
 		relationships,

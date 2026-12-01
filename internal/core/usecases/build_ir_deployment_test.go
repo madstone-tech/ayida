@@ -28,6 +28,24 @@ func modelWith(env arch.EnvironmentDecl) *arch.SourceModel {
 	}
 }
 
+// TestBuildIRCarriesEnvironmentDirection: the IR keeps the authored value,
+// "" when the deployment block does not set it (feature 025).
+func TestBuildIRCarriesEnvironmentDirection(t *testing.T) {
+	t.Parallel()
+	for _, want := range []string{"right", ""} {
+		env := envWithInstance("prod", nil, "api", "container.api")
+		env.Direction = want
+		m := modelWith(env)
+		res, diags := ResolveModel(m)
+		if diags.HasErrors() {
+			t.Fatal(diags)
+		}
+		if got := BuildIR(m, res).Environments[0].Direction; got != want {
+			t.Errorf("environment direction = %q, want %q", got, want)
+		}
+	}
+}
+
 // TestInstanceAddressOmitsPlacementPath is the clarification of 2026-09-22
 // (FR-012, FR-024) expressed end to end.
 func TestInstanceAddressOmitsPlacementPath(t *testing.T) {

@@ -39,6 +39,8 @@ func (p *parser) decodeDeployment(block *hcl.Block, model *arch.SourceModel) arc
 			decl.Region = s
 		case "outside":
 			decl.Outside, decl.OutsideRange = s, p.conv.rng(attr.Expr.Range().Ptr())
+		case "direction":
+			decl.Direction, decl.DirectionRange = s, p.conv.rng(attr.Expr.Range().Ptr())
 		}
 	}
 

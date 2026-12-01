@@ -29,7 +29,7 @@ func derivedViews(ir *arch.IR) []viewmodel.View {
 	if len(ir.Elements) == 0 {
 		return nil
 	}
-	views := []viewmodel.View{{ID: "landscape", Kind: viewmodel.KindLandscapeView, Title: ir.Project.Name, Direction: arch.DirRight}}
+	views := []viewmodel.View{{ID: "landscape", Kind: viewmodel.KindLandscapeView, Title: ir.Project.Name, Direction: cmp.Or(ir.Project.Direction, arch.DirRight)}}
 	for _, e := range ir.Elements {
 		kind, childKind := viewKindFor(e.Kind)
 		if kind == "" || !hasChildOfKind(ir, e.Address, childKind) {
@@ -40,7 +40,7 @@ func derivedViews(ir *arch.IR) []viewmodel.View {
 			Kind:      kind,
 			Title:     e.Name,
 			Subject:   string(e.Address),
-			Direction: arch.DirDown,
+			Direction: cmp.Or(ir.Project.Direction, arch.DirDown),
 		})
 	}
 	for _, env := range ir.Environments {
@@ -56,7 +56,7 @@ func derivedViews(ir *arch.IR) []viewmodel.View {
 			Kind:      viewmodel.KindDeploymentView,
 			Title:     env.Name,
 			Subject:   string(env.Address),
-			Direction: arch.DirRight,
+			Direction: cmp.Or(env.Direction, ir.Project.Direction, arch.DirRight),
 			Outside:   outside,
 		})
 	}

@@ -46,6 +46,7 @@ var Language = []LanguageBlock{
 		Name: "deployment", Labels: []string{"name"}, In: []string{InFile},
 		Attrs: []LanguageAttr{
 			{Name: "account", Type: AttrString},
+			{Name: "direction", Type: AttrString, Values: Directions, Note: "this environment's deployment view. Wins over the project value"},
 			{Name: "outside", Type: AttrString, Values: OutsideModes, Note: outsideNote + ". Wins over the project value"},
 			{Name: "provider", Type: AttrString},
 			{Name: "region", Type: AttrString},
@@ -99,6 +100,7 @@ var Language = []LanguageBlock{
 		Attrs: []LanguageAttr{
 			{Name: "ayida_version", Type: AttrString, Note: "version constraint, for example \"~> 2.0\""},
 			{Name: "description", Type: AttrString},
+			{Name: "direction", Type: AttrString, Values: Directions, Note: "generated views: right by default for the landscape and deployment views, down for system and container views. Declared views keep their own"},
 			{Name: "footer", Type: AttrString, Note: "plain text shown by the built-in site footer"},
 			{Name: "ignore_warnings", Type: AttrStringList, Note: ignoreWarningsNote()},
 			{Name: "layout", Type: AttrString, Values: Layouts, Note: "layout engine for every diagram; elk by default"},

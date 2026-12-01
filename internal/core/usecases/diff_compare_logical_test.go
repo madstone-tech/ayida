@@ -182,3 +182,21 @@ func TestCompareProject(t *testing.T) {
 		ChangeDetail{Attribute: "ignore_warnings", Added: []string{"orphan_element"}},
 	)
 }
+
+// TestCompareProjectDirection: adding, changing and removing the project
+// direction is one attribute change of the project (feature 025, D-1).
+func TestCompareProjectDirection(t *testing.T) {
+	t.Parallel()
+	ir := func(direction string) *arch.IR {
+		return arch.NewIR(arch.Project{Name: "p", Direction: direction}, nil, nil, nil, nil, nil)
+	}
+	for _, tt := range []struct{ old, new, wantOld, wantNew string }{
+		{"", "down", "", `"down"`},
+		{"down", "right", `"down"`, `"right"`},
+		{"right", "", `"right"`, ""},
+	} {
+		got := compareIRs(ir(tt.old), ir(tt.new))
+		wantBriefs(t, got, brief{ClassAttributeChanged, FamilyProject, "project", ""})
+		wantDetails(t, got[0], ChangeDetail{Attribute: "direction", Old: tt.wantOld, New: tt.wantNew})
+	}
+}

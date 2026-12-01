@@ -370,6 +370,31 @@ func TestLoadProjectFooter(t *testing.T) {
 	}
 }
 
+// TestLoadDirection: direction decodes on the project and on a deployment
+// block, with its range; an absent attribute stays "" (feature 025, L-1).
+func TestLoadDirection(t *testing.T) {
+	t.Parallel()
+	model, diags := loadSample(t, map[string]string{"arch.ayida.hcl": "project \"p\" {\n  direction = \"down\"\n}\n" +
+		"deployment \"prod\" {\n  direction = \"right\"\n}\n" +
+		"deployment \"dev\" {\n}\n"})
+	if diags.HasErrors() {
+		t.Fatalf("diagnostics: %v", diags)
+	}
+	if model.Project.Direction != "down" || model.Project.DirectionRange.StartLine != 2 {
+		t.Errorf("project direction = %q at %+v, want down at line 2", model.Project.Direction, model.Project.DirectionRange)
+	}
+	if len(model.Environments) != 2 {
+		t.Fatalf("environments = %d, want 2", len(model.Environments))
+	}
+	prod, dev := model.Environments[0], model.Environments[1]
+	if prod.Direction != "right" || prod.DirectionRange.StartLine != 5 {
+		t.Errorf("prod direction = %q at %+v, want right at line 5", prod.Direction, prod.DirectionRange)
+	}
+	if dev.Direction != "" || !dev.DirectionRange.IsZero() {
+		t.Errorf("dev direction = %q at %+v, want unset", dev.Direction, dev.DirectionRange)
+	}
+}
+
 // TestLoadOutside: outside decodes on the project and on a deployment block,
 // with its range (contract R-3).
 func TestLoadOutside(t *testing.T) {

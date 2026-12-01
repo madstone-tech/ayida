@@ -55,6 +55,7 @@ project "acme-payments" {
 | `footer` | string: plain text shown by the built-in site footer | no |
 | `ignore_warnings` | list(string) of warning codes | no |
 | `layout` | `"dagre"` or `"elk"` | no |
+| `direction` | `"down"` or `"right"`: the direction of every generated view | no |
 | `ayida_version` | string constraint | no |
 | `outside` | `"expanded"` or `"collapsed"` | no |
 
@@ -76,6 +77,14 @@ environment. `expanded`, the default, draws one outside node per element, labell
 view" node, as in 1.5. A `deployment` block can set its own `outside`, which wins over the
 project value. System, container and declared views always draw one shared outside node, so the
 `view` block does not take `outside` (ADR-0022).
+
+`direction` sets the direction of every generated view: the landscape, the system and container
+views, and the deployment views. Without it, the landscape and deployment views are laid out
+`right`, and the system and container views `down`. Set `direction = "down"` when the landscape or
+a deployment view renders too wide to read. With `"right"`, the system and container views also
+go from left to right, and they can then render wide. A `deployment` block can set its own
+`direction`, which wins over the project value for that environment's view. Declared views keep
+their own `direction` (ADR-0026).
 
 `ayida_version` accepts `=`, `!=`, `>`, `>=`, `<`, `<=`, `~>`, and comma-separated conjunctions
 (`">= 1.0, < 2.0"`). Unsatisfied → `version_unsatisfied` error (FR-028).
@@ -289,6 +298,7 @@ that deployment's diagram only, for example a local process in `dev` and Lambda 
 |---|---|---|---|
 | `deployment` | `provider`, `account`, `region` | string | no |
 | `deployment` | `outside` | `"expanded"` or `"collapsed"`, wins over the project's `outside` | no |
+| `deployment` | `direction` | `"down"` or `"right"`, wins over the project's `direction` for this environment's view | no |
 | `node` | `title` | string; empty → `empty_title` | no |
 | `node` | `technology`, `description` | string | no |
 | `node` | `tags` | list(string), sorted and de-duplicated | no |
@@ -339,17 +349,26 @@ entry, and it is drawn as a heading at the top of the diagram, so an SVG embedde
 what it shows. `description` appears under the page heading and is never drawn. The name stays the
 view's address (`view.payment-path`), file name and link. An empty `title` → `empty_title`.
 
-`direction` (`down` or `right`) sets the layout; declared views default to `down`. Generated
-container and component views are laid out `down`, and the landscape and deployment views `right`.
-`layout` (`elk` or `dagre`) overrides the project's layout engine for this view. Without either,
-the view uses `elk`.
+`direction` (`down` or `right`) sets the layout. Declared views default to `down`, and the
+project's `direction` does not change them. Generated system and container views are laid out
+`down`, and the landscape and deployment views `right`. The `direction` attribute of the project
+and of a `deployment` block changes these defaults. `layout` (`elk` or `dagre`) overrides the
+project's layout engine for this view. Without either, the view uses `elk`.
 
 A view that renders at least 3,000 px wide and 2.5 times wider than tall gets a `wide_view`
-information line from `ayida build`, naming its size and what to try: `direction` or
-`layout = "dagre"` on a declared view. For a generated one, `layout = "dagre"` on the project or a
-declared view of the same elements. Once a view sets its own direction or layout there is no hint:
-the author chose. The project's layout does not suppress the hint — it sets an engine for views
-that never declared one, and says nothing about a view's shape.
+information line from `ayida build`. The line names the view's size and what to try:
+
+- A declared view: `direction` or `layout = "dagre"` on the view.
+- The landscape: `direction = "down"` on the project.
+- A deployment view: `direction = "down"` on its `deployment` block, or on the project.
+- A system or container view: `layout = "dagre"` on the project, or a declared view of the same
+  elements. These views are already `down` by default.
+
+There is no hint when the author chose the direction. For a declared view, that is its own
+`direction` or `layout`. For a generated view, that is the project's `direction`, and for a
+deployment view also its `deployment` block's `direction`. The project's `layout` does not stop
+the hint. It sets an engine for views that never declared one, and says nothing about a view's
+shape.
 
 Every reference must resolve. `ayida build` renders each view as `diagrams/<label>.{d2,svg}` and a
 site page, alongside the views it derives automatically.
@@ -746,7 +765,7 @@ only `--strict` fails on the warnings.
 |---|---|---|
 | `missing_docs` | An element other than an `external` has no `docs` file. This is the first line most new models see. Information by default; a warning under `--strict` | Add `docs = "./docs/<name>.md"`. Several small elements can share one file |
 | `docs_root_relative` | A `docs` path was found only from the project root | Write the file-relative path the message gives |
-| `wide_view` | A view rendered at least 3,000 px wide and 2.5 times wider than tall (`ayida build` and MCP `build` only; the project's `layout` does not suppress it, a view's own `direction` or `layout` does) | Set `direction` or `layout = "dagre"` on the view; a generated view has no block, so declare a view of its elements and give it a direction |
+| `wide_view` | A view rendered at least 3,000 px wide and 2.5 times wider than tall (`ayida build` and MCP `build` only). The project's `layout` does not stop it. A declared view's own `direction` or `layout` stops it, and so does the project's `direction` for a generated view, or a `deployment` block's `direction` for its deployment view | Landscape: set `direction = "down"` on the project. Deployment view: set it on the `deployment` block or on the project. Declared view: set `direction` or `layout = "dagre"` on the view. System or container view: set `layout = "dagre"` on the project, or declare a view of its elements and give it a direction |
 | `redundant_relationship` | A container and one of its own components use exactly the same target. The system view draws them as one edge and shows neither description. A component that uses a child of the target does not count. `--strict` does not change it | Remove the container relationship, or give it a different target |
 
 ---

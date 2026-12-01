@@ -235,13 +235,13 @@ Each edit:
 |---|---|---|
 | element | `container.api` | `description`, `owner`, `technology`, `tags`, `docs`, `title`; `shape` (container and external); `system` (container) or `container` (component), required on add |
 | relationship | `container.api.uses.orders` | `target` (required on add), `description`, `technology`, `kind` (`sync`, `async`, `trigger`), `tags` |
-| environment | `deployment.prod` | `provider`, `account`, `region` |
+| environment | `deployment.prod` | `provider`, `account`, `region`, `direction` (`down`, `right`) |
 | group | `deployment.prod.node.vpc.subnet-a` | `title` (not empty), `technology`, `description`, `tags` |
 | instance | `deployment.prod.instance.api`; to place a new one in a group, `deployment.prod.node.vpc.instance.api` | `of` (required on add), `attributes` (a flat object), `planned` (bool), `technology` |
 | binding | the instance's address, plus `binding.kind` (`terraform` or `cloudformation`) | exactly one of `address`, `addresses`, `tags` |
 | view | `view.payments` | `title` (not empty), `description`, `include` and `exclude` (lists of element addresses, written unquoted), `tags`, `direction` (`down`, `right`), `layout` (`dagre`, `elk`), `style` (`edges`, `sequence`; a view with steps only) |
 | step | `view.payments.step.charge` | `from` and `to` (required on add), `via`, `description`, `reply` (bool). On add, `before: "<label>"` inserts the step before that one; without it the step is appended |
-| project | `project` | on add: `name` (the label) and `file`, both required, and `description`; on update: `description`, `layout`, `ayida_version`, `ignore_warnings` |
+| project | `project` | on add: `name` (the label) and `file`, both required, and `description`; on update: `description`, `layout`, `direction` (`down`, `right`), `ayida_version`, `ignore_warnings` |
 
 - References (`system`, `container`, `target`, `of`) take an address string and are written as
   bare references, never quoted strings.

@@ -1,6 +1,7 @@
 package tools
 
 import (
+	"fmt"
 	"strings"
 	"testing"
 
@@ -37,6 +38,28 @@ func TestSchemaTool(t *testing.T) {
 	reserved := names(view["blocks"].([]any)[0].(map[string]any)["reserved"], "")
 	if !strings.Contains(reserved, "landscape") {
 		t.Errorf("view reserved names = %q", reserved)
+	}
+}
+
+// TestSchemaDirection is feature 025, contract M-2: the project and
+// deployment blocks list direction with its values and its scope.
+func TestSchemaDirection(t *testing.T) {
+	t.Parallel()
+	tool := NewSchemaTool(encoding.NewEncoder(), "1.3.0")
+	for block, note := range map[string]string{
+		"project":    "generated views: right by default for the landscape and deployment views, down for system and container views. Declared views keep their own",
+		"deployment": "this environment's deployment view. Wins over the project value",
+	} {
+		attrs, _ := callJSON(t, tool, map[string]any{"block": block})["blocks"].([]any)[0].(map[string]any)["attributes"].([]any)
+		var found map[string]any
+		for _, a := range attrs {
+			if m := a.(map[string]any); m["name"] == "direction" {
+				found = m
+			}
+		}
+		if found == nil || fmt.Sprint(found["values"]) != "[down right]" || found["note"] != note {
+			t.Errorf("%s direction = %v, want values [down right] and note %q", block, found, note)
+		}
 	}
 }
 

@@ -20,7 +20,10 @@ type Environment struct {
 	Account  string  `json:"account,omitempty" toon:"account,omitempty"`
 	Region   string  `json:"region,omitempty" toon:"region,omitempty"`
 	// Outside is the authored outside endpoint mode; "" means the project's.
-	Outside   string     `json:"outside,omitempty" toon:"outside,omitempty"`
+	Outside string `json:"outside,omitempty" toon:"outside,omitempty"`
+	// Direction is the authored direction of this environment's deployment
+	// view; "" means the project's.
+	Direction string     `json:"direction,omitempty" toon:"direction,omitempty"`
 	Groups    []Group    `json:"groups,omitempty" toon:"groups,omitempty"`
 	Instances []Instance `json:"instances" toon:"instances"`
 }
