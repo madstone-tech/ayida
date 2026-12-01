@@ -24,7 +24,7 @@ jobs:
       - name: Set up Go
         uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
-          go-version: '1.27'
+          go-version-file: go.mod
 
       - name: Go mod tidy
         run: go mod tidy
@@ -44,17 +44,13 @@ jobs:
           files: ./coverage.txt
           fail_ci_if_error: false
 
-  # The race detector, in parallel with Test. It leaves out the tests that
-  # render large fixtures through elk, which runs in d2's JavaScript
-  # interpreter and is about ten times slower under -race (ADR-0022). They
-  # check output, not concurrency, and the Test and Determinism jobs run them.
-  # With them, cmd took about 20 minutes and timed out at 25m on main
-  # (d33935a) and on PR #1.
+  # The race detector, in parallel with Test, on every package. Until d2 v0.10
+  # this job left out seven render tests: elk ran in d2's JavaScript
+  # interpreter, about ten times slower under -race (ADR-0022). elk is a Go
+  # package now, and cmd runs in seconds under -race with those tests.
   race:
     name: Race
     runs-on: ubuntu-latest
-    env:
-      RENDER_TESTS: '^(TestBuildDeterministic|TestBuildNotice|TestRenderDeterministicDiscoveryOrder|TestContainerViewAspectRatio|TestUnchangedProjectsRenderIdentically|TestSVGPassAddressAttribute|TestShapesAreCards)$'
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -62,10 +58,10 @@ jobs:
       - name: Set up Go
         uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
-          go-version: '1.27'
+          go-version-file: go.mod
 
       - name: Run tests with the race detector
-        run: go test -race -timeout 20m -skip "$RENDER_TESTS" ./...
+        run: go test -race -timeout 20m ./...
 
   # SC-002 (feature 014): rendered output is byte-identical across runs,
   # discovery orders and operating systems. The goldens are recorded on macOS
@@ -87,7 +83,7 @@ jobs:
       - name: Set up Go
         uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
-          go-version: '1.27'
+          go-version-file: go.mod
 
       - name: Build determinism and notices
         run: go test ./cmd/ -run 'TestBuild(Deterministic|Notice)' -count=1
@@ -115,7 +111,7 @@ jobs:
       - name: Set up Go
         uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
-          go-version: '1.27'
+          go-version-file: go.mod
 
       - name: Build
         run: go build -v .
@@ -130,7 +126,7 @@ jobs:
       - name: Set up Go
         uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
-          go-version: '1.27'
+          go-version-file: go.mod
 
       - name: golangci-lint
         uses: golangci/golangci-lint-action@ba0d7d2ec06a0ea1cb5fa41b2e4a3ab91d21278a # v9.3.0
@@ -147,7 +143,7 @@ jobs:
       - name: Set up Go
         uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
-          go-version: '1.27'
+          go-version-file: go.mod
 
       - name: Run constitution audit (archcheck)
         run: go run ./tools/archcheck --format=json --report=archcheck-report.json
@@ -171,7 +167,7 @@ jobs:
       - name: Set up Go
         uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
-          go-version: '1.27'
+          go-version-file: go.mod
 
       - name: Build ayida
         run: go build -o ayida .
