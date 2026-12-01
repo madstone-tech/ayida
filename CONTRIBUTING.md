@@ -159,7 +159,7 @@ locally without publishing.
 
 - **General questions** → [GitHub Discussions](https://github.com/madstone-tech/ayida/discussions)
 - **Bug reports** → [GitHub Issues](https://github.com/madstone-tech/ayida/issues)
-- **Security issues** → email <security@madstone.tech>
+- **Security issues** → do not open an issue. Follow [SECURITY.md](SECURITY.md)
 
 ## Code of Conduct
 
