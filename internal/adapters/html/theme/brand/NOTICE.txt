@@ -2,3 +2,5 @@ madstone-eye.svg is the Madstone Eye glyph, copied unmodified from
 mdstn-branding/assets/madstone-glyph.svg. The site adds the SVG namespace
 attribute when it publishes the file, so browsers can draw it as an image.
 It is a Madstone brand mark and is not covered by ayida's code licence.
+Madstone Technology Inc. has granted permission to distribute the glyph,
+as described above, as part of ayida and of the sites that ayida builds.
