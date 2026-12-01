@@ -18,6 +18,13 @@
   `outside`. The trade-off: `direction = "right"` on the project also turns the generated system and
   container views, which are `down` by default.
 
+### Amendment 2026-12-01 (plan, research R3)
+
+- FR-014 and one assumption said that the export carries no rendering attributes. That is wrong:
+  the export carries `layout` and `outside` on the project and on environments when they are set,
+  at `schemaVersion` 1. `ayida diff --from-export` also needs the value in the export (FR-013).
+  FR-014 now requires `direction` in the export when it is set, and its absence when it is not.
+
 ## Context
 
 ayida generates a landscape view, one view per system, one view per container and one view per
@@ -207,8 +214,9 @@ An attribute they cannot set or show would be a gap.
   blocks, with the accepted values and the precedence of the deployment value.
 - **FR-013**: `ayida diff` and the MCP `diff` tool MUST report a change of `direction` on the
   project or on a deployment as an attribute change, as they do for `layout` and `outside`.
-- **FR-014**: `ayida export` MUST NOT include `direction`, as it does not include `layout` and
-  `outside`. The export schema version does not change.
+- **FR-014**: `ayida export` MUST include `direction` on the project and on each environment when it
+  is set, and leave it out when it is not, as it does for `layout` and `outside`. The export schema
+  version does not change.
 - **FR-015**: `ayida fmt` MUST keep `direction` on `project` and `deployment` blocks and format it
   as it formats the other attributes.
 - **FR-016**: The language reference MUST document `direction` on `project` and `deployment`: the
@@ -250,8 +258,8 @@ An attribute they cannot set or show would be a gap.
 - Views with steps keep their own layout rules. The attribute does not apply to them, as the view
   block's `direction` does not.
 - The precedence matches `outside` (ADR-0022): the deployment value wins over the project value.
-- Rendering attributes stay out of the export, so `direction` does not change the export or its
-  schema version.
+- The export carries `direction` in the same way as `layout` and `outside`: only when it is set.
+  So the export of a project without it does not change, and the schema version stays 1.
 - The change is additive and goes into a minor release (2.2.0). Projects that use it set
   `ayida_version = "~> 2.2"`.
 - The `layout` attribute keeps its rules. In particular, the project's `layout` still does not
