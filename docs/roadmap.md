@@ -61,5 +61,5 @@ These are not scheduled yet:
 - **Step-by-step playback of dynamic views in the site**: one highlighted edge and its step text at
   a time, drawn over the existing SVG, so the exported diagrams stay byte-stable.
 
-Ideas and votes are welcome in
-[GitHub Discussions](https://github.com/madstone-tech/ayida/discussions).
+Ideas and votes are welcome as
+[feature requests](https://github.com/madstone-tech/ayida/issues/new?template=feature_request.yml).

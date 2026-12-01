@@ -233,8 +233,7 @@ Details in [docs/roadmap.md](docs/roadmap.md).
 ## 🤝 Contributing
 
 ayida is built in public. Bugs and ideas are welcome in
-[issues](https://github.com/madstone-tech/ayida/issues) and
-[discussions](https://github.com/madstone-tech/ayida/discussions); pull requests are described in
+[issues](https://github.com/madstone-tech/ayida/issues); pull requests are described in
 [CONTRIBUTING.md](CONTRIBUTING.md). Before opening one, run `task lint`, `task test` and
 `task audit-constitution`; the last is a required check on `main` and runs in well under a second.
 
