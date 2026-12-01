@@ -11,7 +11,7 @@ container "user_api" {
   title       = "User API"
   description = "Registration, login, profiles and tokens"
   technology  = "Go, gRPC"
-  docs        = "./docs/user-service.md"
+  docs        = "./docs/user-api.md"
 
   uses "store" {
     target      = container.user_db
@@ -38,7 +38,7 @@ container "user_db" {
   description = "User accounts and profiles"
   technology  = "PostgreSQL"
   shape       = "database"
-  docs        = "./docs/user-service.md"
+  docs        = "./docs/user-db.md"
 }
 
 container "session_cache" {
@@ -47,5 +47,5 @@ container "session_cache" {
   description = "Active sessions"
   technology  = "Redis"
   shape       = "database"
-  docs        = "./docs/user-service.md"
+  docs        = "./docs/session-cache.md"
 }

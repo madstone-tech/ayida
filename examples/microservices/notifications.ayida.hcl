@@ -11,7 +11,7 @@ container "notifier" {
   title       = "Notifier"
   description = "Sends notifications and manages preferences"
   technology  = "Node.js, gRPC"
-  docs        = "./docs/notification-service.md"
+  docs        = "./docs/notifier.md"
 
   uses "events" {
     target      = container.event_bus
@@ -53,5 +53,5 @@ container "notification_db" {
   description = "Templates and user preferences"
   technology  = "MongoDB"
   shape       = "database"
-  docs        = "./docs/notification-service.md"
+  docs        = "./docs/notification-db.md"
 }

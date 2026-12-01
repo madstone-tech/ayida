@@ -1,32 +1,19 @@
 # User Service
 
-The User Service handles all user-related operations, including authentication, registration and
-profile management.
+The User Service handles all user operations: registration, login, profile management, password reset and session management. The identity team owns it.
 
-## Responsibilities
+## Structure
 
-- User registration and login
-- Profile management
-- Password reset
-- Session management
+| Container | Technology | Content |
+|---|---|---|
+| User API | Go, gRPC | The logic for users, credentials and tokens |
+| User DB | PostgreSQL | User accounts and profiles |
+| Session cache | Redis | Active sessions |
 
-## gRPC methods
+## Relations
 
-- `CreateUser(CreateUserRequest)` - Register a new user
-- `GetUser(GetUserRequest)` - Get a user by ID
-- `UpdateUser(UpdateUserRequest)` - Update a user profile
-- `AuthenticateUser(AuthRequest)` - Validate credentials
-- `RefreshToken(RefreshRequest)` - Refresh a JWT
+The apps reach the service through the Gateway on `/api/users/*`. The Order API calls the User API to look up the ordering user.
 
-## Events published
+The User API issues the JWTs that the customer apps and the partners send with each request. The Auth middleware in the Gateway validates these tokens without a call to the User Service. Thus the User Service does not carry the load of the token checks.
 
-- `user.created` - New user registered
-- `user.updated` - User profile updated
-- `user.deleted` - User account deleted
-
-## Technology
-
-- Go with gRPC
-- PostgreSQL for user data
-- Redis for the session cache
-- Kafka for events
+The service publishes `user.created`, `user.updated` and `user.deleted` to the Event bus. The Notification Service and the Order Service react to these events.

@@ -11,7 +11,7 @@ project "order-management" {
 person "customer" {
   title       = "Customer"
   description = "Uses the web and mobile apps to manage an account and place orders"
-  docs        = "./docs/actors.md"
+  docs        = "./docs/customer.md"
 
   uses "apps" {
     target      = container.gateway
@@ -23,7 +23,7 @@ person "customer" {
 external "partner" {
   title       = "Third-party integrator"
   description = "Partner systems calling the public API"
-  docs        = "./docs/actors.md"
+  docs        = "./docs/partner.md"
 
   uses "api" {
     target      = container.gateway
@@ -35,19 +35,19 @@ external "partner" {
 external "email_provider" {
   title       = "Email provider"
   description = "Transactional and marketing email delivery"
-  docs        = "./docs/providers.md"
+  docs        = "./docs/email-provider.md"
 }
 
 external "sms_provider" {
   title       = "SMS provider"
   description = "Text message delivery"
-  docs        = "./docs/providers.md"
+  docs        = "./docs/sms-provider.md"
 }
 
 external "push_provider" {
   title       = "Push provider"
   description = "Mobile push notification delivery"
-  docs        = "./docs/providers.md"
+  docs        = "./docs/push-provider.md"
 }
 
 view "order-flow" {

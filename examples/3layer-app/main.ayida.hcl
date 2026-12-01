@@ -38,7 +38,7 @@ component "router" {
   title       = "Router"
   description = "Maps URLs to pages"
   technology  = "React Router"
-  docs        = "./docs/frontend.md"
+  docs        = "./docs/router.md"
 
   uses "renders" {
     target      = component.ui
@@ -51,7 +51,7 @@ component "ui" {
   title       = "UI components"
   description = "Catalog, cart and checkout pages"
   technology  = "React, Tailwind CSS"
-  docs        = "./docs/frontend.md"
+  docs        = "./docs/ui.md"
 
   uses "state" {
     target      = component.store
@@ -64,7 +64,7 @@ component "store" {
   title       = "Redux store"
   description = "Cart, session and catalog state; calls the API"
   technology  = "Redux Toolkit"
-  docs        = "./docs/frontend.md"
+  docs        = "./docs/store.md"
 
   uses "api" {
     target      = component.middleware
@@ -89,7 +89,7 @@ component "middleware" {
   title       = "Middleware"
   description = "JWT authentication, logging, CORS"
   technology  = "Chi middleware"
-  docs        = "./docs/backend.md"
+  docs        = "./docs/middleware.md"
   tags        = ["api-layer"]
 
   uses "handlers" {
@@ -102,7 +102,7 @@ component "handlers" {
   container   = container.backend
   title       = "HTTP handlers"
   description = "Products, orders and auth endpoints"
-  docs        = "./docs/backend.md"
+  docs        = "./docs/handlers.md"
   tags        = ["api-layer"]
 
   uses "services" {
@@ -115,7 +115,7 @@ component "services" {
   container   = container.backend
   title       = "Services"
   description = "Catalog, ordering and payment logic"
-  docs        = "./docs/backend.md"
+  docs        = "./docs/services.md"
   tags        = ["business-layer"]
 
   uses "validate" {
@@ -133,7 +133,7 @@ component "validators" {
   container   = container.backend
   title       = "Validators"
   description = "Business rule and input validation"
-  docs        = "./docs/backend.md"
+  docs        = "./docs/validators.md"
   tags        = ["business-layer"]
 }
 
@@ -142,7 +142,7 @@ component "repositories" {
   title       = "Repositories"
   description = "Data access over the database driver"
   technology  = "pgx"
-  docs        = "./docs/backend.md"
+  docs        = "./docs/repositories.md"
   tags        = ["data-layer"]
 
   uses "models" {
@@ -167,7 +167,7 @@ component "models" {
   container   = container.backend
   title       = "Models"
   description = "User, product and order types"
-  docs        = "./docs/backend.md"
+  docs        = "./docs/models.md"
   tags        = ["data-layer"]
 }
 
@@ -179,7 +179,7 @@ container "primary_db" {
   description = "Users, products and orders"
   technology  = "PostgreSQL 15"
   shape       = "database"
-  docs        = "./docs/database.md"
+  docs        = "./docs/primary-db.md"
   tags        = ["database"]
 
   uses "replication" {
@@ -202,7 +202,7 @@ container "read_replica" {
   description = "Serves read traffic"
   technology  = "PostgreSQL 15"
   shape       = "database"
-  docs        = "./docs/database.md"
+  docs        = "./docs/read-replica.md"
   tags        = ["database"]
 }
 
@@ -212,7 +212,7 @@ container "backups" {
   description = "Daily database backups"
   technology  = "Object storage"
   shape       = "bucket"
-  docs        = "./docs/database.md"
+  docs        = "./docs/backups.md"
   tags        = ["database"]
 }
 

@@ -37,7 +37,7 @@ container "database" {
   description = "Primary relational store"
   technology  = "PostgreSQL 15"
   shape       = "database"
-  docs        = "./docs/data-stores.md"
+  docs        = "./docs/database.md"
 }
 
 container "cache" {
@@ -46,14 +46,14 @@ container "cache" {
   description = "Read-through cache for hot lookups"
   technology  = "Redis 7"
   shape       = "database"
-  docs        = "./docs/data-stores.md"
+  docs        = "./docs/cache.md"
 }
 
 component "handlers" {
   container   = container.api
   title       = "HTTP handlers"
   description = "Request and response handling, input validation"
-  docs        = "./docs/api.md"
+  docs        = "./docs/handlers.md"
 
   uses "services" {
     target      = component.services
@@ -65,7 +65,7 @@ component "services" {
   container   = container.api
   title       = "Business services"
   description = "Business logic"
-  docs        = "./docs/api.md"
+  docs        = "./docs/services.md"
 
   uses "repos" {
     target      = component.repos
@@ -83,7 +83,7 @@ component "repos" {
   container   = container.api
   title       = "Repositories"
   description = "Data access"
-  docs        = "./docs/api.md"
+  docs        = "./docs/repos.md"
 
   uses "database" {
     target      = container.database
