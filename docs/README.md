@@ -46,5 +46,4 @@ Feature specifications, plans and research for each stage are in [`specs/`](../s
 
 ## Support
 
-- Questions and ideas: [GitHub Discussions](https://github.com/madstone-tech/ayida/discussions)
-- Bugs: [GitHub Issues](https://github.com/madstone-tech/ayida/issues)
+- Questions, ideas and bugs: [GitHub Issues](https://github.com/madstone-tech/ayida/issues)

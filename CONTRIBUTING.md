@@ -6,7 +6,7 @@ welcome: bug reports, ideas, documentation fixes, example architectures and code
 ## 🎯 Ways to contribute
 
 - 🐛 **Report bugs**: a small `*.ayida.hcl` that reproduces the problem is the most useful report.
-- 💡 **Suggest features**: start in [Discussions](https://github.com/madstone-tech/ayida/discussions).
+- 💡 **Suggest features**: open a [feature request](https://github.com/madstone-tech/ayida/issues/new?template=feature_request.yml).
 - 📖 **Improve documentation**: clarify, correct or extend `docs/`.
 - 🧪 **Model a real system**: try ayida on an architecture you know and report what it could not
   express or draw well. Most of the rendering features came from exactly that.
@@ -157,8 +157,7 @@ locally without publishing.
 
 ## ❓ Questions
 
-- **General questions** → [GitHub Discussions](https://github.com/madstone-tech/ayida/discussions)
-- **Bug reports** → [GitHub Issues](https://github.com/madstone-tech/ayida/issues)
+- **Questions and bug reports** → [GitHub Issues](https://github.com/madstone-tech/ayida/issues)
 - **Security issues** → do not open an issue. Follow [SECURITY.md](SECURITY.md)
 
 ## Code of Conduct
