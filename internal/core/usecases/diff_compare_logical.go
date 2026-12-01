@@ -33,6 +33,7 @@ func compareProject(older, newer *arch.IR) []Change {
 	d.str("ayida_version", o.AyidaVersion, n.AyidaVersion)
 	d.str("layout", o.Layout, n.Layout)
 	d.str("outside", o.Outside, n.Outside)
+	d.str("direction", o.Direction, n.Direction)
 	d.list("ignore_warnings", older.Ignores, newer.Ignores)
 	return attributeChange(FamilyProject, "", ProjectAddress, d)
 }

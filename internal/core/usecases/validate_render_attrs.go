@@ -58,7 +58,8 @@ func ValidateRenderAttributes(model *arch.SourceModel) arch.Diagnostics {
 	if l := model.Project.Layout; l != "" && !arch.ValidLayout(l) {
 		diags = append(diags, invalidValue(model.Project.LayoutRange, "", "layout", l, arch.Layouts))
 	}
-	return append(diags, invalidOutside(model)...)
+	diags = append(diags, invalidOutside(model)...)
+	return append(diags, invalidGeneratedDirection(model)...)
 }
 
 // invalidOutside refuses an outside mode that is not one of arch.OutsideModes,
@@ -71,6 +72,21 @@ func invalidOutside(model *arch.SourceModel) arch.Diagnostics {
 	for _, env := range model.Environments {
 		if env.Outside != "" && !slices.Contains(arch.OutsideModes, env.Outside) {
 			diags = append(diags, invalidValue(env.OutsideRange, arch.NewEnvironmentAddress(env.Name), "outside", env.Outside, arch.OutsideModes))
+		}
+	}
+	return diags
+}
+
+// invalidGeneratedDirection refuses a direction that is not one of
+// arch.Directions, on the project or on a deployment block (feature 025).
+func invalidGeneratedDirection(model *arch.SourceModel) arch.Diagnostics {
+	var diags arch.Diagnostics
+	if d := model.Project.Direction; d != "" && !arch.ValidDirection(d) {
+		diags = append(diags, invalidValue(model.Project.DirectionRange, "", "direction", d, arch.Directions))
+	}
+	for _, env := range model.Environments {
+		if env.Direction != "" && !arch.ValidDirection(env.Direction) {
+			diags = append(diags, invalidValue(env.DirectionRange, arch.NewEnvironmentAddress(env.Name), "direction", env.Direction, arch.Directions))
 		}
 	}
 	return diags

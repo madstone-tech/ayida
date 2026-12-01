@@ -83,6 +83,28 @@ func TestFormatIsIdempotent(t *testing.T) {
 	}
 }
 
+// TestFormatAlignsDirection: fmt keeps direction where the author wrote it and
+// aligns it with the other attributes of the block (feature 025, FR-015).
+func TestFormatAlignsDirection(t *testing.T) {
+	t.Parallel()
+
+	src := "project \"p\" {\n  description = \"x\"\n  direction=\"down\"\n}\n\n" +
+		"deployment \"prod\" {\n  provider = \"aws\"\n  direction=\"right\"\n}\n"
+	want := "project \"p\" {\n  description = \"x\"\n  direction   = \"down\"\n}\n\n" +
+		"deployment \"prod\" {\n  provider  = \"aws\"\n  direction = \"right\"\n}\n"
+	root := writeTree(t, map[string]string{"a.ayida.hcl": src})
+	f := NewFormatter()
+	if _, diags, err := f.Format(context.Background(), root); err != nil || diags.HasErrors() {
+		t.Fatalf("Format: %v %v", err, diags)
+	}
+	if got := readFile(t, root, "a.ayida.hcl"); got != want {
+		t.Fatalf("formatted:\n%s\nwant:\n%s", got, want)
+	}
+	if changed, _, err := f.Format(context.Background(), root); err != nil || len(changed) != 0 {
+		t.Errorf("second Format changed %v (err %v), want nothing", changed, err)
+	}
+}
+
 func TestFormatLeavesCanonicalFilesAlone(t *testing.T) {
 	t.Parallel()
 

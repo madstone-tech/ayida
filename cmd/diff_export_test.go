@@ -51,3 +51,22 @@ func TestDiffFromExportErrors(t *testing.T) {
 		}
 	}
 }
+
+// TestDiffFromExportDirection: an export carries the project direction, so a
+// diff against it reports a changed direction (feature 025, E-1, D-1).
+func TestDiffFromExportDirection(t *testing.T) {
+	t.Parallel()
+	root := project(t, directionFiles())
+	base := filepath.Join(t.TempDir(), "base.json")
+	if code, _, stderr := runExportIn(t, root, "json", base); code != 0 {
+		t.Fatalf("export: exit %d: %s", code, stderr)
+	}
+	editFile(t, filepath.Join(root, "arch.ayida.hcl"), `direction     = "down"`, `direction     = "right"`)
+	changes, _ := diffChanges(t, DiffOptions{Root: root, FromExport: base})
+	if len(changes) != 1 || changes[0].Class != "attribute_changed" || changes[0].Address != "project" {
+		t.Fatalf("changes = %+v, want one attribute change of the project", changes)
+	}
+	if _, out, _ := runDiffIn(t, DiffOptions{Root: root, FromExport: base, Format: "json"}); !strings.Contains(out, `"direction"`) {
+		t.Errorf("the change does not name direction:\n%s", out)
+	}
+}

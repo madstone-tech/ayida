@@ -22,8 +22,8 @@ var enumAttrs = map[TargetKind]map[string][]string{
 	TargetElement:      {"shape": Shapes},
 	TargetRelationship: {"kind": RelationshipKinds},
 	TargetView:         {"direction": Directions, "layout": Layouts, "style": StepStyles},
-	TargetEnvironment:  {"outside": OutsideModes},
-	TargetProject:      {"layout": Layouts, "outside": OutsideModes},
+	TargetEnvironment:  {"direction": Directions, "outside": OutsideModes},
+	TargetProject:      {"direction": Directions, "layout": Layouts, "outside": OutsideModes},
 }
 
 // AllowedValues returns the closed set an attribute of target t must come

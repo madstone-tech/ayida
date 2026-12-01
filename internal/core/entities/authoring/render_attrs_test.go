@@ -21,6 +21,9 @@ func TestRenderAttributeEdits(t *testing.T) {
 		{Op: OpUpdate, Target: TargetGroup, Address: "deployment.prod.node.aws", Clear: []string{"title", "tags"}},
 		{Op: OpUpdate, Target: TargetView, Address: "view.v", Set: []Attr{{"title", str("Intake only")}, {"description", str("Ingestion only")}}},
 		{Op: OpUpdate, Target: TargetView, Address: "view.v", Clear: []string{"title", "description"}},
+		{Op: OpUpdate, Target: TargetProject, Address: "project", Set: []Attr{{"direction", str("down")}}},
+		{Op: OpUpdate, Target: TargetEnvironment, Address: "deployment.prod", Set: []Attr{{"direction", str("right")}}},
+		{Op: OpUpdate, Target: TargetProject, Address: "project", Clear: []string{"direction"}},
 	}
 	for _, e := range ok {
 		if _, err := NewEdit(e); err != nil {
@@ -39,11 +42,24 @@ func TestRenderAttributeEdits(t *testing.T) {
 		{Edit{Op: OpUpdate, Target: TargetElement, Address: "system.s", Set: []Attr{{"title", str("")}}}, "set.title"},
 		{Edit{Op: OpUpdate, Target: TargetGroup, Address: "deployment.prod.node.aws", Set: []Attr{{"title", str("")}}}, "must not be empty"},
 		{Edit{Op: OpUpdate, Target: TargetView, Address: "view.v", Set: []Attr{{"title", str("")}}}, "must not be empty"},
+		{Edit{Op: OpUpdate, Target: TargetProject, Address: "project", Set: []Attr{{"direction", str("up")}}}, "down, right"},
+		{Edit{Op: OpUpdate, Target: TargetEnvironment, Address: "deployment.prod", Set: []Attr{{"direction", str("up")}}}, "down, right"},
 	}
 	for _, tt := range bad {
 		_, err := NewEdit(tt.edit)
 		if err == nil || !strings.Contains(err.Error(), tt.want) {
 			t.Errorf("%+v: err = %v, want one containing %q", tt.edit.Set, err, tt.want)
+		}
+	}
+}
+
+// TestGeneratedDirectionValues: the project and deployment direction take the
+// view direction values (feature 025, M-1).
+func TestGeneratedDirectionValues(t *testing.T) {
+	t.Parallel()
+	for _, target := range []TargetKind{TargetProject, TargetEnvironment} {
+		if got := AllowedValues(target, "direction"); strings.Join(got, ",") != "down,right" {
+			t.Errorf("%s direction values = %v, want [down right]", target, got)
 		}
 	}
 }

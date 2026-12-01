@@ -30,6 +30,27 @@ func callBuild(t *testing.T, root string, args map[string]any) map[string]any {
 	return m
 }
 
+// TestMCPBuildAfterDirectionEdit: a direction set with apply_edit reaches the
+// next MCP build (feature 025, US5 scenario 1).
+func TestMCPBuildAfterDirectionEdit(t *testing.T) {
+	t.Parallel()
+	root := copyFixture(t, "two-systems")
+	c := newMCPClient(t, root)
+	rev := c.call("validate", map[string]any{})["revision"]
+	edit := map[string]any{"op": "update", "target": "project", "address": "project", "set": map[string]any{"direction": "down"}}
+	if res := c.call("apply_edit", map[string]any{"base_revision": rev, "edits": []any{edit}}); res["ok"] != true {
+		t.Fatalf("apply_edit: %v", res)
+	}
+	if res := c.call("build", map[string]any{"formats": []any{"d2"}}); res["ok"] != true {
+		t.Fatalf("build: %v", res)
+	}
+	for _, view := range []string{"landscape", "deployment-prod"} {
+		if d2 := readString(t, filepath.Join(root, "dist", "diagrams", view+".d2")); !strings.Contains(d2, "\ndirection: down\n") {
+			t.Errorf("%s.d2 after the edit has no direction: down", view)
+		}
+	}
+}
+
 // TestMCPBuildMatchesCLI is FR-015: the build tool writes what ayida build
 // writes, byte for byte, and returns a view inline exactly as on disk.
 func TestMCPBuildMatchesCLI(t *testing.T) {

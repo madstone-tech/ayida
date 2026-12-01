@@ -96,6 +96,11 @@ type ProjectDecl struct {
 	// expanded, the default (ADR-0022).
 	Outside      string
 	OutsideRange SourceRange
+	// Direction is the direction of every generated view, unless a
+	// deployment block sets its own; "" means each view's default
+	// (feature 025).
+	Direction      string
+	DirectionRange SourceRange
 	// IgnoreWarnings are warning codes left out of every run (feature 017).
 	IgnoreWarnings      []string
 	IgnoreWarningsRange SourceRange

@@ -31,6 +31,7 @@ func buildEnvironments(model *arch.SourceModel, res *Resolved) []arch.Environmen
 			Account:   d.Account,
 			Region:    d.Region,
 			Outside:   d.Outside,
+			Direction: d.Direction,
 			Groups:    buildGroups(envAddr, nil, d.Groups, placement),
 			Instances: instances,
 		})

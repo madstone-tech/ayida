@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **`direction` on `project` and `deployment` sets the direction of generated views.**
+  `direction = "down"` on the project lays out the landscape, the system and container views,
+  and the deployment views from top to bottom. A `deployment` block can set its own value, which
+  wins for that environment's view. Declared views keep their own `direction`. Without the
+  attribute, the diagrams, pages and export stay the same. In the `microservices` example,
+  `"down"` changes the landscape from 5,129 × 584 px to 1,585 × 2,314 px. MCP `apply_edit`,
+  `schema`, `ayida diff` and the export know the attribute
+  ([ADR-0026](docs/adr/0026-generated-view-direction.md)).
+- **The `wide_view` hint stops when the author sets `direction`** on the project, or on the
+  `deployment` block of a deployment view.
+
 ### Changed
 
 - **Diagrams render with d2 0.10.** d2 moved to the module `github.com/d2lang/d2`, and versions
@@ -17,6 +30,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   by 7 % of their area at most. A committed diagram or site can therefore change after a rebuild.
 - **The module requires Go 1.27.4,** as d2 0.10 does. `go install` with an older Go 1.27 still
   works: by default (`GOTOOLCHAIN=auto`), Go downloads 1.27.4 by itself.
+- **The `wide_view` hint names `direction = "down"`** for a wide landscape or deployment view. It
+  no longer suggests a declared view of the same elements, because such a view loses the system
+  edges or the deployment structure. The hint for a deployment view now points at its
+  `deployment` block (ADR-0026).
 
 ## [2.1.1] - 2026-12-01
 

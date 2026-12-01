@@ -3,6 +3,7 @@ package cmd
 import (
 	"bytes"
 	"context"
+	"encoding/json"
 	"os"
 	"path/filepath"
 	"strings"
@@ -146,6 +147,54 @@ func TestExportBothFormats(t *testing.T) {
 		if !strings.Contains(stdout, "schemaVersion") {
 			t.Errorf("%s output carries no schemaVersion:\n%s", format, stdout)
 		}
+	}
+}
+
+// TestExportOmitsUnsetDirection: a project that does not set direction exports
+// no direction key, in either format, so its export stays byte-identical
+// (feature 025, E-1, FR-007).
+func TestExportOmitsUnsetDirection(t *testing.T) {
+	t.Parallel()
+
+	root := project(t, cleanFiles())
+	for _, format := range []string{"json", "toon"} {
+		code, stdout, _ := runExportIn(t, root, format, "")
+		if code != usecases.ExitSuccess {
+			t.Fatalf("%s: exit = %d", format, code)
+		}
+		if strings.Contains(stdout, "direction") {
+			t.Errorf("%s export carries a direction key without the attribute:\n%s", format, stdout)
+		}
+	}
+}
+
+// directionFiles is the clean project with direction = "down" on the project
+// and direction = "right" on a deployment.
+func directionFiles() map[string]string {
+	files := cleanFiles()
+	files["arch.ayida.hcl"] = strings.Replace(cleanProject, `project "acme" { ayida_version = "~> 2.0" }`,
+		"project \"acme\" {\n  ayida_version = \"~> 2.0\"\n  direction     = \"down\"\n}", 1)
+	files["deploy.ayida.hcl"] = "deployment \"prod\" {\n  direction = \"right\"\n  instance \"api\" { of = container.api }\n}\n"
+	return files
+}
+
+// TestExportCarriesDirection: a set direction is exported on the project and
+// on its environment, as authored (feature 025, E-1).
+func TestExportCarriesDirection(t *testing.T) {
+	t.Parallel()
+	code, stdout, stderr := runExportIn(t, project(t, directionFiles()), "json", "")
+	if code != usecases.ExitSuccess {
+		t.Fatalf("exit = %d\n%s", code, stderr)
+	}
+	var ir struct {
+		Project      struct{ Direction string }         `json:"project"`
+		Environments []struct{ Name, Direction string } `json:"environments"`
+	}
+	if err := json.Unmarshal([]byte(stdout), &ir); err != nil {
+		t.Fatal(err)
+	}
+	if ir.Project.Direction != "down" || len(ir.Environments) != 1 || ir.Environments[0].Direction != "right" {
+		t.Errorf("project direction %q, environments %+v; want down and prod right", ir.Project.Direction, ir.Environments)
 	}
 }
 

@@ -14,6 +14,10 @@ type EnvironmentDecl struct {
 	// environment's view; "" means the project's.
 	Outside      string
 	OutsideRange SourceRange
+	// Direction overrides the project's direction for this environment's
+	// deployment view; "" means the project's (feature 025).
+	Direction      string
+	DirectionRange SourceRange
 	// Groups are `node` blocks nested directly under the environment.
 	Groups []GroupDecl
 	// Instances are declared directly under the environment, outside any node.

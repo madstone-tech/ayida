@@ -146,3 +146,22 @@ func TestCompareEnvironmentAddedRemoved(t *testing.T) {
 		brief{ClassAdded, FamilyGroup, grpSubA, ""},
 	)
 }
+
+// TestCompareEnvironmentDirection: adding, changing and removing a
+// deployment's direction is one attribute change of that environment
+// (feature 025, D-1).
+func TestCompareEnvironmentDirection(t *testing.T) {
+	t.Parallel()
+	env := func(direction string) *arch.IR {
+		return deployed([]arch.Environment{prod(func(e *arch.Environment) { e.Direction = direction })})
+	}
+	for _, tt := range []struct{ old, new, wantOld, wantNew string }{
+		{"", "down", "", `"down"`},
+		{"down", "right", `"down"`, `"right"`},
+		{"right", "", `"right"`, ""},
+	} {
+		got := compareIRs(env(tt.old), env(tt.new))
+		wantBriefs(t, got, brief{ClassAttributeChanged, FamilyEnvironment, envProd, ""})
+		wantDetails(t, got[0], ChangeDetail{Attribute: "direction", Old: tt.wantOld, New: tt.wantNew})
+	}
+}

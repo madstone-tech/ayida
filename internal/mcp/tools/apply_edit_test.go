@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"regexp"
 	"strings"
 	"testing"
 
@@ -125,6 +126,44 @@ func TestApplyEditTool(t *testing.T) {
 	}
 	if !strings.Contains(fmt.Sprint(desc["views"]), "view.checkout") || !strings.Contains(fmt.Sprint(desc["views"]), "external.bank") {
 		t.Errorf("describe lists the new view: %v", desc["views"])
+	}
+}
+
+// TestApplyEditDirection is feature 025, contract M-1: direction is set,
+// refused outside its values, and cleared, on the project and on a deployment.
+func TestApplyEditDirection(t *testing.T) {
+	t.Parallel()
+	root := fixture(t, "two-systems")
+	svc, enc := newService(root), encoding.NewEncoder()
+	apply, validate := NewApplyEditTool(svc, enc), NewValidateTool(svc, enc)
+	run := func(e map[string]any) map[string]any {
+		return callJSON(t, apply, map[string]any{"base_revision": readRevision(t, validate), "edits": []any{e}})
+	}
+	read := func(file string) string {
+		b, _ := os.ReadFile(filepath.Join(root, file))
+		return string(b)
+	}
+	set := run(edit("update", "project", "project", "set", map[string]any{"direction": "down"}))
+	if set["ok"] != true || !regexp.MustCompile(`direction\s*= "down"`).MatchString(read("main.ayida.hcl")) {
+		t.Fatalf("set project direction: %v\n%s", set, read("main.ayida.hcl"))
+	}
+	env := run(edit("update", "environment", "deployment.prod", "set", map[string]any{"direction": "right"}))
+	prod := read("deploy.ayida.hcl")[strings.Index(read("deploy.ayida.hcl"), `deployment "prod"`):]
+	if env["ok"] != true || !regexp.MustCompile(`direction\s*= "right"`).MatchString(prod) {
+		t.Fatalf("set deployment direction: %v\n%s", env, prod)
+	}
+	for _, target := range [][2]string{{"project", "project"}, {"environment", "deployment.prod"}} {
+		bad := run(edit("update", target[0], target[1], "set", map[string]any{"direction": "up"}))
+		if r, _ := bad["refusal"].(map[string]any); r["reason"] != "invalid_edit" || !strings.Contains(fmt.Sprint(r["detail"]), "down, right") {
+			t.Errorf("%s direction up is refused listing the allowed values: %v", target[0], bad)
+		}
+	}
+	cleared := run(edit("update", "project", "project", "clear", []any{"direction"}))
+	if cleared["ok"] != true || strings.Contains(read("main.ayida.hcl"), "direction") {
+		t.Errorf("clear project direction: %v\n%s", cleared, read("main.ayida.hcl"))
+	}
+	if v := callJSON(t, validate, map[string]any{}); v["ok"] != true {
+		t.Errorf("the written project does not compile: %v", v["diagnostics"])
 	}
 }
 

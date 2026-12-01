@@ -34,6 +34,7 @@ func compareEnvironment(o, n arch.Environment) []Change {
 	d.str("account", o.Account, n.Account)
 	d.str("region", o.Region, n.Region)
 	d.str("outside", o.Outside, n.Outside)
+	d.str("direction", o.Direction, n.Direction)
 	return attributeChange(FamilyEnvironment, "", n.Address, d)
 }
 
