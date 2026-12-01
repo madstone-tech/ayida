@@ -88,6 +88,7 @@ changelog:
       - '^ci(\(.+\))?:'
       - '^chore(\(.+\))?:'
       - '^style(\(.+\))?:'
+      - '^build(\(.+\))?:'
       - "^Merge"
       - "^Import loko"
   groups:
@@ -163,9 +164,11 @@ homebrew_casks:
     hooks:
       post:
         # The binary is not notarized; without this, Gatekeeper blocks it.
-        install: |
-          if OS.mac?
-            system_command "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "#{staged_path}/ayida"]
+        # install_steps is Homebrew's declarative form; the Ruby install hook
+        # (postflight) is deprecated in Homebrew and in GoReleaser 2.19.
+        install_steps: |
+          on_macos do
+            run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{ .StagedPath }}/ayida"]
           end
 
 # Multi-platform image on GHCR: one buildx build for every platform, pushed
