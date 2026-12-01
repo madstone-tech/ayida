@@ -1,5 +1,8 @@
 blank_issues_enabled: false
 contact_links:
+  - name: 🔒 Report a vulnerability
+    url: https://github.com/madstone-tech/ayida/security/advisories/new
+    about: Report a security problem in private. Do not open a public issue
   - name: 💬 Discussions
     url: https://github.com/madstone-tech/ayida/discussions
     about: Ask questions and discuss ideas
