@@ -45,7 +45,7 @@ duplicate, for instance).
 
 ## Installing ayida in CI
 
-- **Container image**: `ghcr.io/madstone-tech/ayida:<tag>`, with tags such as `v2.1.0`, `v2.1` and
+- **Container image**: `ghcr.io/madstone-tech/ayida:<tag>`, with tags such as `v2.1.1`, `v2.1` and
   `latest`. `ayida` is the entrypoint and the working directory is `/workspace`. The image is
   distroless: it has no shell, so run it with `docker run` rather than as a job image whose
   script needs a shell. It runs as uid 65532; pass `--user` so `build` can write to the mounted
@@ -58,7 +58,7 @@ duplicate, for instance).
     ghcr.io/madstone-tech/ayida:v2.1 build --out public
   ```
 
-- **Go toolchain** (Go 1.27 or later): `go install github.com/madstone-tech/ayida/v2@v2.1.0`.
+- **Go toolchain** (Go 1.27 or later): `go install github.com/madstone-tech/ayida/v2@v2.1.1`.
 - **Release archives**: download from the GitHub releases page and put `ayida` on `PATH`.
 
 No other program is needed. Diagrams render in-process; there is no `d2` binary to install.
@@ -117,7 +117,7 @@ the binary in a Go image instead:
 architecture:
   image: golang:1.27
   before_script:
-    - go install github.com/madstone-tech/ayida/v2@v2.1.0
+    - go install github.com/madstone-tech/ayida/v2@v2.1.1
   script:
     - ayida fmt --check
     - ayida validate --strict
@@ -131,7 +131,7 @@ architecture:
 pages:
   image: golang:1.27
   before_script:
-    - go install github.com/madstone-tech/ayida/v2@v2.1.0
+    - go install github.com/madstone-tech/ayida/v2@v2.1.1
   script:
     - ayida build --out public
   artifacts:
