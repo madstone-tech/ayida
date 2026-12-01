@@ -40,9 +40,10 @@ view in the hint.
   markdown, export, diagnostics (FR-007).
 - Clean Architecture layer rules and file and function budgets (constitution).
 
-**Scale/Scope**: About 15 Go files touched across `entities/arch`, `entities/authoring`, `usecases`
-and `adapters/hclsource`, their tests, `docs/language.md`, ADR-0026 and the changelog. No new
-package, port, command, MCP tool or diagnostic code.
+**Scale/Scope**: 16 Go code files and 18 test files (one new: `build_ir_test.go`) across
+`entities/arch`, `entities/authoring`, `usecases`, `adapters/hclsource`, `cmd` and `mcp/tools`,
+plus `docs/language.md`, `docs/mcp-integration.md`, ADR-0026 and the changelog. No new package,
+port, command, MCP tool or diagnostic code.
 
 ## Constitution Check
 
@@ -53,9 +54,9 @@ package, port, command, MCP tool or diagnostic code.
 | I. Clean Architecture | Changes in `entities` (stdlib only), `usecases` and `adapters/hclsource`. No new import across layers. | PASS |
 | II. Interface-First | No new external dependency or port. | PASS |
 | III. Thin Handlers | No CLI or MCP handler changes. The MCP `schema` and `apply_edit` tools read the entity tables. | PASS |
-| IV. Entity Validation | The value sets live in entities (`arch.Directions`, `authoring.enumAttrs`). The compile check uses `validate_render_attrs.go`, the existing home of the same check for `layout` and `outside`. | PASS (existing pattern) |
+| IV. Entity Validation | The rules live in entities: the value sets (`arch.Directions`, `authoring.enumAttrs`) and the checks (`arch.ValidDirection`, `authoring.checkEnum`). The use case `validate_render_attrs.go` only turns a failed check into a diagnostic with its range and address, as it does for `layout` and `outside`. | PASS |
 | V. Test-First | Each layer's tests are written first and fail first (Implementation order, below). | PASS (plan) |
-| VI. Token Efficiency | The export and MCP output gain one optional field only when it is set. No information is removed from any default output. | PASS |
+| VI. Token Efficiency | The export and MCP output gain one optional field only when it is set. The `wide_view` hint drops advice that is wrong for generated landscape and deployment views (contract H-4). That text carries no information about the model, so the "previous shape on request" clause does not apply. ADR-0026 and the changelog record the change. | PASS |
 | VII. Simplicity & YAGNI | `cmp.Or` chains, no new abstraction, no flag. | PASS |
 | File budgets | `wide_view.go` grows by about 20 effective lines, which keeps it well inside 200 per file and 60 per function (the advice moves into a small helper). Every other file grows by a few lines. | PASS (checked by archcheck at implementation) |
 | ADR for a new decision | ADR-0026 (research R10). | PASS (planned) |
@@ -102,6 +103,7 @@ internal/core/usecases/
 ├── resolve_views.go              # cmp.Or chains for generated views (research R2)
 ├── validate_render_attrs.go      # invalid_attribute_value for project and environment
 ├── wide_view.go                  # suppression and advice (H-1, H-2)
+├── build_ir_test.go              # new: project Direction copy
 ├── diff_compare_logical.go       # project direction change
 └── diff_compare_deployment.go    # environment direction change
 internal/adapters/hclsource/
@@ -109,8 +111,9 @@ internal/adapters/hclsource/
 └── decode_deployment.go          # case "direction"
 docs/
 ├── language.md                   # project and deployment tables, view section, wide_view row
+├── mcp-integration.md            # apply_edit table: direction on project and environment
 └── adr/0026-generated-view-direction.md
-CHANGELOG.md                      # [Unreleased] Added
+CHANGELOG.md                      # [Unreleased] Added, Changed (wide_view advice)
 ```
 
 **Structure Decision**: The existing single-module layout. Every change sits in a package that
