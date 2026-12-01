@@ -1,5 +1,21 @@
 <!--
-SYNC IMPACT REPORT (v1.5.2)
+SYNC IMPACT REPORT (v1.5.3)
+===========================
+Version change: 1.5.2 → 1.5.3 (PATCH — technology-stack fact updated; no principle changed)
+
+Modified sections:
+  - Technology Stack: Language "Go 1.27+ (`go 1.27.0` in go.mod; toolchain pinned)" →
+    "Go 1.27.4+ (`go 1.27.4` in go.mod, no toolchain line)". PR #14 (c458dfc) moved d2 to
+    github.com/d2lang/d2 v0.10.1, which requires Go 1.27.4. `go mod tidy` raised the go line
+    from 1.27.0 to 1.27.4 and removed `toolchain go1.27.2`, because a toolchain at or below the
+    go version adds nothing. Every CI job now takes its Go version from go.mod
+    (`go-version-file`), so go.mod is the single source of the version.
+
+Templates requiring updates: none.
+Rule mirrors: none affected (structural-rules.yaml holds no Go version).
+
+---
+PREVIOUS REPORT (v1.5.2)
 ===========================
 Version change: 1.5.1 → 1.5.2 (PATCH — facts updated; no principle changed)
 
@@ -345,7 +361,8 @@ see an `hcl.Range` or a `cty.Value`: ranges cross the boundary as `arch.SourceRa
 
 ## Technology Stack
 
-- **Language**: Go 1.27+ (`go 1.27.0` in go.mod; toolchain pinned)
+- **Language**: Go 1.27.4+ (`go 1.27.4` in go.mod, the minimum d2 0.10 requires; go.mod has no
+  toolchain line, and CI takes the version from go.mod)
 - **Architecture language**: HCL v2, in `*.ayida.hcl` files. The sole authored artefact; everything
   else is a projection of the compiled IR (ADR-0012).
 - **CLI framework**: Cobra (adapter layer only)
@@ -391,4 +408,4 @@ The structural-compliance check has **no per-file allowlist**. Categorical exemp
 - When in doubt, refer to the ADRs in `docs/adr/` for decision context
 - The machine-consumable mirror of the file-size, function-size, layer-import, and exemption rules lives at `specs/009-constitution-compliance/contracts/structural-rules.yaml`. The markdown text in this file remains canonical; the YAML is regenerated/synced by review and a CI cross-check ensures the two never diverge.
 
-**Version**: 1.5.2 | **Ratified**: 2026-02-06 | **Last Amended**: 2026-11-30
+**Version**: 1.5.3 | **Ratified**: 2026-02-06 | **Last Amended**: 2026-12-01
