@@ -54,3 +54,8 @@ sets its own `direction` or `layout`.
 
 The landscape and deployment hints no longer suggest a declared view of the same elements. For
 these two views it loses content (spec, Context): system edges, or the deployment structure.
+
+This change does not remove information from an output, so constitution principle VI does not
+require the old text on request. The removed text was advice, not data about the model, and the
+new advice works where the old advice loses content. ADR-0026 and the changelog record the change,
+as principle VI requires for a behaviour change.

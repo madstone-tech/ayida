@@ -239,7 +239,8 @@ An attribute they cannot set or show would be a gap.
 
 - **SC-001**: With `direction = "down"` on the project, the `microservices` example's landscape and
   `deployment-prod` diagrams each have a width-to-height ratio below 1.5. Neither gets a `wide_view`
-  hint. In 2.1.1 the ratios are 8.8 and 4.1.
+  hint. In 2.1.1 (D2 0.7.1) the ratios are 8.8 and 4.1. On D2 0.10.1 they are 8.8 and 4.2
+  (research R9).
 - **SC-002**: In the same build, the landscape and deployment diagrams show the same elements,
   instances, relationships and labels as in 2.1.1.
 - **SC-003**: Every example and test project that does not use the attribute builds output
