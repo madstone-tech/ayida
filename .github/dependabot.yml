@@ -25,3 +25,7 @@ updates:
     groups:
       go-modules:
         update-types: [minor, patch]
+    # toon-go 1.x writes TOON spec v4.4 and changes the MCP output. The move is
+    # its own change (issue #13). Remove this entry when #13 is done.
+    ignore:
+      - dependency-name: github.com/toon-format/toon-go
