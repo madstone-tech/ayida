@@ -34,6 +34,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   no longer suggests a declared view of the same elements, because such a view loses the system
   edges or the deployment structure. The hint for a deployment view now points at its
   `deployment` block (ADR-0026).
+- **TOON output follows spec v4.4** (toon-go 1.0.1,
+  [#13](https://github.com/madstone-tech/ayida/issues/13)).
+  This changes the default output of the MCP tools, and `export`, `query` and `diff` with
+  `--format toon`. An array length reads `[N]` instead of `[#N]`. An array of objects with nested
+  objects is now one table. MCP clients and scripts that parse TOON must read spec v4.4. The
+  output is the same size or smaller: 5 to 6 % for the larger example exports, and 43 % for MCP
+  `validate` with full ranges. `json` output does not change.
 
 ## [2.1.1] - 2026-12-01
 

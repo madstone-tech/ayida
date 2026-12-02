@@ -28,12 +28,15 @@ counts:
   rewired: 1
   attribute_changed: 1
   rebound: 0
-changes[#4]{class,address,old,summary,blast}:
+changes[4]{class,address,old,summary,blast}:
   added,container.dlq_worker,"","",1
   renamed,container.payments_api,container.api,"",2
   rewired,container.payments_api.uses.orders,"","target: container.orders_db -> container.orders_aurora",2
   attribute_changed,container.worker,"","system: system.payments -> system.ledger; tags: +batch, -cron",0
 ```
+
+> **Amended 2026-12-01 (issue #13):** ayida writes TOON spec v4.4 (toon-go 1.x). The array
+> length reads `changes[4]`, without the `#` of spec v3. The rows do not change.
 
 Rules:
 

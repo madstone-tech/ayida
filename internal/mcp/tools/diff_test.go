@@ -42,7 +42,7 @@ func TestDiffToolDefaults(t *testing.T) {
 		t.Fatal(err)
 	}
 	s := out.(string)
-	counts, changes := strings.Index(s, "counts:"), strings.Index(s, "changes[#1]{class,address,old,summary,blast}:")
+	counts, changes := strings.Index(s, "counts:"), strings.Index(s, "changes[1]{class,address,old,summary,blast}:")
 	if counts < 0 || changes < counts || !strings.Contains(s, "\nto: worktree\n") ||
 		!strings.Contains(s, `attribute_changed,container.api,"","technology: \"Go\" -> \"Rust\"",0`) {
 		t.Errorf("compact TOON result:\n%s", s)
