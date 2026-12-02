@@ -26,8 +26,6 @@ type Logger interface {
 type OutputEncoder interface {
 	EncodeJSON(value any) ([]byte, error)
 	EncodeTOON(value any) ([]byte, error)
-	DecodeJSON(data []byte, value any) error
-	DecodeTOON(data []byte, value any) error
 }
 
 // ---------------------------------------------------------------------------

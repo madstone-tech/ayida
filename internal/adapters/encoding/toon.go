@@ -18,7 +18,7 @@ var (
 	_ usecases.IREncoder     = (*Encoder)(nil)
 )
 
-// Encoder provides JSON and TOON encoding/decoding.
+// Encoder provides JSON and TOON encoding.
 type Encoder struct{}
 
 // NewEncoder creates a new Encoder instance.
@@ -31,22 +31,11 @@ func (e *Encoder) EncodeJSON(value any) ([]byte, error) {
 	return json.Marshal(value)
 }
 
-// DecodeJSON deserializes JSON bytes to a value.
-func (e *Encoder) DecodeJSON(data []byte, value any) error {
-	return json.Unmarshal(data, value)
-}
-
 // EncodeTOON serializes a value to TOON format (token-efficient).
 // TOON (Token-Optimized Object Notation) achieves reduced token usage for LLM consumption
 // by using compact delimiters and abbreviated keys.
 func (e *Encoder) EncodeTOON(value any) ([]byte, error) {
 	return toon.Marshal(value, toon.WithLengthMarkers(true))
-}
-
-// DecodeTOON deserializes TOON format to a value.
-// Fully compliant with TOON v3.0 specification.
-func (e *Encoder) DecodeTOON(data []byte, value any) error {
-	return toon.Unmarshal(data, value)
 }
 
 // SystemCompact is a compact system representation.
