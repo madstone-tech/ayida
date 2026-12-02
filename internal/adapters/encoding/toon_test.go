@@ -3,6 +3,8 @@ package encoding
 import (
 	"encoding/json"
 	"testing"
+
+	toon "github.com/toon-format/toon-go"
 )
 
 func TestEncoderJSON(t *testing.T) {
@@ -25,23 +27,6 @@ func TestEncoderJSON(t *testing.T) {
 		expected := `{"name":"test","count":42}`
 		if string(result) != expected {
 			t.Errorf("expected %s, got %s", expected, string(result))
-		}
-	})
-
-	t.Run("decode JSON", func(t *testing.T) {
-		input := `{"name":"decoded","count":100}`
-		var result struct {
-			Name  string `json:"name"`
-			Count int    `json:"count"`
-		}
-
-		err := enc.DecodeJSON([]byte(input), &result)
-		if err != nil {
-			t.Fatalf("unexpected error: %v", err)
-		}
-
-		if result.Name != "decoded" || result.Count != 100 {
-			t.Errorf("unexpected result: %+v", result)
 		}
 	})
 }
@@ -248,9 +233,9 @@ func TestTOONRoundTripEncoding(t *testing.T) {
 		t.Fatalf("failed to encode to TOON: %v", err)
 	}
 
-	// Decode back
+	// Decode back with the spec decoder: ayida's TOON output must parse.
 	var decodedData map[string]any
-	err = enc.DecodeTOON(toonData, &decodedData)
+	err = toon.Unmarshal(toonData, &decodedData)
 	if err != nil {
 		t.Fatalf("failed to decode from TOON: %v", err)
 	}
@@ -268,55 +253,6 @@ func TestTOONRoundTripEncoding(t *testing.T) {
 }
 
 // T036: Write Entity Round-Trip Tests
-
-// T037: Write Error Handling Tests
-
-func TestTOONDecodeErrors(t *testing.T) {
-	enc := NewEncoder()
-
-	tests := []struct {
-		name  string
-		input string
-		want  string // expected error substring
-	}{
-		{
-			name:  "malformed_syntax",
-			input: "{invalid:unclosed",
-			want:  "error", // should return clear error
-		},
-		{
-			name:  "invalid_tabular_array",
-			input: "[#3{name}:\n  only,two",
-			want:  "error", // length marker mismatch
-		},
-		{
-			name:  "empty_input",
-			input: "",
-			want:  "", // Empty input might not be an error depending on implementation
-		},
-		{
-			name:  "invalid_field_name",
-			input: "unknown_field: value",
-			want:  "", // might succeed with zero value - acceptable
-		},
-	}
-
-	for _, tt := range tests {
-		t.Run(tt.name, func(t *testing.T) {
-			var result map[string]any
-			err := enc.DecodeTOON([]byte(tt.input), &result)
-
-			if tt.want != "" && err == nil {
-				t.Errorf("expected error containing %q, got nil", tt.want)
-			}
-
-			if err != nil {
-				t.Logf("Error message: %v", err)
-				// Verify error message contains location info or is clear
-			}
-		})
-	}
-}
 
 // T038: Verify Round-Trip Fidelity on Representative Data
 
