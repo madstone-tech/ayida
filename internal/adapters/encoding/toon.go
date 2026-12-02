@@ -35,7 +35,7 @@ func (e *Encoder) EncodeJSON(value any) ([]byte, error) {
 // TOON (Token-Optimized Object Notation) achieves reduced token usage for LLM consumption
 // by using compact delimiters and abbreviated keys.
 func (e *Encoder) EncodeTOON(value any) ([]byte, error) {
-	return toon.Marshal(value, toon.WithLengthMarkers(true))
+	return toon.Marshal(value)
 }
 
 // SystemCompact is a compact system representation.

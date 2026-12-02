@@ -47,6 +47,10 @@ Response:
 }
 ```
 
+> **Amended 2026-12-01 (issue #13):** ayida writes TOON spec v4.4 (toon-go 1.x). An array length
+> reads `[N]`, without the `#` of spec v3. This example also predates the current response shape.
+> [docs/guides/toon-format-guide.md](../../docs/guides/toon-format-guide.md) shows real output.
+
 ### Explicit JSON (for debugging)
 
 ```json

@@ -187,8 +187,16 @@ func TestValidateToolOptions(t *testing.T) {
 	}
 }
 
-// TestCompactDiagnosticsSize is SC-004: on the reported model, the default
-// response is at most half the size of the full-range one.
+// sizeBeforeCompactRanges is the full-range validate response for the
+// first-run fixture as TOON v3 wrote it, in bytes. It stands for the 1.0.2
+// size of SC-004: the default response before compact ranges existed. TOON
+// v4.4 writes the full form much smaller (tables of ranges), so the full
+// response of today is no longer that baseline.
+const sizeBeforeCompactRanges = 16472
+
+// TestCompactDiagnosticsSize is SC-004 of feature 017: on the reported model,
+// the default response is at most half its 1.0.2 size, and smaller than the
+// full-range one.
 func TestCompactDiagnosticsSize(t *testing.T) {
 	t.Parallel()
 	tool := NewValidateTool(newService(fixture(t, "first-run")), encoding.NewEncoder())
@@ -200,8 +208,9 @@ func TestCompactDiagnosticsSize(t *testing.T) {
 		return len(out.(string))
 	}
 	compact, full := size(map[string]any{}), size(map[string]any{"ranges": "full"})
-	if compact*2 > full {
-		t.Errorf("compact response is %d bytes, full %d: want at most half", compact, full)
+	if compact*2 > sizeBeforeCompactRanges || compact >= full {
+		t.Errorf("compact response is %d bytes, full %d: want at most %d (half of %d) and less than full",
+			compact, full, sizeBeforeCompactRanges/2, sizeBeforeCompactRanges)
 	}
 }
 
