@@ -1,6 +1,6 @@
 # Process payment
 
-Process payment charges each new order. The Order processing queue triggers it with batches of up to 10 messages. It is the only function that moves money, so it has the strictest limits.
+Process payment charges each new order. The Payment queue triggers it with batches of up to 10 messages. It is the only function that moves money, so it has the strictest limits.
 
 For each message, the function does these steps:
 

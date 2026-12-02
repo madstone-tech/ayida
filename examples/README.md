@@ -11,7 +11,7 @@ The language is described in [docs/language.md](../docs/language.md).
 | [simple-project](./simple-project/) | The minimum: one system, a client, three containers, three components, one declared view |
 | [3layer-app](./3layer-app/) | A three-tier web app as one system; components per tier, a read replica and backups, the `elk` layout, a tag-based view |
 | [microservices](./microservices/) | Four services as separate systems, one file per service, Kafka events (`kind = "async"` and `"trigger"`), owners, a `prod` deployment with Terraform bindings |
-| [serverless](./serverless/) | AWS Lambda, API Gateway, SQS, DynamoDB and EventBridge; Lambda triggers, `shape` on queues, functions and tables, a `prod` deployment with CloudFormation bindings |
+| [serverless](./serverless/) | AWS Lambda, API Gateway, SNS fan-out to SQS, DynamoDB and EventBridge; Lambda triggers, `shape` on topics, queues, functions and tables, a `prod` deployment with CloudFormation bindings, laid out with `direction = "down"` |
 
 ## Running an example
 

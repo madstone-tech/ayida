@@ -1,7 +1,8 @@
 deployment "prod" {
-  provider = "aws"
-  account  = "123456789012"
-  region   = "us-east-1"
+  provider  = "aws"
+  account   = "123456789012"
+  region    = "us-east-1"
+  direction = "down"
 
   node "edge" {
     instance "api_gateway" {
@@ -95,11 +96,35 @@ deployment "prod" {
   }
 
   node "messaging" {
-    instance "order_queue" {
-      of = container.order_queue
+    instance "order_events" {
+      of = container.order_events
 
       binding "cloudformation" {
-        address = "OrderProcessingQueue"
+        address = "OrderEventsTopic"
+      }
+    }
+
+    instance "payment_queue" {
+      of = container.payment_queue
+
+      binding "cloudformation" {
+        address = "PaymentQueue"
+      }
+    }
+
+    instance "inventory_queue" {
+      of = container.inventory_queue
+
+      binding "cloudformation" {
+        address = "InventoryQueue"
+      }
+    }
+
+    instance "notification_queue" {
+      of = container.notification_queue
+
+      binding "cloudformation" {
+        address = "NotificationQueue"
       }
     }
 

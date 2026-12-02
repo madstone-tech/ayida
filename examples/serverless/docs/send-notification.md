@@ -1,6 +1,6 @@
 # Send notification
 
-Send notification emails an order confirmation to the customer after the system accepts the order. The Order processing queue triggers it.
+Send notification emails an order confirmation to the customer after the system accepts the order. The Notification queue triggers it.
 
 For each message, the function does these steps:
 

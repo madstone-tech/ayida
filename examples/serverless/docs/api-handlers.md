@@ -1,6 +1,6 @@
 # API handlers
 
-The API handlers are the four Lambda functions behind the routes of the API Gateway. Each request waits for its function, so these functions do only fast work. They read or write the Orders table. Create order also sends a message to the Order processing queue.
+The API handlers are the four Lambda functions behind the routes of the API Gateway. Each request waits for its function, so these functions do only fast work. They read or write the Orders table. Create order also publishes a message to the Order events topic.
 
 | Function | Route |
 |----------|-------|
@@ -14,10 +14,10 @@ Each function runs Go on `provided.al2` (arm64) with 256 MB of memory and a time
 | Variable | Description | Source |
 |----------|-------------|--------|
 | `ORDERS_TABLE` | DynamoDB table name | CloudFormation |
-| `PROCESSING_QUEUE_URL` | URL of the Order processing queue | CloudFormation |
+| `ORDER_EVENTS_TOPIC_ARN` | ARN of the Order events topic | CloudFormation |
 | `LOG_LEVEL` | `DEBUG`, `INFO` or `WARN` | Static |
 | `STAGE` | `dev`, `staging` or `prod` | CloudFormation |
 
-Together, the functions need `dynamodb:GetItem`, `PutItem`, `Query` and `UpdateItem` on the `orders` table and its indexes. They also need `sqs:SendMessage` on `order-processing-queue`. Each function role grants only the actions of that function.
+Together, the functions need `dynamodb:GetItem`, `PutItem`, `Query` and `UpdateItem` on the `orders` table and its indexes. They also need `sns:Publish` on the `order-processing-order-events` topic. Each function role grants only the actions of that function.
 
 All handlers use the same error rules. Input that is not valid returns 400 Bad Request. A failed DynamoDB conditional write returns 409 Conflict. Each log entry has a correlation ID.
