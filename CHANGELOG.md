@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **The MCP `schema` tool answers for `relationship`.** An assistant that learned the word from
+  `apply_edit` or `query` asks for it, but the block is written `uses`. `block` now also takes
+  `relationship`, `environment` and `group`, the `apply_edit` target names that are not block
+  names, and returns `uses`, `deployment` and `node` with a note saying so. An unknown `block`
+  still lists every block name, now closest first instead of alphabetical
+  ([#23](https://github.com/madstone-tech/ayida/issues/23)).
+
 ### Fixed
 
 - **MCP tools refuse arguments they do not define.** Before, the server ignored them: `query`

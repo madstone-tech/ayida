@@ -66,8 +66,12 @@ Every tool accepts `format`: `toon` (the default, token-efficient) or `json`.
 Read-only. Returns every block with its labels (and the allowed label values, such as `binding`'s
 `terraform` and `cloudformation`), where it may nest, its attributes with type, required flag,
 allowed values and a note, and a minimal example; plus every `apply_edit` address form and the
-`docs` path rule. The whole language is under 1,000 tokens of TOON. An unknown `block` returns
-`error.reason: unknown_block` with the block names.
+`docs` path rule. The whole language is under 1,000 tokens of TOON.
+
+`block` also takes the `apply_edit` target names that are not block names: `relationship` returns
+`uses`, `environment` returns `deployment` and `group` returns `node`, with a `note` that says how
+the block is written. An unknown `block` returns `error.reason: unknown_block` with every block
+name in `suggestions`, closest first: `relationships` leads with `uses`.
 
 Every result also carries `server_version`, the version of the serving binary — `dev` for a
 development build — so a client can tell a stale server from the file's `ayida_version` constraint.

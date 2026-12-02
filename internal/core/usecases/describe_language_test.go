@@ -66,6 +66,51 @@ func TestDescribeLanguageUnknownBlock(t *testing.T) {
 	}
 }
 
+// TestDescribeLanguageTargetAliases is issue #23: the apply_edit target names
+// that are not block names answer for their block, and say how it is written.
+func TestDescribeLanguageTargetAliases(t *testing.T) {
+	t.Parallel()
+	for _, tt := range []struct{ asked, block string }{
+		{"relationship", "uses"},
+		{"environment", "deployment"},
+		{"group", "node"},
+		{"Relationship", "uses"},
+	} {
+		res := DescribeLanguage(tt.asked)
+		if !res.OK || len(res.Blocks) != 1 || res.Blocks[0].Name != tt.block {
+			t.Errorf("%s: got %+v, want the %s block", tt.asked, res, tt.block)
+			continue
+		}
+		if !strings.Contains(res.Note, "written "+tt.block) {
+			t.Errorf("%s: note %q does not say the block is written %s", tt.asked, res.Note, tt.block)
+		}
+	}
+	if res := DescribeLanguage("view"); res.Note != "" {
+		t.Errorf("a real block name carries a note: %q", res.Note)
+	}
+}
+
+// TestDescribeLanguageRanksSuggestions is issue #23: an unknown block still
+// lists every block name, closest first, so the first one is worth trying.
+func TestDescribeLanguageRanksSuggestions(t *testing.T) {
+	t.Parallel()
+	for _, tt := range []struct{ asked, first string }{
+		{"views", "view"},
+		{"relationships", "uses"},
+		{"deploy", "deployment"},
+		{"instances", "instance"},
+	} {
+		res := DescribeLanguage(tt.asked)
+		if res.OK || res.Error == nil || res.Error.Reason != "unknown_block" {
+			t.Fatalf("%s: got %+v", tt.asked, res)
+		}
+		s := res.Error.Suggestions
+		if len(s) != len(arch.Language) || s[0] != tt.first {
+			t.Errorf("%s: suggestions %v, want %d names led by %s", tt.asked, s, len(arch.Language), tt.first)
+		}
+	}
+}
+
 // TestDescribeLanguageIsStable is FR-006: the same answer, byte for byte.
 func TestDescribeLanguageIsStable(t *testing.T) {
 	t.Parallel()
