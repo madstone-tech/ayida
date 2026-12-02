@@ -74,10 +74,10 @@ func TestEncoderTOON(t *testing.T) {
 			t.Fatalf("unexpected error: %v", err)
 		}
 
-		// Should use comma delimiter with length marker
+		// Should use comma delimiter with the length in brackets (TOON v4.4)
 		resultStr := string(result)
-		if !contains(resultStr, "[#3]:") || !contains(resultStr, "one,two,three") {
-			t.Errorf("expected array format with length marker, got: %s", resultStr)
+		if !contains(resultStr, "[3]:") || !contains(resultStr, "one,two,three") {
+			t.Errorf("expected array format with its length, got: %s", resultStr)
 		}
 	})
 
@@ -174,7 +174,7 @@ func TestTOONTokenEfficiency(t *testing.T) {
 	}
 }
 
-// T032: TOON v3.0 Spec Compliance Tests
+// T032: TOON spec v4.4 Compliance Tests
 
 func TestTOONTabularArrays(t *testing.T) {
 	enc := NewEncoder()
@@ -196,9 +196,9 @@ func TestTOONTabularArrays(t *testing.T) {
 
 	resultStr := string(result)
 
-	// Verify tabular array format with length marker
-	if !contains(resultStr, "[#3]") {
-		t.Errorf("expected length marker [#3], got: %s", resultStr)
+	// Verify tabular array format with its length (TOON v4.4 has no # marker)
+	if !contains(resultStr, "[3]") {
+		t.Errorf("expected length [3], got: %s", resultStr)
 	}
 
 	// Verify tabular format with fields header

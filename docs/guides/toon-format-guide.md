@@ -1,8 +1,8 @@
 # TOON Format Guide
 
-[TOON](https://github.com/toon-format/spec) (Token-Oriented Object Notation, v3) is a text
-encoding of the JSON data model designed to cost fewer tokens when an LLM reads it. ayida encodes
-it with `github.com/toon-format/toon-go`.
+[TOON](https://github.com/toon-format/spec) (Token-Oriented Object Notation, spec v4.4) is a
+text encoding of the JSON data model designed to cost fewer tokens when an LLM reads it. ayida
+encodes it with `github.com/toon-format/toon-go` 1.x.
 
 ## Where ayida uses TOON
 
@@ -19,14 +19,14 @@ prints exactly what the MCP `query` tool returns.
 
 ## What it looks like
 
-Uniform arrays become tables: field names once in the header, one row per item. The `[#N]`
-marker gives the row count.
+Uniform arrays become tables: field names once in the header, one row per item. The `[N]` before
+the field list gives the row count.
 
 ```text
 $ ayida query coupling --format toon
 ok: true
 kind: coupling
-coupling[#14]{address,fanIn,fanOut}:
+coupling[14]{address,fanIn,fanOut}:
   container.api,1,2
   container.gateway,1,2
   component.repo,1,1
@@ -48,18 +48,27 @@ schemaVersion: 1
 project:
   name: two-systems
   description: "Renderer fixture: two systems, six containers, two environments"
-elements[#15]:
+elements[15]:
   - address: component.authorizer
     kind: component
     name: authorizer
     parent: container.gateway
     description: Card authorization
+    docs: ./docs/authorizer.md
     range:
       file: main.ayida.hcl
       startLine: 139
       ...
-relationships[#10]:
+relationships[10]:
   ...
+```
+
+An array of objects that have the same nested objects is also one table. The header names the
+nested fields in braces, and each row carries their values in order:
+
+```text
+claims[1]{kind,address,range{file,startLine,startColumn,startByte,endLine,endColumn,endByte}}:
+  terraform,module.api.aws_lambda_function.prod,deploy.ayida.hcl,32,9,768,32,28,787
 ```
 
 ## How much it saves
@@ -68,8 +77,8 @@ Measured on `testdata/projects/two-systems`, in bytes:
 
 | Output | JSON | TOON |
 |---|---|---|
-| `ayida query coupling` (tabular) | 795 (compact) | 404 |
-| `ayida export` (nested) | 16,284 (indented) / 10,134 (compact) | 12,135 |
+| `ayida query coupling` (tabular) | 795 (compact) | 403 |
+| `ayida export` (nested) | 16,316 (indented) / 10,166 (compact) | 11,222 |
 
 Tabular answers, which is most of what the MCP tools return, shrink by about half. The full
 export is deeply nested, so TOON beats indented JSON but not minified JSON. For an LLM reading the

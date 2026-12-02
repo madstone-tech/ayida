@@ -94,10 +94,10 @@ ok: true
 level: summary
 server_version: 1.4.0
 root: /home/me/architecture
-files[#2]: main.ayida.hcl, domains/payments.ayida.hcl
+files[2]: main.ayida.hcl,domains/payments.ayida.hcl
 project:
   name: two-systems
-counts[#5]{kind,count}:
+counts[5]{kind,count}:
   component,4
   container,6
   ...
@@ -176,7 +176,7 @@ counts:
   rewired: 1
   attribute_changed: 1
   rebound: 0
-changes[#4]{class,address,old,summary,blast}:
+changes[4]{class,address,old,summary,blast}:
   added,container.dlq_worker,"","",1
   renamed,container.payments_api,container.api,"",2
   rewired,container.payments_api.uses.orders,"","target: container.orders_db -> container.orders_aurora",2

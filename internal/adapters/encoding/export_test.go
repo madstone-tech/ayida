@@ -237,18 +237,21 @@ func TestEmptyArchitectureEmitsEmptyArrays(t *testing.T) {
 	}
 }
 
-// toonHasKey reports whether TOON names a key. TOON has three shapes for one:
+// toonHasKey reports whether TOON (spec v4.4) names a key. TOON has four
+// shapes for one:
 //
 //	key: value                       a scalar
-//	key[#3]:                         a list
-//	key[#3]{col,col}:                a tabular array, where the field names
+//	key[3]:                          a list
+//	key[3]{col,col}:                 a tabular array, where the field names
 //	                                 appear once in the header instead of on
 //	                                 every row — the token-efficiency win
+//	key{col,col}                     a nested object inside a table header
 //
-// The third is why a naive "key:" check under-reports: the fields of a uniform
-// array are hoisted into the header and never appear followed by a colon.
+// The last two are why a naive "key:" check under-reports: the fields of a
+// uniform array are hoisted into the header and never appear followed by a
+// colon.
 func toonHasKey(toonText, key string) bool {
-	for _, form := range []string{key + ":", key + "[", key + ",", key + "}"} {
+	for _, form := range []string{key + ":", key + "[", key + "{", key + ",", key + "}"} {
 		if strings.Contains(toonText, form) {
 			return true
 		}
