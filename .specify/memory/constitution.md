@@ -1,5 +1,22 @@
 <!--
-SYNC IMPACT REPORT (v1.5.3)
+SYNC IMPACT REPORT (v1.5.4)
+===========================
+Version change: 1.5.3 → 1.5.4 (PATCH — technology-stack fact updated; no principle changed)
+
+Modified sections:
+  - Technology Stack: Encoding "TOON v3.0 (behind interface)" → "TOON spec v4.4
+    (github.com/toon-format/toon-go 1.x, behind interface)". Issue #13 moves the encoder from a
+    pre-release toon-go pseudo-version, which writes TOON spec v3, to toon-go v1.0.1, which
+    writes spec v4.4. Spec v4.4 has no `[#N]` length marker, and it writes an array of objects
+    with nested objects as one table. Principle VI does not change: MCP tools still default to
+    TOON, CLI commands to their human format, and every interface still accepts `json`.
+    Merge this amendment before the encoder change, so that the stack fact and the code agree.
+
+Templates requiring updates: none.
+Rule mirrors: none affected (structural-rules.yaml holds no TOON version).
+
+---
+PREVIOUS REPORT (v1.5.3)
 ===========================
 Version change: 1.5.2 → 1.5.3 (PATCH — technology-stack fact updated; no principle changed)
 
@@ -367,7 +384,8 @@ see an `hcl.Range` or a `cty.Value`: ranges cross the boundary as `arch.SourceRa
   else is a projection of the compiled IR (ADR-0012).
 - **CLI framework**: Cobra (adapter layer only)
 - **Diagram rendering**: d2 as a Go library (behind interface)
-- **Encoding**: JSON (stdlib) + TOON v3.0 (behind interface)
+- **Encoding**: JSON (stdlib) + TOON spec v4.4 (github.com/toon-format/toon-go 1.x, behind
+  interface)
 - **MCP transport**: stdio, JSON-RPC
 - **Configuration**: the `project` block in the architecture source. There is no configuration file.
 - **Structural-compliance audit**: `tools/archcheck` (custom Go AST binary) + `golangci-lint depguard` (redundant fast-path)
@@ -408,4 +426,4 @@ The structural-compliance check has **no per-file allowlist**. Categorical exemp
 - When in doubt, refer to the ADRs in `docs/adr/` for decision context
 - The machine-consumable mirror of the file-size, function-size, layer-import, and exemption rules lives at `specs/009-constitution-compliance/contracts/structural-rules.yaml`. The markdown text in this file remains canonical; the YAML is regenerated/synced by review and a CI cross-check ensures the two never diverge.
 
-**Version**: 1.5.3 | **Ratified**: 2026-02-06 | **Last Amended**: 2026-12-01
+**Version**: 1.5.4 | **Ratified**: 2026-02-06 | **Last Amended**: 2026-12-01
