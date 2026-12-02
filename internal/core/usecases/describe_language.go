@@ -1,6 +1,11 @@
 package usecases
 
 import (
+	"cmp"
+	"fmt"
+	"slices"
+	"strings"
+
 	"github.com/madstone-tech/ayida/v2/internal/core/entities/arch"
 	"github.com/madstone-tech/ayida/v2/internal/core/entities/authoring"
 )
@@ -16,7 +21,10 @@ type LanguageResult struct {
 	Blocks        []LanguageBlockView `json:"blocks,omitempty" toon:"blocks,omitempty"`
 	Addresses     []AddressFormView   `json:"addresses,omitempty" toon:"addresses,omitempty"`
 	Docs          string              `json:"docs,omitempty" toon:"docs,omitempty"`
-	Error         *ReadError          `json:"error,omitempty" toon:"error,omitempty"`
+	// Note says how the block is written when it was asked for by its
+	// apply_edit target name, such as relationship for uses (issue #23).
+	Note  string     `json:"note,omitempty" toon:"note,omitempty"`
+	Error *ReadError `json:"error,omitempty" toon:"error,omitempty"`
 }
 
 // LanguageBlockView is one block of the language.
@@ -56,8 +64,19 @@ type AddressFormView struct {
 // the per-attribute note in the language table (arch/schemas.go).
 const docsRule = "docs paths are relative to the declaring file, with the project root as a fallback"
 
-// DescribeLanguage returns every block, or only the named one. An unknown
-// name is refused with the names that exist.
+// targetAliases maps the apply_edit target names that are not block names to
+// the block they edit (issue #23). A client that has learned the word from
+// apply_edit or query asks schema for it, and the language spells it
+// differently. element has no single block, so it is not here.
+var targetAliases = map[string]string{
+	string(authoring.TargetRelationship): "uses",
+	string(authoring.TargetEnvironment):  "deployment",
+	string(authoring.TargetGroup):        "node",
+}
+
+// DescribeLanguage returns every block, or only the named one. A block may be
+// named by its apply_edit target name. An unknown name is refused with every
+// block name, closest first.
 func DescribeLanguage(block string) *LanguageResult {
 	if block == "" {
 		out := &LanguageResult{OK: true, Docs: docsRule}
@@ -70,16 +89,35 @@ func DescribeLanguage(block string) *LanguageResult {
 		}
 		return out
 	}
-	b, ok := arch.LanguageBlockNamed(block)
-	if !ok {
-		names := make([]string, len(arch.Language))
-		for i, b := range arch.Language {
-			names[i] = b.Name
-		}
-		return &LanguageResult{Error: &ReadError{Reason: "unknown_block",
-			Detail: "no block named " + block, Suggestions: names}}
+	asked := strings.ToLower(block)
+	note := ""
+	if name, ok := targetAliases[asked]; ok {
+		note = fmt.Sprintf("%s is the apply_edit target; its block is written %s", asked, name)
+		asked = name
 	}
-	return &LanguageResult{OK: true, Blocks: []LanguageBlockView{blockView(b)}}
+	b, ok := arch.LanguageBlockNamed(asked)
+	if !ok {
+		return &LanguageResult{Error: &ReadError{Reason: "unknown_block",
+			Detail: "no block named " + block, Suggestions: rankedBlockNames(asked)}}
+	}
+	return &LanguageResult{OK: true, Note: note, Blocks: []LanguageBlockView{blockView(b)}}
+}
+
+// rankedBlockNames returns every block name, closest to asked first. A block
+// is as close as its own name or any target alias of it, so relationships
+// leads with uses. Ties keep the table's order, which is alphabetical.
+func rankedBlockNames(asked string) []string {
+	dist := make(map[string]int, len(arch.Language))
+	names := make([]string, len(arch.Language))
+	for i, b := range arch.Language {
+		names[i] = b.Name
+		dist[b.Name] = editDistance(asked, b.Name)
+	}
+	for alias, name := range targetAliases {
+		dist[name] = min(dist[name], editDistance(asked, alias))
+	}
+	slices.SortStableFunc(names, func(a, b string) int { return cmp.Compare(dist[a], dist[b]) })
+	return names
 }
 
 func blockView(b arch.LanguageBlock) LanguageBlockView {

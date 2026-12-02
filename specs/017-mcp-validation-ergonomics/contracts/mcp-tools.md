@@ -58,6 +58,12 @@ A block whose label is a closed set carries `label_values`: `binding` lists `ter
 
 Refusal: `block` unknown → `{"reason": "unknown_block", "detail": "…", "suggestions": [<block names>]}`.
 
+> **Amended 2026-12-02 (issue #23):** `block` also takes the `apply_edit` target names that are not
+> block names (`relationship` → `uses`, `environment` → `deployment`, `group` → `node`); the
+> answer is that block, plus `note`, which says how it is written. `suggestions` still holds every
+> block name, ordered by edit distance to the request (an alias counts for its block), ties
+> alphabetical.
+
 Budget: full answer ≤ 3,000 tokens in TOON; one block ≤ 500.
 
 ## `validate` *(changed)*
