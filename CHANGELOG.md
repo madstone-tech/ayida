@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- **MCP tools refuse arguments they do not define.** Before, the server ignored them: `query`
+  with `tag` or `technology` returned every element with `ok: true`, as if it had filtered. An
+  unknown argument is now a JSON-RPC `Invalid params` error that names it and lists the arguments
+  the tool accepts, and the tool does not run
+  ([#22](https://github.com/madstone-tech/ayida/issues/22)).
+
 ## [2.2.0] - 2026-12-01
 
 Generated views can run from top to bottom, diagrams render with d2 0.10, and TOON output follows

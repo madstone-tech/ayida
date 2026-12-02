@@ -17,3 +17,15 @@ func TestMCPToolSet(t *testing.T) {
 		t.Errorf("tools = %v, want %v", got, want)
 	}
 }
+
+// TestMCPToolSchemasAreClosed is issue #22: the server refuses arguments a
+// schema does not declare only when the schema says additionalProperties is
+// false, so every tool must say it.
+func TestMCPToolSchemasAreClosed(t *testing.T) {
+	t.Parallel()
+	for _, tool := range newMCPTools(t.TempDir()) {
+		if got := tool.InputSchema()["additionalProperties"]; got != false {
+			t.Errorf("%s: additionalProperties = %v, want false", tool.Name(), got)
+		}
+	}
+}

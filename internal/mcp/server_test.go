@@ -424,3 +424,68 @@ func TestInitializeInstructions(t *testing.T) {
 		t.Errorf("instructions are %d words, want under 80", n)
 	}
 }
+
+// TestCallToolRefusesUnknownArguments is issue #22: a tool whose schema
+// declares additionalProperties false refuses an argument it does not define,
+// naming it and the arguments it accepts, and never runs.
+func TestCallToolRefusesUnknownArguments(t *testing.T) {
+	t.Parallel()
+	strict := map[string]any{
+		"type":                 "object",
+		"properties":           map[string]any{"kind": map[string]any{"type": "string"}, "limit": map[string]any{"type": "integer"}},
+		"additionalProperties": false,
+	}
+	tests := []struct {
+		name      string
+		schema    map[string]any
+		args      map[string]any
+		wantError []string // substrings of the error message; nil means the call succeeds
+	}{
+		{"one unknown", strict, map[string]any{"kind": "elements", "tag": "edge"},
+			[]string{`unknown argument "tag"`, "q accepts kind, limit"}},
+		{"several unknown, sorted", strict, map[string]any{"technology": "x", "bogus": 1},
+			[]string{`unknown arguments "bogus", "technology"`}},
+		{"declared only", strict, map[string]any{"kind": "elements", "limit": 3}, nil},
+		{"no arguments", strict, nil, nil},
+		{"schema allows extras", map[string]any{"type": "object"}, map[string]any{"anything": true}, nil},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+			server := NewServer("test", bytes.NewBufferString(""), bytes.NewBuffer([]byte{}))
+			called := false
+			if err := server.RegisterTool(&MockTool{NameValue: "q", InputSchemaValue: tt.schema,
+				CallFunc: func(context.Context, map[string]any) (any, error) { called = true; return "ok", nil }}); err != nil {
+				t.Fatal(err)
+			}
+			params := map[string]any{"name": "q"}
+			if tt.args != nil {
+				params["arguments"] = tt.args
+			}
+			response := server.handleRequest(t.Context(), map[string]any{"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": params})
+
+			errObj, isError := response["error"].(map[string]any)
+			if tt.wantError == nil {
+				if isError || !called {
+					t.Fatalf("want the tool to run, got error %v", errObj)
+				}
+				return
+			}
+			if !isError {
+				t.Fatalf("want an error, got %v", response)
+			}
+			if called {
+				t.Error("the tool ran despite an unknown argument")
+			}
+			if errObj["code"] != -32602 {
+				t.Errorf("code = %v, want -32602", errObj["code"])
+			}
+			msg, _ := errObj["message"].(string)
+			for _, want := range tt.wantError {
+				if !strings.Contains(msg, want) {
+					t.Errorf("message %q does not contain %q", msg, want)
+				}
+			}
+		})
+	}
+}

@@ -9,8 +9,10 @@ import (
 	"encoding/json"
 	"fmt"
 	"io"
+	"maps"
 	"os"
 	"slices"
+	"strings"
 	"sync"
 )
 
@@ -223,6 +225,10 @@ func (s *Server) handleToolCall(ctx context.Context, id any, request map[string]
 		return s.errorResponse(id, -32601, fmt.Sprintf("Tool not found: %s", toolName), nil)
 	}
 
+	if msg := unknownArguments(toolName, tool.InputSchema(), arguments); msg != "" {
+		return s.errorResponse(id, -32602, "Invalid params: "+msg, nil)
+	}
+
 	// The run context reaches the tool, so shutting the server down cancels a
 	// call in progress instead of leaving it running.
 	result, err := tool.Call(ctx, arguments)
@@ -235,6 +241,34 @@ func (s *Server) handleToolCall(ctx context.Context, id any, request map[string]
 		"id":      id,
 		"result":  wrapToolResult(result),
 	}
+}
+
+// unknownArguments enforces a closed input schema (issue #22): when the schema
+// sets additionalProperties to false, an argument it does not declare is a
+// mistake the caller must hear about. Ignoring it would answer a different
+// question than the one asked, such as an unfiltered list for a filter the
+// tool does not have. It returns "" when every argument is declared.
+func unknownArguments(tool string, schema, args map[string]any) string {
+	if closed, ok := schema["additionalProperties"].(bool); !ok || closed {
+		return ""
+	}
+	props, _ := schema["properties"].(map[string]any)
+	var unknown []string
+	for name := range args {
+		if _, ok := props[name]; !ok {
+			unknown = append(unknown, fmt.Sprintf("%q", name))
+		}
+	}
+	if len(unknown) == 0 {
+		return ""
+	}
+	slices.Sort(unknown)
+	noun := "argument"
+	if len(unknown) > 1 {
+		noun = "arguments"
+	}
+	accepted := slices.Sorted(maps.Keys(props))
+	return fmt.Sprintf("unknown %s %s; %s accepts %s", noun, strings.Join(unknown, ", "), tool, strings.Join(accepted, ", "))
 }
 
 // wrapToolResult wraps a tool result in the MCP content array format.
