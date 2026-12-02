@@ -353,5 +353,6 @@ A refusal is a normal tool result with `ok: false`. Nothing was written.
 | `project_exists` | The project is already declared; `detail` names the file |
 | `no_project` | An element was added before any `project` block; `detail` ends with the edit that creates it |
 
-Malformed requests, such as an unknown tool or an argument of the wrong type, are JSON-RPC
-errors instead.
+Malformed requests, such as an unknown tool, an argument of the wrong type or an argument the tool
+does not define, are JSON-RPC errors instead. An unknown argument is `-32602 Invalid params`; the
+message names it and lists the arguments the tool accepts.
