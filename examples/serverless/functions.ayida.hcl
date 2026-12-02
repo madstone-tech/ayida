@@ -13,7 +13,7 @@ container "api_handlers" {
 component "create_order" {
   container   = container.api_handlers
   title       = "Create order"
-  description = "POST /orders: validates, stores and enqueues a new order"
+  description = "POST /orders: validates, stores and publishes a new order"
   technology  = "Go"
   docs        = "./docs/create-order.md"
 
@@ -28,10 +28,10 @@ component "create_order" {
     description = "PutItem"
   }
 
-  uses "enqueue" {
-    target      = container.order_queue
-    description = "SendMessage"
-    technology  = "SQS"
+  uses "publish" {
+    target      = container.order_events
+    description = "Publish"
+    technology  = "SNS"
     kind        = "async"
   }
 }
@@ -93,7 +93,7 @@ component "cancel_order" {
   }
 }
 
-# Event processors: asynchronous, fed by the order queue
+# Event processors: asynchronous, each fed by its own queue
 
 container "event_processors" {
   system      = system.order_processing
@@ -113,7 +113,7 @@ component "process_payment" {
   docs        = "./docs/process-payment.md"
 
   uses "consume" {
-    target      = container.order_queue
+    target      = container.payment_queue
     description = "Batch size 10, partial batch response"
     technology  = "SQS"
     kind        = "trigger"
@@ -144,7 +144,7 @@ component "update_inventory" {
   docs        = "./docs/update-inventory.md"
 
   uses "consume" {
-    target      = container.order_queue
+    target      = container.inventory_queue
     description = "Order messages"
     technology  = "SQS"
     kind        = "trigger"
@@ -170,7 +170,7 @@ component "send_notification" {
   docs        = "./docs/send-notification.md"
 
   uses "consume" {
-    target      = container.order_queue
+    target      = container.notification_queue
     description = "Order messages"
     technology  = "SQS"
     kind        = "trigger"

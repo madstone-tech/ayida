@@ -9,10 +9,10 @@ Three types of event start the Lambda functions:
 | Event source | Functions |
 |--------------|-----------|
 | API Gateway request | Create order, Get order, List orders, Cancel order |
-| Message on the Order processing queue | Process payment, Update inventory, Send notification |
+| Message on the own queue of each function, copied from the Order events topic | Process payment, Update inventory, Send notification |
 | EventBridge rule in the Schedules | Generate daily report, Clean up expired orders |
 
-Create order writes the order to the Orders table and sends one message to the queue. The event processors then do the slow work asynchronously, so the API replies quickly. Each function records its result on the order in the Orders table.
+Create order writes the order to the Orders table and publishes one message to the Order events topic. The topic copies the message to one queue for each event processor. The event processors then do the slow work asynchronously, so the API replies quickly. Each function records its result on the order in the Orders table.
 
 The system calls three external services over HTTPS: the Payment provider, the Inventory service and the Email provider.
 

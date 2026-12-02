@@ -1,6 +1,6 @@
 # Update inventory
 
-Update inventory reserves stock for each new order, so the system does not sell the same unit two times. The Order processing queue triggers it.
+Update inventory reserves stock for each new order, so the system does not sell the same unit two times. The Inventory queue triggers it.
 
 For each message, the function sends the order ID and the `items` list to the Inventory service over HTTPS. It signs the request with its IAM role. Then it writes the result to the `inventory_status` attribute of the order with `UpdateItem`:
 
