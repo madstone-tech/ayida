@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.2.0] - 2026-12-01
+
+Generated views can run from top to bottom, diagrams render with d2 0.10, and TOON output follows
+spec v4.4. Rebuild committed diagrams and sites, and review them: the new layout engines place
+some nodes differently. MCP clients and scripts that parse TOON must read spec v4.4.
+
 ### Added
 
 - **`direction` on `project` and `deployment` sets the direction of generated views.**
@@ -41,6 +47,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   objects is now one table. MCP clients and scripts that parse TOON must read spec v4.4. The
   output is the same size or smaller: 5 to 6 % for the larger example exports, and 43 % for MCP
   `validate` with full ranges. `json` output does not change.
+- **The examples give every element its own prose page.** The `serverless` example now sends each
+  order through an SNS topic to one queue for each processor, and its deployment view uses
+  `direction = "down"`. It needs ayida 2.2 (`ayida_version = "~> 2.2"`).
 
 ## [2.1.1] - 2026-12-01
 
@@ -597,7 +606,8 @@ of truth and shares no file format with it; [ADR-0012](docs/adr/0012-hcl-source-
 explains why. The 0.x tags stay installable, and their notes are in the
 [GitHub releases](https://github.com/madstone-tech/loko/releases) and this file's git history.
 
-[Unreleased]: https://github.com/madstone-tech/ayida/compare/v2.1.1...HEAD
+[Unreleased]: https://github.com/madstone-tech/ayida/compare/v2.2.0...HEAD
+[2.2.0]: https://github.com/madstone-tech/ayida/compare/v2.1.1...v2.2.0
 [2.1.1]: https://github.com/madstone-tech/ayida/compare/v2.1.0...v2.1.1
 [2.1.0]: https://github.com/madstone-tech/ayida/compare/v2.0.0...v2.1.0
 [2.0.0]: https://github.com/madstone-tech/ayida/releases/tag/v2.0.0

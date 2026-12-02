@@ -45,20 +45,20 @@ duplicate, for instance).
 
 ## Installing ayida in CI
 
-- **Container image**: `ghcr.io/madstone-tech/ayida:<tag>`, with tags such as `v2.1.1`, `v2.1` and
+- **Container image**: `ghcr.io/madstone-tech/ayida:<tag>`, with tags such as `v2.2.0`, `v2.2` and
   `latest`. `ayida` is the entrypoint and the working directory is `/workspace`. The image is
   distroless: it has no shell, so run it with `docker run` rather than as a job image whose
   script needs a shell. It runs as uid 65532; pass `--user` so `build` can write to the mounted
-  checkout. The examples here pin `v2.1`, which takes patch releases but never a new minor
+  checkout. The examples here pin `v2.2`, which takes patch releases but never a new minor
   version, so a CI run cannot change behaviour under you; use `latest` for trying ayida out.
 
   ```bash
-  docker run --rm -v "$PWD:/workspace" ghcr.io/madstone-tech/ayida:v2.1 validate --strict
+  docker run --rm -v "$PWD:/workspace" ghcr.io/madstone-tech/ayida:v2.2 validate --strict
   docker run --rm --user "$(id -u):$(id -g)" -v "$PWD:/workspace" \
-    ghcr.io/madstone-tech/ayida:v2.1 build --out public
+    ghcr.io/madstone-tech/ayida:v2.2 build --out public
   ```
 
-- **Go toolchain** (Go 1.27 or later): `go install github.com/madstone-tech/ayida/v2@v2.1.1`.
+- **Go toolchain** (Go 1.27 or later): `go install github.com/madstone-tech/ayida/v2@v2.2.0`.
 - **Release archives**: download from the GitHub releases page and put `ayida` on `PATH`.
 
 No other program is needed. Diagrams render in-process; there is no `d2` binary to install.
@@ -82,7 +82,7 @@ jobs:
   check:
     runs-on: ubuntu-latest
     env:
-      AYIDA: docker run --rm --user 1001:1001 -v ${{ github.workspace }}:/workspace ghcr.io/madstone-tech/ayida:v2.1
+      AYIDA: docker run --rm --user 1001:1001 -v ${{ github.workspace }}:/workspace ghcr.io/madstone-tech/ayida:v2.2
     steps:
       - uses: actions/checkout@v7
 
@@ -117,7 +117,7 @@ the binary in a Go image instead:
 architecture:
   image: golang:1.27
   before_script:
-    - go install github.com/madstone-tech/ayida/v2@v2.1.1
+    - go install github.com/madstone-tech/ayida/v2@v2.2.0
   script:
     - ayida fmt --check
     - ayida validate --strict
@@ -131,7 +131,7 @@ architecture:
 pages:
   image: golang:1.27
   before_script:
-    - go install github.com/madstone-tech/ayida/v2@v2.1.1
+    - go install github.com/madstone-tech/ayida/v2@v2.2.0
   script:
     - ayida build --out public
   artifacts:
