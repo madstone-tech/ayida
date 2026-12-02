@@ -1,6 +1,6 @@
 project "order-processing" {
   description   = "Serverless order processing on AWS Lambda, API Gateway, SNS, SQS and DynamoDB"
-  ayida_version = "~> 2.0"
+  ayida_version = "~> 2.2"
 }
 
 # Lambda functions live in functions.ayida.hcl and the production environment in
