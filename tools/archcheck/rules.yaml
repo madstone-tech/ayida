@@ -3,7 +3,8 @@
 # into `.golangci.yml` `depguard` config for redundant fast-path enforcement.
 #
 # Schema: see specs/009-constitution-compliance/data-model.md
-# Constitution: see .specify/memory/constitution.md (v1.1.0+)
+# Constitution: see .specify/memory/constitution.md (v1.5.4; budgets synced
+# against the version this file last references here)
 
 version: "1.0"
 

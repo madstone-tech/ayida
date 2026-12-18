@@ -48,14 +48,14 @@ fi
 
 # ----------------------------------------------------------------------------
 # Invariant 2: the four named budgets must appear with the canonical limits in
-# both files (50 / 30 / 200 / 300). Drift in either file would change what the
+# both files (50 / 30 / 200 / 200). Drift in either file would change what the
 # gate enforces.
 # ----------------------------------------------------------------------------
 declare -A budgets=(
   ["cli-handler"]="50"
   ["mcp-tool"]="30"
   ["usecase-file"]="200"
-  ["entity-file"]="300"
+  ["entity-file"]="200"
 )
 
 for name in "${!budgets[@]}"; do
